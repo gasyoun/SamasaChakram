@@ -25,6 +25,7 @@ _к.ф.н. М.Ю. Гасунс_
 | Частотная страница — **сгенерированное представление** (хаб держит source-context, страница — показ): 5 измеренных долей, полосы, оценки § 14 и лакуны | [/chastotnosti/](chastotnosti/index.html) ← [`samasacakra/build_frequency.py`](../samasacakra/build_frequency.py), гейт [`check_frequency.py`](../samasacakra/check_frequency.py) (H8606) |
 | Конспект Лейтана и приложения | [`leitan/`](../leitan), [`docs/SAMASA_Leitan_COMPLETE.docx`](SAMASA_Leitan_COMPLETE.docx), [`docs/samasa_additions.docx`](samasa_additions.docx), [`docs/samasa_checklists.docx`](samasa_checklists.docx), [`docs/samasa_formal_features.docx`](samasa_formal_features.docx) |
 | Приёмка | [`check_pilot.py`](../samasacakra/check_pilot.py), [`check_quiz.py`](../samasacakra/check_quiz.py), [`check_example_pack.py`](../scripts/check_example_pack.py) |
+| Продуктивность основ: какие ещё композиты образуют основы 58 примеров | [`samasacakra/top1000/data/base_productivity.tsv`](../samasacakra/top1000/data/base_productivity.tsv), сборщик [`build_base_productivity.py`](../samasacakra/top1000/build_base_productivity.py), пересчёт [`check_base_productivity.py`](../scripts/check_base_productivity.py), отчёт [`BASE_PRODUCTIVITY_26-11-2026.md`](../reports/BASE_PRODUCTIVITY_26-11-2026.md) |
 | Глоссарий | [`CONTEXT.md`](../CONTEXT.md) |
 
 Приложения DOCX содержат дополнительную литературу: Ruppel (2017), Зализняк
@@ -94,7 +95,7 @@ disposition отчёта H8603 (§0.1).
 ### Корпус и словари
 
 - **VisualDCS / Digital Corpus of Sanskrit** (Oliver Hellwig, CC BY):
-  `derived-data/Kompozity/cmps.csv` — 401 478 пар «композит → члены». Поля частоты и метки типа отсутствуют;
+  `derived-data/Kompozity/cmps.csv` — 401 478 пар «композит → члены». Поля частоты и метки типа отсутствуют (`count` в наших слоях — продуктивность основы, не частота токенов);
   `uttarapada_dict_vs_corpus.tsv` — MW ↔ корпус по конечным членам;
   `non-derived/Zalizniak/Vyskazyvaniya/Kompozity/` — Зализняк по типам.
   [Исходная таблица членения](https://github.com/gasyoun/VisualDCS/blob/main/derived-data/Kompozity/cmps.csv).

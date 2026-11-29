@@ -87,7 +87,7 @@ yatpādāmbhojasevāruciśucimanasāṃ …
 ## Evidence
 
 - [x] Артефакт 1: этот каталог.
-- [x] Артефакт 2: [leitan_attachments_manifest.tsv](leitan_attachments_manifest.tsv) — 12 строк, md5-дедуп, статусы по каждой единице.
+- [x] Артефакт 2: [leitan_attachments_manifest.tsv](leitan_attachments_manifest.tsv) — 5 строк заголовка + 11 строк данных, md5-дедуп, статусы по каждой единице.
 - [x] Own-data canary: 30-строчный блок «стих+лестницы» живого гуглдока vs снапшота — unified diff = 0 строк; md5-пины №1 (`0c9e4885…`) и №2 (`06978ea8…`) в манифесте. Проверка повторяемая анкерно (допустим сдвиг строк при правках живого дока): скачать `https://docs.google.com/document/d/1-jrfXUzgusB9lrST87uG6IJVxbBr78bR/export?format=txt`, от обоих файлов взять по 30 строк от анкера `yatpādāmbhojasevāruciśucimanasāṃ` и сравнить `difflib.unified_diff` — при прогоне 29-11-2026: 0 строк расхождений.
 
 ## Delivery

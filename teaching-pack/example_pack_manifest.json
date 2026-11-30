@@ -71,7 +71,7 @@
         "A = soma·svabhāvā … G = the whole compound — chain A–G, II часть at tamaḥ (II_START=4)"
       ],
       "category": "pure right-branching chain (superseded by D5)",
-      "analytical_expansion": "faithful 1:1 trace of the printed plate's chain analysis",
+      "analytical_expansion": "editable vector reconstruction of the printed plate's chain analysis (scan-fitted geometry, not a pixel-exact 1:1 trace — H8424 18-11-2026)",
       "aligned_translation": {
         "lang": "ru",
         "text": "(same strophe as uddama-leitan — translation rides on the canonical Leitan entry)",
@@ -88,7 +88,7 @@
       },
       "review_status": "withheld",
       "withheld_reason": "superseded constituency (D5) — geometry reference only, not an approved lesson example",
-      "reviewer_provenance": "plate signed off 15-07-2026 (1:1); superseded by MG vote D5, 16-07-2026 (H997)"
+      "reviewer_provenance": "plate reading signed off 15-07-2026; historical render is an editable scan-fitted reconstruction (not pixel-exact — H8424 18-11-2026); superseded by MG vote D5, 16-07-2026 (H997)"
     },
     {
       "id": "abhijnanasakuntalam",

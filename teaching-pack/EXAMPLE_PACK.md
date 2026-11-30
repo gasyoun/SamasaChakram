@@ -19,7 +19,7 @@ _Generated from `example_pack_manifest.json` — do not hand-edit; run `python s
 | id | status | category | translation (lang) | provenance | reviewer |
 |---|---|---|---|---|---|
 | `uddama-leitan` | ✅ approved | mixed | ru: природа которой подобна [природе] Луны для массы тьмы, котор… | klammerdiagramm-uddama-leitan.json | MG vote D5, 16-07-2026 (H997); gallery §1 (klammerdiagramm-worked-exam |
-| `uddama-plate-historical` | 🚫 withheld | pure right-branching chain (superseded by D5) | ru: (same strophe as uddama-leitan — translation rides on the ca… | klammerdiagramm-uddama-plate-historical.json | plate signed off 15-07-2026 (1:1); superseded by MG vote D5, 16-07-202 |
+| `uddama-plate-historical` | 🚫 withheld | pure right-branching chain (superseded by D5) | ru: (same strophe as uddama-leitan — translation rides on the ca… | klammerdiagramm-uddama-plate-historical.json | plate reading signed off 15-07-2026; historical render is an editable  |
 | `abhijnanasakuntalam` | ✅ approved | tatpuruṣa title compound (first member = dvandva) | ru: узнавание и Шакунтала («Абхиджняна-Шакунтала»)… | klammerdiagramm-abhijnanasakuntalam.json | gallery §2 (asked — degenerate but confirmed); case-label correction d |
 | `rajarsivamsah` | ✅ approved | karmadhāraya (appositional) inside tatpuruṣa | ru: царь-провидец… | klammerdiagramm-rajarsivamsah.json | gallery §3 (nesting ASKED and confirmed); taxonomy leaf appositional |
 | `hastyasvarathaghosah` | ✅ approved | dvandva block + tatpuruṣa head | en: the din of elephants, horses and chariots… | klammerdiagramm-hastyasvarathaghosah.json | gallery §4 (II часть asked — a valid answer); MG dvandva law 15-07-202 |
@@ -34,14 +34,14 @@ _Generated from `example_pack_manifest.json` — do not hand-edit; run `python s
 | `pancagavadhana` | ✅ approved | dvigu (karmadhāraya subtype) inside tatpuruṣa | ru: чьё богатство — пять коров… | klammerdiagramm-pancagavadhana.json | MG vote D1, 16-07-2026 (H997); comparison §3.2; gallery §3.2 |
 | `tribhuvana` | ✅ approved | dvigu samāhāre (collective) | ru: троемирье… | klammerdiagramm-tribhuvana.json | MG vote D1, 16-07-2026 (H997); taxonomy leaf samahare-dvigu |
 | `panipadamukha` | ✅ approved | samāhāra-dvandva (collective) | ru: руки, ноги и лицо (вместе)… | klammerdiagramm-panipadamukha.json | MG vote D2, 16-07-2026 (H997); taxonomy leaf samahara-dv |
-| `rajadanta` | ✅ approved | ekadeśin / prathamā-tatpuruṣa | ru: передний зуб… | klammerdiagramm-rajadanta.json | MG vote D3, 16-07-2026 (H997); taxonomy leaf prathama (formerly ekadesin) |
+| `rajadanta` | ✅ approved | ekadeśin / prathamā-tatpuruṣa | ru: передний зуб… | klammerdiagramm-rajadanta.json | MG vote D3, 16-07-2026 (H997); taxonomy leaf prathama (formerly ekades |
 | `vanantara` | ✅ approved | mayūravyaṃsakādi / X-antara bahuvrīhi | ru: другой лес… | klammerdiagramm-vanantara.json | MG vote D3, 16-07-2026 (H997); taxonomy leaf mayura |
 | `sitosna` | ✅ approved | viśeṣaṇobhayapada-karmadhāraya | ru: тепло-холодная [вода]… | klammerdiagramm-sitosna.json | MG vote D6, 16-07-2026 (H997); taxonomy leaf ubhayapada |
 | `sakapriyaparthivah` | ✅ approved | tatpuruṣa · madhyamapadalopin (elided middle member) | ru: царь-любитель овощей… | klammerdiagramm-sakapriyaparthivah.json | MG vote D4, 16-07-2026 (H997, corrected same day); gallery §11 |
 
 ### Withheld
 
-- **`uddama-plate-historical`** — superseded constituency (D5) — geometry reference only, not an approved lesson example (reviewer: plate signed off 15-07-2026 (1:1); superseded by MG vote D5, 16-07-2026 (H997))
+- **`uddama-plate-historical`** — superseded constituency (D5) — geometry reference only, not an approved lesson example (reviewer: plate reading signed off 15-07-2026; historical render is an editable scan-fitted reconstruction (not pixel-exact — H8424 18-11-2026); superseded by MG vote D5, 16-07-2026 (H997))
 
 ## Correction canaries
 

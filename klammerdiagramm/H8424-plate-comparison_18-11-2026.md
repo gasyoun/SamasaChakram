@@ -97,6 +97,32 @@ SVG, SVG in HTML, or a PNG, so both rejected PNGs and the new SVG can be checked
 directly against the same source. The fresh HTML raster also matches the
 committed reconstruction PNG byte for byte on this Chrome build.
 
-Residual not fixed here: `teaching-pack/EXAMPLE_PACK.md` still carries the
-stale "plate signed off 15-07-2026 (1:1)" wording; the H8455 execution brief
-freezes the teaching pack, so that correction is left to the publishing pass.
+Residual fixed 30-11-2026 (GLM 5.3, H8424 close-out): the stale "plate signed
+off 15-07-2026 (1:1)" wording was corrected at its source in
+`teaching-pack/example_pack_manifest.json` (`analytical_expansion` and
+`reviewer_provenance`) and `teaching-pack/EXAMPLE_PACK.md` was regenerated with
+`python scripts/check_example_pack.py --render-md`. The check gate passes with
+0 hard failures and no other example asset changed.
+
+## Independent verifier re-run — 30-11-2026 (GLM 5.3, H8424 close-out)
+
+Re-run from a clean worktree off `origin/main` (branch `h8424-drain`):
+
+- `check_historical_plate.py klammerdiagramm-uddama-plate-historical.svg` →
+  PASS: four bands, eight arrows, four rungs, seven labels, three elbows.
+- `--exact-png` → still FAIL (53,963 changed pixels, 410 with channel error
+  >64). This stands as a documented residual, **not** an acceptance requirement.
+- Overlay regenerated with `compare_historical_plate.py` against
+  `klammerdiagramm-target-plate.png`: geometry ink within 1 px = 99.97% recall
+  / 99.93% precision, text = 100.00% / 100.00%. The triptych
+  (original | remake | overlay) was viewed; it shows a close visual match with
+  predominantly shared dark ink.
+- `scripts/check_example_pack.py` → PASS (0 hard failures). In
+  `h8424-other-examples-sha256.tsv` all 60 rows verify: the 18 explicit
+  non-uddama configs match SVG/HTML on `fresh_candidate_sha256` and PNG on
+  `archived_sha256`; the `uddama-leitan` config maps to `uddama-example.*`.
+  Only the two teaching-pack doc files changed, so every other committed
+  generated example is byte-identical.
+- Committed SVG SHA-256 `44684fdf1c46a342088bfa0af13dca3fb83ebd23137e8f3c7916ba088c9220e7`
+  and HTML SHA-256 `a4a64853c7abb69b4b69bac960bf09ef0a2cb13f158fcff35b0ea888a4a07976`
+  match the values recorded above.

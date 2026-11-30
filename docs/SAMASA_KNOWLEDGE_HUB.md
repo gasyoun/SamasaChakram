@@ -1,6 +1,8 @@
 # Хаб знаний по samaсам — указатель активов поместья
 
-_Создан: 25-11-2026 · Статус: указатель, не копия данных_
+_Создан: 25-11-2026 · Last updated: 30-11-2026 · Статус: указатель, не копия данных_
+
+_к.ф.н. М.Ю. Гасунс_
 
 Этот документ отвечает на вопрос «где у нас всё по самасам?». **SamasaChakram —
 педагогическое ядро** (таксономия, метод чтения, тренажёры, конспект Лейтана), а не
@@ -20,6 +22,7 @@ _Создан: 25-11-2026 · Статус: указатель, не копия �
 | Галерея Klammerdiagramm (20 пластин) | [`klammerdiagramm-worked-examples.md`](../klammerdiagramm-worked-examples.md), [`klammerdiagramm/`](../klammerdiagramm) |
 | Дерево решений Drumam + тренажёр | [`drumam/`](../drumam), [/drumam/](drumam/index.html), [тренажёр](drumam/samasa_trainer.html) |
 | Пять уроков, указатель 67 §§ | [/uroki/](uroki/index.html), [/paragrafy/](paragrafy/index.html) |
+| Отдельная страница частотности: 5 измеренных долей, полосы, оценки § 14 и лакуны | [/chastotnosti/](chastotnosti/index.html) ← [`samasacakra/build_frequency.py`](../samasacakra/build_frequency.py), гейт [`check_frequency.py`](../samasacakra/check_frequency.py) (H8606) |
 | Конспект Лейтана и приложения | [`leitan/`](../leitan), [`docs/SAMASA_Leitan_COMPLETE.docx`](SAMASA_Leitan_COMPLETE.docx), [`docs/samasa_additions.docx`](samasa_additions.docx), [`docs/samasa_checklists.docx`](samasa_checklists.docx), [`docs/samasa_formal_features.docx`](samasa_formal_features.docx) |
 | Приёмка | [`check_pilot.py`](../samasacakra/check_pilot.py), [`check_quiz.py`](../samasacakra/check_quiz.py), [`check_example_pack.py`](../scripts/check_example_pack.py) |
 | Глоссарий | [`CONTEXT.md`](../CONTEXT.md) |

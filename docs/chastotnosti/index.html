@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Частотность сложных слов: что мы знаем и чего не знаем — SamasaChakram</title>
+<meta name="description" content="Отдельная страница по частотности сложных слов: измеренные доли таблицы 5, полосы ADR 0003, оценки § 14 и честный перечень лакун.">
+<style>
+:root{--surface:#fcfcfb;--panel:#fff;--ink:#20201d;--ink2:#5d5c55;--line:#ddd8cc;
+--blue:#2a78d6;--green:#2a7d4f;--amber:#d99b00;--red:#b8352a}
+@media (prefers-color-scheme:dark){:root{--surface:#1a1a19;--panel:#232320;--ink:#f2efe6;
+--ink2:#b5b2a5;--line:#3c3a33;--blue:#3987e5;--green:#37a06a;--amber:#c98500;--red:#d4614f}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--surface);color:var(--ink);
+font-family:'Charis SIL',Charis,Georgia,'Times New Roman',serif;line-height:1.55}
+main{max-width:920px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--blue)}
+h1{font-size:1.9rem;font-weight:normal;margin:.2em 0 .1em;line-height:1.2}
+h2{font-size:1.15rem;font-weight:normal;margin:1.6em 0 .4em;letter-spacing:.01em}
+.sub{color:var(--ink2);font-size:.95rem;margin:0 0 1.2em}
+nav{display:flex;gap:14px;flex-wrap:wrap;font-size:.88rem;margin:0 0 18px;
+border-bottom:1px solid var(--line);padding-bottom:10px}
+nav a{text-decoration:none;border-bottom:1px dotted currentColor}
+.lede{font-size:1.05rem;margin:0 0 1.2em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:0 0 18px}
+.now{display:grid;grid-template-columns:1fr;gap:2px}
+.now .vig{font-size:1.5rem;margin:.1em 0}
+.now .gloss{color:var(--ink2);font-style:italic}
+.now dl{margin:.6em 0 0;display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:.95rem}
+.now dt{color:var(--ink2)}
+.now dd{margin:0}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;
+overflow-x:auto;font-family:'Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace;
+font-size:.82rem;line-height:1.45}
+details{border:1px solid var(--line);border-radius:6px;margin:0 0 10px;background:var(--panel)}
+details summary{cursor:pointer;padding:9px 14px;font-size:.95rem}
+details[open] summary{border-bottom:1px solid var(--line)}
+details .inner{padding:12px 14px}
+.src{color:var(--ink2);font-size:.8rem;margin:0 0 10px}
+.exercise{margin:0 0 8px}
+.exercise fieldset{border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:0}
+.exercise legend{font-size:.9rem;color:var(--ink2);padding:0 6px}
+.opt{display:block;margin:.35em 0;font-size:.96rem;cursor:pointer}
+.opt input{margin-right:8px}
+button.check{font:inherit;font-size:.9rem;padding:6px 16px;border:1px solid var(--line);
+border-radius:5px;background:var(--panel);color:var(--ink);cursor:pointer;margin:10px 0 0}
+button.check:hover{border-color:var(--ink2)}
+.fb{margin:12px 0 0;font-size:.95rem;display:none}
+.fb.show{display:block}
+.fb .verdict{font-weight:bold}
+.fb .ok{color:var(--green)}
+.fb .bad{color:var(--red)}
+.fb ul{margin:.5em 0 0;padding-left:1.2em;font-size:.9rem;color:var(--ink2)}
+.fb li.ok b{color:var(--green)} .fb li.bad b{color:var(--red)}
+.sources{font-size:.86rem;color:var(--ink2);margin:1.4em 0 0;padding-left:1.1em}
+.sources li{margin:.25em 0}
+.toc{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line);padding:10px 0}
+.toc a{text-decoration:none;font-size:1.02rem}
+.toc .why{color:var(--ink2);font-size:.86rem}
+.idx{list-style:none;padding:0;margin:0}
+.idx > li{border-bottom:1px solid var(--line);padding:7px 0;display:grid;
+grid-template-columns:5.2em 1fr;gap:10px;align-items:baseline}
+.idx .num{font-variant-numeric:tabular-nums;color:var(--ink2);font-size:.9rem}
+.idx .num a{text-decoration:none;color:var(--ink2)}
+.idx .links{font-size:.82rem;color:var(--ink2);display:block;margin-top:2px}
+.idx .links a{color:var(--blue)}
+.idx .links .muted{color:var(--ink2)}
+h2.sec{margin-top:2em;border-top:2px solid var(--line);padding-top:.8em}
+h3.sec2{margin:1.4em 0 .2em;font-size:1rem;font-weight:normal;color:var(--ink2)}
+.filter{width:100%;font:inherit;padding:7px 10px;border:1px solid var(--line);
+border-radius:5px;background:var(--panel);color:var(--ink);margin:0 0 14px}
+.foot{margin-top:2.4em;border-top:1px solid var(--line);padding-top:12px;
+color:var(--ink2);font-size:.82rem}
+.neigh{display:flex;justify-content:space-between;gap:12px;font-size:.9rem;margin:1.6em 0 0}
+
+h2{border-top:2px solid var(--line);padding-top:.8em;margin-top:2em}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:0 0 14px}
+caption{text-align:left;color:var(--ink2);font-size:.86rem;padding:0 0 6px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font-weight:normal;color:var(--ink2);border-bottom:1px solid var(--ink2)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+td.src,td.lim{color:var(--ink2);font-size:.86rem}
+.band{white-space:nowrap}
+.no-type{color:var(--ink2)}
+code{font-family:'Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace;font-size:.9em}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="https://gasyoun.github.io/SamasaChakram/">← колесо</a><a href="../adr/0002-corpus-frequency-and-wheel-labels.md">ADR 0002 · точная метка</a><a href="../adr/0003-corpus-share-band-scale.md">ADR 0003 · полосы</a><a href="../SAMASA_KNOWLEDGE_HUB.md">хаб знаний</a><a href="../paragrafy/">указатель §</a><a href="../uroki/">пять уроков</a></nav>
+<h1>Частотность сложных слов: что мы знаем и чего не знаем</h1>
+<p class="sub">Всё, что в поместье измерено по частотности самас, и явная граница измеренного.
+Числа не набраны рукой: доли, счётчики и оценки читаются из
+<a href="../../samasacakra/pilot_data.json">pilot_data.json</a>, другие источники — из
+<a href="../SAMASA_KNOWLEDGE_HUB.md">хаба знаний</a>.</p>
+
+<section id="measured">
+<h2>Измеренные доли — таблица 5 Kulkarni &amp; Kumar</h2>
+<p class="lede">Таблица 5 Kulkarni &amp; Kumar 2013 — доля тега среди примерно 64 тыс. двучленных композитов, размеченных в контексте. Это единственный источник измеренных долей в пилоте; имена тегов сверены с Appendix A той же статьи (A Compound Tagset, 56 тегов).</p>
+<table>
+<caption>Пять меток с измеренной долей. Ранг — место среди этих пяти меток, не среди 58 подтипов.</caption>
+<thead><tr><th>Метка</th><th>Тип</th><th>Счётчик</th><th>Доля</th><th>Полоса</th><th>Ранг</th><th>Источник и карточка</th></tr></thead>
+<tbody>
+<tr><td><b>T6</b></td><td>ṣaṣṭhī-tatpuruṣa</td><td class="num">26 097</td><td class="num">40,56%</td><td class="band">≥ 20%</td><td class="num">1 из 5</td><td><a href="https://gasyoun.github.io/SamasaChakram/#k=tatpurusa--vibhakti--sasthi">карточка на колесе</a><br><span class="src">T6 — 26 097 — 40,56% (таблица 5)</span></td></tr>
+<tr><td><b>K1</b></td><td>viśeṣaṇapūrvapada-karmadhāraya</td><td class="num">7 909</td><td class="num">12,29%</td><td class="band">10–&lt; 20%</td><td class="num">2 из 5</td><td><a href="https://gasyoun.github.io/SamasaChakram/#k=tatpurusa--karmadharaya--visesanapurvapada">карточка на колесе</a><br><span class="src">K1 — 7 909 — 12,29% (таблица 5)</span></td></tr>
+<tr><td><b>Bs6</b></td><td>ṣaṣṭhyartha-bahuvrīhi</td><td class="num">4 113</td><td class="num">6,39%</td><td class="band">5–&lt; 10%</td><td class="num">3 из 5</td><td><a href="https://gasyoun.github.io/SamasaChakram/#k=bahuvrihi--samanadhikarana--sasthyartha">карточка на колесе</a><br><span class="src">Bs6 — 4 113 — 6,39% (таблица 5)</span></td></tr>
+<tr><td><b>Tn</b></td><td>nañ-tatpuruṣa</td><td class="num">3 801</td><td class="num">5,9%</td><td class="band">5–&lt; 10%</td><td class="num">4 из 5</td><td><a href="https://gasyoun.github.io/SamasaChakram/#k=tatpurusa--tp-special--nan-tp">карточка на колесе</a><br><span class="src">Tn — 3 801 — 5,9% (таблица 5)</span></td></tr>
+<tr><td><b>U</b></td><td>upapada-tatpuruṣa</td><td class="num">2 782</td><td class="num">4,32%</td><td class="band">1–&lt; 5%</td><td class="num">5 из 5</td><td><a href="https://gasyoun.github.io/SamasaChakram/#k=tatpurusa--tp-special--upapada">карточка на колесе</a><br><span class="src">U — 2 782 — 4,32% (таблица 5)</span></td></tr>
+</tbody>
+</table>
+<p>Слой показывает только измеренную долю — пять тегов таблицы 5. Границы 20%, 10%, 5% и 1% — проектное предложение (ADR 0003): они разводят пять реальных значений по четырём читаемым полосам вместо прежней шкалы, где три тега с 5,9–40,56% падали в одну корзину ≥ 5%, а пустая полоса &lt; 1% оставалась в легенде. Оттенок — более интенсивный вариант базового цвета класса; штриховка и контур кодируют ту же полосу структурой. Корпусный ранг — место тега по доле среди этих пяти тегов, не среди всех 58 подтипов; он показывается только при точном совпадении метки с лепестком. Оценки конспекта § 14 вынесены в карточку отдельной пометкой и не окрашиваются.</p>
+<table>
+<caption>Полосы частотной шкалы — ≥ 20% … нет сопоставимой доли.</caption>
+<thead><tr><th>Полоса</th><th>Условие</th></tr></thead>
+<tbody>
+<tr><td class="band">≥ 20%</td><td>измеренная доля ≥ 20%</td></tr>
+<tr><td class="band">10–&lt; 20%</td><td>10% ≤ измеренная доля &lt; 20%</td></tr>
+<tr><td class="band">5–&lt; 10%</td><td>5% ≤ измеренная доля &lt; 10%</td></tr>
+<tr><td class="band">1–&lt; 5%</td><td>1% ≤ измеренная доля &lt; 5%</td></tr>
+<tr><td class="band">нет сопоставимой доли</td><td>точного тега таблицы 5 для лепестка нет</td></tr>
+</tbody>
+</table>
+<p class="src">Правило точного совпадения метки с лепестком:
+<a href="../adr/0002-corpus-frequency-and-wheel-labels.md">ADR 0002</a>.
+Четыре полосы вместо прежней шкалы:
+<a href="../adr/0003-corpus-share-band-scale.md">ADR 0003</a>.
+Колесо и эта страница сверяются одним чеком
+(<code>samasacakra/check_frequency.py</code>).</p>
+</section>
+
+<section id="estimates">
+<h2>Оценки конспекта § 14 — отдельно и без полосы</h2>
+<p class="lede">Оценки конспекта § 14 (колонка «% корпуса») приводятся ТОЛЬКО отдельной пометкой в карточке: это не измеренная доля, она не окрашивается и не участвует в частотном слое. Оценки конспекта § 14 («низкая», ~1%, ~1,6%, ~3%, &lt;1%, ~2,0% группы) приводятся отдельной строкой в карточке как оценка источника: они не являются долей, не получают диапазона и не отображаются в частотном слое колеса.</p>
+<table>
+<caption>Оценки источника. Не измеренные доли: полоса, цвет и корпусный ранг к ним не применяются.</caption>
+<thead><tr><th>Метка</th><th>Тип</th><th>Оценка</th><th>Что напечатано в источнике</th></tr></thead>
+<tbody>
+<tr><td><b>T4</b></td><td>caturthī-tatpuruṣa</td><td class="num">~1,6%</td><td class="src">§ 14, матрица частотности: ~1,6% (оценка, не измеренная доля)<br>Оценка конспекта § 14: ~1,6%. Это не измеренная доля: в частотном слое значение не отмечается.</td></tr>
+<tr><td><b>T7</b></td><td>saptamī-tatpuruṣa</td><td class="num">&lt; 1%</td><td class="src">§ 14, матрица частотности: &lt; 1% (оценка, не измеренная доля)<br>Оценка конспекта § 14: &lt; 1%. Это не измеренная доля: в частотном слое значение не отмечается.</td></tr>
+<tr><td><b>Di</b></td><td>itaretara-dvandva</td><td class="num">~9%</td><td class="src">§ 14, матрица частотности: ~9% (оценка, не измеренная доля)<br>Оценка конспекта § 14: ~9%. Это не измеренная доля: в частотном слое значение не отмечается.</td></tr>
+<tr><td><b>Ds</b></td><td>samāhāra-dvandva</td><td class="num">~3%</td><td class="src">§ 14, матрица частотности: ~3% (оценка, не измеренная доля)<br>Оценка конспекта § 14: ~3%. Это не измеренная доля: в частотном слое значение не отмечается.</td></tr>
+<tr><td><b>A1</b></td><td>avyayībhāva (avyaya в левой части)</td><td class="num">~2,0%</td><td class="src">§ 14, матрица частотности: ~2,0% для всей группы avyayībhāva (оценка, не измеренная доля)<br>Оценка конспекта § 14: ~2,0%. Это не измеренная доля: в частотном слое значение не отмечается.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="sources">
+<h2>Другие источники и их ограничения</h2>
+<p class="lede">Строки ниже прочитаны из таблиц и пунктов
+<a href="../SAMASA_KNOWLEDGE_HUB.md">хаба знаний</a>: число без метки типа
+не превращается в долю типа.</p>
+<table>
+<caption>Что у нас есть, чем это ограничено и есть ли метка типа самасы.</caption>
+<thead><tr><th>Источник</th><th>Что даёт и ограничение</th><th>Метка типа</th><th>Доказательство</th></tr></thead>
+<tbody>
+<tr><td>VisualDCS / DCS</td><td><b>VisualDCS / Digital Corpus of Sanskrit</b> (Oliver Hellwig, CC BY): <code>derived-data/Kompozity/cmps.csv</code> — 401 478 пар «композит → члены». Поля частоты и метки типа отсутствуют; <code>uttarapada_dict_vs_corpus.tsv</code> — MW ↔ корпус по конечным членам; <code>non-derived/Zalizniak/Vyskazyvaniya/Kompozity/</code> — Зализняк по типам. <a href="https://github.com/gasyoun/VisualDCS/blob/main/derived-data/Kompozity/cmps.csv">Исходная таблица членения</a>.</td><td><span class="no-type">метки типа нет</span></td><td class="src">—</td></tr>
+<tr><td>UoHyd (SHMT)</td><td>Около 32 000 размеченных композитов в исходном наборе. В эксперименте 2016 г. свыше 75 % исходных примеров относятся к tatpuruṣa.<br><span class=src>Ограничение: Полного распределения по подтипам и сопоставления с выборкой таблицы 5 пока нет.</span></td><td><span class="no-type">метки типа нет</span></td><td class="src"><a href="https://aclanthology.org/2025.wsc-csdh.7.pdf#page=3">Krishnan et al. (2025), § 2, с. 3 PDF</a> · <a href="https://aclanthology.org/W16-3701.pdf#page=6">Krishna et al., § 4.1, с. 6 PDF</a></td></tr>
+<tr><td>compounds.txt</td><td>12 609 строк: размер списка, родительская основа, производные формы.<br><span class=src>Ограничение: Начальное число — размер списка. Полей метки типа и частоты употребления нет.</span></td><td><span class="no-type">метки типа нет</span></td><td class="src"><a href="https://github.com/gasyoun/MWderivations/blob/master/compounds/compounds.txt">Таблица MWderivations</a> · <a href="https://github.com/gasyoun/SamasaChakram/pull/47">Сверка H8607</a></td></tr>
+<tr><td>Gita morphology gold</td><td>815 слов, из них <b>759 однозначных</b><br><span class=src>Ограничение: 458 tatpuruṣa · 298 bahuvrīhi · 2 dvandva · 1 karmadhāraya + 56 двойных (<code>DV/TP</code>, <code>DV/BV</code> и др.)</span></td><td>метка типа есть</td><td class="src"><code>kosha/data/gita/gita_morphology_gold.tsv</code>, колонка <code>compound</code></td></tr>
+<tr><td>Sangram P4 (H989)</td><td><b>120 DCS-композитов</b><br><span class=src>Ограничение: coarse 4 класса + fine подтипы татпуруши; два слепых прохода, кодбук Лейтан/Пāṇini; κ = 0,93 (117/120) coarse, 0,72 (73/93) fine</span></td><td>метка типа есть</td><td class="src"><code>SanskritGrammar/sangram/articles/tatpurusha/data/</code>: <code>validation_sample.tsv</code>, <code>annotations_full.tsv</code>, <code>validation_verdicts.tsv</code>, <code>kappa_result.json</code></td></tr>
+<tr><td>Диссертация Preeti Patel</td><td>Диссертация Патель найдена. Полная построчная сверка с kosha ждёт токенной разметки той же редакции.</td>
+<td><span class="no-type">метки типа для колеса нет</span></td><td class="src">—</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="unknown">
+<h2>Чего мы НЕ знаем</h2>
+<ul>
+<li>Полного распределения по всем 58 подтипам с одним знаменателем нет: пять измеренных долей покрывают только пять меток таблицы 5.</li>
+<li>В DCS нет метки типа самасы; частота формы не даёт частоты типа.</li>
+<li>У размеченного набора UoHyd нет полного распределения по подтипам, сопоставимого с выборкой таблицы 5.</li>
+<li>Переход от золота Гиты и Sangram к подтипам колеса без токенной разметки той же редакции не подтверждён.</li>
+<li>Материалы с Яндекс.Диска, не сверенные постранично, в частотный слой не переносятся.</li>
+</ul>
+</section>
+
+<div class="foot">Страница H8606 · собрано <code>samasacakra/build_frequency.py</code>
+из <code>pilot_data.json</code> и <code>docs/SAMASA_KNOWLEDGE_HUB.md</code> —
+правьте данные, а не этот файл.</div>
+</main>
+</body>
+</html>

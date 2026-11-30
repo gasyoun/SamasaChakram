@@ -52,9 +52,11 @@ _Created: 11-07-2026 · Last updated: 24-11-2026_
   классификация по шагам и тренировка.
 ## Хаб знаний
 
-[Архитектура учебного атласа](docs/SAMASA_LEARNING_ARCHITECTURE.md) описывает общую модель примеров, проверку признаков и подключение корпусов.
+[Архитектура учебного атласа](docs/SAMASA_LEARNING_ARCHITECTURE.md) описывает общую модель примеров, проверку признаков, подключение корпусов, пересборку страниц и порядок преподавательской сверки.
 
-[Задание для научного редактора](docs/LEITAN_EDITOR_README.md) описывает первые три карточки, сверку рубрик и редактуру учебных материалов.
+[Приглашение к научной редактуре](docs/LEITAN_EDITOR_README.md) — одна карточка на первый запрос и три в резерве: 12 решений, каждое с нашим черновым ответом и с указанием, что меняет ответ преподавателя.
+
+[Вёрстка и приёмы разбора в раздатках Лейтана](docs/LEITAN_VISUAL_ANNOTATION.md) — модель источника и начальная таксономия занятия 66.1: буквальные табы, три формы скобок, цвет с подписями без цвета, комментаторский слой Маллинатхи; сигналы корпуса отделены от подтверждённых тенденций.
 
 [Указатель активов по samaсам во всём поместье](docs/SAMASA_KNOWLEDGE_HUB.md) — где лежит
 золото с меткой типа (Gita-gold, Sangram P4), частотные композиты DCS/Kompozity,
@@ -121,7 +123,7 @@ python scripts/check_example_pack.py      # PASS — 0 hard failures
 | [sanskrit-right-to-left-reading.md](https://github.com/gasyoun/SamasaChakram/blob/main/sanskrit-right-to-left-reading.md) | канонический метод чтения справа налево (head last) и все решения MG о направлении; общий источник для навыков `/sanskrit-parse`, `/klammeruebersetzung`, `/klammerdiagramm` |
 | [KLAMMERDIAGRAMM_LEITAN_SAMASA_COMPARISON.md](https://github.com/gasyoun/SamasaChakram/blob/main/KLAMMERDIAGRAMM_LEITAN_SAMASA_COMPARISON.md) | сличение системы рисунка с конспектом Лейтан, шесть голосований D1–D6 |
 | [leitan/](https://github.com/gasyoun/SamasaChakram/tree/main/leitan) | текстовая вычитка конспекта и [письмо-запрос рецензии](https://github.com/gasyoun/SamasaChakram/blob/main/leitan/LEITAN_REVIEW_REQUEST_DRAFT_16.07.26.md), отправленное 16-07-2026 |
-| [docs/](https://github.com/gasyoun/SamasaChakram/tree/main/docs) | источник Pages: [index.html](https://github.com/gasyoun/SamasaChakram/blob/main/docs/index.html), [llms.txt](https://github.com/gasyoun/SamasaChakram/blob/main/docs/llms.txt), уроки, указатель, два DOCX конспекта и приложения |
+| [docs/](https://github.com/gasyoun/SamasaChakram/tree/main/docs) | источник Pages: [index.html](https://github.com/gasyoun/SamasaChakram/blob/main/docs/index.html), [samasa-indexes.html](https://github.com/gasyoun/SamasaChakram/blob/main/docs/samasa-indexes.html) (указатели классификации и материалов, H8638), [llms.txt](https://github.com/gasyoun/SamasaChakram/blob/main/docs/llms.txt), уроки, указатель §§, два DOCX конспекта и приложения |
 | [docs/adr/](https://github.com/gasyoun/SamasaChakram/tree/main/docs/adr) | [0001](https://github.com/gasyoun/SamasaChakram/blob/main/docs/adr/0001-leitan-source-and-editorial-differences.md) — конспект как главный источник; [0002](https://github.com/gasyoun/SamasaChakram/blob/main/docs/adr/0002-corpus-frequency-and-wheel-labels.md) — корпусная доля только по точной метке; [0003](https://github.com/gasyoun/SamasaChakram/blob/main/docs/adr/0003-corpus-share-band-scale.md) — новые полосы 20/10/5/1 % и цвет класса |
 | [drumam/](https://github.com/gasyoun/SamasaChakram/tree/main/drumam) и [docs/drumam/](https://github.com/gasyoun/SamasaChakram/tree/main/docs/drumam) | исходник дерева решений, данные, архив версий; [диаграммы](https://github.com/gasyoun/SamasaChakram/tree/main/docs/drumam/diagrams) |
 | [teaching-pack/](https://github.com/gasyoun/SamasaChakram/tree/main/teaching-pack) | [EXAMPLE_PACK.md](https://github.com/gasyoun/SamasaChakram/blob/main/teaching-pack/EXAMPLE_PACK.md), манифест, проверочные canary и печатные/браузерные доказательства |

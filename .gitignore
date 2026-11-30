@@ -9,3 +9,6 @@
 # Python bytecode
 __pycache__/
 *.py[cod]
+
+# Machine-local agent routing profile (agents-doctor output) — never committed.
+.agents/

@@ -34,3 +34,11 @@ jobs:
 
       - name: Run tests
         run: python -m pytest samasacakra/top1000/tests -q
+
+      # H8752 — the structural frequency canary (tag -> count/share/source/
+      # denominator set equality, display-format re-parse, estimate isolation,
+      # byte-stable regeneration) plus its own mutation selftest.
+      - name: Frequency canary (H8752)
+        run: |
+          python samasacakra/check_frequency.py
+          python samasacakra/check_frequency.py --selftest

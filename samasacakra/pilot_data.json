@@ -203,12 +203,12 @@
       "title": "Частотность сложных слов: что мы знаем и чего не знаем",
       "other_sources": [
         {"id": "dcs", "kind": "bullet", "hub_needle": "401 478 пар", "label": "VisualDCS / DCS", "type_label": false},
-        {"id": "uohyd", "kind": "row", "hub_row": "UoHyd (SHMT)", "hub_anchor": "32 000", "label": "UoHyd (SHMT)", "type_label": false},
+        {"id": "uohyd", "kind": "row", "hub_row": "UoHyd / SHMT — **исходный** размеченный набор", "hub_anchor": "32000", "label": "UoHyd (SHMT)", "type_label": false},
         {"id": "compounds", "kind": "row", "hub_row": "`compounds.txt`", "hub_anchor": "12 609", "label": "compounds.txt", "type_label": false},
         {"id": "gita", "kind": "row", "hub_row": "Gita morphology gold", "hub_anchor": "759", "label": "Gita morphology gold", "type_label": true},
         {"id": "sangram", "kind": "row", "hub_row": "Sangram P4 (H989)", "hub_anchor": "120", "label": "Sangram P4 (H989)", "type_label": true}
       ],
-      "dissertation": {"kind": "bullet", "hub_needle": "Диссертация Патель найдена"},
+      "dissertation": {"kind": "bullet", "hub_needle": "Диссертация Патель идентифицирована"},
       "unknown": [
         "Полного распределения по всем 58 подтипам с одним знаменателем нет: пять измеренных долей покрывают только пять меток таблицы 5.",
         "В DCS нет метки типа самасы; частота формы не даёт частоты типа.",

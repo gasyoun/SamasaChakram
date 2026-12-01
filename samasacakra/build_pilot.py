@@ -21,7 +21,6 @@ import re
 import sys
 import json
 import html
-import docx
 
 sys.stdout.reconfigure(encoding="utf-8")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -62,6 +61,7 @@ def read_conspectus():
     belongs to the section it is printed under. Empty sections are kept — they
     carry the hierarchy ("II. BAHUVRĪHI") even when every § sits one level down.
     """
+    import docx  # H8752: lazy — the generator imports without python-docx (CI)
     d = docx.Document(DOCX)
     sections = [{"level": 0, "heading": None, "items": []}]
     seen = set()

@@ -3,17 +3,32 @@
 
     python samasacakra/check_frequency.py            # exit 0 = all checks pass
     python samasacakra/check_frequency.py -v         # print every check
+    python samasacakra/check_frequency.py --selftest # mutations must be rejected
 
 Fail-closed: any FAIL exits 1. The checks re-derive every number on the page
 from pilot_data.json and the hub, verify the page agrees with the wheel's
 frequency layer, verify the links, and re-render in memory to prove a byte
 identical canary (no hand-edited number can survive).
+
+H8752 adds the structural frequency canary: the measured table is parsed back
+into `tag -> (count, share, source, denominator)` rows, the tag set must equal
+pilot_data.json exactly (no missing, no extra, no duplicate), every displayed
+number must re-parse to the pilot_data number (thin spaces, decimal comma and
+`%` are the display format, not a second number bank), a measured tag may not
+be displayed outside its own row, estimates stay a separate set with no band
+and no rank, and two on-disk generator runs must produce a byte-identical page.
+`--selftest` replays the checks over mutated pages (wrong share, extra row,
+missing row, estimate carrying a band) and over an unmutated control: every
+mutation must be refused, the control must pass.
 """
 import os
 import re
 import sys
 import json
 import html
+import shutil
+import tempfile
+from decimal import Decimal, InvalidOperation
 
 sys.stdout.reconfigure(encoding="utf-8")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -31,6 +46,9 @@ ENTRIES = FREQ["entries"]
 BANDS = {b["id"]: b["label"] for b in FREQ["bands"]}
 LEAF_IDS = {f'{c["id"]}--{f["id"]}--{l["id"]}'
             for c in TAX["classes"] for f in c["families"] for l in f["leaves"]}
+
+sys.path.insert(0, HERE)
+import build_frequency  # noqa: E402
 
 RESULTS = []
 
@@ -84,9 +102,65 @@ def hub_rows(text):
     return rows
 
 
-def main():
-    verbose = "-v" in sys.argv
-    page = read(PAGE)
+# --------------------------------------------------------------------------
+# display-format parsing: the page prints, the canary re-parses
+# --------------------------------------------------------------------------
+# U+00A0 NBSP, U+2007 figure space, U+2009 thin space, U+202F narrow NBSP.
+
+SPACE_RE = re.compile(r"[\s\u00a0\u2007\u2009\u202f]+")
+
+
+def norm_space(text):
+    return SPACE_RE.sub(" ", text).strip()
+
+
+def parse_count(text):
+    """'26 097' -> 26097. Refuses anything that is not an integer."""
+    s = re.sub(r"[\s\u00a0\u2007\u2009\u202f]", "", norm_space(text))
+    if not re.fullmatch(r"\d+", s):
+        raise ValueError(f"count is not an integer: {text!r}")
+    return int(s)
+
+
+def parse_share(text):
+    """'40,56%' -> Decimal('40.56'). Decimal comma and '%' are display format."""
+    s = norm_space(text)
+    if not s.endswith("%"):
+        raise ValueError(f"share has no %: {text!r}")
+    s = re.sub(r"[\s\u00a0\u2007\u2009\u202f]", "", s[:-1]).replace(",", ".")
+    if not re.fullmatch(r"\d+(?:\.\d+)?", s):
+        raise ValueError(f"share is not a number: {text!r}")
+    return Decimal(s)
+
+
+def tag_re(tag):
+    """Whole-token match: 'U' must not match inside 'UoHyd'."""
+    return re.compile(r"(?<![0-9A-Za-z])" + re.escape(tag) + r"(?![0-9A-Za-z])")
+
+
+def measured_rows(page):
+    """The measured table as [{tag, label, count, share, band, rank, src}] (raw cells)."""
+    rows = [cells(r) for r in body_rows(section(page, "measured")) if cells(r)]
+    out = []
+    for c in rows:
+        if len(c) < 7:
+            out.append({"tag": c[0] if c else "", "raw": c, "bad": True})
+            continue
+        out.append({"tag": c[0], "label": c[1], "count": c[2], "share": c[3],
+                    "band": c[4], "rank": c[5], "src": c[6], "raw": c, "bad": False})
+    return out
+
+
+def estimate_rows(page):
+    rows = [cells(r) for r in body_rows(section(page, "estimates")) if cells(r)]
+    return [{"tag": c[0] if c else "", "raw": c, "bad": len(c) != 4} for c in rows]
+
+
+# --------------------------------------------------------------------------
+# the checks
+# --------------------------------------------------------------------------
+def run_checks(page, deep=True):
+    RESULTS.clear()
     hub = read(HUB)
     page_u = html.unescape(page)
     shares = [e for e in ENTRIES if e["kind"] == "share"]
@@ -100,10 +174,19 @@ def main():
 
     # ---- the five measured numbers, all re-derived from pilot_data.json
     check("shares: exactly five measured entries", len(shares) == 5, str(len(shares)))
-    measured = section(page, "measured")
-    measured_u = html.unescape(measured)
-    measured_table = html.unescape(" ".join(body_rows(measured)))
-    rows = {cells(r)[0]: cells(r) for r in body_rows(measured) if cells(r)}
+    mrows = measured_rows(page)
+    rows = {r["tag"]: r["raw"] for r in mrows if r["tag"]}
+
+    # structural: the displayed measured table IS the pilot_data share set
+    parsed_tags = [r["tag"] for r in mrows]
+    check("structure: measured table parses into 7-cell rows",
+          all(not r["bad"] for r in mrows),
+          ", ".join(r["tag"] or "?" for r in mrows if r["bad"]))
+    check("structure: measured tag set equals pilot_data exactly (no missing, extra, duplicate)",
+          sorted(parsed_tags) == sorted(e["tag"] for e in shares)
+          and len(parsed_tags) == len(set(parsed_tags)) == len(shares),
+          f"page={sorted(parsed_tags)} pilot={sorted(e['tag'] for e in shares)}")
+
     for e in shares:
         tag = e["tag"]
         row = rows.get(tag, [])
@@ -119,21 +202,85 @@ def main():
               f'{e["rank"]} из {len(ranked)}' in row)
         check(f'{tag}: resolve link to the wheel is exact',
               f'#k={e["target"]}' in page and e["target"] in LEAF_IDS)
-    check("shares: bands table lists all four bands plus the absence state",
-          all(BANDS[b] in measured_u for b in BANDS))
 
-    # ---- § 14 estimates: present, separated, never coloured or ranked
+    # numeric: the DISPLAYED string re-parses to the pilot_data number
+    bad_count, bad_share, bad_rank = [], [], []
+    for e in shares:
+        r = next((x for x in mrows if x["tag"] == e["tag"]), None)
+        if r is None or r["bad"]:
+            bad_count.append(f'{e["tag"]}:row missing')
+            continue
+        try:
+            if parse_count(r["count"]) != e["count"]:
+                bad_count.append(f'{e["tag"]}:{r["count"]}!={e["count"]}')
+        except ValueError as exc:
+            bad_count.append(str(exc))
+        try:
+            got = parse_share(r["share"])
+            if got != Decimal(str(e["pct"])):
+                bad_share.append(f'{e["tag"]}:{got}!={e["pct"]}')
+        except ValueError as exc:
+            bad_share.append(str(exc))
+        want_rank = f'{e["rank"]} из {len(ranked)}'
+        if r["rank"] != want_rank:
+            bad_rank.append(f'{e["tag"]}:{r["rank"]}!={want_rank}')
+    check("numeric: every displayed count re-parses to the pilot_data count",
+          not bad_count, "; ".join(bad_count))
+    check("numeric: every displayed share re-parses to the pilot_data pct (thin space, comma, %)",
+          not bad_share, "; ".join(bad_share))
+    check("numeric: every displayed rank re-derives from the pct order",
+          not bad_rank, "; ".join(bad_rank))
+
+    # scope: a measured tag is displayed in its own row only
+    tb = re.search(r"<tbody>(.*?)</tbody>", section(page, "measured"), re.S)
+    measured_body = tb.group(1) if tb else ""
+    row_html = {}
+    for r in re.findall(r"<tr>.*?</tr>", measured_body, re.S):
+        cs = cells(r)
+        if cs:
+            row_html[cs[0]] = r
+    elsewhere = {s: section(page, s) for s in ("estimates", "sources", "unknown")}
+    scope_bad = []
+    for e in shares:
+        rx = tag_re(e["tag"])
+        in_body = len(rx.findall(measured_body))
+        in_own = len(rx.findall(row_html.get(e["tag"], "")))
+        if in_body != in_own:
+            scope_bad.append(f'{e["tag"]}: {in_body} in table, {in_own} in its row')
+        for name, text in elsewhere.items():
+            if rx.search(text):
+                scope_bad.append(f'{e["tag"]} leaks into §{name}')
+    check("scope: each measured tag is displayed in its own row and nowhere else",
+          not scope_bad, "; ".join(scope_bad))
+
+    check("shares: bands table lists all four bands plus the absence state",
+          all(BANDS[b] in html.unescape(section(page, "measured")) for b in BANDS))
+
+    # ---- § 14 estimates: a separate set, never coloured, banded or ranked
     est = section(page, "estimates")
     est_body = re.search(r"<tbody>(.*?)</tbody>", est, re.S)
     est_body = est_body.group(1) if est_body else ""
     est_text = html.unescape(est_body)
+    est_rows = estimate_rows(page)
+    check("estimates: estimate tag set equals pilot_data exactly (no missing, extra, duplicate)",
+          sorted(r["tag"] for r in est_rows) == sorted(e["tag"] for e in estimates)
+          and len(est_rows) == len(set(r["tag"] for r in est_rows)) == len(estimates),
+          f"page={[r['tag'] for r in est_rows]}")
+    check("estimates: no estimate tag is also a measured tag",
+          not (set(r["tag"] for r in est_rows) & set(parsed_tags)),
+          ", ".join(sorted(set(r["tag"] for r in est_rows) & set(parsed_tags))))
+    banded = [r["tag"] for r in est_rows
+              if any(b in " ".join(r["raw"]) for b in BANDS.values())
+              or any('band' in c for c in r["raw"])]
+    check("estimates: no row carries a band label or band cell",
+          not banded, ", ".join(banded))
     for e in estimates:
         check(f'estimate {e["tag"]}: value {e["value_text"]} shown',
               e["value_text"] in est_text)
         check(f'estimate {e["tag"]}: marked as not a measured share',
               "не измеренная доля" in e["note"] and e["note"] in est_text)
         check(f'estimate {e["tag"]}: absent from the measured table',
-              e["value_text"] not in measured_table and e["tag"] not in rows)
+              e["value_text"] not in measured_body and e["tag"] not in rows)
     check("estimates: no band label in the estimate table",
           not any(BANDS[b] in est_text for b in BANDS), est_text[:80])
     check("estimates: no rank in the estimate table",
@@ -176,14 +323,14 @@ def main():
                       r'data-id="([^"]+)" data-n="(\d+)" data-band="(\w+)"/>', wheel)
     bands = {s[0]: s[2] for s in segs}
     check("wheel: 58 leaf segments parsed", len(segs) == 58, str(len(segs)))
-    banded = [lid for lid, b in bands.items() if b != "none"]
-    check("wheel: exactly the five measured shares are banded", len(banded) == 5,
-          ", ".join(banded))
+    banded_leaves = [lid for lid, b in bands.items() if b != "none"]
+    check("wheel: exactly the five measured shares are banded", len(banded_leaves) == 5,
+          ", ".join(banded_leaves))
     check("wheel ↔ page: every share carries the wheel's band",
           all(bands.get(e["target"]) == e["band"] for e in shares),
           ", ".join(f'{e["tag"]}:{bands.get(e["target"])}!={e["band"]}' for e in shares))
     check("wheel ↔ page: banded leaves are exactly the five share targets",
-          set(banded) == {e["target"] for e in shares})
+          set(banded_leaves) == {e["target"] for e in shares})
 
     # ---- links resolve on the Pages path
     for rel in ("adr/0002-corpus-frequency-and-wheel-labels.md",
@@ -201,16 +348,114 @@ def main():
             bad.append(href)
     check("links: every relative href resolves", not bad, "; ".join(bad[:5]))
 
-    # ---- canary: an in-memory rerun must be byte identical
-    sys.path.insert(0, HERE)
-    import build_frequency
+    # ---- canary: an in-memory rerun and two on-disk reruns must be byte identical
     check("canary: generator rerun is byte identical", build_frequency.render_page() == page)
+    if deep:
+        byte_stability_canary()
+    return RESULTS
 
-    fails = [r for r in RESULTS if not r[1]]
-    for name, ok, detail in RESULTS:
+
+def byte_stability_canary():
+    """Two on-disk generator runs: empty byte-diff between them and vs the page."""
+    tmp = tempfile.mkdtemp(prefix="freq-canary-")
+    saved = build_frequency.PAGE
+    runs = []
+    try:
+        import contextlib
+        import io
+        for i in (1, 2):
+            build_frequency.PAGE = os.path.join(tmp, f"run{i}.html")
+            with contextlib.redirect_stdout(io.StringIO()):
+                build_frequency.main()
+            with open(build_frequency.PAGE, "rb") as fh:
+                runs.append(fh.read())
+    finally:
+        build_frequency.PAGE = saved
+        shutil.rmtree(tmp, ignore_errors=True)
+    with open(PAGE, "rb") as fh:
+        committed = fh.read()
+    check("canary: two on-disk generator runs have an empty byte-diff",
+          runs[0] == runs[1], f"{len(runs[0])}B vs {len(runs[1])}B")
+    check("canary: generator output equals the committed page byte for byte",
+          runs[0] == committed, f"{len(runs[0])}B vs {len(committed)}B")
+
+
+# --------------------------------------------------------------------------
+# --selftest: every mutation must be refused, the control must pass
+# --------------------------------------------------------------------------
+def _replace_measured(page, mutate):
+    m = re.search(r'(<section id="measured">.*?<tbody>)(.*?)(</tbody>)', page, re.S)
+    if not m:
+        raise SystemExit("selftest: measured tbody not found")
+    rows = re.findall(r"<tr>.*?</tr>", m.group(2), re.S)
+    return page[:m.start(2)] + mutate(rows) + page[m.end(2):]
+
+
+def selftest():
+    page = read(PAGE)
+    baseline = run_checks(page, deep=False)
+    base_fails = [n for n, ok, _ in baseline if not ok]
+    ok_base = not base_fails
+    print(f"{'PASS' if ok_base else 'FAIL'}  control: unmutated page passes every check"
+          + ("" if ok_base else f"  [{base_fails}]"))
+
+    def wrong_share(p):
+        return p.replace(">40,56%<", ">40,65%<", 1)
+
+    def extra_row(rows):
+        return "".join(rows) + rows[0]
+
+    def missing_row(rows):
+        kept = [r for r in rows if ">U</b>" not in r]
+        if len(kept) == len(rows):
+            raise SystemExit("selftest: the U row was not found")
+        return "".join(kept)
+
+    def estimate_with_band(p):
+        m = re.search(r'(<section id="estimates">.*?<tbody>.*?<tr>)(.*?)(</tr>)', p, re.S)
+        if not m:
+            raise SystemExit("selftest: estimate row not found")
+        return p[:m.end(2)] + '<td class="band">≥ 20%</td>' + p[m.end(2):]
+
+    mutations = [
+        ("wrong share (40,56% -> 40,65%)", wrong_share(page),
+         "numeric: every displayed share re-parses"),
+        ("extra measured row (T6 duplicated)", _replace_measured(page, extra_row),
+         "structure: measured tag set equals pilot_data"),
+        ("missing measured row (U dropped)", _replace_measured(page, missing_row),
+         "structure: measured tag set equals pilot_data"),
+        ("estimate carrying a band", estimate_with_band(page),
+         "estimates: no row carries a band label"),
+    ]
+
+    ok_all = ok_base
+    for label, mutated, expected in mutations:
+        if mutated == page:
+            print(f"FAIL  mutation not applied: {label}")
+            ok_all = False
+            continue
+        fails = [n for n, ok, _ in run_checks(mutated, deep=False) if not ok]
+        hit = any(expected in n for n in fails)
+        print(f"{'PASS' if hit else 'FAIL'}  refused: {label}"
+              + (f"  [{len(fails)} checks fail]" if hit else f"  [survived; fails={fails}]"))
+        ok_all = ok_all and hit
+
+    print(f"\nselftest: {'PASS' if ok_all else 'FAIL'} "
+          f"— {len(mutations)} mutations, {sum(1 for m in mutations)} controls")
+    return 0 if ok_all else 1
+
+
+def main():
+    verbose = "-v" in sys.argv
+    if "--selftest" in sys.argv:
+        return selftest()
+    results = run_checks(read(PAGE))
+    fails = [r for r in results if not r[1]]
+    for name, ok, detail in results:
         if verbose or not ok:
-            print(f"{'PASS' if ok else 'FAIL'}  {name}" + (f"  [{detail}]" if detail and not ok else ""))
-    print(f"\n{len(RESULTS) - len(fails)}/{len(RESULTS)} frequency checks pass")
+            print(f"{'PASS' if ok else 'FAIL'}  {name}"
+                  + (f"  [{detail}]" if detail and not ok else ""))
+    print(f"\n{len(results) - len(fails)}/{len(results)} frequency checks pass")
     if fails:
         print("FAILED:")
         for name, _, detail in fails:

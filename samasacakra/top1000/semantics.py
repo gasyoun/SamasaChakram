@@ -26,10 +26,17 @@ def parse_answers(raw, questions, rules):
         value = raw.get(q) if isinstance(raw, dict) else None
         choice = value.get("choice") if isinstance(value, dict) else None
         options = rules["nodes"][q].get("options") or []
-        valid = {o["next"] for o in options} if options else {"yes", "no"}
-        if choice not in valid:
-            continue
-        out[q] = choice if options else (choice == "yes")
+        if options:
+            by_next = {o["next"]: o["next"] for o in options}
+            by_label = {o["label"]: o["next"] for o in options}
+            mapped = by_next.get(choice) or by_label.get(choice)
+            if mapped is None:
+                continue
+            out[q] = mapped
+        else:
+            if choice not in {"yes", "no"}:
+                continue
+            out[q] = (choice == "yes")
     return out
 
 

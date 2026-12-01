@@ -702,7 +702,8 @@ document.querySelectorAll('.freqbar button').forEach(b => { b.onclick = () => se
 // --- stable-id routing: #k=<leaf|family|class|kevala> (legacy ids resolve) ---
 const ALIAS = __ALIAS__;
 function route() {
-  const h = decodeURIComponent(location.hash || '');
+  let h = location.hash || '';
+  try { h = decodeURIComponent(h); } catch (_) { /* malformed % in hash */ }
   const m = h.match(/^#k=(.+)$/);
   if (m) openCard(m[1], null);
 }

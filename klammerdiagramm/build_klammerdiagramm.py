@@ -125,7 +125,16 @@ def _measure(s, fs):
         f = TTFont(WOFF2)
         _METRICS = (f["head"].unitsPerEm, f.getBestCmap(), f["hmtx"])
     upm, cmap, hmtx = _METRICS
-    return sum(hmtx[cmap[ord(c)]][0] for c in s) / upm * fs
+    total = 0
+    for c in s:
+        gid = cmap.get(ord(c))
+        if gid is None:
+            raise ValueError(
+                f"Unmapped glyph {c!r} (U+{ord(c):04X}) in token {s!r}; "
+                "outside committed Charis subset"
+            )
+        total += hmtx[gid][0]
+    return total / upm * fs
 
 
 _CHANNEL_KEYS = {"token-row", "part-i", "part-ii"} | {f"label-{c}" for c in "ABCDEFG"}
@@ -366,6 +375,12 @@ def build_svg(cfg):
 
     tokens, nodes, II_START = cfg["tokens"], cfg["nodes"], cfg.get("II_START")
     n = len(tokens)
+    if II_START is not None and (
+        isinstance(II_START, bool) or not isinstance(II_START, int) or II_START < 0 or II_START >= n
+    ):
+        raise ValueError(
+            f"II_START={II_START!r} must be an integer in 0..{n - 1} (or null/0 for no I/II split)"
+        )
     tight = "cx" not in cfg
     trail = cfg.get("trailing_hyphen", True)   # plate style quotes the compound as a stem-
 

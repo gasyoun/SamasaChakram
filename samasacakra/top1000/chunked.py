@@ -56,10 +56,18 @@ def chunk(args):
     rows = ranked[start:end]
     items = [{"surface": r["compound"], "members": r["members"]} for r in rows]
     preds = classify_items(items, rules, fewshot, args.run, args.max_cost)
-    with (D / "predictions.jsonl").open("a", encoding="utf-8") as fh:
-        for r, p in zip(rows, preds):
-            fh.write(json.dumps({"rank": r["rank"], "compound": r["compound"], "pred": p},
-                                ensure_ascii=False) + "\n")
+    pred_path = D / "predictions.jsonl"
+    by_rank = {}
+    if pred_path.exists():
+        for line in pred_path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                rec = json.loads(line)
+                by_rank[rec["rank"]] = rec
+    for r, p in zip(rows, preds):
+        by_rank[r["rank"]] = {"rank": r["rank"], "compound": r["compound"], "pred": p}
+    with pred_path.open("w", encoding="utf-8", newline="\n") as fh:
+        for rank in sorted(by_rank):
+            fh.write(json.dumps(by_rank[rank], ensure_ascii=False) + "\n")
     print(f"chunk {args.chunk}: wrote {len(preds)} predictions ({start+1}..{end})")
 
 
@@ -67,10 +75,15 @@ def assemble(args):
     ranked = json.loads((D / "ranked.json").read_text(encoding="utf-8"))
     val = json.loads((D / "validation.json").read_text(encoding="utf-8"))
     preds = {}
+    dups = []
     for line in (D / "predictions.jsonl").read_text(encoding="utf-8").splitlines():
         if line.strip():
             p = json.loads(line)
+            if p["rank"] in preds:
+                dups.append(p["rank"])
             preds[p["rank"]] = p["pred"]
+    if dups:
+        raise SystemExit(f"duplicate ranks in predictions.jsonl: {sorted(set(dups))[:5]}")
     missing = [r["rank"] for r in ranked if r["rank"] not in preds]
     if missing:
         raise SystemExit(f"missing {len(missing)} predictions, first: {missing[:5]}")

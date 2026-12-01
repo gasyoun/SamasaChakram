@@ -35,6 +35,15 @@ jobs:
       - name: Run tests
         run: python -m pytest samasacakra/top1000/tests -q
 
+      - name: Run repo verification gates
+        run: |
+          python samasacakra/check_pilot.py
+          python samasacakra/check_quiz.py
+          python samasacakra/check_frequency.py
+          python samasacakra/top1000/check_top1000.py
+          python samasacakra/top1000/check_rules.py
+          python klammerdiagramm/check_historical_plate.py
+
       # H8752 — the structural frequency canary (tag -> count/share/source/
       # denominator set equality, display-format re-parse, estimate isolation,
       # byte-stable regeneration) plus its own mutation selftest.

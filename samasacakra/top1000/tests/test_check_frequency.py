@@ -6,8 +6,9 @@ measured rows of docs/chastotnosti/index.html match pilot_data.json exactly
 byte. These tests keep the canary itself honest:
 
   * the committed page passes every check (exit 0);
-  * --selftest refuses all four mutations (wrong share, extra row, missing
-    row, an estimate carrying a band) and passes the unmutated control — a
+  * --selftest refuses all five mutations (wrong share, extra row, missing
+    row, an estimate carrying a band, wrong denominator) and passes the
+    unmutated control — a
     canary that cannot fail is not a gate.
 """
 
@@ -40,6 +41,6 @@ def test_selftest_refuses_every_mutation_and_passes_the_control():
     assert proc.returncode == 0, proc.stdout + proc.stderr
     lines = proc.stdout.splitlines()
     refused = [ln for ln in lines if ln.startswith("PASS  refused:")]
-    assert len(refused) == 4, proc.stdout
+    assert len(refused) == 5, proc.stdout
     assert any(ln.startswith("PASS  control:") for ln in lines), proc.stdout
     assert "selftest: PASS" in proc.stdout

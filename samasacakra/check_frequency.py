@@ -133,6 +133,17 @@ def parse_share(text):
     return Decimal(s)
 
 
+def parse_denominator(text):
+    """'примерно 64 тыс. двучленных композитов' -> 64000 (thousands are a scale word)."""
+    m = re.search(r"(\d[\d\s\u00a0\u2007\u2009\u202f]*)\s*(тыс|thousand)", text)
+    if m:
+        return int(re.sub(r"\D", "", m.group(1))) * 1000
+    m = re.search(r"(\d[\d\s\u00a0\u2007\u2009\u202f]*)", text)
+    if not m:
+        raise ValueError(f"no denominator number in {text[:60]!r}")
+    return int(re.sub(r"\D", "", m.group(1)))
+
+
 def tag_re(tag):
     """Whole-token match: 'U' must not match inside 'UoHyd'."""
     return re.compile(r"(?<![0-9A-Za-z])" + re.escape(tag) + r"(?![0-9A-Za-z])")
@@ -230,6 +241,18 @@ def run_checks(page, deep=True):
           not bad_share, "; ".join(bad_share))
     check("numeric: every displayed rank re-derives from the pct order",
           not bad_rank, "; ".join(bad_rank))
+
+    # denominator: the measured sample size the shares are computed over
+    lede = html.unescape(section(page, "measured"))
+    try:
+        got_denom = parse_denominator(lede)
+        want_denom = parse_denominator(FREQ["denominator"])
+        denom_ok = got_denom == want_denom
+        denom_detail = f"page={got_denom} pilot={want_denom}"
+    except ValueError as exc:
+        denom_ok, denom_detail = False, str(exc)
+    check("denominator: the page's measured sample size re-parses to the pilot_data denominator",
+          denom_ok, denom_detail)
 
     # scope: a measured tag is displayed in its own row only
     tb = re.search(r"<tbody>(.*?)</tbody>", section(page, "measured"), re.S)
@@ -417,6 +440,9 @@ def selftest():
             raise SystemExit("selftest: estimate row not found")
         return p[:m.end(2)] + '<td class="band">≥ 20%</td>' + p[m.end(2):]
 
+    def wrong_denominator(p):
+        return p.replace("64 тыс.", "46 тыс.", 1)
+
     mutations = [
         ("wrong share (40,56% -> 40,65%)", wrong_share(page),
          "numeric: every displayed share re-parses"),
@@ -426,6 +452,8 @@ def selftest():
          "structure: measured tag set equals pilot_data"),
         ("estimate carrying a band", estimate_with_band(page),
          "estimates: no row carries a band label"),
+        ("wrong denominator (64 тыс. -> 46 тыс.)", wrong_denominator(page),
+         "denominator: the page's measured sample size re-parses"),
     ]
 
     ok_all = ok_base

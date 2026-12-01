@@ -1,6 +1,6 @@
 # Хаб знаний по samaсам — указатель активов поместья
 
-_Создан: 25-11-2026 · Last updated: 30-11-2026 · Статус: указатель, не копия данных_
+_Создан: 25-11-2026 · Last updated: 01-12-2026 · Статус: указатель, не копия данных_
 
 _к.ф.н. М.Ю. Гасунс_
 
@@ -22,7 +22,7 @@ _к.ф.н. М.Ю. Гасунс_
 | Галерея Klammerdiagramm (20 пластин) | [`klammerdiagramm-worked-examples.md`](../klammerdiagramm-worked-examples.md), [`klammerdiagramm/`](../klammerdiagramm) |
 | Дерево решений Drumam + тренажёр | [`drumam/`](../drumam), [/drumam/](drumam/index.html), [тренажёр](drumam/samasa_trainer.html) |
 | Пять уроков, указатель 67 §§ | [/uroki/](uroki/index.html), [/paragrafy/](paragrafy/index.html) |
-| Отдельная страница частотности: 5 измеренных долей, полосы, оценки § 14 и лакуны | [/chastotnosti/](chastotnosti/index.html) ← [`samasacakra/build_frequency.py`](../samasacakra/build_frequency.py), гейт [`check_frequency.py`](../samasacakra/check_frequency.py) (H8606) |
+| Частотная страница — **сгенерированное представление** (хаб держит source-context, страница — показ): 5 измеренных долей, полосы, оценки § 14 и лакуны | [/chastotnosti/](chastotnosti/index.html) ← [`samasacakra/build_frequency.py`](../samasacakra/build_frequency.py), гейт [`check_frequency.py`](../samasacakra/check_frequency.py) (H8606) |
 | Конспект Лейтана и приложения | [`leitan/`](../leitan), [`docs/SAMASA_Leitan_COMPLETE.docx`](SAMASA_Leitan_COMPLETE.docx), [`docs/samasa_additions.docx`](samasa_additions.docx), [`docs/samasa_checklists.docx`](samasa_checklists.docx), [`docs/samasa_formal_features.docx`](samasa_formal_features.docx) |
 | Приёмка | [`check_pilot.py`](../samasacakra/check_pilot.py), [`check_quiz.py`](../samasacakra/check_quiz.py), [`check_example_pack.py`](../scripts/check_example_pack.py) |
 | Глоссарий | [`CONTEXT.md`](../CONTEXT.md) |
@@ -46,11 +46,22 @@ _к.ф.н. М.Ю. Гасунс_
 
 ## 3. Корпус, частоты и кёльнские словари
 
+**Правило раздела:** каждое report-derived утверждение несёт ссылку на landed-отчёт с номером
+страницы/таблицы; там, где отчёта в `main` нет или источник не читается, стоит явный
+placeholder. Сейчас опора — два landed-отчёта: [H8603 — полное чтение PDF Яндекс.Диска](https://github.com/gasyoun/Uprava/blob/main/reports/YANDEX_SAMASA_PDF_READ_2026-11-27.md)
+и [H8604 — диссертация Кулкарни/Патель](https://github.com/gasyoun/Uprava/blob/main/reports/H8604_REPORT_KULKARNI_GITA_COMPOUNDS_2026-11-28.md).
+Имена и размеры файлов — каталог, а не права: права по каждому источнику — только в колонке
+disposition отчёта H8603 (§0.1).
+
 ### Яндекс.Диск
 
-Проверка каталога 26-11-2026 охватила обе папки «Сложные слова (samāsa) в санскрите».
-Объём дан в байтах по рекурсивному списку файлов. У обеих папок по три подпапки.
-Существующая общедоступная ссылка на эти папки пока не подтверждена.
+Инвентарь — rclone-каталог (`lsf -R`: только имена и размеры, тела не скачивались) от
+26-11-2026 по обеим папкам «Сложные слова (samāsa) в санскрите». У обеих папок по три
+подпапки. Это каталог, а не rights-вердикт: публичность папки не является разрешением на
+производные, а существующая общедоступная ссылка на сами папки пока не подтверждена
+([H8603 §0.1](https://github.com/gasyoun/Uprava/blob/main/reports/YANDEX_SAMASA_PDF_READ_2026-11-27.md#L32-L51)).
+Публичность самого издания (статья ACL, глава учебника) — отдельный факт от публичности
+папки; для Scharf и `samasa_chakram.pdf` права остаются `unknown`.
 
 | Раздел | Первая папка, файлов / байт | Папка с «(2)», файлов / байт | Содержимое |
 |---|---:|---:|---|
@@ -68,13 +79,15 @@ _к.ф.н. М.Ю. Гасунс_
 
 | Источник | Что даёт | Ограничение | Доказательство |
 |---|---|---|---|
-| Kulkarni & Kumar, `scti-5scls.pdf` | Таблица 5: среди ≈64 000 двучленных композитов T6 — 40,56 %, K1 — 12,29 %, Bs6 — 6,39 %, Tn — 5,9 %, U — 4,32 %. Приложение A задаёт систему меток. | Доли переносятся на лепестки при точном соответствии. F-мера приведена в отдельной таблице 6. | [Статья, таблицы 5–6 и приложение A](https://sanskrit.uohyd.ac.in/faculty/amba/PUBLICATIONS/papers/scti-5scls.pdf) · [Данные пилота](../samasacakra/pilot_data.json) · [ADR 0002](adr/0002-corpus-frequency-and-wheel-labels.md) · [ADR 0003](adr/0003-corpus-share-band-scale.md) |
-| UoHyd (SHMT) | Около 32 000 размеченных композитов в исходном наборе. В эксперименте 2016 г. свыше 75 % исходных примеров относятся к tatpuruṣa. | Полного распределения по подтипам и сопоставления с выборкой таблицы 5 пока нет. | [Krishnan et al. (2025), § 2, с. 3 PDF](https://aclanthology.org/2025.wsc-csdh.7.pdf#page=3) · [Krishna et al., § 4.1, с. 6 PDF](https://aclanthology.org/W16-3701.pdf#page=6) |
-| Sandhan et al., `ISCLS_PPT.pdf` | Слайд 11: 9 952 записи по четырём классам в экспериментальной выборке, полученной из UoHyd. | Таблица на слайде описывает экспериментальную выборку. | [Статья авторов](https://aclanthology.org/W19-7503/) |
-| `W16-3701.pdf` | 9 952 композита в эксперименте по автоматической классификации. | У этой работы своя выборка и система меток. | [Статья](https://aclanthology.org/W16-3701/) · [ADR 0002](adr/0002-corpus-frequency-and-wheel-labels.md) |
-| `anil.pdf` | Алгоритмическая подборка. | Наполнение и точная роль ждут постраничной сверки. | Постраничная сверка H8603 ожидается |
-| `compounds.txt` | 12 609 строк: размер списка, родительская основа, производные формы. | Начальное число — размер списка. Полей метки типа и частоты употребления нет. | [Таблица MWderivations](https://github.com/gasyoun/MWderivations/blob/master/compounds/compounds.txt) · [Сверка H8607](https://github.com/gasyoun/SamasaChakram/pull/47) |
-| Главы из книг и выдержка Scharf | Описания типов, учебные разборы и примеры. | Для большинства глав постраничная сверка ещё открыта. | Постраничная сверка H8603 ожидается |
+| Kulkarni & Anil Kumar, `scti-5scls.pdf` | **Table 5, с. 14**: доли пяти частотных fine-grain тегов среди ≈ 64 000 двучленных композитов размеченного корпуса Консорциума (600K слов) — T6 (ṣaṣṭhī-tp) 26 097 / 40,56 %, K1 (viśeṣaṇa-pūrvapada-KD) 7 909 / 12,29 %, Bs6 (ṣaṣṭhī-bahuvrīhi) 4 113 / 6,39 %, Tn (nañ-tp) 3 801 / 5,9 %, U (upapada) 2 782 / 4,32 %. Тагсет — 56 тегов (Ramakrishnamacharyulu et al. 2012); Appendix A задаёт систему меток. Table 6, с. 15 — качество rule-based таггера по 11 тегам. | **Пять fine-grain тегов, не 58 подтипов колеса.** Год «2013» в файле не напечатан (внутренние даты ≤ 2012) — атрибуция библиографическая. Внутренние расхождения источника: K1 7 909 (Table 5) vs 7 436 (Table 6); «56» vs «55» тегов. Доли переносятся на лепестки только при точном совпадении метки. | landed [H8603 §3.1, §4 табл. 1](https://github.com/gasyoun/Uprava/blob/main/reports/YANDEX_SAMASA_PDF_READ_2026-11-27.md#L91-L162) · [Table 5, с. 14](https://sanskrit.uohyd.ac.in/faculty/amba/PUBLICATIONS/papers/scti-5scls.pdf#page=14) · [Данные пилота](../samasacakra/pilot_data.json) · [ADR 0002](adr/0002-corpus-frequency-and-wheel-labels.md) · [ADR 0003](adr/0003-corpus-share-band-scale.md) |
+| UoHyd / SHMT — **исходный** размеченный набор | > 32 000 уникальных размеченных композитов: «more than 32000 unique compounds» (W16-3701, с. 6); «32000 unique labelled compounds with compound splits» (compounds.pptx, сл. 9). Классовый перекос: > 75 % татпуруш, avyayībhāva ≈ 5 % от бахуврихи. | **Исходный набор, а не эксперимент**: полного распределения по 58 подтипам в источниках нет, и его нельзя смешивать с выборкой 9 952 (ниже) — разные множества и знаменатели. | landed [H8603 §3.3–§3.5, §4 табл. 4](https://github.com/gasyoun/Uprava/blob/main/reports/YANDEX_SAMASA_PDF_READ_2026-11-27.md#L207-L292) · [W16-3701, с. 6](https://aclanthology.org/W16-3701.pdf#page=6) |
+| Sandhan et al., `ISCLS_PPT.pdf` | **Слайд 11**: экспериментальная выборка **9 952** записи по четырём классам — A 239 / BV 4 271 / T 4 266 / D 1 176 (сумма сходится). Лучшая модель LSTM+FastText 77,68 acc / F 0,73. | Таблица описывает **отфильтрованную выборку** (7 957 train по W16, с. 6), а не набор > 32 000. Четыре класса, не 58 подтипов; расхождение W16 «down-sample to 4000» против 4 266 T на слайде зафиксировано как есть. | landed [H8603 §3.4](https://github.com/gasyoun/Uprava/blob/main/reports/YANDEX_SAMASA_PDF_READ_2026-11-27.md#L243-L271) · [Статья авторов](https://aclanthology.org/W19-7503/) |
+| `W16-3701.pdf` (Krishna et al. 2016) | 9 952 data-points эксперимента (с. 6); статистика DCS (198 000 уникальных композитов, 373 000 вхождений в 2,5M токенов, 75 % словаря, 43 % из 66 000 лемм); правила + Амаркоша + адаптор. | Своя система меток и своя выборка: чисел 40,56/12,29/6,39/5,9/4,32 и ≈64 000 в файле нет (grep) — доли Table 5 на этот эксперимент не переносятся (ADR 0002). | landed [H8603 §3.3](https://github.com/gasyoun/Uprava/blob/main/reports/YANDEX_SAMASA_PDF_READ_2026-11-27.md#L207-L242) · [Статья](https://aclanthology.org/W16-3701/) · [ADR 0002](adr/0002-corpus-frequency-and-wheel-labels.md) |
+| `anil.pdf` (Anil Kumar 2012, PhD) | Диссертационная основа частотного слоя Kulkarni & Kumar: архитектура четырёх модулей (с. 18), нормировка весов разбиения (с. 51–53), число Каталана (с. 57), частотная идентификация типа (с. 124–125). | **Вытеснено** по частотной идентификации; деванагари U+FFFD (битая CMap), 161/161 стр. открыты, ~95 % контента не верифицируемо; таблицы частот с. 126–127 не извлекаемы — **«не проверено», не «нет данных»**. | landed [H8603 §3.6](https://github.com/gasyoun/Uprava/blob/main/reports/YANDEX_SAMASA_PDF_READ_2026-11-27.md#L294-L312) |
+| `compounds.txt` | 12 609 строк: размер списка, родительская основа, производные формы. | md5 `f94d9e0a86e6b0ba57b10ddfd3087071` = байт-идентична копии в MWderivations; полей метки типа и частоты нет — начальное число есть размер списка, не число употреблений. **Вытеснено.** | landed [H8603 §3.10](https://github.com/gasyoun/Uprava/blob/main/reports/YANDEX_SAMASA_PDF_READ_2026-11-27.md#L451-L468) · [Таблица MWderivations](https://github.com/gasyoun/MWderivations/blob/master/compounds/compounds.txt) · [Сверка H8607](https://github.com/gasyoun/SamasaChakram/pull/47) |
+| Главы из книг: Goldman, Ruppel, Tubb, Зализняк, Knauer, MacDonell | Доктрина разбора (виграха справа налево, бинарность), правила по подтипам, примеры вне 58 листьев. **Ни одной таблицы распределения по типам** — только качественные частоты с номерами страниц. | Покрытие и качество слоя различаются по файлу (`attributed-summary-only` / `exact excerpts with documented basis`); деванагари у Goldman и Ruppel битое. «Таблицы нет» относится к просмотренным страницам, не к изданию и не к папке. | landed [H8603 §3.7–§3.9, §4, §5.1](https://github.com/gasyoun/Uprava/blob/main/reports/YANDEX_SAMASA_PDF_READ_2026-11-27.md#L314-L450) |
+| P. M. Scharf 2003, выдержка Rāmopākhyāna | **401 ṣaṣṭhī-tatpuruṣa** в Rāmopākhyāna (с. 14 фрагмента = печатные с. 38–59) — единственная числовая частота; глоссарная методология vigraha-vākya, пометы cdi/cds/ck/ctp2–7. | Глоссарий даёт **только наиболее вероятный разбор**, альтернативы не маркирует (с. 18); хаба-метки § II.D.* в фрагменте не встречаются (grep 0) — «не проверено». Права `unknown`; перенос производной выгрузки — отдельная проверка (H8602, pointer optional), правовой вердикт здесь не выносится. | landed [H8603 §3.2](https://github.com/gasyoun/Uprava/blob/main/reports/YANDEX_SAMASA_PDF_READ_2026-11-27.md#L164-L205) · [электронный читатель Sanskrit Library](https://sanskritlibrary.org/reader.html) |
+| `samasa_chakram.pdf` (14 стр.) | Схема колеса. | Скан без текстового слоя (Image Conversion 2017), 0/14 стр. прочитано; связь с таксономией колеса — инференс, не факт. **Placeholder:** содержимое ждёт переэкстракции. | landed [H8603 §3.11](https://github.com/gasyoun/Uprava/blob/main/reports/YANDEX_SAMASA_PDF_READ_2026-11-27.md#L469-L507) |
 
 ### Корпус и словари
 
@@ -89,7 +102,7 @@ _к.ф.н. М.Ю. Гасунс_
   (колонка `class` — это `UTTARAPADA` / `KRT_STEM_MEMBER` / `TADDHITA_SUFFIX`, **не тип самасы**).
 - **csl-orig** — `v02/vcp/vcp.txt`, `v02/wil/wil_etymology.tsv` (compound-строки).
 - **csl-guides** — [`docs/dictionaries/corpus-attestation.mdx`](https://github.com/sanskrit-lexicon/csl-guides/blob/main/docs/dictionaries/corpus-attestation.mdx).
-- **SanskritLexicography** — `FINDINGS.md` §449: меток типа самасы в DCS нет;
+- **SanskritLexicography** — [`FINDINGS.md` §449](https://github.com/gasyoun/SanskritLexicography/blob/master/FINDINGS.md): меток типа самасы в DCS нет;
   из 58 канонических примеров в корпусе встречаются 8 (макс. частота 147).
 
 ## 4. Золото с меткой типа (что уже размечено)
@@ -108,33 +121,56 @@ MG 25-11-2026 слабая разметка лучше ничего: она пр
 
 **P. M. Scharf, «Rāmopākhyāna» (издание 2003 года)** — дробная разметка самас:
 classification + labeling, vigraha-vākya, dvandva, karmadhāraya, dvigu, dvitīyā–saptamī /
-upapada / nañ / gati / prādi-tatpuruṣa, bahuvrīhi и явно помеченные неоднозначности
-(§ II.D.2.h, II.D.3.c). Полный [электронный читатель Sanskrit Library](https://sanskritlibrary.org/reader.html) содержит структурированные метки. Для переноса полного набора виграх и разметки в производную выгрузку нужна отдельная проверка прав (H8602).
+upapada / nañ / gati / prādi-tatpuruṣa, bahuvrīhi; в размеченном фрагменте — **401
+ṣaṣṭhī-tatpuruṣa** (с. 14 фрагмента, landed
+[H8603 §3.2](https://github.com/gasyoun/Uprava/blob/main/reports/YANDEX_SAMASA_PDF_READ_2026-11-27.md#L164-L205)).
+Глоссарий даёт **только наиболее вероятный разбор** и альтернатив не маркирует (с. 18);
+прежняя формулировка хаба о «явно помеченных неоднозначностях (§ II.D.2.h, II.D.3.c)»
+фрагментом не подтверждена — сами пометки § II.D.* в нём не встречаются, это `не проверено`.
+Полный [электронный читатель Sanskrit Library](https://sanskritlibrary.org/reader.html) содержит структурированные метки; перенос производной выгрузки — отдельная проверка прав (H8602, pointer optional), правовой вердикт здесь не выносится.
 Аналогично
 `csl-orig` [`COMPOUND_MARKER_TYPOGRAPHY_CENSUS_CDSL_2026.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/docs/COMPOUND_MARKER_TYPOGRAPHY_CENSUS_CDSL_2026.md)
 описывает типографику составных слов, не их класс. `MWderivations/issue15` размечает
 **природу правого члена**, а не тип самасы. Внешние наборы, упомянутые в FINDINGS §449 —
 Krishna et al. (2016, 4 класса) и идентификатор Kulkarni SCL — в поместье не лежат.
 
-Диссертация Patel Preeti Khimji *E-Teaching Capsule for Śrīmad-Bhagavad-Gītā*
-(2018 на титульном листе; в списке научного руководителя Preeti Shukla, 2019),
-глава 8, с. 165–186, даёт отдельно агрегаты для Гиты. В таблице 8.3 число 759 означает
-число татпуруш из 1 190 двучленных примеров; в строке kosha выше 759 — объём
-всего однозначно размеченного набора. Точное сопоставление по токенам и полный
-переход к подтипам колеса остаются открытыми: PDF не содержит ключей к словам.
+Диссертация **идентифицирована** — Patel Preeti Khimji, *E-Teaching Capsule for
+Śrīmad-Bhagavad-Gītā*, University of Hyderabad, 2018 (рук. Amba P. Kulkarni); landed отчёт
+[H8604, §1](https://github.com/gasyoun/Uprava/blob/main/reports/H8604_REPORT_KULKARNI_GITA_COMPOUNDS_2026-11-28.md#L5-L21),
+глава 8, с. 165–186. Агрегаты: Табл. 8.1 (с. 167) — 1 514 словоформ-композитов;
+**Табл. 8.3 (с. 172)**: татпуруша 759 · бахуврихи 390 · двандва 27 · авйайибхава 14
+из 1 190 двучленных; татпуруша-подтипы — §8.4.1, с. 173–174 (973 тег-инстанса);
+кармадхарая 207 (с. 177–179); бахуврихи 526 (с. 180–182); двандва 160, авйайибхава 23
+(с. 184–185). **Вердикт — estimate-only:** числа тезиса остаются оценкой и контекстом и
+не входят в частотный слой колеса — точного совпадения метки с 58 листьями нет, база
+подсчёта (тег-инстанс со вложенными узлами) не равна базе gold
+([H8604 §4](https://github.com/gasyoun/Uprava/blob/main/reports/H8604_REPORT_KULKARNI_GITA_COMPOUNDS_2026-11-28.md#L59-L70));
+`row-level parity: UNAVAILABLE`
+([§5a](https://github.com/gasyoun/Uprava/blob/main/reports/H8604_REPORT_KULKARNI_GITA_COMPOUNDS_2026-11-28.md#L76-L78)).
+Числовое совпадение «759» — ложная приманка: тезисные 759 = двухкомпонентные татпуруши,
+kosha-759 = все однозначные композиты, внутри которых TP всего 458
+([H8604 §3](https://github.com/gasyoun/Uprava/blob/main/reports/H8604_REPORT_KULKARNI_GITA_COMPOUNDS_2026-11-28.md#L40-L57)).
 [Диссертация](https://sanskrit.uohyd.ac.in/faculty/amba/PUBLICATIONS/Student_Thesis/Preeti_PhD.pdf).
 
 ## 5. Ограничения, которые важно помнить
 
-1. В DCS **нет аннотации типа самасы** (841 052 члена композитов, 396 571 предложение).
-   любой «тип» в частотном списке — результат классификатора, не ground truth (FINDINGS §449).
-2. Пять измеренных долей на колесе — из Kulkarni & Kumar (2013), выборка ≈ 64 000
-   двучленных композитов, и покрывают только 5 меток, не 58 подтипов. ADR 0002
-   запрещает приписывать долю по неточному совпадению метки.
+1. В DCS **нет аннотации типа самасы** (841 052 члена композитов, 396 571 предложение):
+   любой «тип» в частотном списке — результат классификатора, не ground truth
+   ([FINDINGS §449](https://github.com/gasyoun/SanskritLexicography/blob/master/FINDINGS.md)).
+2. **Две пары, которые нельзя сливать.** (а) Пять измеренных долей — Table 5 (с. 14)
+   Kulkarni & Anil Kumar: fine-grain теги T6 / K1 / Bs6 / Tn / U среди ≈ 64 000 двучленных
+   композитов размеченного корпуса Консорциума (600K); это **не** распределение по
+   58 подтипам колеса — полного такого распределения нет ни в одном прочитанном PDF
+   (H8603 §4). (б) > 32 000 уникальных размеченных композитов UoHyd — **исходный набор**;
+   9 952 (A 239 / BV 4 271 / T 4 266 / D 1 176) — отфильтрованная экспериментальная
+   выборка из него (H8603 §3.3–§3.5). Ни одна строка хаба эти пары не суммирует.
+   ADR 0002 запрещает приписывать долю по неточному совпадению метки.
 3. 58 канонических примеров колеса — педагогический артефакт, не корпусная выборка;
    частотный слой по ним был бы нечестным (FINDINGS §449).
 4. В [топ-1000](../samasacakra/top1000/) метки получены по правилам классификации.
    Полного корпусного распределения по всем подтипам и сопоставимого знаменателя для
-   дополнительных лепестков пока нет. Материалы с Яндекс.Диска, ещё не сверенные
-   постранично, отмечены в таблице источников.
-5. Диссертация Патель найдена. Полная построчная сверка с kosha ждёт токенной разметки той же редакции.
+   дополнительных лепестков пока нет. Строки по Яндекс.Диску опираются на landed H8603
+   с page-ref; нечитаемое (скан `samasa_chakram.pdf`) отмечено placeholder'ом.
+5. Диссертация Патель идентифицирована (H8604); её числа — estimate-only, построчная
+   сверка с kosha недоступна (`row-level parity: UNAVAILABLE`), полная сверка ждёт
+   токенной разметки той же редакции.

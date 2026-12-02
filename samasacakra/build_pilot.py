@@ -193,17 +193,42 @@ def foot(extra=""):
 """
 
 
+_CYR_MAP = str.maketrans({
+    "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e", "ё": "yo",
+    "ж": "zh", "з": "z", "и": "i", "й": "y", "к": "k", "л": "l", "м": "m",
+    "н": "n", "о": "o", "п": "p", "р": "r", "с": "s", "т": "t", "у": "u",
+    "ф": "f", "х": "kh", "ц": "ts", "ч": "ch", "ш": "sh", "щ": "shch",
+    "ъ": "", "ы": "y", "ь": "", "э": "e", "ю": "yu", "я": "ya",
+})
+
+
+def _slugify_heading(heading, seen_ids):
+    base = re.sub(r"[^a-z0-9]+", "-", heading.lower().translate(_CYR_MAP)).strip("-")[:40].strip("-")
+    if not base:
+        base = f"heading-{len(seen_ids) + 1}"
+    slug = f"sec-{base}"
+    if slug in seen_ids:
+        i = 2
+        while f"{slug}-{i}" in seen_ids:
+            i += 1
+        slug = f"{slug}-{i}"
+    seen_ids.add(slug)
+    return slug
+
+
 # ---------------------------------------------------------------- paragraph index
 def build_index():
     sections = read_conspectus()
     rows, total = [], 0
+    seen_ids = set()
     for s in sections:
         if not s["heading"] and not s["items"]:
             continue
         if s["heading"]:
             lvl = "h2" if s["level"] <= 1 else "h3"
             cls = "sec" if lvl == "h2" else "sec2"
-            rows.append(f'<{lvl} class="{cls}" id="sec-{re.sub(r"[^a-z0-9]+", "-", s["heading"].lower()).strip("-")[:40]}">'
+            sec_id = _slugify_heading(s["heading"], seen_ids)
+            rows.append(f'<{lvl} class="{cls}" id="{sec_id}">'
                         f'{esc(s["heading"])}</{lvl}>')
         if not s["items"]:
             continue

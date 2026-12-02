@@ -38,6 +38,13 @@ def test_option_choice_maps_to_next_id():
     assert out == {"q_choice": "r_bv"}
 
 
+def test_option_label_also_maps_to_next_id():
+    from semantics import answer_semantics
+    out = answer_semantics("x", ["a", "b"], ["q_choice"], [], RULES,
+                           probe=FakeProbe({"q_choice": {"choice": "B"}}), run=True)
+    assert out == {"q_choice": "r_bv"}
+
+
 def test_default_is_dry_run():
     from semantics import answer_semantics
     assert answer_semantics("x", ["a"], ["q_yesno"], [], RULES) == {}

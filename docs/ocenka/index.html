@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оцениваемый пилот: разбор и виграха — набор 1.0.0</title>
+<style>
+:root{--surface:#fcfcfb;--panel:#fff;--ink:#20201d;--ink2:#5d5c55;--line:#ddd8cc;
+--blue:#2a78d6;--green:#2a7d4f;--amber:#d99b00;--red:#b8352a}
+@media (prefers-color-scheme:dark){:root{--surface:#1a1a19;--panel:#232320;--ink:#f2efe6;
+--ink2:#b5b2a5;--line:#3c3a33;--blue:#3987e5;--green:#37a06a;--amber:#c98500;--red:#d4614f}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--surface);color:var(--ink);
+font-family:'Charis SIL',Charis,Georgia,'Times New Roman',serif;line-height:1.55}
+main{max-width:920px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--blue)}
+h1{font-size:1.9rem;font-weight:normal;margin:.2em 0 .1em;line-height:1.2}
+h2{font-size:1.15rem;font-weight:normal;margin:1.6em 0 .4em;letter-spacing:.01em}
+.sub{color:var(--ink2);font-size:.95rem;margin:0 0 1.2em}
+nav{display:flex;gap:14px;flex-wrap:wrap;font-size:.88rem;margin:0 0 18px;
+border-bottom:1px solid var(--line);padding-bottom:10px}
+nav a{text-decoration:none;border-bottom:1px dotted currentColor}
+.lede{font-size:1.05rem;margin:0 0 1.2em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:0 0 18px}
+.now{display:grid;grid-template-columns:1fr;gap:2px}
+.now .vig{font-size:1.5rem;margin:.1em 0}
+.now .gloss{color:var(--ink2);font-style:italic}
+.now dl{margin:.6em 0 0;display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:.95rem}
+.now dt{color:var(--ink2)}
+.now dd{margin:0}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;
+overflow-x:auto;font-family:'Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace;
+font-size:.82rem;line-height:1.45}
+details{border:1px solid var(--line);border-radius:6px;margin:0 0 10px;background:var(--panel)}
+details summary{cursor:pointer;padding:9px 14px;font-size:.95rem}
+details[open] summary{border-bottom:1px solid var(--line)}
+details .inner{padding:12px 14px}
+.src{color:var(--ink2);font-size:.8rem;margin:0 0 10px}
+.exercise{margin:0 0 8px}
+.exercise fieldset{border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:0}
+.exercise legend{font-size:.9rem;color:var(--ink2);padding:0 6px}
+.opt{display:block;margin:.35em 0;font-size:.96rem;cursor:pointer}
+.opt input{margin-right:8px}
+button.check{font:inherit;font-size:.9rem;padding:6px 16px;border:1px solid var(--line);
+border-radius:5px;background:var(--panel);color:var(--ink);cursor:pointer;margin:10px 0 0}
+button.check:hover{border-color:var(--ink2)}
+.fb{margin:12px 0 0;font-size:.95rem;display:none}
+.fb.show{display:block}
+.fb .verdict{font-weight:bold}
+.fb .ok{color:var(--green)}
+.fb .bad{color:var(--red)}
+.fb ul{margin:.5em 0 0;padding-left:1.2em;font-size:.9rem;color:var(--ink2)}
+.fb li.ok b{color:var(--green)} .fb li.bad b{color:var(--red)}
+.sources{font-size:.86rem;color:var(--ink2);margin:1.4em 0 0;padding-left:1.1em}
+.sources li{margin:.25em 0}
+.toc{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line);padding:10px 0}
+.toc a{text-decoration:none;font-size:1.02rem}
+.toc .why{color:var(--ink2);font-size:.86rem}
+.idx{list-style:none;padding:0;margin:0}
+.idx > li{border-bottom:1px solid var(--line);padding:7px 0;display:grid;
+grid-template-columns:5.2em 1fr;gap:10px;align-items:baseline}
+.idx .num{font-variant-numeric:tabular-nums;color:var(--ink2);font-size:.9rem}
+.idx .num a{text-decoration:none;color:var(--ink2)}
+.idx .links{font-size:.82rem;color:var(--ink2);display:block;margin-top:2px}
+.idx .links a{color:var(--blue)}
+.idx .links .muted{color:var(--ink2)}
+h2.sec{margin-top:2em;border-top:2px solid var(--line);padding-top:.8em}
+h3.sec2{margin:1.4em 0 .2em;font-size:1rem;font-weight:normal;color:var(--ink2)}
+.filter{width:100%;font:inherit;padding:7px 10px;border:1px solid var(--line);
+border-radius:5px;background:var(--panel);color:var(--ink);margin:0 0 14px}
+.foot{margin-top:2.4em;border-top:1px solid var(--line);padding-top:12px;
+color:var(--ink2);font-size:.82rem}
+.neigh{display:flex;justify-content:space-between;gap:12px;font-size:.9rem;margin:1.6em 0 0}
+
+.assess{max-width:1080px;margin:0 auto;padding:0 18px 60px}
+.verline{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+.verline .chip{border:1px solid #c9bda6;border-radius:999px;padding:3px 11px;font-size:.86rem}
+table.grid{border-collapse:collapse;width:100%;margin:10px 0 22px;font-size:.94rem}
+table.grid th,table.grid td{border:1px solid #d8cfbe;padding:6px 9px;vertical-align:top;text-align:left}
+table.grid th{background:#f3eee2}
+.item{border:1px solid #d8cfbe;border-radius:10px;padding:16px 18px;margin:0 0 22px;background:#fffdf8}
+.item h3{margin:.2em 0 .1em}
+.item .sub{color:#6b5f4b;font-size:.9rem;margin-bottom:10px}
+.pin{font-family:ui-monospace,Menlo,monospace;font-size:.85rem;background:#f3eee2;padding:2px 6px;border-radius:5px}
+.tier{display:inline-block;border-radius:5px;padding:1px 7px;font-size:.8rem;background:#e8e0cf}
+.freq{border-left:3px solid #a58b57;padding:4px 10px;margin:8px 0;background:#faf6ec;font-size:.92rem}
+.freq.na{border-left-color:#b8543f;background:#fdf1ee}
+.crit td:first-child{width:56px;text-align:center;font-weight:700}
+.gate td:first-child{font-family:ui-monospace,Menlo,monospace;font-size:.86rem}
+.status-unconfirmed{color:#b8543f;font-weight:700}
+.warn{border-left:4px solid #b8543f;background:#fdf1ee;padding:10px 14px;border-radius:6px;margin:16px 0}
+</style>
+</head>
+<body>
+<nav class="crumb"><a href="../index.html">← колесо</a> · <a href="../uroki/index.html">пять уроков</a> · <a href="../samasa-indexes.html">указатели</a> · <a href="../chastotnosti/index.html">частотность</a></nav>
+
+<main class="assess">
+<h1>Оцениваемый пилот: разбор самасы и виграха</h1>
+<div class="verline"><span class="chip">набор 1.0.0</span><span class="chip">рублика 1.0.0</span><span class="chip">протокол 1.0.0</span><span class="chip">создано 06-12-2026</span><span class="chip">H8813</span></div>
+<div class="warn"><strong>Статус:</strong> готово к одному пилоту в существующей группе; живое применение ждёт подтверждённого времени преподавателя. Оценки выставляет только преподаватель по утверждённому эталону; пока эталон и время не подтверждены, страница — не действующая шкала, а предъявленный набор.</div>
+<p>Systema владеет доступом ученика и прогрессом (Q180); SamasaChakram владеет исходными примерами, кандидатными разборами и версионируемой рубликой</p>
+<h2>Состав</h2><p>Три задания из утверждённого объёма пяти уроков — простой, вложенный и зависящий от контекста случай — и одно невиданное задание на перенос той же рубликой. Рубрика общая: членение/класс и виграха считаются раздельно, с частичным баллом.</p>
+<table class="grid"><thead><tr><th>Задание</th><th>Тип</th><th>Форма</th><th>Класс</th><th>Частотность</th></tr></thead><tbody>
+<tr><td><a href="#item-a">A</a></td><td>простой</td><td><span class="vig">rāja-bhāryā</span></td><td>ṣaṣṭhī-tatpuruṣa</td><td>T6 · 40.56%</td></tr>
+<tr><td><a href="#item-b">B</a></td><td>вложенный</td><td><span class="vig">adhara-vicaraṇa- / daśana-darśane</span></td><td>itaretara-dvandva + два ṣaṣṭhī-tatpuruṣa; плоское сочинение без внутренних татпуруш (допустимая альтернатива при чтении основы как простой)</td><td>Di · ~9%</td></tr>
+<tr><td><a href="#item-c">C</a></td><td>зависит от контекста</td><td><span class="vig">rāmeśvaraḥ</span></td><td>ṣaṣṭhī-tatpuruṣa; bahuvrīhi</td><td>Bs6 · 6.39%</td></tr>
+<tr><td><a href="#item-d">D</a></td><td>невиданный перенос</td><td><span class="vig">śītoṣṇam</span></td><td>viśeṣaṇobhayapada-karmadhāraya</td><td>нет сопоставимой доли</td></tr>
+</tbody></table>
+<h2>Задания</h2>
+<section class="item" id="item-a">
+<h3>A. rāja-bhāryā: генитивная развёртка</h3>
+<div class="sub"><span class="tier">простой</span> · <span class="vig">rāja-bhāryā</span> · राजभार्या</div>
+<table class="grid"><tbody>
+<tr><th>Источник и редакция</th><td>Lowe 2015</td></tr>
+<tr><th>Точное место</th><td>§ 7, e98, пример (44)–(45)</td></tr>
+<tr><th>Идентификатор употребления</th><td><span class="pin">lowe2015-s7-e98-44-45</span></td></tr>
+<tr><th>Зафиксировано в</th><td><span class="pin">samasacakra/pilot_data.json lessons[0].source_locator</span></td></tr>
+<tr><th>Ссылка Systema</th><td><span class="pin">systema://sanskrit-syntax/66.1/assessment/1.0.0/ITEM-A</span></td></tr>
+<tr><th>Контекст (синтаксический пример без связного текста)</th><td>Пара (44)–(45): в (44) rāja- и bhāryā — две сестры под N0, левая помечена (↑ POSS) = ↓; в (45) то же отношение выражено отдельной NP rājño при вершине bhāryā.<div><em>Связного предложения в источнике нет: пара показывает одно и то же отношение на двух уровнях. Контекст для оценки — сама пара и вопрос «какое отношение связывает основы».</em></div></td></tr>
+<tr><th>Урок</th><td><a href="../uroki/01-raja-bharya.html">урок 1</a></td></tr>
+</tbody></table>
+<h4>Принятые разборы</h4>
+<table class="grid"><thead><tr><th>id</th><th>Класс</th><th>Виграха</th><th>Формула и её источник</th><th>Узел</th></tr></thead><tbody>
+<tr><td><span class="pin">A1</span></td><td>ṣaṣṭhī-tatpuruṣa<div><span class="pin">tatpurusa--vibhakti--sasthi</span></div></td><td><span class="vig">rājño bhāryā</span><div>«жена царя»</div></td><td>Y ᴳX = ‘Y of X’<div><em>Warnemyr, Compounds, правило (3d), индекс при левой основе</em></div></td><td>левая основа rājan- разворачивается в генитив при главной правой bhāryā</td></tr>
+</tbody></table>
+<h4>Частотная справка (необязательна, до сдачи)</h4>
+<div class="freq"><div>Kulkarni &amp; Kumar 2013, таблица 5 (разметка в контексте) · тег <span class="pin">T6</span> · ṣaṣṭhī-tatpuruṣa</div><div><strong>26 097</strong> · <strong>40.56%</strong></div><div>Знаменатель: ≈64 тыс. двучленных композитов, размеченных в контексте (Kulkarni &amp; Kumar 2013, таблица 5)</div></div>
+</section>
+<section class="item" id="item-b">
+<h3>B. Вложенная двандва: два татпуруши внутри координации</h3>
+<div class="sub"><span class="tier">вложенный</span> · <span class="vig">adhara-vicaraṇa- / daśana-darśane</span> · अधरविचरणं दशनदर्शने</div>
+<table class="grid"><tbody>
+<tr><th>Источник и редакция</th><td>Lowe 2015</td></tr>
+<tr><th>Точное место</th><td>§ 7, e98, пример (46)–(48)</td></tr>
+<tr><th>Идентификатор употребления</th><td><span class="pin">lowe2015-s7-e98-46-48</span></td></tr>
+<tr><th>Зафиксировано в</th><td><span class="pin">samasacakra/pilot_data.json lessons[1].source_locator</span></td></tr>
+<tr><th>Ссылка Systema</th><td><span class="pin">systema://sanskrit-syntax/66.1/assessment/1.0.0/ITEM-B</span></td></tr>
+<tr><th>Контекст (синтаксический пример без связного текста)</th><td>Пример (46) — упрощённая часть длинного композита из (20): внешняя скобка — двандва, внутри неё adhara-vicaraṇa- «дрожание губ» и daśana-darśane «обнажение зубов». (47) — дерево составляющих, (48) — функциональная структура того же содержания.<div><em>Двойственное число darśane относится к целому — это формальное основание, доступное в самом примере.</em></div></td></tr>
+<tr><th>Урок</th><td><a href="../uroki/02-vlozhennaya-dvandva.html">урок 2</a></td></tr>
+</tbody></table>
+<h4>Принятые разборы</h4>
+<table class="grid"><thead><tr><th>id</th><th>Класс</th><th>Виграха</th><th>Формула и её источник</th><th>Узел</th></tr></thead><tbody>
+<tr><td><span class="pin">B1</span></td><td>itaretara-dvandva + два ṣaṣṭhī-tatpuruṣa<div><span class="pin">dvandva--dv--itaretara</span></div></td><td><span class="vig">adharasya vicaraṇam ca daśanānāṃ darśanam ca</span><div>«дрожание губ и обнажение зубов»</div></td><td>X ca Y ca — перечисление с ca<div><em>Tubb &amp; Boose §§ 1.62–1.63, с. 126–127: перечисление с ca характерно для itaretara-dvandva</em></div></td><td>правило двандвы применяется к N0 над двумя конъюнктами; порядок — сначала татпуруша, затем координация</td></tr>
+<tr><td><span class="pin">B2</span></td><td>плоское сочинение без внутренних татпуруш (допустимая альтернатива при чтении основы как простой)<div><span class="pin">dvandva--dv--itaretara</span></div></td><td><span class="vig">adharasya vicaraṇam ca daśanānāṃ darśanam ca</span><div>«дрожание губ и обнажение зубов»</div></td><td>X ca Y ca<div><em>Tubb &amp; Boose §§ 1.62–1.63</em></div></td><td>внешняя двандва остаётся той же; различается только запись внутренних отношений<div><em>Смысл не меняется; засчитывается как защищаемая запись того же разбора, но не как другой класс.</em></div></td></tr>
+</tbody></table>
+<h4>Частотная справка (необязательна, до сдачи)</h4>
+<div class="freq"><div>Leitan, конспект § 14 (оценка) · тег <span class="pin">Di</span> · itaretara-dvandva</div><div><strong>~9%</strong> — оценка, не измеренная доля</div><div>Знаменатель: оценка конспекта § 14 — не измеренная доля; в частотном слое значение не отмечается</div></div>
+</section>
+<section class="item" id="item-c">
+<h3>C. rāmeśvaraḥ: два контекста и два обоснованных разбора</h3>
+<div class="sub"><span class="tier">зависит от контекста</span> · <span class="vig">rāmeśvaraḥ</span> · रामेश्वरः</div>
+<table class="grid"><tbody>
+<tr><th>Источник и редакция</th><td>Конспект §§ 4.1.6, 5.1.5, 9; пара rāmeśvaraḥ — Dependency Analysis of Sanskrit Compounds (ISCLS 2026)</td></tr>
+<tr><th>Точное место</th><td>конспект § 4.1.6 (ṣaṣṭhī), §§ 5 и 9 (bahuvrīhi); пара примеров статьи ISCLS 2026</td></tr>
+<tr><th>Идентификатор употребления</th><td><span class="pin">iscls2026-ramesvara-pair</span></td></tr>
+<tr><th>Зафиксировано в</th><td><span class="pin">samasacakra/pilot_data.json lessons[2].source_locator</span></td></tr>
+<tr><th>Ссылка Systema</th><td><span class="pin">systema://sanskrit-syntax/66.1/assessment/1.0.0/ITEM-C</span></td></tr>
+<tr><th>Контекст (два построенных учебных контекста поверх пары из статьи)</th><td>А: Сита приветствует Рамешвару — слово называет владыку. Б: Хануман описывается как rāmeśvaraḥ — слово характеризует Ханумана, Рама — его владыка.<div><em>Обе развёртки грамматически допустимы; различие — эндоцентричность татпуруши против экзоцентричности бахуврихи. Контексты построены для задания, текстовое место пары — статья ISCLS 2026.</em></div></td></tr>
+<tr><th>Урок</th><td><a href="../uroki/03-ramesvarah.html">урок 3</a></td></tr>
+</tbody></table>
+<h4>Принятые разборы</h4>
+<table class="grid"><thead><tr><th>id</th><th>Класс</th><th>Виграха</th><th>Формула и её источник</th><th>Узел</th></tr></thead><tbody>
+<tr><td><span class="pin">C1</span></td><td>ṣaṣṭhī-tatpuruṣa<div><span class="pin">tatpurusa--vibhakti--sasthi</span></div></td><td><span class="vig">rāmasya īśvaraḥ</span><div>«владыка Рамы»</div></td><td>Y ᴳX = ‘Y of X’<div><em>Warnemyr (3d); конспект § 4.1.6</em></div></td><td>первый член разворачивается в генитив, главная часть — īśvara-, слово называет владыку</td></tr>
+<tr><td><span class="pin">C2</span></td><td>bahuvrīhi<div><span class="pin">bahuvrihi--samanadhikarana--sasthyartha</span></div></td><td><span class="vig">rāmaḥ īśvaraḥ yasya saḥ</span><div>«тот, чей владыка — Рама»</div></td><td>относительное местоимение yasya… saḥ выражает связь с внешним референтом<div><em>Tubb &amp; Boose §§ 1.64–1.65, с. 127–129; конспект §§ 5.1.5 и 9</em></div></td><td>главным становится внешний референт — носитель признака, а не īśvara-</td></tr>
+</tbody></table>
+<h4>Частотная справка (необязательна, до сдачи)</h4>
+<div class="freq"><div>Kulkarni &amp; Kumar 2013, таблица 5 (разметка в контексте) · тег <span class="pin">Bs6</span> · ṣaṣṭhyartha-bahuvrīhi</div><div><strong>4 113</strong> · <strong>6.39%</strong></div><div>Знаменатель: ≈64 тыс. двучленных композитов, размеченных в контексте (Kulkarni &amp; Kumar 2013, таблица 5)</div><div><em>только разбор C2: доля Bs6 относится к бахуврихи; для татпуруши C1 действует справка T6 задания A</em></div></div>
+</section>
+<section class="item" id="item-d">
+<h3>D. śītoṣṇam: координатная виграха при не-двандве</h3>
+<div class="sub"><span class="tier">невиданный перенос</span> · <span class="vig">śītoṣṇam</span> · शीतोष्णम्</div>
+<table class="grid"><tbody>
+<tr><th>Источник и редакция</th><td>Конспект Лейтана, раздел viśeṣaṇobhayapada-karmadhāraya; таксономия, лепесток ubhayapada; пакет примеров H8028</td></tr>
+<tr><th>Точное место</th><td>teaching-pack/example_pack_manifest.json → examples[id=sitosna]; klammerdiagramm/klammerdiagramm-sitosna.json</td></tr>
+<tr><th>Идентификатор употребления</th><td><span class="pin">leitan-ubhayapada-sitosna</span></td></tr>
+<tr><th>Зафиксировано в</th><td><span class="pin">teaching-pack/example_pack_manifest.json (id sitosna, review_status approved)</span></td></tr>
+<tr><th>Ссылка Systema</th><td><span class="pin">systema://sanskrit-syntax/66.1/assessment/1.0.0/ITEM-D</span></td></tr>
+<tr><th>Контекст (учебный глосс с редакторской вершиной в скобках)</th><td>śītoṣṇam «тепло-холодная [вода]»: śītaṃ ca tad uṣṇaṃ ca — ca…ca здесь идиома виграхи, а не сочинение композита.<div><em>Вершина «вода» в квадратных скобках — редакторская реконструкция, в тексте её нет. Это и есть предмет переноса: поверхность выглядит координатной, класс — кармадхарая.</em></div></td></tr>
+</tbody></table>
+<h4>Принятые разборы</h4>
+<table class="grid"><thead><tr><th>id</th><th>Класс</th><th>Виграха</th><th>Формула и её источник</th><th>Узел</th></tr></thead><tbody>
+<tr><td><span class="pin">D1</span></td><td>viśeṣaṇobhayapada-karmadhāraya<div><span class="pin">tatpurusa--karmadharaya--ubhayapada</span></div></td><td><span class="vig">śītaṃ ca tad uṣṇaṃ ca</span><div>«тепло-холодная [вода]»</div></td><td>X ca tad Y ca — обе части определяют одно определяемое<div><em>пакет примеров H8028, analytical_expansion (решение MG D6, 16-07-2026)</em></div></td><td>обе части — определения к одному определяемому; класс решает направленное отношение, а не вид виграхи</td></tr>
+</tbody></table>
+<h4>Частотная справка (необязательна, до сдачи)</h4>
+<div class="freq na"><div>viśeṣaṇobhayapada-karmadhāraya — <strong>сопоставимой доли нет</strong></div><div>в таблице 5 Kulkarni &amp; Kumar 2013 нет тега для ubhayapada; ближайшая измеренная доля K1 относится к viśeṣaṇapūrvapada и сюда не переносится</div></div>
+</section>
+<h2>Рублика <span class="pin">vigraha-rubric@1.0.0</span></h2>
+<p>Две шкалы считаются раздельно и не сворачиваются в один балл: членение/класс 0–3 и виграха 0–3 (Q185). Незавершённая работа получает частичный балл по каждой шкале отдельно; сумма не выше 6.</p>
+<p>Засчитывается любой разбор из списка принятых для задания, если ученик назвал контекст и основание (Q186). Для недоопределённого задания C оба разбора приняты равноправно.</p>
+<p>Автоматическая классификация предлагает материал для тренировки и никогда не выставляет оценку (Q192). Оценка — только по утверждённым преподавателем версионированным ответам.</p>
+<h3>Членение и класс · 0–3</h3>
+<table class="grid crit"><thead><tr><th>Балл</th><th>Что должно быть в ответе</th></tr></thead><tbody>
+<tr><td>0</td><td>Членение отсутствует или границы заданы неверно.</td></tr>
+<tr><td>1</td><td>Границы заданы верно, класс не назван либо назван без основания.</td></tr>
+<tr><td>2</td><td>Границы и класс названы, основание заявлено, но не выведено из морфологии целого, отношения или референта в данном контексте.</td></tr>
+<tr><td>3</td><td>Границы, класс и формальное основание названы: морфология целого (род, число, падеж), падежное отношение или референт в контексте.</td></tr>
+</tbody></table>
+<h3>Виграха: формула и её применение к узлу · 0–3</h3>
+<table class="grid crit"><thead><tr><th>Балл</th><th>Что должно быть в ответе</th></tr></thead><tbody>
+<tr><td>0</td><td>Виграха отсутствует или пересказывает значение, не разворачивая члены.</td></tr>
+<tr><td>1</td><td>Члены развёрнуты, но падеж или отношение неверны.</td></tr>
+<tr><td>2</td><td>Падеж или отношение верны, но формула не названа либо не привязана к узлу разбора.</td></tr>
+<tr><td>3</td><td>Формула названа с версией и применена к конкретному узлу; падеж и отношение верны.</td></tr>
+</tbody></table>
+<p><strong>Всего</strong> — 6 баллов, две шкалы не сворачиваются в один балл.</p>
+<h3>Рулинги</h3><p>Первичная попытка сохраняется без правок. Новый принятый ответ добавляется отдельной записью рулинга с указанием доказательства, версии рублики и даты; рулинг применяется ко всем эквивалентным попыткам (Q190). Рублика и разбор версионируются отдельно: правка формулы или её применения к узлу создаёт новую версию, прежние оценки остаются разрешимыми.</p>
+<p>Невиданное задание D оценивается той же рубликой 1.0.0 после обучения (Q187); отдельно отмечается, открыл ли ученик частотную справку (Q194).</p>
+<h2>Протокол преподавателя <span class="pin">1.0.0@1.0.0</span></h2>
+<p>Протокол завершённых попыток и выставленных баллов; заполняется преподавателем в Systema, сводка хранится здесь без персональных данных (Q200)</p>
+<table class="grid"><thead><tr><th>Поле</th><th>Что записывается</th></tr></thead><tbody>
+<tr><td><span class="pin">learner_code</span></td><td>Код ученика (обезличенный)</td></tr>
+<tr><td><span class="pin">item</span></td><td>Задание (A/B/C/D)</td></tr>
+<tr><td><span class="pin">attempt_no</span></td><td>Попытка</td></tr>
+<tr><td><span class="pin">accepted_id</span></td><td>Принятый разбор (A1/B1/B2/C1/C2/D1 или рулинг)</td></tr>
+<tr><td><span class="pin">segmentation_class</span></td><td>Членение и класс, 0–3</td></tr>
+<tr><td><span class="pin">vigraha</span></td><td>Виграха, 0–3</td></tr>
+<tr><td><span class="pin">total</span></td><td>Сумма, 0–6</td></tr>
+<tr><td><span class="pin">frequency_opened</span></td><td>Частотная справка открыта (да/нет)</td></tr>
+<tr><td><span class="pin">ruling_id</span></td><td>Ссылка на рулинг, если ответ принят после сверки</td></tr>
+<tr><td><span class="pin">note</span></td><td>Замечание преподавателя</td></tr>
+</tbody></table>
+<p>Первичная попытка не правится; рулинг добавляется отдельной строкой (Q190). Протокол хранит только код ученика; связь кода с человеком живёт в Systema (Q200).</p>
+<p>Пустой бланк: <a href="readout_template.csv"><code>readout_template.csv</code></a> — только заголовок; попытки ведутся в Systema, не здесь.</p>
+<h2>Время преподавателя <span class="pin">1.0.0@1.0.0</span></h2>
+<p class="status-unconfirmed">Статус: НЕ ПОДТВЕРЖДЕНО</p>
+<p>Подготовка, занятие и проверка учитываются раздельно (Q188). Живой пилот требует подтверждённого времени преподавателя — сейчас оно не подтверждено.</p>
+<table class="grid"><thead><tr><th>Вид работы</th><th>План, ч</th><th>Факт, ч</th><th>Подтверждено</th></tr></thead><tbody>
+<tr><td>Подготовка</td><td>—</td><td>—</td><td>нет</td></tr>
+<tr><td>Занятие</td><td>—</td><td>—</td><td>нет</td></tr>
+<tr><td>Проверка</td><td>—</td><td>—</td><td>нет</td></tr>
+</tbody></table>
+<h2>Открытые условия</h2>
+<table class="grid gate"><thead><tr><th>id</th><th>Условие</th><th>Статус</th><th>Что блокирует</th><th>Следующий шаг</th></tr></thead><tbody>
+<tr><td>teacher-time</td><td>Время преподавателя на подготовку, занятие и проверку</td><td>unconfirmed</td><td>живое применение в группе</td><td>преподаватель вносит плановые и фактические часы в teacher_time.fields</td></tr>
+<tr><td>teacher-approval</td><td>Утверждение эталона и рублики 1.0.0</td><td>pending</td><td>выставление оценок</td><td>сверка четырёх заданий и двух шкал; при правке формулы — новая версия рублики</td></tr>
+<tr><td>systema-lesson-id</td><td>Идентификатор занятия и места в Systema</td><td>proposed</td><td>стабильные ссылки в прогрессе ученика</td><td>преподаватель присваивает id занятия 66.1 в Systema; схема ссылки уже зафиксирована в items[].systema_ref</td></tr>
+</tbody></table>
+<p><strong>Следующий повод сверить:</strong> После первой завершённой серии попыток (Q197): повторное занятие назначается только если ученики применяют рублику к невиданному заданию, оценки согласованы и сверка укладывается в зарезервированные часы. Если класс определяется верно, а виграха — нет, сначала отдельный урок виграхи (Q198).</p>
+</main>
+<footer class="foot">Источник страницы — <code>samasacakra/assessment_data.json</code>; сборка <code>python samasacakra/build_assessment.py</code>, приёмка <code>python samasacakra/check_assessment.py</code>. Ручная правка HTML запрещена.</footer>
+</body>
+</html>

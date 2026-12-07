@@ -1,0 +1,352 @@
+{
+  "_doc": "H8813. Единственный источник содержания оцениваемого пилота: набор заданий 1.0.0, рублика 1.0.0, шаблон протокола преподавателя и запись времени. build_assessment.py собирает docs/ocenka/index.html и docs/ocenka/readout_template.csv; ручная правка этих файлов запрещена, check_assessment.py отказывает при расхождении. Ответы и оценки преподавателя живут в Systema; здесь только эталон, рублика и шаблон.",
+  "meta": {
+    "id": "SAMASA-ASSESS",
+    "version": "1.0.0",
+    "created": "06-12-2026",
+    "handoff": "H8813",
+    "previous_handoff": "H8573",
+    "spec": "Uprava H8813 + IMPLEMENTATION_PORTFOLIO_DECEMBER_2026.md § SamasaChakram assessed learner pilot + PORTFOLIO_REVIEW_SAMASACHAKRAM_2026-12-02.md Q181–Q200",
+    "status": "готово к одному пилоту в существующей группе; живое применение ждёт подтверждённого времени преподавателя",
+    "owner_split": "Systema владеет доступом ученика и прогрессом (Q180); SamasaChakram владеет исходными примерами, кандидатными разборами и версионируемой рубликой",
+    "not_in_scope": [
+      "проведение занятия и выставление оценок — преподаватель в Systema",
+      "отдельная цена или платный воркшоп до измеренного переноса (Q199)",
+      "автоматическая оценка: классификатор только предлагает материал (Q192)",
+      "второе измеренное занятие до выполнения условий Q197"
+    ]
+  },
+  "pins": {
+    "learning_architecture": {
+      "path": "docs/SAMASA_LEARNING_ARCHITECTURE.md",
+      "agreed": "26-11-2026",
+      "handoff": "H8620"
+    },
+    "lesson_data": {
+      "path": "samasacakra/pilot_data.json",
+      "version_source": "H8573 five-lesson pilot",
+      "lessons_used": [1, 2, 3]
+    },
+    "taxonomy": {
+      "path": "samasacakra/samasacakra-taxonomy.json",
+      "classes": 4,
+      "families": 9,
+      "leaves": 58
+    },
+    "example_pack": {
+      "path": "teaching-pack/example_pack_manifest.json",
+      "version": "0.1.0",
+      "handoff": "H8028"
+    },
+    "frequency": {
+      "path": "samasacakra/pilot_data.json",
+      "key": "frequency",
+      "handoff": "H8606",
+      "denominator": "Таблица 5 Kulkarni & Kumar 2013 — доля тега среди примерно 64 тыс. двучленных композитов, размеченных в контексте; имена тегов сверены с Appendix A той же статьи (A Compound Tagset, 56 тегов)"
+    }
+  },
+  "rubric": {
+    "id": "vigraha-rubric",
+    "version": "1.0.0",
+    "approved": "ждёт утверждения преподавателем (H8813: эталон и рублика предъявлены, оценка не выставлена)",
+    "total_max": 6,
+    "partial_credit": "Две шкалы считаются раздельно и не сворачиваются в один балл: членение/класс 0–3 и виграха 0–3 (Q185). Незавершённая работа получает частичный балл по каждой шкале отдельно; сумма не выше 6.",
+    "alternate_analysis_rule": "Засчитывается любой разбор из списка принятых для задания, если ученик назвал контекст и основание (Q186). Для недоопределённого задания C оба разбора приняты равноправно.",
+    "classifier_rule": "Автоматическая классификация предлагает материал для тренировки и никогда не выставляет оценку (Q192). Оценка — только по утверждённым преподавателем версионированным ответам.",
+    "ruling_path": "Первичная попытка сохраняется без правок. Новый принятый ответ добавляется отдельной записью рулинга с указанием доказательства, версии рублики и даты; рулинг применяется ко всем эквивалентным попыткам (Q190). Рублика и разбор версионируются отдельно: правка формулы или её применения к узлу создаёт новую версию, прежние оценки остаются разрешимыми.",
+    "skills": [
+      {
+        "id": "segmentation_class",
+        "ru": "Членение и класс",
+        "max": 3,
+        "criteria": [
+          {"points": 0, "desc": "Членение отсутствует или границы заданы неверно."},
+          {"points": 1, "desc": "Границы заданы верно, класс не назван либо назван без основания."},
+          {"points": 2, "desc": "Границы и класс названы, основание заявлено, но не выведено из морфологии целого, отношения или референта в данном контексте."},
+          {"points": 3, "desc": "Границы, класс и формальное основание названы: морфология целого (род, число, падеж), падежное отношение или референт в контексте."}
+        ]
+      },
+      {
+        "id": "vigraha",
+        "ru": "Виграха: формула и её применение к узлу",
+        "max": 3,
+        "criteria": [
+          {"points": 0, "desc": "Виграха отсутствует или пересказывает значение, не разворачивая члены."},
+          {"points": 1, "desc": "Члены развёрнуты, но падеж или отношение неверны."},
+          {"points": 2, "desc": "Падеж или отношение верны, но формула не названа либо не привязана к узлу разбора."},
+          {"points": 3, "desc": "Формула названа с версией и применена к конкретному узлу; падеж и отношение верны."}
+        ]
+      }
+    ],
+    "transfer_rule": "Невиданное задание D оценивается той же рубликой 1.0.0 после обучения (Q187); отдельно отмечается, открыл ли ученик частотную справку (Q194)."
+  },
+  "frequency_note": "Частотная справка необязательна и показывается до сдачи (Q191). Для каждого задания указаны корпус, точный тег и знаменатель; недоступная оценка названа явно (Q193). Открытие справки фиксируется в протоколе.",
+  "items": [
+    {
+      "id": "ITEM-A",
+      "code": "A",
+      "tier": "simple",
+      "tier_ru": "простой",
+      "title": "rāja-bhāryā: генитивная развёртка",
+      "form": "rāja-bhāryā",
+      "deva": "राजभार्या",
+      "lesson": 1,
+      "lesson_slug": "01-raja-bharya",
+      "source": {
+        "edition": "Lowe 2015",
+        "locator": "§ 7, e98, пример (44)–(45)",
+        "occurrence_id": "lowe2015-s7-e98-44-45",
+        "pinned_in": "samasacakra/pilot_data.json lessons[0].source_locator"
+      },
+      "context": {
+        "kind": "синтаксический пример без связного текста",
+        "text": "Пара (44)–(45): в (44) rāja- и bhāryā — две сестры под N0, левая помечена (↑ POSS) = ↓; в (45) то же отношение выражено отдельной NP rājño при вершине bhāryā.",
+        "note": "Связного предложения в источнике нет: пара показывает одно и то же отношение на двух уровнях. Контекст для оценки — сама пара и вопрос «какое отношение связывает основы»."
+      },
+      "systema_ref": "systema://sanskrit-syntax/66.1/assessment/1.0.0/ITEM-A",
+      "accepted": [
+        {
+          "id": "A1",
+          "status": "approved",
+          "class_label": "ṣaṣṭhī-tatpuruṣa",
+          "class_leaf": "tatpurusa--vibhakti--sasthi",
+          "vigraha": "rājño bhāryā",
+          "gloss": "жена царя",
+          "formula": "Y ᴳX = ‘Y of X’",
+          "formula_ref": "Warnemyr, Compounds, правило (3d), индекс при левой основе",
+          "node": "левая основа rājan- разворачивается в генитив при главной правой bhāryā"
+        }
+      ],
+      "alternates": [],
+      "frequency": {
+        "tag": "T6",
+        "label": "ṣaṣṭhī-tatpuruṣa",
+        "kind": "share",
+        "count": 26097,
+        "pct": 40.56,
+        "denominator": "≈64 тыс. двучленных композитов, размеченных в контексте (Kulkarni & Kumar 2013, таблица 5)",
+        "corpus": "Kulkarni & Kumar 2013, таблица 5 (разметка в контексте)",
+        "target_leaf": "tatpurusa--vibhakti--sasthi",
+        "available": true
+      }
+    },
+    {
+      "id": "ITEM-B",
+      "code": "B",
+      "tier": "nested",
+      "tier_ru": "вложенный",
+      "title": "Вложенная двандва: два татпуруши внутри координации",
+      "form": "adhara-vicaraṇa- / daśana-darśane",
+      "deva": "अधरविचरणं दशनदर्शने",
+      "lesson": 2,
+      "lesson_slug": "02-vlozhennaya-dvandva",
+      "source": {
+        "edition": "Lowe 2015",
+        "locator": "§ 7, e98, пример (46)–(48)",
+        "occurrence_id": "lowe2015-s7-e98-46-48",
+        "pinned_in": "samasacakra/pilot_data.json lessons[1].source_locator"
+      },
+      "context": {
+        "kind": "синтаксический пример без связного текста",
+        "text": "Пример (46) — упрощённая часть длинного композита из (20): внешняя скобка — двандва, внутри неё adhara-vicaraṇa- «дрожание губ» и daśana-darśane «обнажение зубов». (47) — дерево составляющих, (48) — функциональная структура того же содержания.",
+        "note": "Двойственное число darśane относится к целому — это формальное основание, доступное в самом примере."
+      },
+      "systema_ref": "systema://sanskrit-syntax/66.1/assessment/1.0.0/ITEM-B",
+      "accepted": [
+        {
+          "id": "B1",
+          "status": "approved",
+          "class_label": "itaretara-dvandva + два ṣaṣṭhī-tatpuruṣa",
+          "class_leaf": "dvandva--dv--itaretara",
+          "vigraha": "adharasya vicaraṇam ca daśanānāṃ darśanam ca",
+          "gloss": "дрожание губ и обнажение зубов",
+          "formula": "X ca Y ca — перечисление с ca",
+          "formula_ref": "Tubb & Boose §§ 1.62–1.63, с. 126–127: перечисление с ca характерно для itaretara-dvandva",
+          "node": "правило двандвы применяется к N0 над двумя конъюнктами; порядок — сначала татпуруша, затем координация"
+        },
+        {
+          "id": "B2",
+          "status": "approved",
+          "class_label": "плоское сочинение без внутренних татпуруш (допустимая альтернатива при чтении основы как простой)",
+          "class_leaf": "dvandva--dv--itaretara",
+          "vigraha": "adharasya vicaraṇam ca daśanānāṃ darśanam ca",
+          "gloss": "дрожание губ и обнажение зубов",
+          "formula": "X ca Y ca",
+          "formula_ref": "Tubb & Boose §§ 1.62–1.63",
+          "node": "внешняя двандва остаётся той же; различается только запись внутренних отношений",
+          "note": "Смысл не меняется; засчитывается как защищаемая запись того же разбора, но не как другой класс."
+        }
+      ],
+      "alternates": [],
+      "frequency": {
+        "tag": "Di",
+        "label": "itaretara-dvandva",
+        "kind": "estimate",
+        "value_text": "~9%",
+        "denominator": "оценка конспекта § 14 — не измеренная доля; в частотном слое значение не отмечается",
+        "corpus": "Leitan, конспект § 14 (оценка)",
+        "target_leaf": "dvandva--dv--itaretara",
+        "available": true
+      }
+    },
+    {
+      "id": "ITEM-C",
+      "code": "C",
+      "tier": "context",
+      "tier_ru": "зависит от контекста",
+      "title": "rāmeśvaraḥ: два контекста и два обоснованных разбора",
+      "form": "rāmeśvaraḥ",
+      "deva": "रामेश्वरः",
+      "lesson": 3,
+      "lesson_slug": "03-ramesvarah",
+      "source": {
+        "edition": "Конспект §§ 4.1.6, 5.1.5, 9; пара rāmeśvaraḥ — Dependency Analysis of Sanskrit Compounds (ISCLS 2026)",
+        "locator": "конспект § 4.1.6 (ṣaṣṭhī), §§ 5 и 9 (bahuvrīhi); пара примеров статьи ISCLS 2026",
+        "occurrence_id": "iscls2026-ramesvara-pair",
+        "pinned_in": "samasacakra/pilot_data.json lessons[2].source_locator"
+      },
+      "context": {
+        "kind": "два построенных учебных контекста поверх пары из статьи",
+        "text": "А: Сита приветствует Рамешвару — слово называет владыку. Б: Хануман описывается как rāmeśvaraḥ — слово характеризует Ханумана, Рама — его владыка.",
+        "note": "Обе развёртки грамматически допустимы; различие — эндоцентричность татпуруши против экзоцентричности бахуврихи. Контексты построены для задания, текстовое место пары — статья ISCLS 2026."
+      },
+      "systema_ref": "systema://sanskrit-syntax/66.1/assessment/1.0.0/ITEM-C",
+      "accepted": [
+        {
+          "id": "C1",
+          "status": "approved",
+          "class_label": "ṣaṣṭhī-tatpuruṣa",
+          "class_leaf": "tatpurusa--vibhakti--sasthi",
+          "vigraha": "rāmasya īśvaraḥ",
+          "gloss": "владыка Рамы",
+          "formula": "Y ᴳX = ‘Y of X’",
+          "formula_ref": "Warnemyr (3d); конспект § 4.1.6",
+          "node": "первый член разворачивается в генитив, главная часть — īśvara-, слово называет владыку"
+        },
+        {
+          "id": "C2",
+          "status": "approved",
+          "class_label": "bahuvrīhi",
+          "class_leaf": "bahuvrihi--samanadhikarana--sasthyartha",
+          "vigraha": "rāmaḥ īśvaraḥ yasya saḥ",
+          "gloss": "тот, чей владыка — Рама",
+          "formula": "относительное местоимение yasya… saḥ выражает связь с внешним референтом",
+          "formula_ref": "Tubb & Boose §§ 1.64–1.65, с. 127–129; конспект §§ 5.1.5 и 9",
+          "node": "главным становится внешний референт — носитель признака, а не īśvara-"
+        }
+      ],
+      "alternates": [],
+      "frequency": {
+        "tag": "Bs6",
+        "label": "ṣaṣṭhyartha-bahuvrīhi",
+        "kind": "share",
+        "count": 4113,
+        "pct": 6.39,
+        "denominator": "≈64 тыс. двучленных композитов, размеченных в контексте (Kulkarni & Kumar 2013, таблица 5)",
+        "corpus": "Kulkarni & Kumar 2013, таблица 5 (разметка в контексте)",
+        "target_leaf": "bahuvrihi--samanadhikarana--sasthyartha",
+        "available": true,
+        "covers": "только разбор C2: доля Bs6 относится к бахуврихи; для татпуруши C1 действует справка T6 задания A"
+      }
+    },
+    {
+      "id": "ITEM-D",
+      "code": "D",
+      "tier": "unseen",
+      "tier_ru": "невиданный перенос",
+      "title": "śītoṣṇam: координатная виграха при не-двандве",
+      "form": "śītoṣṇam",
+      "deva": "शीतोष्णम्",
+      "lesson": null,
+      "lesson_slug": null,
+      "source": {
+        "edition": "Конспект Лейтана, раздел viśeṣaṇobhayapada-karmadhāraya; таксономия, лепесток ubhayapada; пакет примеров H8028",
+        "locator": "teaching-pack/example_pack_manifest.json → examples[id=sitosna]; klammerdiagramm/klammerdiagramm-sitosna.json",
+        "occurrence_id": "leitan-ubhayapada-sitosna",
+        "pinned_in": "teaching-pack/example_pack_manifest.json (id sitosna, review_status approved)"
+      },
+      "context": {
+        "kind": "учебный глосс с редакторской вершиной в скобках",
+        "text": "śītoṣṇam «тепло-холодная [вода]»: śītaṃ ca tad uṣṇaṃ ca — ca…ca здесь идиома виграхи, а не сочинение композита.",
+        "note": "Вершина «вода» в квадратных скобках — редакторская реконструкция, в тексте её нет. Это и есть предмет переноса: поверхность выглядит координатной, класс — кармадхарая."
+      },
+      "systema_ref": "systema://sanskrit-syntax/66.1/assessment/1.0.0/ITEM-D",
+      "accepted": [
+        {
+          "id": "D1",
+          "status": "approved",
+          "class_label": "viśeṣaṇobhayapada-karmadhāraya",
+          "class_leaf": "tatpurusa--karmadharaya--ubhayapada",
+          "vigraha": "śītaṃ ca tad uṣṇaṃ ca",
+          "gloss": "тепло-холодная [вода]",
+          "formula": "X ca tad Y ca — обе части определяют одно определяемое",
+          "formula_ref": "пакет примеров H8028, analytical_expansion (решение MG D6, 16-07-2026)",
+          "node": "обе части — определения к одному определяемому; класс решает направленное отношение, а не вид виграхи"
+        }
+      ],
+      "alternates": [],
+      "frequency": {
+        "tag": null,
+        "label": "viśeṣaṇobhayapada-karmadhāraya",
+        "kind": "unavailable",
+        "value_text": "нет сопоставимой доли",
+        "denominator": "в таблице 5 Kulkarni & Kumar 2013 нет тега для ubhayapada; ближайшая измеренная доля K1 относится к viśeṣaṇapūrvapada и сюда не переносится",
+        "corpus": "недоступно",
+        "target_leaf": "tatpurusa--karmadharaya--ubhayapada",
+        "available": false
+      }
+    }
+  ],
+  "teacher_readout": {
+    "version": "1.0.0",
+    "purpose": "Протокол завершённых попыток и выставленных баллов; заполняется преподавателем в Systema, сводка хранится здесь без персональных данных (Q200)",
+    "columns": [
+      {"id": "learner_code", "ru": "Код ученика (обезличенный)"},
+      {"id": "item", "ru": "Задание (A/B/C/D)"},
+      {"id": "attempt_no", "ru": "Попытка"},
+      {"id": "accepted_id", "ru": "Принятый разбор (A1/B1/B2/C1/C2/D1 или рулинг)"},
+      {"id": "segmentation_class", "ru": "Членение и класс, 0–3"},
+      {"id": "vigraha", "ru": "Виграха, 0–3"},
+      {"id": "total", "ru": "Сумма, 0–6"},
+      {"id": "frequency_opened", "ru": "Частотная справка открыта (да/нет)"},
+      {"id": "ruling_id", "ru": "Ссылка на рулинг, если ответ принят после сверки"},
+      {"id": "note", "ru": "Замечание преподавателя"}
+    ],
+    "preserved": "Первичная попытка не правится; рулинг добавляется отдельной строкой (Q190).",
+    "deidentified": "Протокол хранит только код ученика; связь кода с человеком живёт в Systema (Q200)."
+  },
+  "teacher_time": {
+    "version": "1.0.0",
+    "status": "unconfirmed",
+    "rule": "Подготовка, занятие и проверка учитываются раздельно (Q188). Живой пилот требует подтверждённого времени преподавателя — сейчас оно не подтверждено.",
+    "fields": [
+      {"id": "prep", "ru": "Подготовка", "planned_h": null, "used_h": null, "confirmed": false},
+      {"id": "instruction", "ru": "Занятие", "planned_h": null, "used_h": null, "confirmed": false},
+      {"id": "marking", "ru": "Проверка", "planned_h": null, "used_h": null, "confirmed": false}
+    ]
+  },
+  "gates": [
+    {
+      "id": "teacher-time",
+      "ru": "Время преподавателя на подготовку, занятие и проверку",
+      "status": "unconfirmed",
+      "blocks": "живое применение в группе",
+      "next_step": "преподаватель вносит плановые и фактические часы в teacher_time.fields"
+    },
+    {
+      "id": "teacher-approval",
+      "ru": "Утверждение эталона и рублики 1.0.0",
+      "status": "pending",
+      "blocks": "выставление оценок",
+      "next_step": "сверка четырёх заданий и двух шкал; при правке формулы — новая версия рублики"
+    },
+    {
+      "id": "systema-lesson-id",
+      "ru": "Идентификатор занятия и места в Systema",
+      "status": "proposed",
+      "blocks": "стабильные ссылки в прогрессе ученика",
+      "next_step": "преподаватель присваивает id занятия 66.1 в Systema; схема ссылки уже зафиксирована в items[].systema_ref"
+    }
+  ],
+  "next_review_trigger": "После первой завершённой серии попыток (Q197): повторное занятие назначается только если ученики применяют рублику к невиданному заданию, оценки согласованы и сверка укладывается в зарезервированные часы. Если класс определяется верно, а виграха — нет, сначала отдельный урок виграхи (Q198)."
+}

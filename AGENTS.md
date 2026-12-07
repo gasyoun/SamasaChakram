@@ -1,6 +1,6 @@
 # AGENTS.md — SamasaChakram
 
-_Created: 13-09-2026 · Last updated: 15-09-2026_
+_Created: 13-09-2026 · Last updated: 07-12-2026_
 
 ## Tool manifest
 
@@ -17,5 +17,11 @@ _Created: 13-09-2026 · Last updated: 15-09-2026_
 ## Memory store
 
 This repo keeps a committed memory store at [`.claude/projects/SamasaChakram/memory/`](https://github.com/gasyoun/SamasaChakram/tree/main/.claude/projects/SamasaChakram/memory) per the org Memory-routing rule ([`/danger-memory`](https://github.com/gasyoun/claude-config/blob/main/commands/danger-memory.md)) — write dangerous/durable facts there and index each in its `MEMORY.md` (H4547).
+
+## Task intake — issues (pilot since 07-12-2026)
+
+- A task for this repository may be a GitHub Issue instead of a Uprava handoff: label `task` + `queued`, body from [the task template](https://github.com/gasyoun/SamasaChakram/blob/main/.github/ISSUE_TEMPLATE/task.md).
+- Claim = assignee + label `claimed`; done = a pull request whose body says `Closes #N`. No bookkeeping commit reaches Uprava `main` (H8832).
+- Contract, what the handoff registry keeps that issues do not, and the exit criteria: [docs/ISSUE_REGISTRY_PILOT.md](https://github.com/gasyoun/SamasaChakram/blob/main/docs/ISSUE_REGISTRY_PILOT.md).
 
 _Dr. Mārcis Gasūns_

@@ -66,10 +66,17 @@ python3 samasacakra/build_assessment.py      → page + CSV re-render byte for b
 
 Open `docs/ocenka/index.html` first: version chips → the four items with their pins and accepted analyses → both rubric scales → readout template → teacher-time table (red, unconfirmed) → open gates → next review trigger.
 
-## Residual for the landing step
+## Landing
 
-The landing (commit → PR → merge on gasyoun/SamasaChakram) is **not done**. The pool's task-claim gate refused every shell call for the duration of the session (`task-claim-gate: Uprava-deepseek@HEAD claimed by another live window`, holders `ses_db6147…`/pid 51613 and `ses_db474b0…`/pid 56951), so no git command could run. Everything above is committed-ready on disk in the worktree `~/Documents/GitHub-worktrees/SamasaChakram/SamasaChakram-h8813-13161` (branch `h8813-assessed-pilot`). A follow-up window needs only: `git add -A && git commit && git push -u origin h8813-assessed-pilot`, then `python3 Uprava/tools/gh_merge.py` for the PR (SamasaChakram is gasyoun-owned → auto-merge class).
+- **PR:** [#66](https://github.com/gasyoun/SamasaChakram/pull/66) — merged 07-12-2026 by `gasyoun`; merge commit `b4ea533`.
+- **CI on the PR (all green):** CodeQL `Analyze (python)` · `Run Python tests` · secret-scan `scan` ×2 · changelog lint ×2 — run [47773359129](https://github.com/gasyoun/SamasaChakram/actions/runs/47773359129), [47773359147](https://github.com/gasyoun/SamasaChakram/actions/runs/47773359147), [47773359123](https://github.com/gasyoun/SamasaChakram/actions/runs/47773359123).
+- **Re-run at the merged commit** (`b4ea533`): `check_assessment.py` 68/68 PASS (exit 0) · `check_pilot.py` 267/267 · `check_quiz.py` PASS · `check_example_pack.py` 0 hard failures · `build_assessment.py` re-render byte-identical (empty `git status`).
+- **CHANGELOG:** bullet queued as [`changelog_queue/2026-12-07-120000-h8813-assessed-pilot.md`](../changelog_queue/2026-12-07-120000-h8813-assessed-pilot.md); lands in `[Unreleased]` at the next release cut.
 
-CHANGELOG bullet for `changelog_queue/` (not yet consumed, queued text):
+## Residual — open gates, not claimed as done
 
-> H8813: assessable samāsa/vigraha pilot — versioned item set 1.0.0 (rāja-bhāryā · nested dvandva · rāmeśvaraḥ · unseen śītoṣṇam) with pinned occurrences, two accepted analyses on the context-dependent item, and a two-scale partial-credit rubric `vigraha-rubric@1.0.0`; optional exact-tag frequency on every item with the unavailable estimate named; de-identified teacher readout and a separate prep/instruction/marking time record; page `docs/ocenka/` generated from `samasacakra/assessment_data.json`; fail-closed acceptance `samasacakra/check_assessment.py` (68 checks incl. 12 negative controls). Live pilot blocked on confirmed teacher time.
+- **Teacher capacity/time unconfirmed.** Preparation, instruction and marking hours are blank; the live pilot must not run until the teacher fills `teacher_time.fields`. Owner: the teacher; lane: this receipt § Risks.
+- **Teacher approval of the four-item selection and the two 0–3 scales.** Until the ruling, the page presents a set, not an active scale.
+- **Systema lesson id** — the `systema://…` scheme is fixed, the id is not created yet, so progress tracking cannot be wired.
+
+These three are the handoff's own fail condition, kept open on purpose; the closed part is the *prepared* assessment and readout, not a live measurement.

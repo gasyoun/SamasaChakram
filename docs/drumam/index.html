@@ -2017,6 +2017,33 @@ function detectPrefix(word) {
   return null;
 }
 
+// The curated split beats the surface heuristic: KNOWN_SPLITS is the page's
+// own reference segmentation, while a bare prefix match also fires inside an
+// ordinary stem (vi- in vidyā, su- in sura/sukha).
+function firstMemberOf(word) {
+  if (!word) return null;
+  var w = word.trim();
+  var ks = (typeof KNOWN_SPLITS !== 'undefined') && (KNOWN_SPLITS[w] || KNOWN_SPLITS[w.toLowerCase()]);
+  if (ks && ks[0]) return ks[0].split('+')[0].replace(/\(.*?\)/g, '');
+  var sp = typeof splitCompound === 'function' ? splitCompound(word) : null;
+  return sp && sp[0] ? sp[0].first : null;
+}
+
+// Vowel-length-insensitive stem comparison (prā- ~ pra-, saṃ- ~ sam-).
+function foldStem(s) {
+  return (s || '').toLowerCase()
+    .replace(/ā/g, 'a').replace(/ī/g, 'i').replace(/ū/g, 'u').replace(/ṃ/g, 'm');
+}
+
+function preverbForStem(stem) {
+  if (!stem) return null;
+  var f = foldStem(stem);
+  for (var i = 0; i < PREVERB_LIST.length; i++) {
+    if (foldStem(PREVERB_LIST[i].pre) === f) return PREVERB_LIST[i];
+  }
+  return null;
+}
+
 // Given current node and detected prefix, should we auto-suggest an answer?
 
 
@@ -2256,11 +2283,19 @@ function getAutoSuggestion(nodeId, word) {
   // ── ask_tp_numeral: check if first member is a numeral ──
   if (nodeId === 'ask_tp_numeral') {
     var num = detectNumeral(word);
-    if (num) {
+    var numFirst = firstMemberOf(word);
+    if (num && (!numFirst || foldStem(numFirst) === foldStem(num.pre))) {
       return {
         suggest: 'yes', certainty: 'definite',
         msg: L('Первая часть — числительное <strong>' + num.label + '</strong> → это <strong>dvigu</strong> (<a href="https://ashtadhyayi.com/sutraani/2/1/52" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Пан. 2.1.52</a>). Ответ: <strong>Да</strong>.',
                'First member is a numeral <strong>' + num.label + '</strong> → this is <strong>dvigu</strong> (<a href="https://ashtadhyayi.com/sutraani/2/1/52" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Pāṇ. 2.1.52</a>). Answer: <strong>Yes</strong>.')
+      };
+    }
+    if (num && numFirst) {
+      return {
+        suggest: 'ambiguous', certainty: 'check',
+        msg: L('Слово начинается с числительного <strong>' + num.label + '</strong>, но разбиение даёт первую часть <strong>' + numFirst + '</strong> — проверьте, действительно ли это dvigu.',
+               'The word starts with the numeral <strong>' + num.label + '</strong>, but the split gives <strong>' + numFirst + '</strong> as the first member — check whether this is really a dvigu.')
       };
     }
     if (w.length > 3) {
@@ -2274,7 +2309,23 @@ function getAutoSuggestion(nodeId, word) {
 
   // ── ask_tp_prefix: check if first member is a prādi preverb ──
   if (nodeId === 'ask_tp_prefix') {
+    var prefixFirst = firstMemberOf(word);
+    var firstPre = preverbForStem(prefixFirst);
+    if (firstPre) {
+      return {
+        suggest: 'yes', certainty: 'definite',
+        msg: L('Первая часть разбиения <strong>' + (prefixFirst || firstPre.label) + '</strong> — превербальный префикс' + (firstPre.label !== prefixFirst ? ' (<strong>' + firstPre.label + '</strong>)' : '') + '. Ответ: <strong>Да</strong> → prādi/gati-tatpuruṣa.',
+               'The first member of the split, <strong>' + (prefixFirst || firstPre.label) + '</strong>, is a preverb' + (firstPre.label !== prefixFirst ? ' (<strong>' + firstPre.label + '</strong>)' : '') + '. Answer: <strong>Yes</strong> → prādi/gati-tatpuruṣa.')
+      };
+    }
     if (p && (p.type === 'avyaya' || p.type === 'su_dur')) {
+      if (prefixFirst) {
+        return {
+          suggest: 'ambiguous', certainty: 'check',
+          msg: L('Слово начинается с <strong>' + p.label + '</strong>, но разбиение даёт первую часть <strong>' + prefixFirst + '</strong> — проверьте, преверб ли это.',
+                 'The word starts with <strong>' + p.label + '</strong>, but the split gives <strong>' + prefixFirst + '</strong> as the first member — check whether it is a preverb.')
+        };
+      }
       return {
         suggest: 'yes', certainty: 'definite',
         msg: L('Первая часть — превербальный префикс <strong>' + p.label + '</strong>. Ответ: <strong>Да</strong> → prādi/gati-tatpuruṣa.',

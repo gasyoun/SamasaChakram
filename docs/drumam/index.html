@@ -2192,10 +2192,13 @@ function detectAlukEnding(word) {
 // If the second member (<em>uttarapada</em>) matches one of these lists, we can suggest a case
 var UTTARAPADA_MARKERS = {
   // dvitīyā (acc): right member is typically a ktānta (p.p.p.)
-  dvitīyā: ['gata','atīta','śrita','āśrita','sthita','trāta','prāpta','patita','cyuta',
-             'apeta','āgata','upagata','abhigata','mukta','hata','kṛta','bhūta','jāta'],
+  // patita/mukta/cyuta/apeta sit only in pañcamī (their examples are ablative);
+  // trāta sits in tṛtīyā (the agent of √trā is instrumental); sukha is both
+  // accusative (muhūrtasukham) and dative (gosukham).
+  dvitīyā: ['gata','atīta','śrita','āśrita','sthita','prāpta','sukha','āgata','upagata',
+             'abhigata','hata','kṛta','bhūta','jāta'],
   // tṛtīyā (inst): means/instrument
-  tṛtīyā: ['artha','kalaha','yuddha','saṃvāda'],
+  tṛtīyā: ['artha','kalaha','yuddha','saṃvāda','trāta'],
   // caturthī (dat): purpose — F=87%!
   caturthī: ['artha','bali','hita','sukha','rakṣita','śālā','dāru','mṛttikā','aṭana',
              'lobha','yogya','kṣama','priya','upayogya'],
@@ -2363,19 +2366,26 @@ function getAutoSuggestion(nodeId, word) {
   // ── ask_tp_case: suggest case based on uttarapada marker words ──
   if (nodeId === 'ask_tp_case') {
     var caseSug = suggestCaseByUttarapada(word);
-    if (caseSug && caseSug.length > 0) {
+    if (caseSug && caseSug.length > 1) {
+      // Several marker lists match: name them all instead of picking the first.
+      var allCases = caseSug.map(function(c) {
+        return '<strong>' + c.info.ru + '</strong> («' + c.marker + '»)';
+      }).join(' / ');
+      return {
+        suggest: 'ambiguous', certainty: 'check',
+        msg: L(
+          'Уттарапада подходит под несколько падежей: ' + allCases + ' (<a href="https://ashtadhyayi.com/sutraani/2/1/24" target="_blank" rel="noopener" onclick="window.open(this.href); return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Пан. 2.1.24–41</a>) — выберите по виграхе.',
+          'The final member matches several cases: ' + allCases + ' (<a href="https://ashtadhyayi.com/sutraani/2/1/24" target="_blank" rel="noopener" onclick="window.open(this.href); return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Pāṇ. 2.1.24–41</a>) — choose from the vigraha.'
+        )
+      };
+    }
+    if (caseSug && caseSug.length === 1) {
       var best = caseSug[0];
       var secondWord = best.split ? best.split.second : '?';
       var msg = L(
         'Правая часть <strong>«' + secondWord + '»</strong> (маркер «' + best.marker + '») → вероятен <strong>' + best.info.ru + '</strong> (<a href="https://ashtadhyayi.com/sutraani/2/1/24" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Пан. 2.1.24–41</a>).',
         'Right member <strong>"' + secondWord + '"</strong> (marker "' + best.marker + '") → likely <strong>' + best.info.en + '</strong> (<a href="https://ashtadhyayi.com/sutraani/2/1/24" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Pāṇ. 2.1.24–41</a>).'
       );
-      if (caseSug.length > 1) {
-        var alt = caseSug[1];
-        var altSecond = alt.split ? alt.split.second : '?';
-        msg += L(' Также возможен: <strong>' + alt.info.ru + '</strong> (маркер «' + alt.marker + '», разбиение: ' + alt.split.first + '+' + altSecond + ').',
-                 ' Also possible: <strong>' + alt.info.en + '</strong> (marker "' + alt.marker + '", split: ' + alt.split.first + '+' + altSecond + ').');
-      }
       return {suggest: 'yes', certainty: 'likely', msg: msg};
     }
   }

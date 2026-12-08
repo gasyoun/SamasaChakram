@@ -268,7 +268,7 @@ function exampleProblems() {
 // 20 → 11 (prādi data fix + aluk-ending gate) → 0 (split-confirmed prefix and
 // numeral hints, 08-12-2026). Any harmful hint now fails the gate.
 const HINT_HARM_BASELINE = 0;
-const HINT_CASE_MISMATCH_BASELINE = 5;
+const HINT_CASE_MISMATCH_BASELINE = 0; // Q1–Q5 applied 08-12-2026 (was 5)
 const ALL_STATES_HINT_HARM_BASELINE = 0; // measured 08-12-2026: 0 of 446 hinted states
 
 function reachableFrom(node, target, word) {

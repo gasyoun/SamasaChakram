@@ -2402,6 +2402,19 @@ function getAutoSuggestion(nodeId, word) {
     }
     if (p) {
       if (p.type === 'avyaya') {
+        // Same rule as the prefix step: the split's first member beats the
+        // surface prefix (vi- inside vidyā is not the member vidyā-).
+        var startFirst = firstMemberOf(word);
+        if (startFirst && !preverbForStem(startFirst)) {
+          return {
+            suggest: 'ambiguous',
+            certainty: 'check',
+            msg: L(
+              'Слово начинается с <strong>' + p.label + '</strong>, но первая часть разбиения — <strong>' + startFirst + '</strong>; проверьте, неизменяемое ли это слово.',
+              'The word starts with <strong>' + p.label + '</strong>, but the split gives <strong>' + startFirst + '</strong> as the first member; check whether it is an indeclinable.'
+            )
+          };
+        }
         return {
           suggest: 'yes',
           certainty: 'likely',

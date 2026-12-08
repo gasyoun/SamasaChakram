@@ -237,6 +237,7 @@ function structuralProblems() {
 // numeral hints, 08-12-2026). Any harmful hint now fails the gate.
 const HINT_HARM_BASELINE = 0;
 const HINT_CASE_MISMATCH_BASELINE = 5;
+const ALL_STATES_HINT_HARM_BASELINE = 0; // measured 08-12-2026: 0 of 446 hinted states
 
 function reachableFrom(node, target, word) {
   if (node === target) return true;
@@ -278,6 +279,44 @@ function hintSafety() {
       const altNext = sug.suggest === 'yes' ? ctx.NODES[step.from].yes : ctx.NODES[step.from].no;
       if (reachableFrom(altNext, target, word)) stats.benign++;
       else { stats.harmful++; harmful.push(`${word} @${step.from}: hint ${sug.suggest}, target ${target} unreachable via ${altNext} (harmful)`); }
+    }
+  }
+  return { stats, harmful };
+}
+
+// Harm over ALL reachable states, not just the canonical path. A hint can only
+// be blamed at a state where the canonical result is still reachable: if the
+// state is already a dead end, the hint did not cause it. So: for every yes/no
+// node reachable with a word, if the target is reachable from there and
+// following the hint makes it unreachable, the hint is harmful.
+function allStatesHintHarm() {
+  const stats = { states: 0, live: 0, hinted: 0, harmful: 0 };
+  const harmful = [];
+  for (const word of Object.keys(ctx.CANONICAL_DB).sort()) {
+    const target = ctx.CANONICAL_DB[word].key;
+    const queue = ['start'];
+    const seen = new Set(['start']);
+    while (queue.length) {
+      const n = queue.shift();
+      stats.states++;
+      const node = ctx.NODES[n];
+      if (node && !node.options && reachableFrom(n, target, word)) {
+        stats.live++;
+        const sug = ctx.getAutoSuggestion(n, word);
+        if (sug && (sug.suggest === 'yes' || sug.suggest === 'no')) {
+          stats.hinted++;
+          const altNext = sug.suggest === 'yes' ? node.yes : node.no;
+          if (altNext && !reachableFrom(altNext, target, word)) {
+            stats.harmful++;
+            harmful.push(`${word} @${n}: hint ${sug.suggest} → ${altNext}, target ${target} unreachable (but reachable before the hint)`);
+          }
+        }
+      }
+      for (const t of transitions(n, word)) {
+        if (t.next.startsWith('r_') || seen.has(t.next)) continue;
+        seen.add(t.next);
+        queue.push(t.next);
+      }
     }
   }
   return { stats, harmful };
@@ -366,6 +405,17 @@ if (hs.harmful > HINT_HARM_BASELINE) {
 if (hs.caseMismatch > HINT_CASE_MISMATCH_BASELINE) {
   failedChecks++;
   console.error(`FAIL misleading case hints rose above baseline: ${hs.caseMismatch} > ${HINT_CASE_MISMATCH_BASELINE}`);
+}
+
+// Same question, but for every state reachable with the word, not only the
+// canonical path.
+const allStates = allStatesHintHarm();
+console.log(`\nhint harm over ALL reachable states: ${allStates.stats.harmful} harmful of ${allStates.stats.hinted} hinted`
+  + ` (${allStates.stats.states} states scanned across ${rows.length} words)`);
+for (const h of allStates.harmful) console.log('   ' + h);
+if (allStates.stats.harmful > ALL_STATES_HINT_HARM_BASELINE) {
+  failedChecks++;
+  console.error(`FAIL all-states hint harm rose above baseline: ${allStates.stats.harmful} > ${ALL_STATES_HINT_HARM_BASELINE}`);
 }
 
 if (failedWords || failedChecks) process.exit(1);

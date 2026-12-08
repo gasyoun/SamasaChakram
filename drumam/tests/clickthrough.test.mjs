@@ -19,7 +19,8 @@
 //
 // On top of the per-example gate it keeps the tree's structural invariants
 // (every result leaf reachable, no dangling targets, every leaf has an
-// example) and reports the ⚡ hint quality against the canonical paths with
+// example), checks that every example printed on a result card can reach that
+// card's own result, and reports the ⚡ hint quality against the canonical paths with
 // an explicit harm metric (a disagreeing hint is harmful when following it
 // makes the canonical result unreachable). The hint numbers are a research
 // metric ratcheted at their recorded baseline, not a shipping gate.
@@ -227,6 +228,37 @@ function structuralProblems() {
   return problems;
 }
 
+// ── Result-card examples ────────────────────────────────────────────────────
+// Every example printed on a result card must be able to reach that card's own
+// result by clicking, and must not be canonical for a different result.
+function reachableResults(word) {
+  const out = new Set();
+  const queue = ['start'];
+  const seen = new Set(['start']);
+  while (queue.length) {
+    const n = queue.shift();
+    for (const t of transitions(n, word)) {
+      if (t.next.startsWith('r_')) { out.add(t.next); continue; }
+      if (!seen.has(t.next)) { seen.add(t.next); queue.push(t.next); }
+    }
+  }
+  return out;
+}
+
+function exampleProblems() {
+  const problems = [];
+  let total = 0;
+  for (const [r, res] of Object.entries(ctx.RESULTS)) {
+    for (const e of res.examples || []) {
+      total++;
+      if (!reachableResults(e.iast).has(r)) problems.push(`${r}: example '${e.iast}' cannot reach ${r} by clicking`);
+      const canon = ctx.lookupCanonical(e.iast);
+      if (canon && canon.key !== r) problems.push(`${r}: example '${e.iast}' is canonical ${canon.key} (${canon.src})`);
+    }
+  }
+  return { total, problems };
+}
+
 // ── Hint safety (research metric) ──────────────────────────────────────────
 // The ⚡ hint is a prediction shown at each step; gold is the click the
 // canonical path takes. A disagreeing yes/no hint is HARMFUL when following it
@@ -388,6 +420,16 @@ if (structural.length) {
   for (const p of structural) console.error('   ' + p);
 } else {
   console.log(`\nstructural invariants: OK (${Object.keys(ctx.RESULTS).length}/${Object.keys(ctx.RESULTS).length} result leaves reachable from start, no dangling targets, every leaf has an example)`);
+}
+
+// Result-card examples (hard gate)
+const examples = exampleProblems();
+if (examples.problems.length) {
+  failedChecks += examples.problems.length;
+  console.error(`\nFAIL result-card examples:`);
+  for (const p of examples.problems) console.error('   ' + p);
+} else {
+  console.log(`result-card examples: OK (${examples.total}/${examples.total} examples reach their own result)`);
 }
 
 // Hint quality (research metric, ratcheted at the recorded baseline)

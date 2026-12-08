@@ -872,10 +872,10 @@ var CANONICAL_DB = {
   'prapitāmahaḥ': {key:'r_tp_pradi', src:'Leitan §4.1.9: pragataḥ pitāmahaḥ', trans:'pragataḥ pitāmahaḥ — прадед'},
   'anumānam':         {key:'r_tp_pradi', src:'Leitan §4.1.9: [arthasya] paścān mānam'},
   'vijñānam': {key:'r_tp_pradi', src:'Leitan §4.1.10 (gati): viśiṣṭaṃ jñānam', trans:'viśiṣṭaṃ jñānam — особое знание'},
-  'pravrājitaḥ':      {key:'r_tp_gen', src:'prādi-tatpuruṣa'},
-  'upaviṣṭaḥ':        {key:'r_tp_gen', src:'prādi-tatpuruṣa: upa- + viṣṭa-'},
-  'nirjitaḥ':         {key:'r_tp_gen', src:'prādi-tatpuruṣa: nir- + jita-'},
-  'saṃjñā':           {key:'r_tp_gen', src:'prādi-tatpuruṣa: sam- + jñā-'},
+  'pravrājitaḥ':      {key:'r_tp_pradi', src:'prādi-tatpuruṣa'},
+  'upaviṣṭaḥ':        {key:'r_tp_pradi', src:'prādi-tatpuruṣa: upa- + viṣṭa-'},
+  'nirjitaḥ':         {key:'r_tp_pradi', src:'prādi-tatpuruṣa: nir- + jita-'},
+  'saṃjñā':           {key:'r_tp_pradi', src:'prādi-tatpuruṣa: sam- + jñā-'},
 };
 
 // ── CANONICAL DB · editorial sublist (draft references) ──────────────────────
@@ -2125,9 +2125,23 @@ function detectAlukEnding(word) {
     {re:/^(.{2,})(ena)(.{2,})/, ending:'ena', vibh:'inst.sg.'},
     {re:/^(.{2,})(āt)(.{2,})/, ending:'āt', vibh:'abl.sg.'},
   ];
+  // A bare regex match is not evidence: āt/āya/ena also occur mid-word by
+  // sandhi (duḥkha+atīta → duḥkhātīta, nyāya-). Accept an ending only when a
+  // compound split puts it at the end of the first member and the stem in
+  // front of it is a real stem (has a vowel).
+  var sp = typeof splitCompound === 'function' ? splitCompound(word) : null;
+  function plausibleAluk(ending) {
+    if (!sp) return false;
+    return sp.some(function(s) {
+      var first = (s.first || '').toLowerCase();
+      if (!first.endsWith(ending)) return false;
+      var stem = first.slice(0, first.length - ending.length);
+      return stem.length >= 1 && /[aāiīuūṛeo]/i.test(stem);
+    });
+  }
   for (var i = 0; i < patterns.length; i++) {
     var m = w.match(patterns[i].re);
-    if (m) return {ending: patterns[i].ending, vibh: patterns[i].vibh};
+    if (m && plausibleAluk(patterns[i].ending)) return {ending: patterns[i].ending, vibh: patterns[i].vibh};
   }
   // Classic aluk: -i/-e in first part for loc.sg. (yudhi-, divi-, grāme-)
   // These are short, detect known patterns

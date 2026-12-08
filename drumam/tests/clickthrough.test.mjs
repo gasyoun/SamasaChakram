@@ -269,7 +269,8 @@ function exampleProblems() {
 // numeral hints, 08-12-2026). Any harmful hint now fails the gate.
 const HINT_HARM_BASELINE = 0;
 const HINT_CASE_MISMATCH_BASELINE = 0; // Q1–Q5 applied 08-12-2026 (was 5)
-const ALL_STATES_HINT_HARM_BASELINE = 0; // measured 08-12-2026: 0 of 446 hinted states
+const ALL_STATES_HINT_HARM_BASELINE = 0; // 0 harmful across every reachable state (08-12-2026)
+const OPTION_HINT_HARM_BASELINE = 0; // a suggested option must keep the canonical result reachable
 
 function reachableFrom(node, target, word) {
   if (node === target) return true;
@@ -289,7 +290,7 @@ function reachableFrom(node, target, word) {
 }
 
 function hintSafety() {
-  const stats = { agree: 0, benign: 0, harmful: 0, ambiguous: 0, none: 0, caseAgree: 0, caseMismatch: 0 };
+  const stats = { agree: 0, benign: 0, harmful: 0, ambiguous: 0, none: 0, caseAgree: 0, caseMismatch: 0, optionAgree: 0, optionHarmful: 0 };
   const harmful = [];
   for (const word of Object.keys(ctx.CANONICAL_DB).sort()) {
     const target = ctx.CANONICAL_DB[word].key;
@@ -300,11 +301,21 @@ function hintSafety() {
       if (!sug) { stats.none++; continue; }
       if (sug.suggest === 'ambiguous' || sug.suggest === 'check') { stats.ambiguous++; continue; }
       if (step.kind === 'option') {
-        const cases = ctx.suggestCaseByUttarapada(word) || [];
-        if (!cases.length) continue;
-        const key = cases[0].info.key;
-        if (key === target) stats.caseAgree++;
-        else { stats.caseMismatch++; harmful.push(`${word} @${step.from}: case hint ${key}, target ${target} (misleading, option still visible)`); }
+        if (step.from === 'ask_tp_case') {
+          const cases = ctx.suggestCaseByUttarapada(word) || [];
+          if (!cases.length) continue;
+          const key = cases[0].info.key;
+          if (key === target) stats.caseAgree++;
+          else { stats.caseMismatch++; harmful.push(`${word} @${step.from}: case hint ${key}, target ${target} (misleading, option still visible)`); }
+          continue;
+        }
+        if (sug.option) {
+          if (reachableFrom(sug.option, target, word)) stats.optionAgree++;
+          else {
+            stats.optionHarmful++;
+            harmful.push(`${word} @${step.from}: option hint ${sug.option}, target ${target} unreachable via it (harmful)`);
+          }
+        }
         continue;
       }
       if (sug.suggest === step.kind) { stats.agree++; continue; }
@@ -322,7 +333,7 @@ function hintSafety() {
 // node reachable with a word, if the target is reachable from there and
 // following the hint makes it unreachable, the hint is harmful.
 function allStatesHintHarm() {
-  const stats = { states: 0, live: 0, hinted: 0, harmful: 0 };
+  const stats = { states: 0, live: 0, hinted: 0, harmful: 0, optionHinted: 0, optionHarmful: 0 };
   const harmful = [];
   for (const word of Object.keys(ctx.CANONICAL_DB).sort()) {
     const target = ctx.CANONICAL_DB[word].key;
@@ -332,10 +343,18 @@ function allStatesHintHarm() {
       const n = queue.shift();
       stats.states++;
       const node = ctx.NODES[n];
-      if (node && !node.options && reachableFrom(n, target, word)) {
+      if (node && reachableFrom(n, target, word)) {
         stats.live++;
         const sug = ctx.getAutoSuggestion(n, word);
-        if (sug && (sug.suggest === 'yes' || sug.suggest === 'no')) {
+        if (node.options) {
+          if (sug && sug.option) {
+            stats.optionHinted++;
+            if (!reachableFrom(sug.option, target, word)) {
+              stats.optionHarmful++;
+              harmful.push(`${word} @${n}: option hint ${sug.option}, target ${target} unreachable (but reachable before the hint)`);
+            }
+          }
+        } else if (sug && (sug.suggest === 'yes' || sug.suggest === 'no')) {
           stats.hinted++;
           const altNext = sug.suggest === 'yes' ? node.yes : node.no;
           if (altNext && !reachableFrom(altNext, target, word)) {
@@ -438,7 +457,8 @@ const hs = hints.stats;
 const decisive = hs.agree + hs.benign + hs.harmful;
 console.log(`\nhint quality (research metric): ${hs.agree}/${decisive} agree on decisive yes/no steps`
   + ` (${(100 * hs.agree / decisive).toFixed(1)}%), ${hs.benign} benign disagreements, ${hs.harmful} HARMFUL,`
-  + ` ${hs.ambiguous} ambiguous, ${hs.none} no suggestion; case hints ${hs.caseAgree} agree / ${hs.caseMismatch} mismatch`);
+  + ` ${hs.ambiguous} ambiguous, ${hs.none} no suggestion; case hints ${hs.caseAgree} agree / ${hs.caseMismatch} mismatch;`
+  + ` option hints ${hs.optionAgree} agree / ${hs.optionHarmful} harmful`);
 for (const h of hints.harmful) console.log('   ' + h);
 if (hs.harmful > HINT_HARM_BASELINE) {
   failedChecks++;
@@ -448,16 +468,25 @@ if (hs.caseMismatch > HINT_CASE_MISMATCH_BASELINE) {
   failedChecks++;
   console.error(`FAIL misleading case hints rose above baseline: ${hs.caseMismatch} > ${HINT_CASE_MISMATCH_BASELINE}`);
 }
+if (hs.optionHarmful > OPTION_HINT_HARM_BASELINE) {
+  failedChecks++;
+  console.error(`FAIL harmful option hints rose above baseline: ${hs.optionHarmful} > ${OPTION_HINT_HARM_BASELINE}`);
+}
 
 // Same question, but for every state reachable with the word, not only the
 // canonical path.
 const allStates = allStatesHintHarm();
 console.log(`\nhint harm over ALL reachable states: ${allStates.stats.harmful} harmful of ${allStates.stats.hinted} hinted`
-  + ` (${allStates.stats.states} states scanned across ${rows.length} words)`);
+  + ` (${allStates.stats.states} states scanned across ${rows.length} words);`
+  + ` option hints ${allStates.stats.optionHinted} hinted / ${allStates.stats.optionHarmful} harmful`);
 for (const h of allStates.harmful) console.log('   ' + h);
 if (allStates.stats.harmful > ALL_STATES_HINT_HARM_BASELINE) {
   failedChecks++;
   console.error(`FAIL all-states hint harm rose above baseline: ${allStates.stats.harmful} > ${ALL_STATES_HINT_HARM_BASELINE}`);
+}
+if (allStates.stats.optionHarmful > OPTION_HINT_HARM_BASELINE) {
+  failedChecks++;
+  console.error(`FAIL all-states option hint harm rose above baseline: ${allStates.stats.optionHarmful} > ${OPTION_HINT_HARM_BASELINE}`);
 }
 
 if (failedWords || failedChecks) process.exit(1);

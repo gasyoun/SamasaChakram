@@ -2199,6 +2199,14 @@ var UTTARAPADA_MARKERS = {
             'pāṭava','prājña','vidagdha','abhijña','āsakta','rata','lubdha']
 };
 
+// Right members that are kṛdanta (verbal nouns) or ktānta participles. Used
+// only to raise an «ambiguous» flag: a kṛdanta uttarapada fits both
+// upapada-tatpuruṣa and vibhakti-tatpuruṣa (kṛṣṇaṃ śritaḥ), so on its own it
+// must never assert «Да».
+var KRDANTA_MARKERS = ['gata','jāta','śrita','kāra','gāmin','grāhin','vāsin','trāta',
+                       'hata','kṛta','bhūta','prāpta','sthita','āgata','upagata',
+                       'abhigata','atīta','āśrita','ja','śayana'];
+
 // Check if uttarapada matches any marker list
 
 // ── LOST-PATH DIAGNOSTICS ────────────────────────────────────────────────────
@@ -2265,6 +2273,16 @@ function showNoneFits() {
     + '</div>';
   var container = document.querySelector('.opts-col');
   if (container) container.parentNode.insertBefore(box, container.nextSibling);
+}
+
+// Number of the compound itself, from its final ending: 'sgnt' for the
+// neuter singular (-am), 'dupl' for dual/plural. The dvandva and samāhāra
+// steps are distinguished by exactly this ending.
+function compoundNumberEnding(word) {
+  var w = (word || '').trim().toLowerCase();
+  if (/(am|aṃ)$/.test(w)) return 'sgnt';
+  if (/(au|ou|āḥ|ū)$/.test(w)) return 'dupl';
+  return null;
 }
 
 function getAutoSuggestion(nodeId, word) {
@@ -2362,6 +2380,113 @@ function getAutoSuggestion(nodeId, word) {
         'Right member <strong>"' + secondWord + '"</strong> (marker "' + best.marker + '") → likely <strong>' + best.info.en + '</strong> (<a href="https://ashtadhyayi.com/sutraani/2/1/24" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Pāṇ. 2.1.24–41</a>).'
       );
       return {suggest: 'yes', certainty: 'likely', msg: msg};
+    }
+  }
+
+  // ── ask_dvandva: du./pl. enumerates; sg.nt. is the samāhāra shape ──
+  if (nodeId === 'ask_dvandva') {
+    var dvNum = compoundNumberEnding(word);
+    if (dvNum === 'dupl') {
+      return {
+        suggest: 'yes', certainty: 'likely',
+        msg: L('Окончание в двойственном/множественном числе → части перечисляются: вероятно <strong>Да</strong> (dvandva).',
+               'Dual/plural ending → the members are enumerated: likely <strong>Yes</strong> (dvandva).')
+      };
+    }
+    if (dvNum === 'sgnt') {
+      return {
+        suggest: 'ambiguous', certainty: 'check',
+        msg: L('Ср.р. ед.ч. (-am) бывает и у samāhāra-двандвы, и у не-двандвы → <strong>неоднозначно</strong>: проверьте, перечисляются ли части.',
+               'Neuter singular (-am) occurs both in samāhāra-dvandva and outside dvandva → <strong>ambiguous</strong>: check whether the members are enumerated.')
+      };
+    }
+    return {
+      suggest: 'no', certainty: 'likely',
+      msg: L('Окончание не двойственное/множественное и не -am → вероятно <strong>Нет</strong> (не перечисление).',
+             'Ending is neither dual/plural nor -am → likely <strong>No</strong> (not an enumeration).')
+    };
+  }
+
+  // ── ask_samahara: the compound's own number/gender ──
+  if (nodeId === 'ask_samahara') {
+    var smNum = compoundNumberEnding(word);
+    if (smNum === 'sgnt') {
+      return {
+        suggest: 'yes', certainty: 'likely',
+        msg: L('Итог в ср.р. ед.ч. (-am) → вероятно <strong>Да</strong> (samāhāra).',
+               'Result is neuter singular (-am) → likely <strong>Yes</strong> (samāhāra).')
+      };
+    }
+    if (smNum === 'dupl') {
+      return {
+        suggest: 'no', certainty: 'likely',
+        msg: L('Итог в двойственном/множественном числе → <strong>Нет</strong> (itaretara).',
+               'Result is dual/plural → <strong>No</strong> (itaretara).')
+      };
+    }
+  }
+
+  // ── ask_bv_sub: sa- / prādi in the first member ──
+  if (nodeId === 'ask_bv_sub') {
+    var bvFirst = firstMemberOf(word);
+    if (bvFirst) {
+      var bvFold = foldStem(bvFirst);
+      var bvKnown = (typeof KNOWN_SPLITS !== 'undefined') && (KNOWN_SPLITS[word.trim()] || KNOWN_SPLITS[w]);
+      if (bvFold === 'sa' || bvFold === 'saha') {
+        return {
+          suggest: 'yes', option: 'r_bv_saha', certainty: 'likely',
+          msg: L('Первая часть <strong>sa-</strong> (= вместе с) → <strong>saha-bahuvrīhi</strong> (первый вариант).',
+                 'First member <strong>sa-</strong> (= together with) → <strong>saha-bahuvrīhi</strong> (first option).')
+        };
+      }
+      if (preverbForStem(bvFirst)) {
+        if (bvKnown) {
+          return {
+            suggest: 'yes', option: 'r_bv_pradi', certainty: 'likely',
+            msg: L('Первая часть <strong>' + bvFirst + '</strong> — преверб → <strong>prādi-bahuvrīhi</strong> (второй вариант).',
+                   'First member <strong>' + bvFirst + '</strong> is a preverb → <strong>prādi-bahuvrīhi</strong> (second option).')
+          };
+        }
+        return {
+          suggest: 'ambiguous', certainty: 'check',
+          msg: L('Первая часть похожа на преверб (<strong>' + bvFirst + '</strong>), но разбиение не подтверждено → проверьте: saha / prādi / обычный bv.',
+                 'First member looks like a preverb (<strong>' + bvFirst + '</strong>) but the split is not confirmed → check: saha / prādi / regular bv.')
+        };
+      }
+      if (bvKnown) {
+        return {
+          suggest: 'yes', option: 'r_bahuvrishi', certainty: 'likely',
+          msg: L('Первая часть <strong>' + bvFirst + '</strong> не sa- и не преверб → обычный <strong>bahuvrīhi</strong> (третий вариант).',
+                 'First member <strong>' + bvFirst + '</strong> is neither sa- nor a preverb → regular <strong>bahuvrīhi</strong> (third option).')
+        };
+      }
+      var bvSurf = detectPrefix(word);
+      if (bvSurf && (bvSurf.type === 'avyaya' || bvSurf.type === 'su_dur')) {
+        return {
+          suggest: 'ambiguous', certainty: 'check',
+          msg: L('Слово начинается с <strong>' + bvSurf.label + '</strong>, но разбиение даёт первую часть <strong>' + bvFirst + '</strong> → проверьте, prādi ли это.',
+                 'Word starts with <strong>' + bvSurf.label + '</strong> but the split gives <strong>' + bvFirst + '</strong> → check whether it is prādi.')
+        };
+      }
+    }
+  }
+
+  // ── ask_tp_special: kṛdanta on the right is a check, never an answer ──
+  if (nodeId === 'ask_tp_special') {
+    var tpKnown = (typeof KNOWN_SPLITS !== 'undefined') && (KNOWN_SPLITS[word.trim()] || KNOWN_SPLITS[w]);
+    var tpSplit = typeof splitCompound === 'function' ? splitCompound(word) : null;
+    var tpSecond = tpKnown && tpKnown[1] ? tpKnown[1] : (tpSplit && tpSplit[0] ? tpSplit[0].second : null);
+    if (tpSecond) {
+      var tpStem = tpSecond.toLowerCase().replace(/[ḥṃ]$/, '').replace(/ī$/, 'in');
+      for (var tki = 0; tki < KRDANTA_MARKERS.length; tki++) {
+        if (tpStem === KRDANTA_MARKERS[tki]) {
+          return {
+            suggest: 'ambiguous', certainty: 'check',
+            msg: L('Правая часть «<strong>' + tpSecond + '</strong>» похожа на крданту: если левая — её обязательное дополнение → <strong>Да</strong> (upapada), иначе <strong>Нет</strong> (vibhakti-tatpuruṣa).',
+                   'Right member «<strong>' + tpSecond + '</strong>» looks kṛdanta: if the left member is its required complement → <strong>Yes</strong> (upapada), otherwise <strong>No</strong> (vibhakti-tatpuruṣa).')
+          };
+        }
+      }
     }
   }
 

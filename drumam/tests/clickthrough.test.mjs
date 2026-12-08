@@ -187,9 +187,13 @@ function duplicateTopLevelVars() {
 
 // ── Main ────────────────────────────────────────────────────────────────────
 boot();
+const editorial = ctx.CANONICAL_DB_EDITORIAL || {};
 const rows = Object.keys(ctx.CANONICAL_DB).sort();
+const isEditorial = (word) => !!(editorial[word] && editorial[word].key === ctx.CANONICAL_DB[word].key);
 let failedWords = 0;
 let failedChecks = 0;
+let failedEditorial = 0;
+const editorialReport = [];
 let longest = { word: '', path: null };
 
 const dups = duplicateTopLevelVars();
@@ -221,11 +225,21 @@ for (const word of rows) {
     console.error(`FAIL ${word}: ${cs}`);
   }
   if (bad) failedWords++;
+  if (isEditorial(word)) {
+    if (bad) failedEditorial++;
+    editorialReport.push({ word, target, vigraha: editorial[word].vigraha, conf: editorial[word].conf, clicks: path ? path.length : '—', ok: !bad });
+  }
 }
 
 if (longest.path) {
   console.log(`longest click path: ${longest.word} → ${longest.target} (${longest.path.length} clicks)`);
   console.log('  ' + longest.path.map((s) => `${s.from}→${s.next}`).join(' → '));
 }
-console.log(`\n${rows.length - failedWords}/${rows.length} examples click through to their canonical classification`);
+const mainTotal = rows.length - editorialReport.length;
+console.log(`\n${mainTotal - (failedWords - failedEditorial)}/${mainTotal} Leitan-anchored examples click through to their canonical classification`);
+console.log(`\neditorial sublist (draft references, separate from CANONICAL_DB proper):`);
+for (const e of editorialReport) {
+  console.log(`  ${e.ok ? '✓' : '✗'} ${e.word} → ${e.target} (${e.clicks} clicks, conf ${e.conf})  ${e.vigraha}`);
+}
+console.log(`${editorialReport.length - failedEditorial}/${editorialReport.length} editorial examples click through to their proposed classification`);
 if (failedWords || failedChecks) process.exit(1);

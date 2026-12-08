@@ -878,6 +878,31 @@ var CANONICAL_DB = {
   'saṃjñā':           {key:'r_tp_gen', src:'prādi-tatpuruṣa: sam- + jñā-'},
 };
 
+// ── CANONICAL DB · editorial sublist (draft references) ──────────────────────
+// Examples from KNOWN_SPLITS that had no reference answer. `vigraha` is the
+// proposed analysis, `conf` the editor's confidence. A row sourced to a
+// Leitan § follows his rule for the uttarapada (the compound itself may not be
+// listed there); 'editorial draft' rows are NOT from Leitan and await MG's
+// review before they count as teaching truth.
+var CANONICAL_DB_EDITORIAL = {
+  'arthakuśalaḥ':  {key:'r_tp_loc',     src:'Leitan §4.1.7 (kuśala-rule)',       vigraha:'arthe kuśalaḥ',          conf:'high'},
+  'bhikṣāṭanam':   {key:'r_tp_dat',     src:'Leitan §4.1.4',                     vigraha:'bhikṣāyai aṭanam',       conf:'high'},
+  'dharmaśīlaḥ':   {key:'r_bahuvrishi', src:'editorial draft (MW: mfn. of a virtuous disposition; DCS cmps: bahuvrihi)', vigraha:'dharmaḥ śīlaṃ yasya saḥ', conf:'high'},
+  'durganipuṇaḥ':  {key:'r_tp_loc',     src:'Leitan §4.1.7 (nipuṇa-rule)',       vigraha:'durge nipuṇaḥ',          conf:'high'},
+  'hṛdayagrāhī':   {key:'r_tp_upapada', src:'Leitan §4.1.11 (upapada: kṛdanta)', vigraha:'hṛdayaṃ gṛhṇāti iti',    conf:'high'},
+  'karmaśūraḥ':    {key:'r_tp_loc',     src:'editorial draft',                   vigraha:'karmaṇi śūraḥ',          conf:'medium'},
+  'pāpabhīruḥ':    {key:'r_tp_abl',     src:'Leitan §4.1.5 (fear-rule: bhī-)',   vigraha:'pāpād bhīruḥ',           conf:'high'},
+  'raṇapaṇḍitaḥ':  {key:'r_tp_loc',     src:'Leitan §4.1.7 (paṇḍita-rule)',      vigraha:'raṇe paṇḍitaḥ',          conf:'high'},
+  'satyadhṛtiḥ':   {key:'r_bahuvrishi', src:'editorial draft',                   vigraha:'satyā dhṛtir yasya saḥ', conf:'medium'},
+  'yajñadīkṣitaḥ': {key:'r_tp_loc',     src:'editorial draft',                   vigraha:'yajñe dīkṣitaḥ',         conf:'medium'},
+  'ātmaviśvāsaḥ':  {key:'r_tp_gen',     src:'editorial draft (ṣaṣṭhī default)',   vigraha:'ātmanaḥ viśvāsaḥ',       conf:'high'},
+};
+// Merge into the lookup table; the sublist object stays introspectable so the
+// click-through test can report (and MG can review) it separately.
+Object.keys(CANONICAL_DB_EDITORIAL).forEach(function(k){
+  if (!CANONICAL_DB[k]) CANONICAL_DB[k] = CANONICAL_DB_EDITORIAL[k];
+});
+
 // ── FORMAL STATUS CHECK ───────────────────────────────────────────────────────
 // Returns {status:'ok'|'impossible'|'unlikely', reason: string}
 function getFormalStatus(optionKey, word) {

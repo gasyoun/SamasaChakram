@@ -50,3 +50,10 @@ jobs:
         run: |
           python samasacakra/check_frequency.py
           python samasacakra/check_frequency.py --selftest
+
+      # Drumam decision tree: every Leitan-anchored example in CANONICAL_DB
+      # must click through to its canonical classification, and no screen may
+      # crash mid-way (the "stuck at step 6" bug). Node is preinstalled on the
+      # runner; the test has no npm dependencies.
+      - name: Drumam click-through test
+        run: node drumam/tests/clickthrough.test.mjs

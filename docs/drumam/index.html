@@ -885,8 +885,11 @@ function getFormalStatus(optionKey, word) {
   var w = word.trim().toLowerCase();
 
   if (optionKey === 'r_tp_nan') {
-    // nañ requires word to start with a- or an-
-    if (!/^an?[bcdfghjklmnpqrstvwyzāīūṛśṣṭḍṇñṅḥṃ]/.test(w) && !/^a[^aāiīuūṛe]/.test(w)) {
+    // nañ normally surfaces as a-/an-; na- is allowed only when the known split
+    // confirms na- as the first member (nagaḥ = na + gaḥ, Leitan §4.1.8).
+    var nanSplit = (typeof KNOWN_SPLITS !== 'undefined') && (KNOWN_SPLITS[word.trim()] || KNOWN_SPLITS[w]);
+    var naFirst = !!(nanSplit && nanSplit[0] === 'na');
+    if (!naFirst && !/^an?[bcdfghjklmnpqrstvwyzāīūṛśṣṭḍṇñṅḥṃ]/.test(w) && !/^a[^aāiīuūṛe]/.test(w)) {
       return {status:'impossible',
         reason: L('Слово не начинается с a-/an- → nañ формально невозможен',
                   'Word does not start with a-/an- → nañ formally excluded')};
@@ -1130,31 +1133,25 @@ function lookupCanonical(word) {
 
 // ── NODES ─────────────────────────────────────────────────────────────────────
 // Helper: get first member stem for dynamic case examples (a-stem assumed)
-// ── UTTARAPADA MARKER WORDS (Pāṇini 2.1.24–41, Leitan §§4.1.2–7) ───────────
-var UTTARAPADA_MARKERS = {
-  acc: ['gata','āgata','atīta','śrita','āśrita','prāpta','patita','gamya','gāmin','abhimukha','anuṣakta','prapanna','āpanna','kāma','arha','priya','sukha'],
-  inst: ['kalaha','vivāda','yuddha','kṛta','racita','nirmita','trāta','rakṣita','jita','hata','dagdha','pūrṇa','pūrva'],
-  dat: ['artha','artham','bali','hita','sukha','rakṣita','śālā','lobha','aṭana','dāru','mṛttikā','dravya'],
-  abl: ['bhaya','bhayam','bhīti','bhīta','bhītiḥ','mukta','apeta','patita','bhraṣṭa','cyuta','vivikta','vimukta','para','dūra'],
-  loc: ['śauṇḍa','nipuṇa','kuśala','pravīṇa','dakṣa','paṭu','dhūrta','āsakta','rata','lubdha','siddha','vāsa'],
-};
 
 function suggestCaseByUttarapada(word) {
   if (!word) return null;
   var sp = typeof splitCompound === 'function' ? splitCompound(word) : null;
   if (!sp || !sp.length) return null;
   var results = [];
+  // Keys must match the keys of UTTARAPADA_MARKERS (Pāṇini case names).
   var caseNames = {
-    acc: {ru:'dvitīyā (Acc.)', en:'dvitīyā (Acc.)', key:'r_tp_acc'},
-    inst: {ru:'tṛtīyā (Inst.)', en:'tṛtīyā (Inst.)', key:'r_tp_inst'},
-    dat: {ru:'caturthī (Dat.)', en:'caturthī (Dat.)', key:'r_tp_dat'},
-    abl: {ru:'pañcamī (Abl.)', en:'pañcamī (Abl.)', key:'r_tp_abl'},
-    loc: {ru:'saptamī (Loc.)', en:'saptamī (Loc.)', key:'r_tp_loc'},
+    dvitīyā: {ru:'dvitīyā (Acc.)', en:'dvitīyā (Acc.)', key:'r_tp_acc'},
+    tṛtīyā:  {ru:'tṛtīyā (Inst.)', en:'tṛtīyā (Inst.)', key:'r_tp_inst'},
+    caturthī:{ru:'caturthī (Dat.)', en:'caturthī (Dat.)', key:'r_tp_dat'},
+    pañcamī: {ru:'pañcamī (Abl.)', en:'pañcamī (Abl.)', key:'r_tp_abl'},
+    saptamī: {ru:'saptamī (Loc.)', en:'saptamī (Loc.)', key:'r_tp_loc'},
   };
   // Check ALL split candidates, not just first
   for (var si = 0; si < sp.length; si++) {
     var second = sp[si].second.toLowerCase().replace(/[ḥṃ]$/, '');
     for (var c in UTTARAPADA_MARKERS) {
+      if (!caseNames[c]) continue; // marker group without a display name — skip, never crash
       var words = UTTARAPADA_MARKERS[c];
       for (var i = 0; i < words.length; i++) {
         if (second === words[i] || second.startsWith(words[i])) {

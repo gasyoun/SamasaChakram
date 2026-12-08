@@ -1,0 +1,231 @@
+#!/usr/bin/env node
+// Click-through regression test for the Samāsa decision tree (docs/drumam/index.html).
+//
+// For EVERY example in CANONICAL_DB (the Leitan-anchored reference answer table)
+// this test proves that its correct classification can actually be reached by
+// clicking through the decision tree from the start screen:
+//
+//   1. BFS over the clickable graph (a button disabled by getFormalStatus is
+//      not clickable) finds the shortest click path to the canonical result;
+//   2. the path is replayed in the real page code (the inline <script> of
+//      docs/drumam/index.html, executed in a stubbed DOM): at every step the
+//      corresponding button must be present and enabled in the rendered HTML,
+//      the click must not throw, and the final screen must be the canonical
+//      result;
+//   3. the case-selection screen (ask_tp_case) must render for every example
+//      word, whichever path led there — this is the "stuck at step 6" class:
+//      a render exception leaves the previous screen in place, so the "No"
+//      button appears to do nothing.
+//
+// A word whose canonical result is unreachable, whose button is missing or
+// disabled, or whose click throws fails with the word, the step and the error.
+//
+// Run: node drumam/tests/clickthrough.test.mjs
+
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+
+const HERE = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+const REPO = path.resolve(HERE, '..', '..');
+// DRUMAM_PAGE lets a mutation run point the same test at an older/patched copy.
+const PAGE = process.env.DRUMAM_PAGE
+  ? path.resolve(process.env.DRUMAM_PAGE)
+  : path.join(REPO, 'docs', 'drumam', 'index.html');
+
+// ── DOM stub ────────────────────────────────────────────────────────────────
+function makeEl(id) {
+  return {
+    id, innerHTML: '', textContent: '', value: '', style: {}, children: [],
+    classList: { add() {}, remove() {}, contains() { return false; }, toggle() {} },
+    appendChild(c) { this.children.push(c); c.parentNode = this; return c; },
+    insertBefore(c) { this.children.push(c); c.parentNode = this; return c; },
+    remove() {},
+    addEventListener() {},
+    querySelector() { return null; },
+    querySelectorAll() { return []; },
+    focus() {},
+    setAttribute() {},
+  };
+}
+
+let ctx, getEl;
+
+function boot() {
+  const elements = new Map();
+  getEl = (id) => {
+    if (!elements.has(id)) elements.set(id, makeEl(id));
+    return elements.get(id);
+  };
+  const storage = new Map();
+  const document = {
+    activeElement: null,
+    getElementById: getEl,
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    createElement: (tag) => makeEl(tag),
+    addEventListener() {},
+  };
+  const sandbox = {
+    document,
+    window: { open() {} },
+    localStorage: {
+      getItem: (k) => (storage.has(k) ? storage.get(k) : null),
+      setItem: (k, v) => storage.set(k, String(v)),
+      removeItem: (k) => storage.delete(k),
+    },
+    alert() {},
+    console,
+    setTimeout() { return 0; },   // never auto-restart during a scripted run
+    clearTimeout() {},
+  };
+  sandbox.globalThis = sandbox;
+  const c = vm.createContext(sandbox);
+  const html = fs.readFileSync(PAGE, 'utf8');
+  const m = html.match(/<script>([\s\S]*?)<\/script>/);
+  if (!m) throw new Error('no inline <script> found in ' + PAGE);
+  vm.runInContext(m[1], c, { filename: PAGE });
+  ctx = c;
+}
+
+// ── Clickable-graph helpers ──────────────────────────────────────────────────
+function transitions(nodeId, word) {
+  const node = ctx.NODES[nodeId];
+  if (!node) return [];
+  if (node.options) {
+    return node.options
+      .map((opt, i) => ({ kind: 'option', index: i, next: opt.next, label: opt.label() }))
+      .filter((t) => ctx.getFormalStatus(t.next, word).status !== 'impossible');
+  }
+  const out = [];
+  if (node.yes && node.yes !== 'undefined') out.push({ kind: 'yes', next: node.yes, label: 'Да →' });
+  if (node.no && node.no !== 'undefined') out.push({ kind: 'no', next: node.no, label: 'Нет →' });
+  return out;
+}
+
+function shortestPath(word, target) {
+  const queue = [{ node: 'start', path: [] }];
+  const seen = new Set(['start']);
+  while (queue.length) {
+    const { node, path } = queue.shift();
+    for (const t of transitions(node, word)) {
+      const step = { from: node, ...t };
+      if (t.next === target) return path.concat([step]);
+      if (t.next.startsWith('r_') || seen.has(t.next)) continue;
+      seen.add(t.next);
+      queue.push({ node: t.next, path: path.concat([step]) });
+    }
+  }
+  return null;
+}
+
+// Does the currently rendered screen offer this click as an enabled button?
+function buttonPresent(step) {
+  const html = getEl('main-area').innerHTML;
+  if (step.kind === 'option') {
+    // enabled options render onclick="goResult('<key>'", disabled ones render
+    // disabled onclick="return false"
+    return html.includes(`goResult('${step.next}'`);
+  }
+  return html.includes(`goNode('${step.next}'`);
+}
+
+// ── Replay on the live page code ────────────────────────────────────────────
+function replay(word, target, path) {
+  ctx.currentWord = word;
+  ctx.restart(true);
+  const problems = [];
+  for (let i = 0; i < path.length; i++) {
+    const step = path[i];
+    if (ctx.current !== step.from) {
+      problems.push(`step ${i + 1}: expected to be on '${step.from}', actually '${ctx.current}'`);
+      break;
+    }
+    if (!buttonPresent(step)) {
+      problems.push(`step ${i + 1} (${step.from}): button for '${step.next}' is missing or disabled`);
+      break;
+    }
+    try {
+      if (step.kind === 'option') ctx.goResult(step.next, step.label);
+      else ctx.goNode(step.next, step.label, step.kind === 'yes');
+    } catch (e) {
+      problems.push(`step ${i + 1} (${step.from} → ${step.next}): click threw ${e && e.stack ? e.stack.split('\n')[0] : e}`);
+      break;
+    }
+  }
+  const last = ctx.wordLog[ctx.wordLog.length - 1];
+  if (!problems.length) {
+    if (!ctx.isResultState) problems.push(`did not reach a result screen (still on '${ctx.current}')`);
+    else if (!last || last.resultKey !== target) problems.push(`reached '${last ? last.resultKey : '?'}' instead of '${target}'`);
+  }
+  return problems;
+}
+
+// The case-selection screen must render for any word, whichever path led there.
+function caseScreenProblem(word) {
+  ctx.currentWord = word;
+  ctx.current = 'ask_tp_case';
+  try {
+    ctx.render();
+    return null;
+  } catch (e) {
+    return `ask_tp_case render threw ${e && e.stack ? e.stack.split('\n')[0] : e}`;
+  }
+}
+
+// A shadowed duplicate top-level `var` (the original bug: a second
+// UTTARAPADA_MARKERS silently replaced the first with incompatible keys).
+function duplicateTopLevelVars() {
+  const script = fs.readFileSync(PAGE, 'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
+  const seen = new Map();
+  for (const line of script.split(/\r?\n/)) {
+    const m = line.match(/^var (\w+)/);
+    if (m) seen.set(m[1], (seen.get(m[1]) || 0) + 1);
+  }
+  return [...seen].filter(([, n]) => n > 1).map(([name]) => name);
+}
+
+// ── Main ────────────────────────────────────────────────────────────────────
+boot();
+const rows = Object.keys(ctx.CANONICAL_DB).sort();
+let failedWords = 0;
+let failedChecks = 0;
+let longest = { word: '', path: null };
+
+const dups = duplicateTopLevelVars();
+if (dups.length) {
+  failedChecks++;
+  console.error(`FAIL duplicate top-level var declaration(s): ${dups.join(', ')}`);
+}
+
+for (const word of rows) {
+  const canon = ctx.CANONICAL_DB[word];
+  const target = canon.key;
+  let bad = false;
+  const path = shortestPath(word, target);
+  if (!path) {
+    bad = true;
+    console.error(`FAIL ${word} → ${target} (${canon.src}): result UNREACHABLE by clicking from start`);
+  } else {
+    if (!longest.path || path.length > longest.path.length) longest = { word, path, target };
+    const problems = replay(word, target, path);
+    if (problems.length) {
+      bad = true;
+      console.error(`FAIL ${word} → ${target} (${canon.src}):`);
+      for (const p of problems) console.error('   ' + p);
+    }
+  }
+  const cs = caseScreenProblem(word);
+  if (cs) {
+    bad = true;
+    console.error(`FAIL ${word}: ${cs}`);
+  }
+  if (bad) failedWords++;
+}
+
+if (longest.path) {
+  console.log(`longest click path: ${longest.word} → ${longest.target} (${longest.path.length} clicks)`);
+  console.log('  ' + longest.path.map((s) => `${s.from}→${s.next}`).join(' → '));
+}
+console.log(`\n${rows.length - failedWords}/${rows.length} examples click through to their canonical classification`);
+if (failedWords || failedChecks) process.exit(1);

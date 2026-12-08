@@ -1328,6 +1328,7 @@ var NODES = {
       {label:function(){return L('Оба прилагательных (X и Y) — viśeṣaṇobhayapada','Both adj. (X and Y) — viśeṣaṇobhayapada')}, next:'r_km_ubhaya'},
       {label:function(){return L('Предположение (iti) — sambhāvanā','Supposition (iti) — sambhāvanā')}, next:'r_km_sambhavana'},
       {label:function(){return L('С выпавшим средним элементом — madhyamapadalopi','Elided middle element — madhyamapadalopi')}, next:'r_km_madhyama'},
+      {label:function(){return L('Числительное в первой части (совокупность/цена) — dvigu','Numeral first member (collection/price) — dvigu')}, next:'r_km_dvigu'},
     ],
     step:5, total:6
   },
@@ -1341,18 +1342,7 @@ var NODES = {
       'Signal: right member derived from verbal root (+kṛt suffix), left is its required complement. Examples: <em><a href="https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=kumBakAra" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="MW: kumbhakāra">kumbha-kāra</a></em> (pot-maker), <em><a href="https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=manuja" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="MW: manuja">manu-ja</a></em> (born of Manu), <em><a href="https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=nagaragAmin" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="MW: nagaragāmin">nagara-gāmin</a></em> (city-goer). Incl. past participles (p.p.p.): <em>kṛṣṇa-<strong>śrita</strong></em> (√śri → śrita, "one who resorted to Kṛṣṇa"), <em>hari-<strong>trāta</strong></em> (√trā → trāta, "saved by Hari").<br><span style="font-size:.74rem;color:#666">⚙ kṛdanta (कृदन्त) — words from verbal roots (dhātu) + kṛt suffix. Converts verbs into nouns, adjectives or avyaya.</span><br>✅ <strong>Yes → upapada-tatpuruṣa</strong>. ❌ <strong>No → dvigu? prādi? aluk? vibhakti?</strong>')},
     freq:[['upapada-tp: ~4.3% корпуса','fm']],
     refs:{ru:['<a href="https://ashtadhyayi.com/sutraani/2/2/19" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Пан. 2.2.19</a>','Лейтан §4.1.11'],en:['<a href="https://ashtadhyayi.com/sutraani/2/2/19" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Pāṇ. 2.2.19</a>','Leitan §4.1.11']},
-    yes:'r_tp_upapada', no:'ask_tp_numeral', step:5, total:6
-  },
-  ask_tp_numeral:{
-    q:function(){return L(
-      'Первая часть — числительное (eka-, dvi-, tri-, catur-, pañca-, ṣaṣ-, sapta-…)?',
-      'Is the first member a numeral (eka-, dvi-, tri-, catur-, pañca-, ṣaṣ-, sapta-…)?')},
-    hint:function(){return L(
-      'Dvigu (<a href="https://ashtadhyayi.com/sutraani/2/1/52" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Pāṇ. 2.1.52</a>) — особый подтип karmadhāraya. Результат обозначает совокупность или цену. Ср. <em><a href="https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=triloka" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="MW: triloka">trilokaḥ</a></em> «⁠три мира⁠», <em><a href="https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=paYcaSarA" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="MW: pañcaśarā">pañcaśarāḥ</a></em> «⁠пять стрел⁠», <em><a href="https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=saptarzaya" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="MW: saptarṣaya">saptarṣayaḥ</a></em> «⁠семь мудрецов⁠».',
-      'Dvigu (<a href="https://ashtadhyayi.com/sutraani/2/1/52" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Pāṇ. 2.1.52</a>) — special subtype of karmadhāraya. Refers to a collection or price. Cf. <em><a href="https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=triloka" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="MW: triloka">trilokaḥ</a></em> "three worlds", <em><a href="https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=saptarzaya" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="MW: saptarṣaya">saptarṣayaḥ</a></em> "seven sages".')},
-    freq:[['Dvigu — подтип karmadhāraya','fm']],
-    refs:{ru:['<a href="https://ashtadhyayi.com/sutraani/2/1/52" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Пан. 2.1.52</a>','Лейтан §I.3'],en:['<a href="https://ashtadhyayi.com/sutraani/2/1/52" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Pāṇ. 2.1.52</a>','Leitan §I.3']},
-    yes:'r_km_dvigu', no:'ask_tp_prefix', step:5, total:6
+    yes:'r_tp_upapada', no:'ask_tp_prefix', step:5, total:6
   },
   ask_tp_prefix:{
     q:function(){return L(
@@ -1428,7 +1418,6 @@ var REMAINING = {
   'ask_same_case': {min:2, max:6},
   'ask_km_type':   {min:1, max:1},
   'ask_tp_special':{min:1, max:5},
-  'ask_tp_numeral':{min:1, max:4},
   'ask_tp_prefix': {min:1, max:3},
   'ask_tp_aluk':   {min:1, max:2},
   'ask_tp_case':   {min:1, max:1}
@@ -2220,12 +2209,12 @@ var LOST_DIAGNOSTICS = {
       '<strong>Вы на шаге выбора подтипа karmadhāraya.</strong> Если ничего не подходит, возможно:'
       + '<br>• Вы ответили «Да» на шаг 4 (одинаковый падеж), хотя при виграхе части стоят в <em>разных</em> падежах → нужно было «Нет» → tatpuruṣa.'
       + '<br>• Слово вообще <strong>bahuvrīhi</strong>: весь композит описывает <em>внешний</em> объект (род ≠ роду правого компонента). Вернитесь на шаг 3.'
-      + '<br>• Если первый элемент — числительное → это <strong>dvigu</strong>: вернитесь и ответьте «Нет» на шаг 4, затем «Да» на «числительное?»'
+      + '<br>• Если первый элемент — числительное и итог обозначает совокупность/цену → это <strong>dvigu</strong>: выберите последний вариант.'
       + (word ? '<br>Слово: <em>' + word + '</em>. Проверьте виграху: обе части в номинативе?' : ''),
       '<strong>You are selecting a karmadhāraya subtype.</strong> If nothing fits, perhaps:'
       + '<br>• You answered "Yes" at step 4 (same case) but the vigraha actually has <em>different</em> cases → should be "No" → tatpuruṣa.'
       + '<br>• The word is actually a <strong>bahuvrīhi</strong>: the whole compound describes an <em>external</em> referent. Go back to step 3.'
-      + '<br>• If the first element is a numeral → it\'s <strong>dvigu</strong>: go back and answer "No" at step 4, then "Yes" at "numeral?"'
+      + '<br>• If the first element is a numeral and the compound denotes a collection/price → it\'s <strong>dvigu</strong>: pick the last option.'
       + (word ? '<br>Word: <em>' + word + '</em>. Check vigraha: are both parts in nominative?' : '')
     );
   },
@@ -2283,29 +2272,15 @@ function getAutoSuggestion(nodeId, word) {
   var w = word.trim().toLowerCase();
   var p = detectPrefix(word);
 
-  // ── ask_tp_numeral: check if first member is a numeral ──
-  if (nodeId === 'ask_tp_numeral') {
-    var num = detectNumeral(word);
-    var numFirst = firstMemberOf(word);
-    if (num && (!numFirst || foldStem(numFirst) === foldStem(num.pre))) {
+  // ── ask_km_type: a numeral first member points at the dvigu option ──
+  if (nodeId === 'ask_km_type') {
+    var kmNum = detectNumeral(word);
+    var kmFirst = firstMemberOf(word);
+    if (kmNum && (!kmFirst || foldStem(kmFirst) === foldStem(kmNum.pre))) {
       return {
-        suggest: 'yes', certainty: 'definite',
-        msg: L('Первая часть — числительное <strong>' + num.label + '</strong> → это <strong>dvigu</strong> (<a href="https://ashtadhyayi.com/sutraani/2/1/52" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Пан. 2.1.52</a>). Ответ: <strong>Да</strong>.',
-               'First member is a numeral <strong>' + num.label + '</strong> → this is <strong>dvigu</strong> (<a href="https://ashtadhyayi.com/sutraani/2/1/52" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Pāṇ. 2.1.52</a>). Answer: <strong>Yes</strong>.')
-      };
-    }
-    if (num && numFirst) {
-      return {
-        suggest: 'ambiguous', certainty: 'check',
-        msg: L('Слово начинается с числительного <strong>' + num.label + '</strong>, но разбиение даёт первую часть <strong>' + numFirst + '</strong> — проверьте, действительно ли это dvigu.',
-               'The word starts with the numeral <strong>' + num.label + '</strong>, but the split gives <strong>' + numFirst + '</strong> as the first member — check whether this is really a dvigu.')
-      };
-    }
-    if (w.length > 3) {
-      return {
-        suggest: 'no', certainty: 'likely',
-        msg: L('Первая часть <strong>«⁠' + word + '⁠»</strong> не начинается с числительного → не dvigu. Ответ: <strong>Нет</strong>.',
-               'First member of <strong>«⁠' + word + '⁠»</strong> does not start with a numeral → not dvigu. Answer: <strong>No</strong>.')
+        suggest: 'yes', certainty: 'likely',
+        msg: L('Первая часть — числительное <strong>' + kmNum.label + '</strong> → вероятен <strong>dvigu</strong> (<a href="https://ashtadhyayi.com/sutraani/2/1/52" target="_blank" rel="noopener" onclick="window.open(this.href); return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Пан. 2.1.52</a>): вариант «Числительное в первой части (совокупность/цена)». Проверьте, что итог обозначает совокупность или цену, а не внешний предмет.',
+               'First member is a numeral <strong>' + kmNum.label + '</strong> → likely <strong>dvigu</strong> (<a href="https://ashtadhyayi.com/sutraani/2/1/52" target="_blank" rel="noopener" onclick="window.open(this.href); return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Pāṇ. 2.1.52</a>): the «Numeral first member (collection/price)» option. Check that the compound denotes a collection or a price, not an external referent.')
       };
     }
   }
@@ -2621,7 +2596,6 @@ var JUMP_TARGETS = [
   {group:function(){return L('── Karmadhāraya ──','── Karmadhāraya ──')}, id:'ask_same_case', label:function(){return L('④ Одинаковый падеж?','④ Same case?')}},
   {group:'', id:'ask_km_type', label:function(){return L('  → Подтип karmadhāraya','  → Karmadhāraya subtype')}},
   {group:function(){return L('── Tatpuruṣa ──','── Tatpuruṣa ──')}, id:'ask_tp_special', label:function(){return L('⑤ Upapada (kṛdanta)?','⑤ Upapada (kṛdanta)?')}},
-  {group:'', id:'ask_tp_numeral', label:function(){return L('  → Числительное (dvigu)?','  → Numeral (dvigu)?')}},
   {group:'', id:'ask_tp_prefix', label:function(){return L('  → Prādi-префикс?','  → Prādi prefix?')}},
   {group:'', id:'ask_tp_aluk', label:function(){return L('  → Aluk-samāsa?','  → Aluk-samāsa?')}},
   {group:'', id:'ask_tp_case', label:function(){return L('  → Падеж татпуруши','  → Tatpuruṣa case')}},

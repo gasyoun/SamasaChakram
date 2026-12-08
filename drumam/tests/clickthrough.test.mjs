@@ -233,8 +233,9 @@ function structuralProblems() {
 // makes the canonical result unreachable (the student lands on a terminal
 // wrong answer); benign when the same target is still reachable.
 // Baseline recorded 08-12-2026; lower these constants as hints are fixed.
-// 20 → 11 after the prādi data fix and the aluk-ending gate (08-12-2026).
-const HINT_HARM_BASELINE = 11;
+// 20 → 11 (prādi data fix + aluk-ending gate) → 0 (split-confirmed prefix and
+// numeral hints, 08-12-2026). Any harmful hint now fails the gate.
+const HINT_HARM_BASELINE = 0;
 const HINT_CASE_MISMATCH_BASELINE = 5;
 
 function reachableFrom(node, target, word) {

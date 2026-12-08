@@ -1,0 +1,203 @@
+_Created: 03-12-2026 · Model: Gemini 4 Hydrogen (Low)_
+
+# SamasaChakram Research Agenda & Methodology Memo
+
+## 1. Executive Summary
+
+1. **[P0 — Eval & Gold Baseline]** Extend [`scripts/eval_samasachakram.py`](https://github.com/gasyoun/SamasaChakram/blob/main/scripts/eval_samasachakram.py) with bracket-level span F0.5/F1 and confusion-matrix reporting over the 19 approved compounds in [`teaching-pack/example_pack_manifest.json`](https://github.com/gasyoun/SamasaChakram/blob/main/teaching-pack/example_pack_manifest.json).
+2. **[P1 — Nested Compound Parsing]** Adopt dependency-based nested compound parsing (DepNeCTI, EMNLP 2023 Findings) as the canonical baseline for multi-member *samāsa* trees, replacing ad-hoc prompt-only subtype probes.
+3. **[P1 — Taxonomy Coverage]** Close the 41-leaf diagram gap in [`samasacakra/samasacakra-taxonomy.json`](https://github.com/gasyoun/SamasaChakram/blob/main/samasacakra/samasacakra-taxonomy.json) (currently `R=0.1552` exact-word linkage) by prioritising high-frequency `top1000` Drumam classes.
+4. **[P2 — Cross-Repo Reuse]** Join `top1000` Drumam-typed DCS compounds with Cologne dictionary headwords (SLP1 lemma join) to test whether pedagogical frequency matches classical lexicon density.
+5. **[P2 — Learner Trial Telemetry]** Instrument [`docs/LEITAN_66_1_LEARNER_TRIAL.md`](https://github.com/gasyoun/SamasaChakram/blob/main/docs/LEITAN_66_1_LEARNER_TRIAL.md) with pre/post comprehension splits on right-to-left *Klammerdiagramm* vs. linear glosses.
+
+---
+
+## 2. New Testable Hypotheses
+
+### SC-H1: Branching-Depth vs. Subtype Accuracy Decay
+- **Claim:** Automated subtype classification accuracy on multi-member compounds drops monotonically with binary-tree depth ($d \ge 3$ vs. $d = 2$).
+- **Committed dataset(s):** [`teaching-pack/example_pack_manifest.json`](https://github.com/gasyoun/SamasaChakram/blob/main/teaching-pack/example_pack_manifest.json) (19 approved examples) + [`JEV_SAMASA_SUBTYPE_CHOICE_PROBE_24-09-2026.md`](https://github.com/gasyoun/SamasaChakram/blob/main/JEV_SAMASA_SUBTYPE_CHOICE_PROBE_24-09-2026.md) (18 gold gallery compounds).
+- **Method:** Stratify probe predictions by `len(constituent_groups)` ($2$ vs. $\ge 3$); compute exact-leaf accuracy, macro-F1, and Spearman $\rho$ between depth and error rate.
+- **Expected output:** Depth-stratified accuracy table + calibration curve.
+- **Research read:** Tests whether flat 58-way subtype classification fails on nested *samāsa*s, motivating hierarchical/dependency formulations (DepNeCTI).
+- **Learner read:** Identifies which compound depths require explicit bracket scaffolding before learners attempt independent reading.
+- **Nearest existing ID + delta:** H5278 (Jev choice probe, `61.1%` overall accuracy) — H5278 reported aggregate accuracy only; SC-H1 stratifies by constituent-group depth.
+- **Data-readiness:** Ready now (committed).
+
+### SC-H2: Type-Order Priors Improve Nested Disambiguation
+- **Claim:** Conditioning constituent-order priors (ADR 0006 `type-order-priors`) reduces *tatpuruṣa* vs. *bahuvrīhi* confusion on `top1000` Drumam compounds by $\ge 5$ F0.5 points.
+- **Committed dataset(s):** `drumam/` base-productivity crosswalk (H8607) + `docs/chastotnosti/` `top1000` Drumam-typed DCS compounds.
+- **Method:** Ablation (`--prior` on vs. off) over a frozen 100-compound stratified gold sample (Cohen's $\kappa \ge 0.80$ double-annotated); report P/R/F0.5 and harm rate.
+- **Expected output:** Paired McNemar's test + confusion matrix delta.
+- **Research read:** Quantifies the value of Pāṇinian/corpus order priors in low-resource compound disambiguation.
+- **Learner read:** Surfaces which compound types have reliable positional cues that students can use as reading heuristics.
+- **Nearest existing ID + delta:** H8607 (base-productivity crosswalk) — H8607 established the prior table; SC-H2 tests its causal impact on disambiguation F0.5.
+- **Data-readiness:** Needs 100-item frozen gold sample.
+
+### SC-H3: Exact-Word vs. Family-Illustration Linkage Gap
+- **Claim:** Replacing the 8 family-illustration links in [`samasacakra/samasacakra-taxonomy.json`](https://github.com/gasyoun/SamasaChakram/blob/main/samasacakra/samasacakra-taxonomy.json) with exact-word *Klammerdiagramm* renders raises taxonomy linkage precision from `0.5294` to `1.0000` and F0.5 from `0.3571` to $\ge 0.65$.
+- **Committed dataset(s):** [`samasacakra/samasacakra-taxonomy.json`](https://github.com/gasyoun/SamasaChakram/blob/main/samasacakra/samasacakra-taxonomy.json) + [`teaching-pack/example_pack_manifest.json`](https://github.com/gasyoun/SamasaChakram/blob/main/teaching-pack/example_pack_manifest.json).
+- **Method:** Re-run [`scripts/eval_samasachakram.py`](https://github.com/gasyoun/SamasaChakram/blob/main/scripts/eval_samasachakram.py) after each batch of exact-word renders.
+- **Expected output:** Updated P/R/F0.5/F1 trajectory in `eval_samasachakram.py --json`.
+- **Research read:** Separates true lexical-example coverage from type-level proxy illustrations in digital-edition taxonomies.
+- **Learner read:** Ensures every wheel leaf links to a diagram of the exact compound shown on the card, eliminating learner confusion.
+- **Nearest existing ID + delta:** H8028 (`example_pack_manifest.json` audit) — H8028 flagged the 8 family-illustration links; SC-H3 tracks their conversion to exact-word F0.5.
+- **Data-readiness:** Ready now (baseline computed).
+
+### SC-H4: Right-to-Left Bracketed Reading Reduces Parse Time
+- **Claim:** Learners trained with right-to-left *Klammerdiagramm* + *Klammerübersetzung* brackets achieve higher case-role accuracy and lower reading time on 4+ member compounds than linear-gloss controls.
+- **Committed dataset(s):** [`docs/LEITAN_66_1_LEARNER_TRIAL.md`](https://github.com/gasyoun/SamasaChakram/blob/main/docs/LEITAN_66_1_LEARNER_TRIAL.md) + [`sanskrit-right-to-left-reading.md`](https://github.com/gasyoun/SamasaChakram/blob/main/sanskrit-right-to-left-reading.md).
+- **Method:** Two-arm crossover trial ($N \ge 20$); report Cohen's $d$ on accuracy and median time-to-parse, with inter-rater $\kappa$ on open-ended translations.
+- **Expected output:** Crossover effect-size table.
+- **Research read:** Provides empirical pedagogical validation for visual bracket-tree notation in Sanskrit reading instruction.
+- **Learner read:** Directly measures whether the *Klammerdiagramm* method speeds up real-text comprehension.
+- **Nearest existing ID + delta:** H1020/H8028 (reading pilot) — pilot verified diagram correctness; SC-H4 tests learner comprehension gain.
+- **Data-readiness:** Needs trial protocol + learner cohort data.
+
+### SC-H5: Corpus Frequency vs. Taxonomy Granularity Mismatch
+- **Claim:** The 58-leaf *Samāsacakra* taxonomy exhibits a power-law coverage skew where $\le 15$ leaves account for $> 70\%$ of `top1000` Drumam-typed DCS compounds.
+- **Committed dataset(s):** `docs/chastotnosti/` `top1000` Drumam-typed DCS compounds + [`samasacakra/samasacakra-taxonomy.json`](https://github.com/gasyoun/SamasaChakram/blob/main/samasacakra/samasacakra-taxonomy.json).
+- **Method:** Map `top1000` types to the 58 taxonomy leaves; compute Gini coefficient and cumulative coverage curve.
+- **Expected output:** Lorenz curve + ranked leaf-frequency table.
+- **Research read:** Quantifies the divergence between classical *śāstra* taxonomy granularity and attested epic/kāvya corpus distribution.
+- **Learner read:** Guides curriculum ordering so students master the high-yield 15 leaves first.
+- **Nearest existing ID + delta:** H8606 (`/chastotnosti/` frequency page) — H8606 published raw counts; SC-H5 measures Gini skew against the 58-leaf wheel.
+- **Data-readiness:** Ready now (committed).
+
+### SC-H6: Cross-Family LLM Agreement on Compound Subtypes
+- **Claim:** A cross-family (non-Anthropic) annotator blinded to pass provenance achieves $\kappa < 0.65$ with the H5278 probe on non-*tatpuruṣa* classes, revealing systematic label-bias.
+- **Committed dataset(s):** [`JEV_SAMASA_SUBTYPE_CHOICE_PROBE_24-09-2026.md`](https://github.com/gasyoun/SamasaChakram/blob/main/JEV_SAMASA_SUBTYPE_CHOICE_PROBE_24-09-2026.md) (18 gold compounds).
+- **Method:** Run DeepSeek / open-weight model blinded on the 18 gold compounds; report `model×model` and `human×model` Cohen's $\kappa$ and Krippendorff's $\alpha$.
+- **Expected output:** Cross-family agreement matrix with honest channel labels.
+- **Research read:** Eliminates single-family self-preference confounds per ACL annotator-validity standards.
+- **Learner read:** Flags which compound classes are genuinely ambiguous even for strong models and need explicit teacher notes.
+- **Nearest existing ID + delta:** H5278 (single-model probe) — H5278 used one model; SC-H6 adds cross-family agreement.
+- **Data-readiness:** Ready now (18 gold compounds committed).
+
+---
+
+## 3. Visualisation Proposals
+
+1. **Taxonomy Coverage & Linkage Funnel**
+   - **Path:** Upgrade [`docs/samasa-indexes.html`](https://github.com/gasyoun/SamasaChakram/blob/main/docs/samasa-indexes.html)
+   - **Dataset + loader:** `scripts/eval_samasachakram.py --json` + `samasacakra/samasacakra-taxonomy.json`
+   - **Chart type:** Stacked horizontal bar / funnel (58 total leaves $\to$ 17 linked $\to$ 9 exact-word)
+   - **ASCII mockup:**
+     ```text
+     All Leaves (58)  [==================================================] 100%
+     Linked     (17)  [===============                                   ]  29%
+     Exact-Word  (9)  [========                                          ]  16%
+     ```
+   - **Research read:** Surfaces exact-word vs. proxy-illustration recall at a glance.
+   - **Learner read:** Shows which branches of the wheel have full worked diagrams.
+   - **Effort:** S
+
+2. **Compound Depth vs. Probe Accuracy Scatter/Bar**
+   - **Path:** New `docs/reports/depth_accuracy.html` (or section in `docs/samasa-indexes.html`)
+   - **Dataset + loader:** `JEV_SAMASA_SUBTYPE_CHOICE_PROBE_24-09-2026.md` results JSON + `teaching-pack/example_pack_manifest.json`
+   - **Chart type:** Grouped bar chart (depth $2, 3, 4+$ vs. accuracy %)
+   - **ASCII mockup:**
+     ```text
+     Acc% | [###] 85%   [## ] 60%   [#  ] 35%
+          +-----------------------------------
+            Depth 2     Depth 3     Depth 4+
+     ```
+   - **Research read:** Visualises structural complexity decay for ACL error analysis.
+   - **Learner read:** Sets expectations for when multi-step bracketing is needed.
+   - **Effort:** S
+
+3. **Corpus Frequency vs. Wheel Granularity Lorenz Curve**
+   - **Path:** Upgrade [`docs/chastotnosti/`](https://github.com/gasyoun/SamasaChakram/tree/main/docs/chastotnosti)
+   - **Dataset + loader:** `top1000` Drumam-typed DCS compounds + `samasacakra-taxonomy.json`
+   - **Chart type:** Lorenz curve + Pareto bar overlay
+   - **ASCII mockup:**
+     ```text
+     Cum% |          .--*
+          |       .-'
+          |    .-'   (Gini = 0.xx)
+          +----------------
+            0%   50%  100% Leaves
+     ```
+   - **Research read:** Demonstrates Zipfian concentration of attested *samāsa* types.
+   - **Learner read:** Highlights the "core 15" compound types worth learning first.
+   - **Effort:** M
+
+4. **Cross-Family Subtype Confusion Matrix**
+   - **Path:** New `docs/reports/subtype_confusion.html`
+   - **Dataset + loader:** H5278 probe JSON + cross-family run JSON
+   - **Chart type:** 4×4 macro-class heatmap (*Avyayībhāva, Tatpuruṣa, Bahuvrīhi, Dvandva*)
+   - **ASCII mockup:**
+     ```text
+             Avy  Tat  Bah  Dva
+     Avy  [  100   0    0    0 ]
+     Tat  [    5  75   15    5 ]
+     ```
+   - **Research read:** Pinpoints *tatpuruṣa*–*bahuvrīhi* boundary errors.
+   - **Learner read:** Warns learners about the most common semantic misreadings.
+   - **Effort:** M
+
+5. **Diachronic Pack & Gate Timeline**
+   - **Path:** Upgrade [`docs/SAMASA_KNOWLEDGE_HUB.md`](https://github.com/gasyoun/SamasaChakram/blob/main/docs/SAMASA_KNOWLEDGE_HUB.md)
+   - **Dataset + loader:** `.ai_state.md` milestones + `teaching-pack/example_pack_manifest.json`
+   - **Chart type:** Milestone timeline (v0.1.0 $\to$ v0.7.0 $\to$ H8028 $\to$ H8607)
+   - **ASCII mockup:**
+     ```text
+     07-2026 [v0.1-0.7 Wheel] ---> 09-2026 [H5278 Probe] ---> 11-2026 [H8028 Pack]
+     ```
+   - **Research read:** Documents dataset provenance and ruling history (e.g. D5 recut).
+   - **Learner read:** Shows how the reading pack evolved from raw plates to verified lessons.
+   - **Effort:** S
+
+---
+
+## 4. ACL-Anthology Method Crosswalk
+
+| Method | Linked ACL Paper(s) | Committed Dataset | Enables | Nearest Repo Equivalent (Gap Delta) |
+| :--- | :--- | :--- | :--- | :--- |
+| **SaCTI (4-class binary)** | [Krishna et al., WSSANLP 2016 (W16-3701)](https://aclanthology.org/W16-3701/) | `top1000` Drumam compounds | SC-H2, Confusion Matrix | H5278 58-way probe (no 4-class macro rollup or feature ablation) |
+| **Neural Feature-vs-End2End** | [Sandhan et al., ISCLS 2019 (W19-75)](https://aclanthology.org/W19-75.pdf) | `top1000` + `drumam/` priors | SC-H2 | ADR 0006 `--prior` flag (not yet benchmarked against neural baseline) |
+| **DepNeCTI (Nested Compounds)** | [Sandhan et al., EMNLP 2023 Findings](https://aclanthology.org/2023.findings-emnlp.917/) | `example_pack_manifest.json` (19 approved) | SC-H1, Depth Viz | `klammerdiagramm/*.json` trees (no automated DepNeCTI parser eval) |
+| **SanskritShala Toolkit** | [Sandhan et al., ACL 2023 Demo](https://aclanthology.org/2023.acl-demo.38/) | `klammerdiagramm/` + `docs/route/` | Pedagogical UI | `docs/index.html` wheel (no live neural compound splitter) |
+| **Word Segmentation Dataset** | [Krishna et al., SIGHUM 2017 (W17-2214)](https://aclanthology.org/W17-2214/) | `teaching-pack/` | Boundary F0.5 | `check_example_pack.py` (checks render parity, not split F0.5) |
+
+**What to adopt first and why:** Adopt **DepNeCTI** ([Sandhan et al., 2023](https://aclanthology.org/2023.findings-emnlp.917/)) and **span-level P/R/F0.5** first on the 19 approved compounds in `example_pack_manifest.json`. It applies directly to committed data now, bridges the gap between flat 58-way subtype probes and *SamasaChakram*'s hierarchical *Klammerdiagramm* trees, and gives an immediate ACL-comparable baseline.
+
+---
+
+## 5. New Sections Mining Additional Layers
+
+1. **Withheld & Superseded Readings Gallery**
+   - **Surfaces:** `withheld` examples (e.g., `uddama-plate-historical` superseded by MG vote D5).
+   - **Reuse asset + join key:** `teaching-pack/example_pack_manifest.json` (`id` + `withheld_reason`).
+   - **Chain:** `Claim (D5 recut improves structural fidelity) -> Evidence (historical vs. Leitan JSON) -> Source (klammerdiagramm-uddama-plate-historical.json)`.
+   - **Boundary:** Owned by `SamasaChakram`.
+   - **Research / Learner read:** Documents editorial adjudication transparently / teaches learners why naive right-branching fails.
+
+2. **Lexicon-to-Corpus Density Crosswalk**
+   - **Surfaces:** Whether `top1000` DCS compounds appear as headwords in Cologne dictionaries.
+   - **Reuse asset + join key:** `csl-orig` / kosha headword exports (SLP1 lemma join).
+   - **Chain:** `Claim (most nested compounds are compositional, not lexicalized) -> Evidence (headword match rate) -> Source (docs/chastotnosti/ + csl-orig)`.
+   - **Boundary:** Read-only consumption of Cologne headword exports; no `csl-orig` mutation.
+   - **Research / Learner read:** Quantifies lexicalization vs. productivity / tells learners when to look up a compound vs. parse it.
+
+---
+
+## 6. Prioritised Build Backlog
+
+| Rank | Item | Leverage | Effort | Dependencies | Owning Repo | Tier | Starter Line |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | SC-H1 Depth-Stratified Eval + Span F0.5 | High | S | `eval_samasachakram.py` | `SamasaChakram` | Sonnet 5 (`claude-sonnet-5`) | `Read ~/Documents/GitHub/Uprava/handoffs/H###-Sonnet5_SamasaChakram_depth_eval_DD.MM.YY.md and execute it.` |
+| 2 | SC-H3 Exact-Word Wheel Coverage Funnel | High | S | `eval_samasachakram.py` | `SamasaChakram` | Sonnet 5 (`claude-sonnet-5`) | `Read ~/Documents/GitHub/Uprava/handoffs/H###-Sonnet5_SamasaChakram_coverage_funnel_DD.MM.YY.md and execute it.` |
+| 3 | SC-H5 Corpus Gini & Pareto Viz | Medium | M | `docs/chastotnosti/` | `SamasaChakram` | Fable 5 (`claude-fable-5`) | `Read ~/Documents/GitHub/Uprava/handoffs/H###-Fable5_SamasaChakram_corpus_gini_DD.MM.YY.md and execute it.` |
+| 4 | SC-H6 Cross-Family Subtype Agreement | Medium | M | H5278 probe JSON | `SamasaChakram` | Opus 4.8 (`claude-opus-4-8`) | `Read ~/Documents/GitHub/Uprava/handoffs/H###-Opus48_SamasaChakram_cross_family_kappa_DD.MM.YY.md and execute it.` |
+| 5 | SC-H2 Type-Order Prior Ablation | Medium | M | 100-item gold sample | `SamasaChakram` | Fable 5 (`claude-fable-5`) | `Read ~/Documents/GitHub/Uprava/handoffs/H###-Fable5_SamasaChakram_prior_ablation_DD.MM.YY.md and execute it.` |
+
+---
+
+## 7. Deferred / Out-of-Scope Appendix
+
+- **TEI / OntoLex compound serialization** — routed to `csl-standards` (boundary rule).
+- **Full DCS corpus-wide compound extraction** — routed to `VisualDCS` (boundary rule); `SamasaChakram` consumes `top1000` downstream only.
+- **Unverified external assets:** Any *Amarakoṣa* or *Aṣṭādhyāyī* sūtra-mapping table not yet present in `SamasaChakram` or kosha manifests is marked *unverified* and deferred until a committed join key is confirmed.
+
+_Dr. Mārcis Gasūns_

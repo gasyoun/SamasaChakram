@@ -17,6 +17,13 @@
 //      a render exception leaves the previous screen in place, so the "No"
 //      button appears to do nothing.
 //
+// On top of the per-example gate it keeps the tree's structural invariants
+// (every result leaf reachable, no dangling targets, every leaf has an
+// example) and reports the ⚡ hint quality against the canonical paths with
+// an explicit harm metric (a disagreeing hint is harmful when following it
+// makes the canonical result unreachable). The hint numbers are a research
+// metric ratcheted at their recorded baseline, not a shipping gate.
+//
 // A word whose canonical result is unreachable, whose button is missing or
 // disabled, or whose click throws fails with the word, the step and the error.
 //
@@ -185,6 +192,95 @@ function duplicateTopLevelVars() {
   return [...seen].filter(([, n]) => n > 1).map(([name]) => name);
 }
 
+// ── Structural invariants ───────────────────────────────────────────────────
+// The tree as a whole: every result leaf must be clickable from start, nothing
+// may point at a result that does not exist, and every leaf needs an example.
+function structuralProblems() {
+  const problems = [];
+  const reachable = new Set();
+  const queue = ['start'];
+  const seen = new Set(['start']);
+  while (queue.length) {
+    const n = queue.shift();
+    const node = ctx.NODES[n];
+    if (!node) { problems.push(`node '${n}' does not exist`); continue; }
+    const outs = node.options ? node.options.map((o) => o.next) : [node.yes, node.no];
+    for (const o of outs) {
+      if (!o) { problems.push(`node '${n}' has a missing target`); continue; }
+      if (o.startsWith('r_')) { reachable.add(o); continue; }
+      if (!seen.has(o)) { seen.add(o); queue.push(o); }
+    }
+  }
+  for (const r of Object.keys(ctx.RESULTS)) {
+    if (!reachable.has(r)) problems.push(`result '${r}' is unreachable from start`);
+  }
+  for (const r of reachable) {
+    if (!ctx.RESULTS[r]) problems.push(`the tree points at unknown result '${r}'`);
+  }
+  for (const [w, c] of Object.entries(ctx.CANONICAL_DB)) {
+    if (!ctx.RESULTS[c.key]) problems.push(`canonical '${w}' points at unknown result '${c.key}'`);
+  }
+  const covered = new Set(Object.values(ctx.CANONICAL_DB).map((c) => c.key));
+  for (const r of Object.keys(ctx.RESULTS)) {
+    if (!covered.has(r)) problems.push(`result '${r}' has no canonical example`);
+  }
+  return problems;
+}
+
+// ── Hint safety (research metric) ──────────────────────────────────────────
+// The ⚡ hint is a prediction shown at each step; gold is the click the
+// canonical path takes. A disagreeing yes/no hint is HARMFUL when following it
+// makes the canonical result unreachable (the student lands on a terminal
+// wrong answer); benign when the same target is still reachable.
+// Baseline recorded 08-12-2026; lower these constants as hints are fixed.
+const HINT_HARM_BASELINE = 20;
+const HINT_CASE_MISMATCH_BASELINE = 5;
+
+function reachableFrom(node, target, word) {
+  if (node === target) return true;
+  if (!node || node.startsWith('r_')) return false;
+  const queue = [node];
+  const seen = new Set([node]);
+  while (queue.length) {
+    const n = queue.shift();
+    for (const t of transitions(n, word)) {
+      if (t.next === target) return true;
+      if (t.next.startsWith('r_') || seen.has(t.next)) continue;
+      seen.add(t.next);
+      queue.push(t.next);
+    }
+  }
+  return false;
+}
+
+function hintSafety() {
+  const stats = { agree: 0, benign: 0, harmful: 0, ambiguous: 0, none: 0, caseAgree: 0, caseMismatch: 0 };
+  const harmful = [];
+  for (const word of Object.keys(ctx.CANONICAL_DB).sort()) {
+    const target = ctx.CANONICAL_DB[word].key;
+    const path = shortestPath(word, target);
+    if (!path) continue;
+    for (const step of path) {
+      const sug = ctx.getAutoSuggestion(step.from, word);
+      if (!sug) { stats.none++; continue; }
+      if (sug.suggest === 'ambiguous' || sug.suggest === 'check') { stats.ambiguous++; continue; }
+      if (step.kind === 'option') {
+        const cases = ctx.suggestCaseByUttarapada(word) || [];
+        if (!cases.length) continue;
+        const key = cases[0].info.key;
+        if (key === target) stats.caseAgree++;
+        else { stats.caseMismatch++; harmful.push(`${word} @${step.from}: case hint ${key}, target ${target} (misleading, option still visible)`); }
+        continue;
+      }
+      if (sug.suggest === step.kind) { stats.agree++; continue; }
+      const altNext = sug.suggest === 'yes' ? ctx.NODES[step.from].yes : ctx.NODES[step.from].no;
+      if (reachableFrom(altNext, target, word)) stats.benign++;
+      else { stats.harmful++; harmful.push(`${word} @${step.from}: hint ${sug.suggest}, target ${target} unreachable via ${altNext} (harmful)`); }
+    }
+  }
+  return { stats, harmful };
+}
+
 // ── Main ────────────────────────────────────────────────────────────────────
 boot();
 const editorial = ctx.CANONICAL_DB_EDITORIAL || {};
@@ -242,4 +338,32 @@ for (const e of editorialReport) {
   console.log(`  ${e.ok ? '✓' : '✗'} ${e.word} → ${e.target} (${e.clicks} clicks, conf ${e.conf})  ${e.vigraha}`);
 }
 console.log(`${editorialReport.length - failedEditorial}/${editorialReport.length} editorial examples click through to their proposed classification`);
+
+// Structural invariants (hard gate)
+const structural = structuralProblems();
+if (structural.length) {
+  failedChecks += structural.length;
+  console.error(`\nFAIL structural invariants:`);
+  for (const p of structural) console.error('   ' + p);
+} else {
+  console.log(`\nstructural invariants: OK (${Object.keys(ctx.RESULTS).length}/${Object.keys(ctx.RESULTS).length} result leaves reachable from start, no dangling targets, every leaf has an example)`);
+}
+
+// Hint quality (research metric, ratcheted at the recorded baseline)
+const hints = hintSafety();
+const hs = hints.stats;
+const decisive = hs.agree + hs.benign + hs.harmful;
+console.log(`\nhint quality (research metric): ${hs.agree}/${decisive} agree on decisive yes/no steps`
+  + ` (${(100 * hs.agree / decisive).toFixed(1)}%), ${hs.benign} benign disagreements, ${hs.harmful} HARMFUL,`
+  + ` ${hs.ambiguous} ambiguous, ${hs.none} no suggestion; case hints ${hs.caseAgree} agree / ${hs.caseMismatch} mismatch`);
+for (const h of hints.harmful) console.log('   ' + h);
+if (hs.harmful > HINT_HARM_BASELINE) {
+  failedChecks++;
+  console.error(`FAIL hint harm rose above baseline: ${hs.harmful} > ${HINT_HARM_BASELINE}`);
+}
+if (hs.caseMismatch > HINT_CASE_MISMATCH_BASELINE) {
+  failedChecks++;
+  console.error(`FAIL misleading case hints rose above baseline: ${hs.caseMismatch} > ${HINT_CASE_MISMATCH_BASELINE}`);
+}
+
 if (failedWords || failedChecks) process.exit(1);

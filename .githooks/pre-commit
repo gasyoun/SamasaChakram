@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# SamasaChakram hub-frequency gate (GTD YW3; H8606 page, H8752 canary).
+#
+# docs/SAMASA_KNOWLEDGE_HUB.md is the measured source the /chastotnosti/ page
+# derives every number from. A hand-rewritten hub without
+# `python samasacakra/build_frequency.py` broke the page once already (#57:
+# build_frequency died on HUB_NEEDLE_MISSING / HUB_ROW_MISSING). This gate makes
+# that loop mechanical and fail-closed:
+#   1. check_frequency.py (structural canary, ~1 s) must pass - it regenerates
+#      the page and compares it byte for byte, so a hub edit without
+#      `build_frequency.py` is refused there;
+#   2. a regenerated page may not be left unstaged - a check that passes on
+#      the working tree while the index still carries the old page would
+#      commit the exact hub/page mismatch this gate exists for.
+#
+# Escape hatch (a deliberate stale page is legitimate):
+#     ALLOW_STALE_FREQUENCY_PAGE=1 git commit ...
+set -u
+
+TOPLEVEL="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+cd "$TOPLEVEL" || exit 1
+
+if [ "${ALLOW_STALE_FREQUENCY_PAGE:-0}" = "1" ]; then
+    echo "hub-frequency gate: overridden by ALLOW_STALE_FREQUENCY_PAGE=1" >&2
+    exit 0
+fi
+
+STAGED="$(git diff --cached --name-only)"
+HUB="docs/SAMASA_KNOWLEDGE_HUB.md"
+PAGE="docs/chastotnosti/index.html"
+DATA="samasacakra/pilot_data.json"
+
+has() { printf '%s\n' "$STAGED" | grep -qxF "$1"; }
+
+if ! has "$HUB" && ! has "$PAGE" && ! has "$DATA"; then
+    exit 0
+fi
+
+if ! command -v python3 >/dev/null 2>&1 && ! command -v python >/dev/null 2>&1; then
+    echo "hub-frequency gate: no python on PATH - refusing (fail closed). Override: ALLOW_STALE_FREQUENCY_PAGE=1" >&2
+    exit 1
+fi
+PY="$(command -v python3 || command -v python)"
+
+if ! "$PY" samasacakra/check_frequency.py; then
+    echo "hub-frequency gate: check_frequency.py failed - rebuild the page before committing." >&2
+    exit 1
+fi
+
+if [ -n "$(git diff --name-only -- "$PAGE")" ]; then
+    cat >&2 <<'EOF'
+hub-frequency gate: docs/chastotnosti/index.html was regenerated but is not staged.
+Run:  git add docs/chastotnosti/index.html   (Override: ALLOW_STALE_FREQUENCY_PAGE=1)
+EOF
+    exit 1
+fi

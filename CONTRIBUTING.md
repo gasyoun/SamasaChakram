@@ -48,6 +48,10 @@ generators; the generators are listed in the README's developer quick start.
 
 ## Requirements for acceptable contributions
 
+- **Hooks.** Wire the repository hooks once per clone:
+  `git config core.hooksPath .githooks`. They run the secret gate on push and
+  the hub-frequency gate on commit (a hub edit must leave the regenerated
+  `/chastotnosti/` page staged).
 - **Tests.** Add or update tests under `samasacakra/top1000/tests/` for new or
   changed behaviour. The suite must pass locally before the PR is opened.
 - **Changelog.** Add one bullet file under `changelog_queue/` named

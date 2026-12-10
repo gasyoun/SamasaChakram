@@ -7,7 +7,7 @@ _Generated from `example_pack_manifest.json` — do not hand-edit; run `python s
 ## Scope & coverage
 
 - **Includes**: All 20 committed klammerdiagramm render configs (config + SVG + HTML + PNG) as the rendered reading subset, cross-linked to their samasacakra-taxonomy.json leaves where the leaf example matches the rendered compound.
-- **Coverage**: rendered_examples = 20 · taxonomy_leaves = 58 · taxonomy_leaves_with_diagram_link = 17 · family_illustration_links = 8 · correction_canaries = 3
+- **Coverage**: rendered_examples = 20 · taxonomy_leaves = 58 · taxonomy_leaves_with_diagram_link = 17 · family_illustration_links = 9 · correction_canaries = 3
 - **No quota**: No example count, lesson count or effectiveness threshold is invented here; coverage is exactly what the repository already renders (20) and what the wheel already carries (58 leaves).
 
 - **Excluded**: 41 taxonomy leaves without a rendered diagram — wheel examples only, not yet drawn; not part of the rendered reading subset.
@@ -62,13 +62,13 @@ _Generated from `example_pack_manifest.json` — do not hand-edit; run `python s
 
 ## Audit findings & unresolved questions
 
-- **Taxonomy link audit**: Recorded, not corrected — whether these links are deliberate family illustrations or stale pointers is an editorial question for MG (see unresolved Q1). (8 family-illustration links recorded).
+- **Taxonomy link audit**: Recorded, not corrected — whether these links are deliberate family illustrations or stale pointers is an editorial question for MG (see unresolved Q1). (9 family-illustration links recorded).
 - **Corrections applied**: 2 — the D4 ghost, D5 recut and Acc. dual corrections were already in place at claim time (verified, not re-applied); stale render metadata was regenerated (see list below).
 
 - **R1** `klammerdiagramm/klammerdiagramm-uddama-example.{svg,html}` — stale render metadata — the committed SVG/HTML carried the pre-D5 generic <desc> while klammerdiagramm-uddama-leitan.json carried the post-D5 Leitan description; geometry was already correct (metadata-only drift, caught by scripts/check_example_pack.py parity). _regenerated from klammerdiagramm-uddama-leitan.json with the committed builder, CRLF->LF normalised to the repo's .gitattributes policy; PNG untouched (desc/title are not painted)._
 - **R2** `klammerdiagramm/klammerdiagramm-uddama-plate-historical.{svg,html}` — stale render metadata — the committed render carried the generic default description while klammerdiagramm-uddama-plate-historical.json carried the HISTORICAL/superseded-reading provenance description. _regenerated from klammerdiagramm-uddama-plate-historical.json the same way; geometry unchanged._
 
-**Q1** — Are the 8 taxonomy `diagram` links whose render does not contain the leaf's own example word deliberate family/type illustrations, or stale pointers? (taxonomy_link_audit.family_illustration_links)
+**Q1** — Are the 9 taxonomy `diagram` links whose render does not contain the leaf's own example word deliberate family/type illustrations, or stale pointers? (taxonomy_link_audit.family_illustration_links)
 - status: open — recorded, not resolved by guess (H8028 stop-budget) · route: editorial decision (@DECIDE class) before any taxonomy edit
 
 **Q2** — aligned_translation language mix: 6 approved examples currently carry an EN gloss (gallery-sourced) rather than a RU translation — hastyasvarathaghosah, sitosnasukhaduhkhadah, sankhabheri, sankhacakragada, yathavidhi, abhijnanasakuntalam (partial RU). Is EN acceptable for the pilot lessons, or must every approved example be RU-aligned first?

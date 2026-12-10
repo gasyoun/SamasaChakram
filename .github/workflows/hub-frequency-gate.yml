@@ -1,0 +1,37 @@
+name: Hub Frequency Gate
+
+# Triggers when the knowledge hub changes — ensures build_frequency.py
+# and check_frequency.py both pass before the hub can be committed.
+on:
+  push:
+    paths:
+      - 'docs/SAMASA_KNOWLEDGE_HUB.md'
+  pull_request:
+    paths:
+      - 'docs/SAMASA_KNOWLEDGE_HUB.md'
+
+jobs:
+  frequency-gate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+
+      - name: Install hash-pinned test dependencies
+        run: python -m pip install --require-hashes -r requirements-test.txt
+
+      - name: Run build_frequency.py
+        run: python samasacakra/build_frequency.py
+
+      - name: Run check_frequency.py
+        run: python samasacakra/check_frequency.py
+
+      - name: Run check_frequency.py selftest
+        run: python samasacakra/check_frequency.py --selftest

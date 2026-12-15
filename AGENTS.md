@@ -18,6 +18,7 @@ _Created: 13-09-2026 · Last updated: 07-12-2026_
 
 - `drumam/src/*` → `node scripts/build_drumam.mjs` → `docs/drumam/index.html` (do not hand-edit `docs/drumam/index.html`).
 - `samasacakra/build_samasa_indexes.py` → `docs/samasa-indexes.html` (do not hand-edit `docs/samasa-indexes.html`).
+- `..\MWderivations` → `just mw-cache` → `.cache/mwderivations.sqlite` (gitignored) → `just mine-candidates`.
 - Run all CI verification gates locally with `just check`.
 
 ## Memory store

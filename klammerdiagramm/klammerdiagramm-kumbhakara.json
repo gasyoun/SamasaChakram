@@ -1,0 +1,11 @@
+{
+  "tokens": ["kumbha", "kāraḥ"],
+  "II_START": 1,
+  "trailing_hyphen": false,
+  "style": {"FS": 46},
+  "nodes": [
+    ["A", 0, 1, 166, 0]
+  ],
+  "title": "Klammerdiagramm — kumbhakāraḥ (upapada-tatpuruṣa)",
+  "desc": "Exact-word Klammerdiagramm for kumbhakāraḥ (kumbhaṃ karoti iti, 'potter') — upapada-tatpuruṣa (SC-H3)."
+}

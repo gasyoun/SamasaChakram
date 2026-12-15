@@ -114,6 +114,36 @@ _Created: 10-12-2026 · Model: Gemini 4 Hydrogen (Low)_
 - **Nearest existing ID + delta:** H8424 (historical plate verification) — H8424 checked plate geometry; SC-H10 measures human annotation stability.
 - **Data-readiness:** Needs double-annotation pass.
 
+### SC-H11: Confidence-Gated Calibration Transfer Across Compound Depths
+- **Claim:** The H5278 confidence gate ($\text{conf} \ge 0.60 \implies 100\%$ precision) holds at $d = 1, 2$ but degrades at $d \ge 3$ due to overconfident misclassifications on nested compounds.
+- **Committed dataset(s):** [`samasacakra/jev-subtype-choice-results.json`](https://github.com/gasyoun/SamasaChakram/blob/main/samasacakra/jev-subtype-choice-results.json) + [`teaching-pack/example_pack_manifest.json`](https://github.com/gasyoun/SamasaChakram/blob/main/teaching-pack/example_pack_manifest.json).
+- **Method:** Compute Expected Calibration Error (ECE) and gated precision/coverage at $\text{conf} \ge 0.60$, stratified by `len(constituent_groups)`.
+- **Expected output:** Depth-stratified calibration & gate-precision table.
+- **Research read:** Tests whether confidence-based abstention remains reliable on multi-member *samāsa*s.
+- **Learner read:** Prevents showing false-confidence automated hints on deep compounds.
+- **Nearest existing ID + delta:** H5278 / SC-H1 — H5278 reported aggregate gate precision; SC-H11 tests calibration stability across depths.
+- **Data-readiness:** Ready now (committed).
+
+### SC-H12: Lexicon-to-Corpus Density (Compositional vs. Lexicalized Compounds)
+- **Claim:** $> 65\%$ of `top1000` Drumam-typed DCS compounds do not appear as standalone headwords in Cologne `csl-orig` dictionaries, confirming productive compositionality over lexicalization.
+- **Committed dataset(s):** `docs/chastotnosti/` + `samasacakra/top1000/` + `csl-orig` SLP1 headword exports (read-only join).
+- **Method:** Exact SLP1 lemma join against MW/PWG headword lists; report match rate stratified by compound length.
+- **Expected output:** Headword match-rate table by compound length.
+- **Research read:** Quantifies lexicalization vs. productivity in epic/kāvya compounds.
+- **Learner read:** Tells learners when to look up a compound in a dictionary vs. parse it compositionally.
+- **Nearest existing ID + delta:** Section 5.2 (Lexicon-to-Corpus Density Crosswalk) — formalised as a falsifiable hypothesis.
+- **Data-readiness:** Ready now (with `csl-orig` headword export).
+
+### SC-H13: `II_START` Position Predicts Translation Clause Reordering
+- **Claim:** Compounds with non-final head (`II_START` $< \text{len}(\text{tokens}) - 1$) exhibit higher token-to-gloss reordering distance in `aligned_translation` than pure right-branching compounds.
+- **Committed dataset(s):** `klammerdiagramm/*.json` (`II_START`, `tokens`) + [`teaching-pack/example_pack_manifest.json`](https://github.com/gasyoun/SamasaChakram/blob/main/teaching-pack/example_pack_manifest.json) (`aligned_translation`).
+- **Method:** Compute Kendall's $\tau$ between Sanskrit token order and Russian gloss order, stratified by `II_START` position.
+- **Expected output:** Reordering-distance ($\tau$) comparison table.
+- **Research read:** Links *Klammerdiagramm* structural head placement to cross-lingual word-order divergence.
+- **Learner read:** Explains why non-final-head compounds require jumping ahead in the Russian translation.
+- **Nearest existing ID + delta:** H8028 (`example_pack_manifest.json`) — H8028 stored `II_START` and `aligned_translation`; SC-H13 correlates them.
+- **Data-readiness:** Ready now (committed).
+
 ---
 
 ## 3. Visualisation Proposals

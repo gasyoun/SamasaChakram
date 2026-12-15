@@ -1,0 +1,11 @@
+{
+  "tokens": ["rāga", "ādayaḥ"],
+  "II_START": 1,
+  "trailing_hyphen": false,
+  "style": {"FS": 46},
+  "nodes": [
+    ["A", 0, 1, 166, 0]
+  ],
+  "title": "Klammerdiagramm — rāgādayaḥ (tadguṇa-saṃvijñāna / ādi-bahuvrīhi)",
+  "desc": "Exact-word Klammerdiagramm for rāgādayaḥ ('desire and the rest') — ādi-bahuvrīhi (SC-H3)."
+}

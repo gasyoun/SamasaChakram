@@ -2605,6 +2605,7 @@ function recordStep(qFull, label, isYes) {
 }
 
 var hintRevealed = false;
+var usedHintThisWord = false;
 var STEP_NUDGES = {
   ask_dvandva: function() { return L('Можно ли соединить части союзом «и» / «или»?', 'Can the members be joined with "and" / "or"?'); },
   ask_dvandva_type: function() { return L('Это перечень отдельных предметов (itaretara) или собирательное единственное число (samāhāra)?', 'Is it a list of individuals (itaretara) or a singular collective (samāhāra)?'); },
@@ -2617,7 +2618,7 @@ var STEP_NUDGES = {
   ask_tp_aluk: function() { return L('Сохранилось ли падежное окончание у первого члена?', 'Is a case ending preserved on the first member?'); },
   ask_tp_case: function() { return L('Какой падеж (Acc., Instr., Dat., Abl., Gen., Loc.) связывает первый член со вторым в виграхе?', 'Which case (Acc., Instr., Dat., Abl., Gen., Loc.) links the first member to the second in the vigraha?'); }
 };
-function revealHint() { hintRevealed = true; render(); }
+function revealHint() { hintRevealed = true; usedHintThisWord = true; render(); }
 
 function goNode(nextId, label, isYes) {
   hintRevealed = false;
@@ -2880,6 +2881,7 @@ function renderResult(id) {
 
 function restart(keepWord) {
   hintRevealed = false;
+  usedHintThisWord = false;
   stepHistory = [];
   nodeHistory = [];
   startTime = Date.now();
@@ -2923,6 +2925,7 @@ function saveLBEntry(word, resultKey, correct, elapsed, steps, wrongStep) {
       elapsed: elapsed || 0,
       steps: steps || 0,
       wrongStep: wrongStep || '',
+      usedHint: !!usedHintThisWord,
       ts: Date.now()
     });
     // Keep last 5000 entries max

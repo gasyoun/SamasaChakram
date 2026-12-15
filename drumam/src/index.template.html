@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<title>Samāsa — Decision Tree</title>
+<style>
+:root{--bg:#f9f7f2;--card:#fff;--border:#d4c9a8;--accent:#2e4057;--accent2:#3e6b8a;
+--yes:#2d6a4f;--no:#7b3f20;--shadow:0 2px 12px rgba(0,0,0,.1);--r:10px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);font-family:'Georgia',serif;color:#222;min-height:100vh}
+header{background:var(--accent);color:#fff;padding:12px 18px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:space-between}
+header h1{font-size:1rem;font-weight:normal}
+.hdr-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lang-toggle{display:flex;gap:4px}
+.lang-btn{padding:3px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer;font-size:.77rem;transition:background .2s}
+.lang-btn.active{background:rgba(255,255,255,.25)}
+.admin-btn{padding:3px 10px;border-radius:10px;border:1px solid rgba(255,200,100,.5);background:rgba(255,200,100,.15);color:#ffe080;cursor:pointer;font-size:.77rem}
+.admin-btn.active{background:rgba(255,200,100,.35)}
+.prog-bar{width:100%;background:rgba(255,255,255,.2);height:3px;border-radius:2px;margin-top:6px}
+.prog-fill{height:100%;background:#e0c97a;border-radius:2px;transition:width .4s}
+.wrap{display:flex;gap:18px;max-width:1000px;margin:0 auto;padding:22px 14px 60px}
+.main-col{flex:1;min-width:0}
+.sidebar{width:220px;flex-shrink:0}
+/* Word input */
+.word-input-row{display:flex;gap:6px;margin-bottom:14px;align-items:center;flex-wrap:nowrap}
+.word-wrap{position:relative;flex:0 1 220px;min-width:120px}
+.word-input{width:100%;padding:8px 12px 8px 32px;border:1.5px solid var(--border);border-radius:6px;
+font-family:'Noto Serif','Georgia',serif;font-size:1rem;font-style:italic;background:#fdfaf4;transition:border-color .2s}
+.word-input:focus{outline:none;border-color:var(--accent2)}
+.word-input::placeholder{font-style:normal;color:#bbb}
+.word-check-icon{position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:.95rem;pointer-events:none;transition:opacity .25s}
+.word-check-on{color:#2d6a4f;opacity:1}
+.word-check-off{color:#ccc;opacity:1}
+.word-lbl{font-size:.75rem;color:#999;white-space:nowrap}
+.clear-word{padding:7px 12px;border-radius:6px;border:1px solid var(--border);background:#f5f0e6;color:#888;cursor:pointer;font-size:.8rem}
+/* Card */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1}}
+.step-label{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:#999;margin-bottom:7px}
+.question{font-size:1.15rem;line-height:1.65;color:#1a1a1a;margin-bottom:6px}
+.hint{font-size:.88rem;color:#666;margin-top:7px;background:#f5f0e6;border-left:3px solid var(--border);padding:7px 11px;border-radius:4px;line-height:1.55;margin-bottom:8px}
+.freq-row{display:flex;gap:7px;flex-wrap:wrap;margin:5px 0 3px}
+.freq-badge{font-size:.68rem;padding:2px 8px;border-radius:11px;font-weight:500}
+.fh{background:#d4f0e0;color:#1a6b3a}.fm{background:#fef3cd;color:#7a5a00}.fl{background:#fde8e8;color:#8b2020}
+.ref-chips{display:flex;gap:4px;flex-wrap:wrap;margin:3px 0 10px}
+.ref-chip{font-size:.73rem;background:#eae4d8;color:#555;padding:2px 7px;border-radius:9px}
+
+
+#main-area{min-height:500px;display:flex;flex-direction:column}
+.card{flex:1}
+.btn-bar{flex-shrink:0;padding:10px 0 0}
+.btn-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:0}
+.btn{padding:9px 18px;border-radius:6px;border:none;cursor:pointer;font-family:'Georgia',serif;font-size:.91rem;transition:all .18s;flex:1;min-width:90px;text-align:center}
+.btn-yes{background:#eaf4ee;color:#2d6a4f;border:1.5px solid #a8d5b8}.btn-yes:hover{background:#c8e8d4}
+.btn-no{background:#fdf0e8;color:#7b3f20;border:1.5px solid #e0b898}.btn-no:hover{background:#f5d8c0}
+.opts-col{display:flex;flex-direction:column;gap:7px;margin-top:7px}
+.btn-opt{padding:10px 14px;border-radius:6px;border:1.5px solid #c0cdd8;background:#f0f4f8;color:var(--accent);cursor:pointer;font-family:'Georgia',serif;font-size:.87rem;text-align:left;transition:all .18s}
+.btn-opt:hover{background:#d8e4ee}
+.btn-restart{background:var(--accent);color:#fff;border:none;padding:9px 20px;border-radius:6px;cursor:pointer;font-family:'Georgia',serif;font-size:.87rem;margin-top:14px;transition:background .2s}
+.btn-restart:hover{background:var(--accent2)}
+/* Result */
+.result-card{border-radius:var(--r);padding:22px;box-shadow:var(--shadow);animation:fadeIn .35s ease}
+.result-type{font-size:1.32rem;font-weight:bold;margin-bottom:2px}
+.result-alt{font-size:.78rem;opacity:.75;margin-bottom:9px}
+.result-def{font-size:.91rem;line-height:1.65;margin-bottom:9px}
+.pat{font-size:.78rem;font-style:italic;background:rgba(0,0,0,.06);padding:3px 9px;border-radius:4px;display:inline-block;margin-bottom:9px}
+.form-lbl{font-size:.73rem;opacity:.63;margin-bottom:2px}
+.formula{font-size:.91rem;font-style:italic;background:rgba(0,0,0,.05);display:inline-block;padding:3px 9px;border-radius:4px;margin-bottom:10px}
+.ex-block{background:rgba(0,0,0,.05);border-radius:6px;padding:10px 12px;margin:9px 0}
+.ex-title{font-size:.67rem;letter-spacing:.1em;text-transform:uppercase;opacity:.6;margin-bottom:5px}
+.ex-row{display:flex;flex-wrap:wrap;gap:5px;align-items:baseline;margin-bottom:3px;font-size:.86rem}
+.ex-iast{font-style:italic;font-size:.95rem}.ex-comp{color:#777;font-size:.76rem}.ex-src{opacity:.43;font-size:.68rem}
+.pair-warn{font-size:.77rem;background:rgba(200,100,0,.08);border-radius:5px;padding:7px 10px;margin-top:7px;border-left:3px solid #e08030}
+.vigraha-ref{display:block;margin-top:9px;font-size:.73rem;color:var(--accent2);text-decoration:none;border-bottom:1px dotted var(--accent2)}
+.theme-tp{background:#eaf2f8;color:#0d3050;border:1.5px solid #a8cce0}
+.theme-km{background:#eaf4ea;color:#1a3d1a;border:1.5px solid #a0c8a0}
+.theme-bv{background:#f4eaf8;color:#3a1050;border:1.5px solid #c4a0d8}
+.theme-dv{background:#fdf5e6;color:#4a2800;border:1.5px solid #ddb870}
+.theme-av{background:#eaecf8;color:#1a204a;border:1.5px solid #a0a8d8}
+.bc{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:9px}
+.bc-item{background:#ede8dc;padding:2px 7px;border-radius:11px;color:#666;font-size:.68rem}
+.bc-link{cursor:pointer;transition:background .15s,color .15s}
+.bc-link:hover{background:#d8e4ee;color:var(--accent)}
+.bc-sep{color:#ccc;align-self:center;font-size:.68rem}
+/* Sidebar */
+.sidebar-section{margin-bottom:18px}
+.sb-title{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#999;margin-bottom:7px}
+.hist-item{font-size:.74rem;color:#666;padding:4px 8px;border-left:2px solid #d4c9a8;margin-bottom:3px;line-height:1.38}
+.hi-yes{color:#2d6a4f}.hi-no{color:#7b3f20}
+/* Word log */
+.word-log-item{background:var(--card);border:1px solid var(--border);border-radius:7px;padding:8px 10px;margin-bottom:8px;font-size:.78rem;cursor:pointer;transition:box-shadow .2s}
+.word-log-item:hover{box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.wl-word{font-style:italic;font-size:.95rem;color:var(--accent);margin-bottom:3px}
+.wl-result{font-size:.74rem;font-weight:500}
+.wl-steps{font-size:.69rem;color:#999;margin-top:2px}
+.badge-correct{background:#d4f0e0;color:#1a6b3a;padding:1px 7px;border-radius:8px}
+.badge-wrong{background:#fde8e8;color:#8b2020;padding:1px 7px;border-radius:8px}
+.badge-pending{background:#f0e8d4;color:#7a5a00;padding:1px 7px;border-radius:8px}
+/* Admin panel */
+.admin-panel{background:#fdfaf4;border:1.5px solid #e0c97a;border-radius:var(--r);padding:18px;margin-bottom:16px;animation:fadeIn .3s}
+.admin-title{font-size:.85rem;font-weight:bold;color:#7a5a00;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.admin-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.admin-row label{font-size:.77rem;color:#666;min-width:80px}
+.admin-input{padding:5px 9px;border:1px solid var(--border);border-radius:5px;font-family:'Georgia',serif;font-size:.85rem;font-style:italic;min-width:140px}
+.admin-select{padding:5px 9px;border:1px solid var(--border);border-radius:5px;font-family:'Georgia',serif;font-size:.82rem;background:#fff}
+.admin-verify-btn{padding:5px 12px;border-radius:5px;border:none;background:var(--accent);color:#fff;cursor:pointer;font-size:.8rem}
+.admin-log-table{width:100%;border-collapse:collapse;font-size:.78rem;margin-top:10px}
+.admin-log-table th{background:#2e4057;color:#fff;padding:5px 8px;text-align:left;font-weight:normal;font-size:.72rem}
+.admin-log-table td{padding:5px 8px;border-bottom:1px solid #e8e0d0;vertical-align:top}
+.admin-log-table tr:nth-child(even) td{background:#faf7f0}
+.mark-correct{background:#d4f0e0;color:#1a6b3a;border:none;border-radius:4px;padding:2px 7px;cursor:pointer;font-size:.72rem}
+.mark-wrong{background:#fde8e8;color:#8b2020;border:none;border-radius:4px;padding:2px 7px;cursor:pointer;font-size:.72rem}
+.export-btn{padding:5px 12px;border-radius:5px;border:1px solid var(--border);background:#f5f0e6;color:#555;cursor:pointer;font-size:.78rem;margin-top:8px}
+@media(max-width:700px){.wrap{flex-direction:column;padding:12px}.sidebar{width:100%}}
+/* Back & Quick Nav */
+.nav-row{display:flex;gap:8px;margin-bottom:10px;align-items:center;flex-wrap:wrap}
+.btn-back{padding:6px 8px;border-radius:6px;border:1.5px solid #c0cdd8;background:#f0f4f8;color:var(--accent);cursor:pointer;font-family:'Georgia',serif;font-size:.82rem;transition:all .18s;display:flex;align-items:center;justify-content:center;gap:4px;flex:1;min-width:0;white-space:nowrap}
+.btn-back:hover{background:#d8e4ee}
+.btn-back:disabled{opacity:.35;cursor:not-allowed}
+.btn-jump{padding:6px 8px;border-radius:6px;border:1.5px solid #d4c9a8;background:#f5f0e6;color:#7a5a00;cursor:pointer;font-family:'Georgia',serif;font-size:.82rem;transition:all .18s;display:flex;align-items:center;justify-content:center;gap:4px;flex:1;min-width:0;white-space:nowrap}
+.btn-jump:hover{background:#ece4d0}
+.quick-nav-panel{display:none;background:var(--card);border:1.5px solid var(--border);border-radius:var(--r);padding:14px;box-shadow:var(--shadow);margin-bottom:12px;animation:fadeIn .2s}
+.qn-group{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#999;margin:8px 0 3px;padding-top:4px;border-top:1px solid #eae4d8}
+.qn-group:first-child{margin-top:0;border-top:none;padding-top:0}
+.qn-item{padding:5px 10px;border-radius:5px;font-size:.8rem;cursor:pointer;color:var(--accent);transition:background .15s;display:block;width:100%;text-align:left;border:none;background:transparent;font-family:'Georgia',serif}
+.qn-item:hover{background:#eaf2f8}
+.qn-item.qn-current{background:#eaf4ee;color:#2d6a4f;font-weight:600}
+
+/* ── LEADERBOARD TAB ── */
+.lb-tab{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.4);z-index:999;justify-content:center;align-items:center}
+.lb-tab.active{display:flex}
+.lb-panel{background:var(--card);border-radius:12px;padding:20px 24px;max-width:480px;width:92%;max-height:85vh;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,.2)}
+.lb-title{font-size:1.1rem;font-weight:700;text-align:center;margin-bottom:12px}
+.lb-tabs{display:flex;gap:4px;justify-content:center;margin-bottom:14px}
+.lb-tabs button{padding:4px 14px;border:1.5px solid var(--border);border-radius:16px;background:transparent;cursor:pointer;font-size:.78rem}
+.lb-tabs button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.lb-row{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-bottom:1px solid #eee;font-size:.85rem}
+.lb-row:first-child{font-weight:600}
+.lb-rank{width:28px;text-align:center;font-weight:600;color:var(--accent)}
+.lb-name{flex:1;margin-left:8px}
+.lb-score{font-weight:600;color:var(--accent2)}
+.lb-section{margin-top:16px;padding-top:12px;border-top:2px solid var(--border)}
+.lb-section-title{font-size:.82rem;font-weight:600;margin-bottom:8px;color:#555}
+.lb-err-row{display:flex;justify-content:space-between;padding:4px 8px;font-size:.8rem;border-bottom:1px solid #f0f0f0}
+.lb-close{position:absolute;top:10px;right:14px;font-size:1.3rem;cursor:pointer;color:#888;background:none;border:none}
+.lb-nickname{padding:6px 10px;border:1.5px solid var(--border);border-radius:6px;font-size:.85rem;width:180px}
+.lb-btn-open{cursor:pointer;font-size:.72rem;color:var(--accent2);border:1px solid var(--border);border-radius:12px;padding:3px 10px;background:transparent}
+.lb-btn-open:hover{background:var(--accent2);color:#fff}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 id="hdr-title">Samāsa в санскрите — дерево решений</h1>
+    <div style="font-size:.72rem;opacity:.7" id="hdr-sub"><span id="hdr-sub-text">¾ всех слов — сложные слова, определитель их типов</span></div>
+  </div>
+  <div class="hdr-right">
+    <div class="lang-toggle">
+      <button class="lang-btn" id="btn-ru" onclick="setLang('ru')">RU</button>
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+    <button class="admin-btn" id="admin-toggle" onclick="toggleAdmin()">⚙ Admin</button>
+    <button class="lb-btn-open" onclick="openLB()">🏆</button>
+  </div>
+  <div class="prog-bar" style="flex-basis:100%">
+    <div class="prog-fill" id="prog" style="width:0%"></div>
+  </div>
+</header>
+
+<nav id="pilot-links" aria-label="Пилот SamasaChakram">
+  <a href="../uroki/">Пять уроков · Five lessons</a>
+  <a href="../paragrafy/">Указатель параграфов · § index</a>
+  <a href="../">Колесо · Wheel</a>
+</nav>
+<style>
+#pilot-links{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;
+  padding:6px 10px;border-bottom:1px solid #d4c9a8;font-size:.78rem;background:#fffdf7}
+#pilot-links a{color:#2e4057;text-decoration:none;border-bottom:1px dotted currentColor;padding:2px 0}
+#pilot-links a:hover{border-bottom-style:solid}
+</style>
+
+<div class="wrap">
+  <div class="main-col">
+    <div id="admin-area" style="display:none"></div>
+    <div id="word-input-area"></div>
+    <div id="main-area"></div>
+  </div>
+  <div class="sidebar">
+    <div class="sidebar-section">
+      <div class="sb-title" id="hist-lbl">Шаги</div>
+      <div id="step-history"></div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sb-title" id="log-lbl">Слова сессии</div>
+      <div id="word-log"></div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sb-title" id="examples-lbl">Примеры samāsa</div>
+      <div id="example-words" style="display:flex;flex-wrap:wrap;gap:4px"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// __DRUMAM_JS__
+</script>
+
+<!-- LEADERBOARD OVERLAY -->
+<div class="lb-tab" id="lb-overlay">
+  <div class="lb-panel" style="position:relative">
+    <button class="lb-close" onclick="closeLB()">✕</button>
+    <div class="lb-title">🏆 Leaderboard</div>
+    <div style="text-align:center;margin-bottom:10px">
+      <input class="lb-nickname" id="lb-nick" placeholder="Ваш ник / Your nickname" maxlength="20">
+      <button onclick="saveNick()" style="padding:5px 12px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;font-size:.8rem">OK</button>
+    </div>
+    <div class="lb-tabs">
+      <button class="active" onclick="showLBTab('week',this)">Неделя</button>
+      <button onclick="showLBTab('month',this)">Месяц</button>
+      <button onclick="showLBTab('all',this)">Всё время</button>
+    </div>
+    <div id="lb-list"></div>
+    <div class="lb-section">
+      <div class="lb-section-title" id="lb-hard-title">Самые трудные типы</div>
+      <div id="lb-hard-types"></div>
+    </div>
+    <div class="lb-section">
+      <div class="lb-section-title" id="lb-err-title">Слова с частыми ошибками</div>
+      <div id="lb-err-words"></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,230 @@
+{
+  "tool": "tools/document_check.py",
+  "skill": "/document",
+  "legacy_name": "/artifact-propagate",
+  "generated": "2026-12-15 21:55:11",
+  "artifacts": [
+    {
+      "artifact": "C:\\Users\\COMPUTER\\Documents\\GitHub\\SamasaChakram\\samasacakra\\DATASHEET.md",
+      "repo": "C:\\Users\\COMPUTER\\Documents\\GitHub\\SamasaChakram",
+      "kind": "doc",
+      "surfaces": [
+        {
+          "id": "readme",
+          "phase": 1,
+          "label": "README.md",
+          "scope": "repo",
+          "status": "present",
+          "evidence": "C:\\Users\\COMPUTER\\AppData\\Roaming\\orca\\chat-scratch\\40bdbd94e0e7e0c546290f702356a401\\samasa-doc-sweep\\README.md:120: | [samasacakra/](https://github.com/gasyoun/SamasaChakram/tree/main/samasacakra) | таксономия, генератор, колесо (SVG/HTML/PNG), страницы Pages, подмножество Kl"
+        },
+        {
+          "id": "claude_md",
+          "phase": 1,
+          "label": "CLAUDE.md",
+          "scope": "repo",
+          "status": "n/a",
+          "evidence": "no CLAUDE.md in SamasaChakram; AGENTS.md is the repo agent manifest (updated in this sweep)"
+        },
+        {
+          "id": "cold_start",
+          "phase": 1,
+          "label": "Cold-start doc (GEMINI.md / equivalent)",
+          "scope": "repo",
+          "status": "present",
+          "evidence": "C:\\Users\\COMPUTER\\AppData\\Roaming\\orca\\chat-scratch\\40bdbd94e0e7e0c546290f702356a401\\samasa-doc-sweep\\AGENTS.md:32: - `samasacakra/DATASHEET.md` — ACL Datasheet & Eval Card (verified counts, two-gates separation, baseline eval metrics); run `python samasacakra/check_pilot.py "
+        },
+        {
+          "id": "sibling_domain_docs",
+          "phase": 1,
+          "label": "Sibling domain docs (manual/roadmap/method docs)",
+          "scope": "repo",
+          "status": "n/a",
+          "evidence": "updated docs/SAMASA_KNOWLEDGE_HUB.md (section 1 table) in this sweep PR and fixed ACL Anthology citations in docs/SAMASACHAKRAM_RESEARCH_AGENDA.md in PR #158"
+        },
+        {
+          "id": "metadoc",
+          "phase": 1,
+          "label": "Metadoc (<name>.meta.md)",
+          "scope": "repo",
+          "status": "n/a",
+          "evidence": "SamasaChakram uses no .meta.md files (0 files repo-wide, 0 rows in METADOCS_INDEX)"
+        },
+        {
+          "id": "changelog",
+          "phase": 1,
+          "label": "CHANGELOG.md -> release (/cut-release)",
+          "scope": "repo",
+          "status": "n/a",
+          "evidence": "entry queued in changelog_queue/2026-12-15-215600-samasacakra-acl-datasheet.md per H3355 convention (CHANGELOG.md direct bullets hook-blocked; consumed at next /cut-release)"
+        },
+        {
+          "id": "ai_state",
+          "phase": 1,
+          "label": ".ai_state.md",
+          "scope": "repo",
+          "status": "present",
+          "evidence": "C:\\Users\\COMPUTER\\AppData\\Roaming\\orca\\chat-scratch\\40bdbd94e0e7e0c546290f702356a401\\samasa-doc-sweep\\.ai_state.md:3: - **15-12-2026 (/acl-uplift samasachakra + /document sweep, PR #158):** added `samasacakra/DATASHEET.md` (ACL Datasheet & Eval Card with live-verified ACL Antho"
+        },
+        {
+          "id": "issues",
+          "phase": 1,
+          "label": "Issues (per-person task issues)",
+          "scope": "repo",
+          "status": "n/a",
+          "evidence": "no open issue covers samasacakra/DATASHEET.md (only #37 Leitan conspectus); work executed via /acl-uplift samasachakra PR #158"
+        },
+        {
+          "id": "gtd",
+          "phase": 2,
+          "label": "Uprava/GTD_NEXT_ACTIONS.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "no SamasaChakram GTD row minted or owed; datasheet/metrics uplift landed cleanly in PR #158"
+        },
+        {
+          "id": "handoffs_registry",
+          "phase": 2,
+          "label": "Uprava/handoffs/README.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "issue-pilot / direct /acl-uplift repo; no Uprava handoff minted for PR #158"
+        },
+        {
+          "id": "features_index",
+          "phase": 2,
+          "label": "SanskritLexicography/FEATURES_INDEX.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "companion datasheet/eval card, not a new user-facing dictionary/web interface"
+        },
+        {
+          "id": "reuse_index",
+          "phase": 2,
+          "label": "Uprava/REUSE_INDEX.md (reusable assets)",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "documents existing samasacakra taxonomy/evals rather than introducing a new cross-repo reusable code primitive"
+        },
+        {
+          "id": "kosha_manifest",
+          "phase": 2,
+          "label": "kosha/data/manifest/datasets.json",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "not a derived dataset"
+        },
+        {
+          "id": "data_layers_census",
+          "phase": 2,
+          "label": "Uprava/DATA_LAYERS_CENSUS.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "not large/local-only data (risk) and no open statistics cell to close"
+        },
+        {
+          "id": "project_interlinks",
+          "phase": 2,
+          "label": "Uprava/PROJECT_INTERLINKS.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "SamasaChakram/ row already registered in PROJECT_INTERLINKS.md (H1010/PR #9433); no cross-repo producer/consumer edge changed"
+        },
+        {
+          "id": "skills_index",
+          "phase": 2,
+          "label": "root SKILLS_INDEX.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "artifact is not itself a skill/command"
+        },
+        {
+          "id": "articles",
+          "phase": 2,
+          "label": "Uprava/ARTICLES.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "artifact is not a paper (delegate to /articles-update when it is)"
+        },
+        {
+          "id": "danger_facts",
+          "phase": 2,
+          "label": "Uprava/DANGER_FACTS.md + context_facts.yaml",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "no destructive-risk fact surfaced; Scharf rights guard remains fail-closed (unknown, 0 rows)"
+        },
+        {
+          "id": "questions_log",
+          "phase": 2,
+          "label": "Uprava/QUESTIONS_LOG.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "no new open empirical question added to QUESTIONS_LOG; existing SC-H* hypotheses reside in docs/SAMASACHAKRAM_RESEARCH_AGENDA.md"
+        },
+        {
+          "id": "megabook",
+          "phase": 2,
+          "label": "Uprava/MEGABOOK.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "routine companion datasheet and citation cleanup; thesis-level MEGABOOK synthesis n/a"
+        },
+        {
+          "id": "skills_manual_ru",
+          "phase": 2,
+          "label": "Uprava/SKILLS_MANUAL_RU.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "no skill/tool contract changed"
+        },
+        {
+          "id": "hooks_index",
+          "phase": 2,
+          "label": "claude-config HOOKS_INDEX.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "no claude-config hook added or modified"
+        },
+        {
+          "id": "repo_status_rollup",
+          "phase": 2,
+          "label": "Uprava/REPO_STATUS_ROLLUP.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "no repo status shift (active repo, routine PR)"
+        },
+        {
+          "id": "hub_manifest",
+          "phase": 2,
+          "label": "Uprava/tools/hub_manifest.json",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "no hub file added or removed"
+        },
+        {
+          "id": "auto_derived_views",
+          "phase": 2,
+          "label": "Auto-derived views (NEXT_UP/BOTTLENECKS/kanban/dashboards/HUB_STALENESS_REPORT)",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "auto -- never hand-edit; verify their SOURCES carry the change instead"
+        },
+        {
+          "id": "epistemic_registries",
+          "phase": 2,
+          "label": "FINDINGS x2 + 7 epistemic registries (ASSUMPTIONS/CONTRADICTIONS/GAPS/DEAD_ENDS/RECIPES/STALENESS/GLOSSARY, Uprava + SanskritLexicography)",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "no new FINDINGS/epistemic rule invented; PR #158 applied existing live-citation verification rule to SAMASACHAKRAM_RESEARCH_AGENDA.md"
+        }
+      ],
+      "worktree_artifact": "C:\\Users\\COMPUTER\\AppData\\Roaming\\orca\\chat-scratch\\40bdbd94e0e7e0c546290f702356a401\\samasa-doc-sweep\\samasacakra\\DATASHEET.md",
+      "worktree": "C:\\Users\\COMPUTER\\AppData\\Roaming\\orca\\chat-scratch\\40bdbd94e0e7e0c546290f702356a401\\samasa-doc-sweep"
+    }
+  ],
+  "provenance": {
+    "host": "DESKTOP-8N57E9U",
+    "git_head": "24818bdd47662cf84b6f7860bbbb285be98251e0",
+    "git_branch": "docs/document-sweep-acl-uplift"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "tokens": ["rāma", "kṛṣṇau"],
+  "II_START": 1,
+  "trailing_hyphen": false,
+  "style": {"FS": 46},
+  "nodes": [
+    ["A", 0, 1, 166, 0]
+  ],
+  "title": "Klammerdiagramm — rāmakṛṣṇau (itaretara-dvandva)",
+  "desc": "Exact-word Klammerdiagramm for rāmakṛṣṇau (rāmaś ca kṛṣṇaś ca, 'Rāma and Kṛṣṇa') — itaretara-dvandva (SC-H3)."
+}

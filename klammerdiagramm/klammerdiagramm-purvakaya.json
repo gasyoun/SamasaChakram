@@ -1,0 +1,11 @@
+{
+  "tokens": ["pūrva", "kāyaḥ"],
+  "II_START": 1,
+  "trailing_hyphen": false,
+  "style": {"FS": 46},
+  "nodes": [
+    ["A", 0, 1, 166, 0]
+  ],
+  "title": "Klammerdiagramm — pūrvakāyaḥ (prathamā / ekadeśin)",
+  "desc": "Exact-word Klammerdiagramm for pūrvakāyaḥ (pūrvaṃ kāyasya, 'front part of the body') — prathamā / ekadeśin (SC-H3)."
+}

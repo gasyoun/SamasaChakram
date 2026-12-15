@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SamasaChakram — SC-H1 Depth Accuracy &amp; SC-H3 Coverage Funnel</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 820px; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
+    h1, h2 { border-bottom: 1px solid #e5e7eb; padding-bottom: 0.3rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+    th, td { border: 1px solid #d1d5db; padding: 0.45rem 0.65rem; text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    .bar-wrap { background: #f3f4f6; border-radius: 4px; height: 18px; width: 100%; overflow: hidden; }
+    .bar { background: #2563eb; height: 100%; }
+    .meta { color: #4b5563; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>SamasaChakram Research Report (SC-H1 &amp; SC-H3)</h1>
+  <p class="meta">Generated from <code>scripts/eval_samasachakram.py --json</code></p>
+
+  <h2>SC-H1: Compound Depth vs. Subtype Accuracy (Spearman &rho; = 0.5289)</h2>
+  <table>
+    <thead><tr><th>Depth</th><th>N</th><th>Hits</th><th>Accuracy</th><th>Bar</th></tr></thead>
+    <tbody>
+      <tr><td>Depth 1</td><td>5</td><td>5</td><td>100.0%</td><td><div class="bar-wrap"><div class="bar" style="width:100%"></div></div></td></tr>
+      <tr><td>Depth 2</td><td>2</td><td>1</td><td>50.0%</td><td><div class="bar-wrap"><div class="bar" style="width:50%"></div></div></td></tr>
+      <tr><td>Depth 3</td><td>5</td><td>3</td><td>60.0%</td><td><div class="bar-wrap"><div class="bar" style="width:60%"></div></div></td></tr>
+      <tr><td>Depth 4</td><td>2</td><td>1</td><td>50.0%</td><td><div class="bar-wrap"><div class="bar" style="width:50%"></div></div></td></tr>
+      <tr><td>Depth 5</td><td>3</td><td>1</td><td>33.3%</td><td><div class="bar-wrap"><div class="bar" style="width:33.3%"></div></div></td></tr>
+      <tr><td>Depth 6</td><td>1</td><td>0</td><td>0.0%</td><td><div class="bar-wrap"><div class="bar" style="width:0%"></div></div></td></tr>
+    </tbody>
+  </table>
+
+  <h2>SC-H3: Wheel Coverage Funnel (58 Leaves)</h2>
+  <table>
+    <thead><tr><th>Stage</th><th>Count</th><th>Share</th><th>Bar</th></tr></thead>
+    <tbody>
+      <tr><td>All Leaves</td><td>58</td><td>100.0%</td><td><div class="bar-wrap"><div class="bar" style="width:100%"></div></div></td></tr>
+      <tr><td>Linked Leaves</td><td>17</td><td>29.3%</td><td><div class="bar-wrap"><div class="bar" style="width:29.3%"></div></div></td></tr>
+      <tr><td>Exact-Word Links</td><td>17</td><td>29.3%</td><td><div class="bar-wrap"><div class="bar" style="width:29.3%"></div></div></td></tr>
+    </tbody>
+  </table>
+  <p class="meta">Precision: 1.0000 | Recall: 0.2931 | F0.5: 0.6746 | F1: 0.4533</p>
+</body>
+</html>

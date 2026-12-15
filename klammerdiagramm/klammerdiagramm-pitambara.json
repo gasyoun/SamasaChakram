@@ -1,0 +1,11 @@
+{
+  "tokens": ["pīta", "ambaraḥ"],
+  "II_START": 1,
+  "trailing_hyphen": false,
+  "style": {"FS": 46},
+  "nodes": [
+    ["A", 0, 1, 166, 0]
+  ],
+  "title": "Klammerdiagramm — pītāmbaraḥ (ṣaṣṭhyartha-bahuvrīhi)",
+  "desc": "Exact-word Klammerdiagramm for pītāmbaraḥ (pītam ambaraṃ yasya saḥ, 'whose garment is yellow') — ṣaṣṭhyartha-bahuvrīhi (SC-H3)."
+}

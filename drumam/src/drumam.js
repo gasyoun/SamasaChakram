@@ -2494,16 +2494,24 @@ function render() {
     : (currentWord ? '' : '<div style="margin:6px 0 8px;padding:6px 10px;background:#f5f3ee;border-left:3px solid #e0ddd4;border-radius:4px;font-size:.76rem;color:#aaa;font-style:italic">'
       + L('Введите слово выше для автоматического разбиения и подсказок','Enter a word above for automatic splitting and hints') + '</div>');
 
-  // Auto-suggestion for the current step
+  // Auto-suggestion for the current step (two-stage: nudge first, full suggestion on click)
   var autoSug = getAutoSuggestion(current, currentWord);
   var autoSugHtml = '';
   if (autoSug) {
-    var sugColor = autoSug.suggest === 'yes' ? '#d4f0e0' : autoSug.suggest === 'no' ? '#fde8e8' : '#fef3cd';
-    var sugBorder = autoSug.suggest === 'yes' ? '#a8d5b8' : autoSug.suggest === 'no' ? '#e0b898' : '#e0c97a';
-    var sugTextColor = autoSug.suggest === 'yes' ? '#1a6b3a' : autoSug.suggest === 'no' ? '#7b3f20' : '#7a5a00';
-    autoSugHtml = '<div style="margin:6px 0 8px;padding:7px 11px;background:' + sugColor
-      + ';border-left:3px solid ' + sugBorder + ';border-radius:4px;font-size:.86rem;color:' + sugTextColor + '">'
-      + '⚡ ' + autoSug.msg + '</div>';
+    if (!hintRevealed) {
+      var nudge = STEP_NUDGES[current] ? STEP_NUDGES[current]() : L('Проверьте форму и роль первого члена сложного слова.', 'Check the form and role of the first member.');
+      autoSugHtml = '<div style="margin:6px 0 8px;padding:7px 11px;background:#f7f5ef;border-left:3px solid #c9b98b;border-radius:4px;font-size:.84rem;color:#5c4d26;display:flex;align-items:center;justify-content:space-between;gap:8px">'
+        + '<span>💡 ' + nudge + '</span>'
+        + '<button onclick="revealHint()" style="flex-shrink:0;padding:3px 9px;font-size:.78rem;border:1px solid #c9b98b;border-radius:4px;background:#fff;color:#5c4d26;cursor:pointer">'
+        + L('Показать ответ','Show hint') + '</button></div>';
+    } else {
+      var sugColor = autoSug.suggest === 'yes' ? '#d4f0e0' : autoSug.suggest === 'no' ? '#fde8e8' : '#fef3cd';
+      var sugBorder = autoSug.suggest === 'yes' ? '#a8d5b8' : autoSug.suggest === 'no' ? '#e0b898' : '#e0c97a';
+      var sugTextColor = autoSug.suggest === 'yes' ? '#1a6b3a' : autoSug.suggest === 'no' ? '#7b3f20' : '#7a5a00';
+      autoSugHtml = '<div style="margin:6px 0 8px;padding:7px 11px;background:' + sugColor
+        + ';border-left:3px solid ' + sugBorder + ';border-radius:4px;font-size:.86rem;color:' + sugTextColor + '">'
+        + '⚡ ' + autoSug.msg + '</div>';
+    }
   } else if (!currentWord) {
     autoSugHtml = '<div style="margin:6px 0 8px;padding:7px 11px;background:#f5f3ee;border-left:3px solid #e0ddd4;border-radius:4px;font-size:.79rem;color:#aaa;font-style:italic">'
       + '⚡ ' + L('Подсказка появится после ввода слова','Suggestion will appear after entering a word') + '</div>';
@@ -2584,7 +2592,17 @@ function recordStep(qFull, label, isYes) {
   stepHistory.push({qShort:qShort, label:shortLabel, yes:isYes});
 }
 
+var hintRevealed = false;
+var STEP_NUDGES = {
+  ask_dvandva: function() { return L('Можно ли соединить части союзом «и» / «или»?', 'Can the members be joined with "and" / "or"?'); },
+  ask_bv_role: function() { return L('Описывает ли всё слово внешний предмет («имеющий X»)?', 'Does the whole compound describe an external referent ("having X")?'); },
+  ask_same_case: function() { return L('Согласуются ли оба члена в одном падеже, или первый зависит от второго?', 'Are both members in the same case, or does the first depend on the second?'); },
+  ask_tp_aluk: function() { return L('Сохранилось ли падежное окончание у первого члена?', 'Is a case ending preserved on the first member?'); }
+};
+function revealHint() { hintRevealed = true; render(); }
+
 function goNode(nextId, label, isYes) {
+  hintRevealed = false;
   var node = NODES[current];
   recordStep(node.q(), label, isYes);
   nodeHistory.push(current);
@@ -2601,6 +2619,7 @@ function goResult(id, label) {
 }
 
 function goBack() {
+  hintRevealed = false;
   if (!nodeHistory.length) return;
   current = nodeHistory.pop();
   stepHistory.pop();
@@ -2626,6 +2645,7 @@ var JUMP_TARGETS = [
 ];
 
 function jumpTo(nodeId) {
+  hintRevealed = false;
   if (!NODES[nodeId]) return;
   // Record a special "jump" step in history
   stepHistory.push({qShort: '⤳ ' + nodeId.replace('ask_',''), label: '⤳', yes: null});
@@ -2801,13 +2821,21 @@ function renderResult(id) {
         var ws = findWrongStep(id, canon.key, stepsToCheck);
         if (ws) {
           var qText = ws.questionText ? '<div style="color:#888;font-size:.72rem;margin-bottom:2px">' + ws.questionText + '</div>' : '';
-          // For rūpaka: add explanation of WHY step 2 should be No
+          // Diagnostic contrast: explain WHY the diverged step matters
+          var STEP_CONTRASTS = {
+            ask_dvandva: function() { return L('Dvandva перечисляет равноправные члены («X и Y»), а не подчиняет один другому.', 'Dvandva coordinates equal members ("X and Y"), rather than subordinating one to the other.'); },
+            ask_bv_role: function() { return L('Bahuvrīhi — экзоцентрическое определение внешнего предмета («имеющий X»), а не сам X.', 'Bahuvrīhi is an exocentric modifier of an external referent ("having X"), not X itself.'); },
+            ask_same_case: function() { return L('В karmadhāraya оба члена согласованы в одном падеже; в tatpuruṣa первый зависит от второго.', 'In karmadhāraya both members share the same case; in tatpuruṣa the first depends on the second.'); },
+            ask_tp_aluk: function() { return L('В aluk-tatpuruṣa падежное окончание первого члена не усекается.', 'In aluk-tatpuruṣa the case ending of the first member is preserved rather than dropped.'); }
+          };
           var extraExplain = '';
           if (canon && (canon.key === 'r_km_rupaka') && ws.stepNum === 2) {
             extraExplain = '<div style="margin-top:4px;font-size:.74rem;color:#555;font-style:italic">'
               + L('Пояснение: vidyā и dhana действительно разные понятия. Но вопрос шага 2 спрашивает не о различии, а о <strong>типе отношения</strong>: dvandva = X и Y <em>перечисляются</em> рядом; rūpaka = X <strong>отождествляется</strong> с Y через eva (X есть Y). В rūpaka нет координации — есть идентификация.',
                 'Explanation: vidyā and dhana are indeed different concepts. But step 2 asks not about difference, but about the <strong>type of relation</strong>: dvandva = X and Y are <em>enumerated</em> as co-equals; rūpaka = X is <strong>identified</strong> with Y via eva (X is Y). No coordination — only identification.')
               + '</div>';
+          } else if (ws.nodeId && STEP_CONTRASTS[ws.nodeId]) {
+            extraExplain = '<div style="margin-top:4px;font-size:.74rem;color:#555;font-style:italic">' + STEP_CONTRASTS[ws.nodeId]() + '</div>';
           }
           wrongStepHtml = '<div style="margin-top:6px;padding:6px 9px;background:rgba(0,0,0,.06);border-radius:4px;font-size:.76rem;line-height:1.55">'
             + qText
@@ -2830,6 +2858,7 @@ function renderResult(id) {
 }
 
 function restart(keepWord) {
+  hintRevealed = false;
   stepHistory = [];
   nodeHistory = [];
   startTime = Date.now();

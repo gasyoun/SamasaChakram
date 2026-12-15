@@ -8,6 +8,8 @@
 
 # Python bytecode
 __pycache__/
+.cache/
+*.sqlite
 *.py[cod]
 
 # Machine-local agent routing profile (agents-doctor output) — never committed.

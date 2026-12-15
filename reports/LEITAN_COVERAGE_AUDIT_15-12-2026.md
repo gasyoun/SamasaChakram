@@ -1,63 +1,100 @@
 # Leitan §§ Coverage Audit in CANONICAL_DB (W1.1)
 
-_Generated: 15-12-2026 from `docs/drumam/index.html`_
+_Generated: 15-12-2026 from `docs/drumam/index.html` and `docs/paragrafy/index.html`_
 
-- **`CANONICAL_DB` total:** 169 entries
-- **Leitan-anchored entries:** 128 across **34** distinct `Leitan §` sections
-- **Non-Leitan / other-source entries:** 41
-- **`CANONICAL_DB_EDITORIAL` (drafts):** 11 entries
+- **`CANONICAL_DB` total:** 192 entries
+- **Leitan-anchored entries:** 156 across **47** / **67** `Leitan §` sections
+- **Uncovered `Leitan §` sections:** 28
+- **Non-Leitan / other-source entries:** 36
+- **`CANONICAL_DB_EDITORIAL` (drafts):** 3 entries
 
 ## Covered Leitan §§
 
 | Section | Count | Examples |
 |---|---:|---|
-| §4.1.2 | 5 | `duḥkhātītaḥ`, `kṛṣṇaśritaḥ`, `muhūrtasukham`, `svargagataḥ`, `grāmagataḥ` |
+| §1 | 1 | `nṛpatiḥ` |
+| §2 | 1 | `devadattaḥ` |
+| §3 | 1 | `rāmaputraḥ` |
+| §4.1.1 | 1 | `ardharātraḥ` |
+| §4.1.2 | 6 | `duḥkhātītaḥ`, `kṛṣṇaśritaḥ`, `muhūrtasukham`, `svargagataḥ`, `grāmagataḥ`, … |
 | §4.1.3 | 3 | `haritrātaḥ`, `vākkalahaḥ`, `dhānyārthaḥ` |
-| §4.1.4 | 13 | `yūpadāruḥ`, `kumbhamṛttikā`, `snānārtham`, `bhūtabaliḥ`, `gosukham`, … |
-| §4.1.5 | 12 | `vyāghrabhītaḥ`, `vṛkabhītiḥ`, `nṛpabhītiḥ`, `sukāpetaḥ`, `kalpanāpoḍhaḥ`, … |
+| §4.1.4 | 14 | `yūpadāruḥ`, `kumbhamṛttikā`, `snānārtham`, `bhūtabaliḥ`, `gosukham`, … |
+| §4.1.5 | 13 | `vyāghrabhītaḥ`, `vṛkabhītiḥ`, `nṛpabhītiḥ`, `sukāpetaḥ`, `kalpanāpoḍhaḥ`, … |
 | §4.1.6 | 21 | `rājaputraḥ`, `himālayaḥ`, `rājapuruṣaḥ`, `indriyanigrahaḥ`, `devapūjā`, … |
 | §4.1.7 | 21 | `premadhūrtaḥ`, `akṣadhūrtaḥ`, `vidyāpraṇītaḥ`, `kalāpravīṇaḥ`, `kāryacaturaḥ`, … |
-| §4.1.8 | 2 | `abrāhmaṇaḥ`, `nagaḥ` |
-| §4.1.9 | 5 | `pravātaḥ`, `prācāryaḥ`, `samadhvaḥ`, `prapitāmahaḥ`, `anumānam` |
+| §4.1.8 | 3 | `abrāhmaṇaḥ`, `nagaḥ`, `yudhiṣṭhiraḥ` |
+| §4.1.9 | 6 | `pravātaḥ`, `prācāryaḥ`, `samadhvaḥ`, `prapitāmahaḥ`, `anumānam`, … |
 | §4.1.10 | 1 | `vijñānam` |
 | §4.1.11 | 4 | `kumbhakāraḥ`, `manujaḥ`, `nagaragāmī`, `hṛdayagrāhī` |
-| §4.2 | 1 | `nīlotpalam` |
 | §4.2.1 | 6 | `mahārājaḥ`, `kṛṣṇasarpaḥ`, `priyadattaḥ`, `sundarakanyā`, `tuṅgavṛkṣaḥ`, … |
-| §4.2.2 | 3 | `rājarṣiḥ`, `rājalakṣmīḥ`, `brahmarṣiḥ` |
-| §4.2.4 | 2 | `śītoṣṇam`, `haritāruṇam` |
-| §4.2.5 | 3 | `meghaśyāmaḥ`, `candramukham`, `padmanābhaḥ` |
-| §4.2.7 | 2 | `vidyādhanam`, `saṃsārārṇavaḥ` |
+| §4.2.2 | 4 | `rājarṣiḥ`, `rājalakṣmīḥ`, `brahmarṣiḥ`, `ghanaśyāmaḥ` |
+| §4.2.3 | 1 | `puruṣavyāghraḥ` |
+| §4.2.4 | 2 | `haritāruṇam`, `vidyādhanaṃ` |
+| §4.2.5 | 4 | `nīlotpalam`, `meghaśyāmaḥ`, `candramukham`, `padmanābhaḥ` |
+| §4.2.6 | 1 | `śākapārthivaḥ` |
+| §4.2.7 | 3 | `vidyādhanam`, `saṃsārārṇavaḥ`, `śītoṣṇaḥ` |
+| §4.2.8 | 1 | `pañcagavam` |
 | §5 | 2 | `caturānanaḥ`, `puraḥphalaḥ` |
-| §5.1 | 1 | `mahābāhuḥ` |
-| §5.1.2 | 1 | `nirjitakāmaḥ` |
-| §5.1.3 | 2 | `prāñjaliḥ`, `praparṇaḥ` |
-| §5.1.4 | 3 | `saputraḥ`, `sakṛṣṇaḥ`, `sarāmaḥ` |
-| §5.1.5 | 2 | `pītāmbaraḥ`, `pītāmbaram` |
-| §5.1.7 | 2 | `abhāryaḥ`, `aputraḥ` |
-| §5.2.1 | 1 | `cakrapāṇiḥ` |
-| §6.1.1 | 1 | `rāmakṛṣṇau` |
-| §6.1.4 | 1 | `dharmārthakāmamokṣāḥ` |
-| §6.2.2 | 1 | `pāṇipādamukham` |
-| §7.1 | 1 | `adhihari` |
-| §7.2 | 1 | `upagaṅgam` |
-| §7.3 | 1 | `pratiagniṣṭomam` |
-| §7.5 | 1 | `nirmakṣikam` |
+| §5.1.1 | 1 | `pītāmbaraḥ` |
+| §5.1.2 | 2 | `cakrapāṇiḥ`, `nirjitakāmaḥ` |
+| §5.1.3 | 2 | `prāñjaliḥ`, `caturmukhaḥ` |
+| §5.1.4 | 3 | `mahābāhuḥ`, `sakṛṣṇaḥ`, `sarāmaḥ` |
+| §5.1.5 | 2 | `pītāmbaram`, `vīrapuruṣakaḥ` |
+| §5.1.6 | 1 | `aputraḥ` |
+| §5.1.7 | 2 | `abhāryaḥ`, `putrādiḥ` |
+| §5.1.8 | 1 | `saputraḥ` |
+| §5.2.1 | 1 | `vyāghrapādaḥ` |
+| §5.2.2 | 1 | `praparṇaḥ` |
+| §6.1.1 | 2 | `rāmakṛṣṇau`, `śītoṣṇam` |
+| §6.1.3 | 1 | `pāṇipādam` |
+| §6.1.4 | 2 | `dharmārthakāmamokṣāḥ`, `sukhaduḥkham` |
+| §6.2.2 | 2 | `pāṇipādamukham`, `devāsurāḥ` |
+| §6.2.3 | 1 | `rāmalakṣmaṇau` |
+| §7.1 | 2 | `adhihari`, `upakṛṣṇam` |
+| §7.2 | 2 | `upagaṅgam`, `nirmakṣikam` |
+| §7.3 | 2 | `yathāśakti`, `pratiagniṣṭomam` |
+| §7.4 | 1 | `pratidinam` |
+| §7.7 | 1 | `pratyakṣam` |
+| §7.8 | 1 | `anurūpam` |
 | §7.9 | 1 | `anugaṅgam` |
-| §7.10 | 1 | `yathāśakti` |
+| §8 | 1 | `daṇḍādaṇḍi` |
 | §9 | 1 | `lokanāthaḥ` |
+
+## Uncovered Leitan §§
+
+- §4.1.12
+- §4.1.13
+- §4.3
+- §5.1
+- §5.1.9
+- §5.2
+- §5.3
+- §5.4
+- §5.5
+- §5.6
+- §5.7
+- §6.1
+- §6.2
+- §7.5
+- §7.6
+- §7.10
+- §7.11
+- §10
+- §10.1
+- §10.2
+- §11
+- §12
+- §12.1
+- §12.2
+- §12.3
+- §12.4
+- §13
+- §14
 
 ## Editorial Drafts (`CANONICAL_DB_EDITORIAL`)
 
 | Word | Target | Source |
 |---|---|---|
-| `arthakuśalaḥ` | `r_tp_loc` | Leitan §4.1.7 (kuśala-rule) |
-| `bhikṣāṭanam` | `r_tp_dat` | Leitan §4.1.4 |
-| `dharmaśīlaḥ` | `r_bahuvrishi` | editorial draft (MW: mfn. of a virtuous disposition; DCS cmps: bahuvrihi) |
-| `durganipuṇaḥ` | `r_tp_loc` | Leitan §4.1.7 (nipuṇa-rule) |
-| `hṛdayagrāhī` | `r_tp_upapada` | Leitan §4.1.11 (upapada: kṛdanta) |
 | `karmaśūraḥ` | `r_tp_loc` | editorial draft |
-| `pāpabhīruḥ` | `r_tp_abl` | Leitan §4.1.5 (fear-rule: bhī-) |
-| `raṇapaṇḍitaḥ` | `r_tp_loc` | Leitan §4.1.7 (paṇḍita-rule) |
 | `satyadhṛtiḥ` | `r_bahuvrishi` | editorial draft |
 | `yajñadīkṣitaḥ` | `r_tp_loc` | editorial draft |
-| `ātmaviśvāsaḥ` | `r_tp_gen` | editorial draft (ṣaṣṭhī default) |

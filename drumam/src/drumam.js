@@ -900,6 +900,14 @@ function mwLink(iastWord) {
     + iastWord + '</a>';
 }
 
+function dcsLink(iastWord) {
+  var stem = iastWord.replace(/[ḥṃ]$/, '').replace(/au$/, 'a').replace(/āḥ$/, 'ā').replace(/aḥ$/, 'a').replace(/am$/, 'a').replace(/iḥ$/, 'i').replace(/uḥ$/, 'u');
+  var url = 'https://www.sanskrit-linguistics.org/dcs/index.php?contents=search&search=' + encodeURIComponent(stem);
+  return '<a href="' + url + '" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" '
+    + 'style="font-size:.72rem;color:#666;text-decoration:none;border-bottom:1px dotted #999;margin-left:4px" '
+    + 'title="DCS corpus search: ' + stem + '">DCS</a>';
+}
+
 function iastToVelthuis(s) {
   var map = [
     ['ṭh','.th'],['ḍh','.dh'],
@@ -2787,7 +2795,7 @@ function renderResult(id) {
 
   var refs = r.refs[lang] || r.refs.ru;
   var exRows = r.examples.map(function(e){
-    return '<div class="ex-row"><span class="ex-iast">'+mwLink(e.iast)+'</span>'
+    return '<div class="ex-row"><span class="ex-iast">'+mwLink(e.iast)+dcsLink(e.iast)+'</span>'
       +'<span class="ex-comp">'+e.comp()+'</span>'
       +' : '+inriaLink(e.v)+' — «⁠<em>'+e.t()+'</em>⁠» <span class="ex-src">'+e.src+'</span></div>';
   }).join('');

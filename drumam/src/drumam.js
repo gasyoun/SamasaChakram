@@ -3019,7 +3019,13 @@ function renderLB() {
       +'<span style="font-size:.72rem;color:#888;margin-right:8px">'+r.correct+'/'+r.total+'</span>'
       +'<span class="lb-score">'+r.score+'</span></div>';
   }).join('') : '<div style="text-align:center;color:#aaa;padding:20px;font-size:.85rem">'+L('Пока нет данных. Введите ник и начните анализировать!','No data yet. Enter a nickname and start analyzing!')+'</div>';
-  document.getElementById('lb-list').innerHTML = html;
+  var periodEntries = getLBEntries(currentLBPeriod);
+  var noHintCount = periodEntries.filter(function(e) { return !e.usedHint; }).length;
+  var noHintPct = periodEntries.length ? Math.round((noHintCount / periodEntries.length) * 100) : 0;
+  var hintSummary = periodEntries.length
+    ? '<div style="font-size:.76rem;color:#666;margin-bottom:6px">' + L('Без подсказок:', 'Solved without hints:') + ' <strong>' + noHintPct + '%</strong> (' + noHintCount + '/' + periodEntries.length + ')</div>'
+    : '';
+  document.getElementById('lb-list').innerHTML = hintSummary + html;
 
   // Hard types
   var hardTypes = buildHardTypes(currentLBPeriod);

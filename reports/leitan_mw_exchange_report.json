@@ -1,0 +1,1256 @@
+{
+  "summary": {
+    "total_examples": 62,
+    "mapped_stems": 62,
+    "unmapped_count": 0,
+    "unmapped": [],
+    "with_purvapada_mates": 12,
+    "with_uttarapada_mates": 12
+  },
+  "results": [
+    {
+      "compound": "rājasevakaḥ",
+      "comp": "rājan (царь) + sevaka (слуга)",
+      "type": "ṣaṣṭhī-tatpuruṣa",
+      "para": "§4.1.6",
+      "purvapada": "rāja",
+      "uttarapada": "sevaka",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "dhānī",
+          "compound": "rājadhānī",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 1
+    },
+    {
+      "compound": "himālayaḥ",
+      "comp": "hima (снег/мороз) + ālaya (жилище)",
+      "type": "ṣaṣṭhī-tatpuruṣa",
+      "para": "§4.1.6",
+      "purvapada": "hima",
+      "uttarapada": "ālaya",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "caurabhayam",
+      "comp": "caura (вор/грабитель) + bhaya (страх)",
+      "type": "pañcamī-tatpuruṣa",
+      "para": "§4.1.5",
+      "purvapada": "caura",
+      "uttarapada": "bhaya",
+      "purvapada_mates": [
+        {
+          "stem": "nir",
+          "compound": "nirbhaya",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "prati",
+          "compound": "pratibhaya",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 2,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "grāmagataḥ",
+      "comp": "grāma (деревня) + gata (пошедший, от √gam)",
+      "type": "dvitīyā-tatpuruṣa",
+      "para": "§4.1.2",
+      "purvapada": "grāma",
+      "uttarapada": "gata",
+      "purvapada_mates": [
+        {
+          "stem": "dur",
+          "compound": "durgata",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "vi",
+          "compound": "vigata",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [
+        {
+          "stem": "ṇī",
+          "compound": "grāmaṇī",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 2,
+      "total_uttarapada_mates": 1
+    },
+    {
+      "compound": "pāṭhaśālā",
+      "comp": "pāṭha (рецитация/обучение) + śālā (здание/зал)",
+      "type": "caturthī-tatpuruṣa",
+      "para": "§4.1.4",
+      "purvapada": "pāṭha",
+      "uttarapada": "śālā",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "yuddhanipuṇaḥ",
+      "comp": "yuddha (бой/сражение) + nipuṇa (искусный/умелый)",
+      "type": "saptamī-tatpuruṣa",
+      "para": "§4.1.7",
+      "purvapada": "yuddha",
+      "uttarapada": "nipuṇa",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "abrāhmaṇaḥ",
+      "comp": "a- (не-) + brāhmaṇa (брахман)",
+      "type": "nañ-tatpuruṣa",
+      "para": "§4.1.8",
+      "purvapada": "a",
+      "uttarapada": "brāhmaṇa",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "vākkalahaḥ",
+      "comp": "vāc (речь, слово) + kalaha (спор)",
+      "type": "tṛtīyā-tatpuruṣa",
+      "para": "§4.1.3",
+      "purvapada": "vāc",
+      "uttarapada": "kalaha",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "gṛhajātaḥ",
+      "comp": "gṛha (дом) + jāta (рождённый, от √jan)",
+      "type": "dvitīyā-tatpuruṣa",
+      "para": "Зал.§193",
+      "purvapada": "gṛha",
+      "uttarapada": "jāta",
+      "purvapada_mates": [
+        {
+          "stem": "su",
+          "compound": "sujāta",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "pāri",
+          "compound": "pārijāta",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [
+        {
+          "stem": "pati",
+          "compound": "gṛhapati",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 2,
+      "total_uttarapada_mates": 1
+    },
+    {
+      "compound": "svargapatitaḥ",
+      "comp": "svarga (небо/рай) + patita (упавший, от √pat)",
+      "type": "pañcamī-tatpuruṣa",
+      "para": "§4.1.5",
+      "purvapada": "svarga",
+      "uttarapada": "patita",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "manujaḥ",
+      "comp": "manu (первочеловек Ману) + ja (рождённый, от √jan)",
+      "type": "upapada-tatpuruṣa",
+      "para": "§4.1.11",
+      "purvapada": "manu",
+      "uttarapada": "ja",
+      "purvapada_mates": [
+        {
+          "stem": "ku",
+          "compound": "kuja",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "kara",
+          "compound": "karaja",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "saro",
+          "compound": "saroja",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "tanu",
+          "compound": "tanuja",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "bala",
+          "compound": "balaja",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "kośa",
+          "compound": "kośaja",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "nīra",
+          "compound": "nīraja",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "tīra",
+          "compound": "tīraja",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 14,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "kumbhakāraḥ",
+      "comp": "kumbha (горшок) + kāra (делатель, √kṛ)",
+      "type": "upapada-tatpuruṣa",
+      "para": "§4.1.11",
+      "purvapada": "kumbha",
+      "uttarapada": "kāra",
+      "purvapada_mates": [
+        {
+          "stem": "ha",
+          "compound": "hakāra",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "vi",
+          "compound": "vikāra",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "ya",
+          "compound": "yakāra",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "huṃ",
+          "compound": "huṃkāra",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "sat",
+          "compound": "satkāra",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "svī",
+          "compound": "svīkāra",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "śīt",
+          "compound": "śītkāra",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "ahaṃ",
+          "compound": "ahaṃkāra",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 16,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "nagaḥ",
+      "comp": "na (не) + ga (идущий, √gam)",
+      "type": "nañ-tatpuruṣa",
+      "para": "§4.1.8",
+      "purvapada": "na",
+      "uttarapada": "ga",
+      "purvapada_mates": [
+        {
+          "stem": "puro",
+          "compound": "puroga",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "tura",
+          "compound": "turaga",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "viha",
+          "compound": "vihaga",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "panna",
+          "compound": "pannaga",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "kha",
+          "compound": "khaga",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "pura",
+          "compound": "puraga",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "pāra",
+          "compound": "pāraga",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "adhva",
+          "compound": "adhvaga",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [
+        {
+          "stem": "puṃsaka",
+          "compound": "napuṃsaka",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 12,
+      "total_uttarapada_mates": 1
+    },
+    {
+      "compound": "agnivarṇaḥ",
+      "comp": "agni (огонь) + varṇa (цвет)",
+      "type": "ṣaṣṭhī-tatpuruṣa",
+      "para": "§4.1.6",
+      "purvapada": "agni",
+      "uttarapada": "varṇa",
+      "purvapada_mates": [
+        {
+          "stem": "sa",
+          "compound": "savarṇa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 1,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "agniśikhā",
+      "comp": "agni (огонь) + śikhā (язык/вершина)",
+      "type": "ṣaṣṭhī-tatpuruṣa",
+      "para": "§4.1.6",
+      "purvapada": "agni",
+      "uttarapada": "śikhā",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "atharvāṅgirasaḥ",
+      "comp": "atharvan (Атхарван) + aṅgiras (Ангирас)",
+      "type": "ṣaṣṭhī-tatpuruṣa",
+      "para": "§4.1.6",
+      "purvapada": "atharvan",
+      "uttarapada": "aṅgiras",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "meghaśyāmaḥ",
+      "comp": "megha (туча/облако) + śyāma (тёмносиний)",
+      "type": "upamānapūrvapada-karmadhāraya",
+      "para": "§4.2.5",
+      "purvapada": "megha",
+      "uttarapada": "śyāma",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "mahārājaḥ",
+      "comp": "mahā- (великий, от mahat) + rāja (царь)",
+      "type": "viśeṣaṇapūrvapada-karmadhāraya",
+      "para": "§4.2.1",
+      "purvapada": "mahā",
+      "uttarapada": "rāja",
+      "purvapada_mates": [
+        {
+          "stem": "sāma",
+          "compound": "sāmarāja",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "malla",
+          "compound": "mallarāja",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "vatsa",
+          "compound": "vatsarāja",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "bhṛṅga",
+          "compound": "bhṛṅgarāja",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [
+        {
+          "stem": "kalpa",
+          "compound": "mahākalpa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "mātra",
+          "compound": "mahāmātra",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "yajña",
+          "compound": "mahāyajña",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "bhāṣya",
+          "compound": "mahābhāṣya",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "pātakin",
+          "compound": "mahāpātakin",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 4,
+      "total_uttarapada_mates": 5
+    },
+    {
+      "compound": "vidyādhanam",
+      "comp": "vidyā (знание) + dhana (богатство/сокровище)",
+      "type": "avadhāraṇa-karmadhāraya",
+      "para": "§4.2.7",
+      "purvapada": "vidyā",
+      "uttarapada": "dhana",
+      "purvapada_mates": [
+        {
+          "stem": "tapo",
+          "compound": "tapodhana",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [
+        {
+          "stem": "dhara",
+          "compound": "vidyādhara",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 1,
+      "total_uttarapada_mates": 1
+    },
+    {
+      "compound": "śītoṣṇam",
+      "comp": "śīta (холодный) + uṣṇa (горячий/тёплый)",
+      "type": "viśeṣaṇobhayapada-karmadhāraya",
+      "para": "§4.2.4",
+      "purvapada": "śīta",
+      "uttarapada": "uṣṇa",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "rājarṣiḥ",
+      "comp": "rājan (царь) + ṛṣi (провидец/мудрец)",
+      "type": "karmadhāraya-appos",
+      "para": "§4.2.2",
+      "purvapada": "rājan",
+      "uttarapada": "ṛṣi",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "mahāvīraḥ",
+      "comp": "mahā- (великий) + vīra (герой/богатырь)",
+      "type": "viśeṣaṇapūrvapada-karmadhāraya",
+      "para": "Зал.§193",
+      "purvapada": "mahā",
+      "uttarapada": "vīra",
+      "purvapada_mates": [
+        {
+          "stem": "kara",
+          "compound": "karavīra",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [
+        {
+          "stem": "kalpa",
+          "compound": "mahākalpa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "mātra",
+          "compound": "mahāmātra",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "yajña",
+          "compound": "mahāyajña",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "bhāṣya",
+          "compound": "mahābhāṣya",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "pātakin",
+          "compound": "mahāpātakin",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 1,
+      "total_uttarapada_mates": 5
+    },
+    {
+      "compound": "saṃsārārṇavaḥ",
+      "comp": "saṃsāra (круговерть бытия) + arṇava (океан)",
+      "type": "avadhāraṇa-karmadhāraya",
+      "para": "§4.2.7",
+      "purvapada": "saṃsāra",
+      "uttarapada": "arṇava",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "pītāmbaraḥ [hariḥ]",
+      "comp": "pīta (жёлтый) + ambara (одежда/ткань)",
+      "type": "bahuvrīhi-ṣaṣṭhī",
+      "para": "§5.1.5",
+      "purvapada": "pīta",
+      "uttarapada": "ambara",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "abhāryaḥ [devadattaḥ]",
+      "comp": "a- (нет) + bhāryā (жена)",
+      "type": "bahuvrīhi-nañ",
+      "para": "§5.1.7",
+      "purvapada": "a",
+      "uttarapada": "bhāryā",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "cakrapāṇiḥ [hariḥ]",
+      "comp": "cakra (диск, метательное оружие) + pāṇi (рука/ладонь)",
+      "type": "bahuvrīhi-vyadhikaraṇa",
+      "para": "§5.2.1",
+      "purvapada": "cakra",
+      "uttarapada": "pāṇi",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "vartin",
+          "compound": "cakravartin",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "vāla",
+          "compound": "cakravāla",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 2
+    },
+    {
+      "compound": "nirjitakāmaḥ [śivaḥ]",
+      "comp": "nirjita (побеждённый) + kāma (бог Кама/Эрос)",
+      "type": "bahuvrīhi-tṛtīyā",
+      "para": "§5.1.2",
+      "purvapada": "nirjita",
+      "uttarapada": "kāma",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "dīrghabāhuḥ",
+      "comp": "dīrgha (длинный) + bāhu (рука/предплечье)",
+      "type": "bahuvrīhi",
+      "para": "Зал.§194",
+      "purvapada": "dīrgha",
+      "uttarapada": "bāhu",
+      "purvapada_mates": [
+        {
+          "stem": "prati",
+          "compound": "pratibāhu",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 1,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "gataprāṇaḥ",
+      "comp": "gata (ушедший, от √gam) + prāṇa (дыхание/жизнь)",
+      "type": "bahuvrīhi",
+      "para": "Зал.§194",
+      "purvapada": "gata",
+      "uttarapada": "prāṇa",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "rāmakṛṣṇau",
+      "comp": "rāma (Рама) + kṛṣṇa (Кришна) — два имени",
+      "type": "dvandva-itaretara",
+      "para": "§6.1.1",
+      "purvapada": "rāma",
+      "uttarapada": "kṛṣṇa — два имени",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "rāmāyaṇa",
+          "compound": "rāmāyaṇa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 1
+    },
+    {
+      "compound": "pāṇipādamukham",
+      "comp": "pāṇi (рука) + pāda (нога/ступня) + mukha (лицо/рот)",
+      "type": "dvandva-samāhāra",
+      "para": "§6.2.2",
+      "purvapada": "pāṇi",
+      "uttarapada": "mukha",
+      "purvapada_mates": [
+        {
+          "stem": "parāṅ",
+          "compound": "parāṅmukha",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [
+        {
+          "stem": "pāda",
+          "compound": "pāṇipāda",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 1,
+      "total_uttarapada_mates": 1
+    },
+    {
+      "compound": "hastyaśvāḥ",
+      "comp": "hastin (слон) + aśva (лошадь) — виды животных",
+      "type": "dvandva-itaretara",
+      "para": "Зал.§192",
+      "purvapada": "hastin",
+      "uttarapada": "aśva — виды животных",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "sūryacandrou",
+      "comp": "sūrya (солнце) + candra (луна) — два светила",
+      "type": "dvandva-itaretara",
+      "para": "Зал.§192",
+      "purvapada": "sūrya",
+      "uttarapada": "candra — два светила",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "candratārakam",
+      "comp": "candra (луна) + tāraka (звёзды) — небесные тела",
+      "type": "dvandva-samāhāra",
+      "para": "Зал.§192",
+      "purvapada": "candra",
+      "uttarapada": "tāraka — небесные тела",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "kalā",
+          "compound": "candrakalā",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "sūri",
+          "compound": "candrasūri",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 2
+    },
+    {
+      "compound": "upagaṅgam",
+      "comp": "upa- (рядом/близ) + gaṅgā (река Ганга)",
+      "type": "avyayībhāva",
+      "para": "§7.2",
+      "purvapada": "upa",
+      "uttarapada": "gaṅgā",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "nirmakṣikam",
+      "comp": "nir- (без/прочь от) + makṣikā (муха)",
+      "type": "avyayībhāva",
+      "para": "§7.5",
+      "purvapada": "nir",
+      "uttarapada": "makṣikā",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "mala",
+          "compound": "nirmala",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "veda",
+          "compound": "nirveda",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "lajja",
+          "compound": "nirlajja",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "vacana",
+          "compound": "nirvacana",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "āsa",
+          "compound": "nirāsa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "ūḍha",
+          "compound": "nirūḍha",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "bhaya",
+          "compound": "nirbhaya",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "bhoga",
+          "compound": "nirbhoga",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 21
+    },
+    {
+      "compound": "yathāśakti",
+      "comp": "yathā (согласно) + śakti (сила/способность)",
+      "type": "avyayībhāva",
+      "para": "§7.10",
+      "purvapada": "yathā",
+      "uttarapada": "śakti",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "anugaṅgam",
+      "comp": "anu- (вслед/вдоль) + gaṅgā (река Ганга)",
+      "type": "avyayībhāva",
+      "para": "§7.9",
+      "purvapada": "anu",
+      "uttarapada": "gaṅgā",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "treehouse",
+      "comp": "tree + house (дерево + дом)",
+      "type": "tatpuruṣa-loc",
+      "para": "Ruppel p.139",
+      "purvapada": "tree",
+      "uttarapada": "дом)",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "blackbird",
+      "comp": "black + bird (чёрный + птица)",
+      "type": "karmadhāraya-adj",
+      "para": "Ruppel p.138",
+      "purvapada": "black",
+      "uttarapada": "птица)",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "barefoot",
+      "comp": "bare + foot (голый + ступня)",
+      "type": "bahuvrīhi",
+      "para": "Ruppel p.140",
+      "purvapada": "bare",
+      "uttarapada": "ступня)",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "bitter-sweet",
+      "comp": "bitter + sweet (горький + сладкий)",
+      "type": "dvandva",
+      "para": "Ruppel p.141",
+      "purvapada": "bitter",
+      "uttarapada": "сладкий)",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "cookbook",
+      "comp": "cook + book (приготовление пищи + книга)",
+      "type": "tatpuruṣa-dat",
+      "para": "Ruppel p.139",
+      "purvapada": "cook",
+      "uttarapada": "книга)",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "whiteboard",
+      "comp": "white + board (белый + доска)",
+      "type": "karmadhāraya-adj",
+      "para": "Ruppel p.138",
+      "purvapada": "white",
+      "uttarapada": "доска)",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "ruby-red",
+      "comp": "ruby + red (рубин + красный)",
+      "type": "karmadhāraya-upamana",
+      "para": "Ruppel p.138",
+      "purvapada": "ruby",
+      "uttarapada": "красный)",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "brown-eyed",
+      "comp": "brown + eyed (карий + глазый)",
+      "type": "bahuvrīhi",
+      "para": "Ruppel p.140",
+      "purvapada": "brown",
+      "uttarapada": "глазый)",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "singer-songwriter",
+      "comp": "singer + songwriter (певец + автор песен)",
+      "type": "dvandva",
+      "para": "Ruppel p.142",
+      "purvapada": "singer",
+      "uttarapada": "автор песен)",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "handbag",
+      "comp": "hand + bag (рука + сумка)",
+      "type": "tatpuruṣa-inst",
+      "para": "Ruppel p.139",
+      "purvapada": "hand",
+      "uttarapada": "сумка)",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "long-haired",
+      "comp": "long + haired (длинный + волосатый)",
+      "type": "bahuvrīhi",
+      "para": "Ruppel p.140",
+      "purvapada": "long",
+      "uttarapada": "волосатый)",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "skyscraper",
+      "comp": "sky + scraper (небо + скребок)",
+      "type": "tatpuruṣa",
+      "para": "Ruppel",
+      "purvapada": "sky",
+      "uttarapada": "скребок)",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "crystal-clear",
+      "comp": "crystal + clear (кристалл + чистый/прозрачный)",
+      "type": "karmadhāraya-upamana",
+      "para": "Ruppel p.138",
+      "purvapada": "crystal",
+      "uttarapada": "чистый/прозрачный)",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "маслозавод",
+      "comp": "масло + завод — генетивное отношение",
+      "type": "ṣaṣṭhī-tatpuruṣa",
+      "para": "Зал.§193",
+      "purvapada": "масло",
+      "uttarapada": "завод — генетивное отношение",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "белоэмигрант",
+      "comp": "белый + эмигрант — прилагательное+существительное",
+      "type": "karmadhāraya-adj",
+      "para": "Зал.§193",
+      "purvapada": "белый",
+      "uttarapada": "существительное",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "темно-серый",
+      "comp": "тёмный + серый — два прилагательных",
+      "type": "karmadhāraya-ubhaya",
+      "para": "Зал.§193",
+      "purvapada": "тёмный",
+      "uttarapada": "серый — два прилагательных",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "длиннорукий",
+      "comp": "длинный + рукий — «имеющий длинные руки»",
+      "type": "bahuvrīhi",
+      "para": "Зал.§194",
+      "purvapada": "длинный",
+      "uttarapada": "рукий — «имеющий длинные руки»",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "хлеб-соль",
+      "comp": "хлеб + соль — два равноправных существительных",
+      "type": "dvandva-itaretara",
+      "para": "Зал.§192",
+      "purvapada": "хлеб",
+      "uttarapada": "соль — два равноправных существительных",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "царь-пушка",
+      "comp": "царь + пушка — два существительных в аппозиции",
+      "type": "karmadhāraya-appos",
+      "para": "Зал.§193",
+      "purvapada": "царь",
+      "uttarapada": "пушка — два существительных в аппозиции",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "громоподобный",
+      "comp": "гром + подобный — сравнение с «как гром»",
+      "type": "karmadhāraya-upamana",
+      "para": "Зал.§193",
+      "purvapada": "гром",
+      "uttarapada": "подобный — сравнение с «как гром»",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "одноногий",
+      "comp": "одно + ногий — «имеющий одну ногу»",
+      "type": "bahuvrīhi",
+      "para": "Зал.§194",
+      "purvapada": "одно",
+      "uttarapada": "ногий — «имеющий одну ногу»",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "безродный",
+      "comp": "без + родный — «не имеющий рода»",
+      "type": "bahuvrīhi-nan",
+      "para": "Зал.§194",
+      "purvapada": "без",
+      "uttarapada": "родный — «не имеющий рода»",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "скороход",
+      "comp": "скоро (быстро) + ход — «быстрый ходок»",
+      "type": "tatpuruṣa",
+      "para": "Зал.§193",
+      "purvapada": "скоро",
+      "uttarapada": "ход — «быстрый ходок»",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "купля-продажа",
+      "comp": "купля + продажа — два действия",
+      "type": "dvandva-itaretara",
+      "para": "Зал.§192",
+      "purvapada": "купля",
+      "uttarapada": "продажа — два действия",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    }
+  ]
+}

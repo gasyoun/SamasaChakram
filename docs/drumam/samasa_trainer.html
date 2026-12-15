@@ -797,9 +797,15 @@ function shuffle(arr) {
 }
 
 function renderCompoundHeader(q, cpdClass = 'compound') {
+  const mates = (typeof MW_SLOT_MATES !== 'undefined' && MW_SLOT_MATES[q.compound]) ? MW_SLOT_MATES[q.compound] : null;
+  const matesHtml = mates ? `<div style="font-size:.75rem;color:#555;margin:-4px 0 8px;display:flex;flex-wrap:wrap;gap:4px;align-items:center">${
+    mates.a.length ? `<span style="color:#888">A′:</span>${mates.a.map(([s,c])=>`<span title="${c}" style="background:#eef2ff;color:#3730a3;padding:1px 6px;border-radius:4px;cursor:default">${s}</span>`).join('')}` : ''
+  }${
+    mates.b.length ? `<span style="color:#888;margin-left:6px">B′:</span>${mates.b.map(([s,c])=>`<span title="${c}" style="background:#ecfdf5;color:#065f46;padding:1px 6px;border-radius:4px;cursor:default">${s}</span>`).join('')}` : ''
+  }</div>` : '';
   return `<div class="${cpdClass}">${q.compound}</div>
       ${q.devan ? `<div class="compound-devan">${q.devan}</div>` : ''}
-      ${q.comp ? `<div style="font-size:.82rem;color:#666;margin-bottom:8px;font-style:normal"><span style="color:#999;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em">${I18N.components}: </span>${q.comp}</div>` : ''}`;
+      ${q.comp ? `<div style="font-size:.82rem;color:#666;margin-bottom:8px;font-style:normal"><span style="color:#999;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em">${I18N.components}: </span>${q.comp}</div>` : ''}${matesHtml}`;
 }
 
 function renderQ1() {

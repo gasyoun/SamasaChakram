@@ -225,12 +225,12 @@ _Created: 10-12-2026 · Last updated: 15-12-2026 · Model: Gemini 4 Hydrogen (Lo
 | Method | Linked ACL Paper(s) | Committed Dataset | Enables | Nearest Repo Equivalent (Gap Delta) |
 | :--- | :--- | :--- | :--- | :--- |
 | **SaCTI (4-class binary)** | [Krishna et al., WSSANLP 2016 (W16-3701)](https://aclanthology.org/W16-3701/) | `top1000` Drumam compounds | SC-H2, Confusion Matrix | H5278 58-way probe (no 4-class macro rollup or feature ablation) |
-| **Neural Feature-vs-End2End** | [Sandhan et al., ISCLS 2019 (W19-75)](https://aclanthology.org/W19-75.pdf) | `top1000` + `drumam/` priors | SC-H2 | ADR 0006 `--prior` flag (not yet benchmarked against neural baseline) |
-| **DepNeCTI (Nested Compounds)** | [Sandhan et al., EMNLP 2023 Findings](https://aclanthology.org/2023.findings-emnlp.917/) | `example_pack_manifest.json` (19 approved) | SC-H1, Depth Viz | `klammerdiagramm/*.json` trees (no automated DepNeCTI parser eval) |
-| **SanskritShala Toolkit** | [Sandhan et al., ACL 2023 Demo](https://aclanthology.org/2023.acl-demo.38/) | `klammerdiagramm/` + `docs/route/` | Pedagogical UI | `docs/index.html` wheel (no live neural compound splitter) |
+| **Neural Feature-vs-End2End** | [Sandhan et al., ISCLS 2019 (W19-7503)](https://aclanthology.org/W19-7503/) | `top1000` + `drumam/` priors | SC-H2 | ADR 0006 `--prior` flag (not yet benchmarked against neural baseline) |
+| **DepNeCTI (Nested Compounds)** | [Sandhan et al., EMNLP 2023 Findings](https://aclanthology.org/2023.findings-emnlp.914/) | `example_pack_manifest.json` (19 approved) | SC-H1, Depth Viz | `klammerdiagramm/*.json` trees (no automated DepNeCTI parser eval) |
+| **SanskritShala Toolkit** | [Sandhan et al., ACL 2023 Demo](https://aclanthology.org/2023.acl-demo.10/) | `klammerdiagramm/` + `docs/route/` | Pedagogical UI | `docs/index.html` wheel (no live neural compound splitter) |
 | **Word Segmentation Dataset** | [Krishna et al., SIGHUM 2017 (W17-2214)](https://aclanthology.org/W17-2214/) | `teaching-pack/` | Boundary F0.5 (SC-H7) | `check_example_pack.py` (checks render parity, not split F0.5) |
 
-**What to adopt first and why:** Adopt **DepNeCTI** ([Sandhan et al., 2023](https://aclanthology.org/2023.findings-emnlp.917/)) and **span-level P/R/F0.5** first on the 19 approved compounds in `example_pack_manifest.json`. It applies directly to committed data now, bridges the gap between flat 58-way subtype probes and *SamasaChakram*'s hierarchical *Klammerdiagramm* trees, and gives an immediate ACL-comparable baseline.
+**What to adopt first and why:** Adopt **DepNeCTI** ([Sandhan et al., 2023](https://aclanthology.org/2023.findings-emnlp.914/)) and **span-level P/R/F0.5** first on the 19 approved compounds in `example_pack_manifest.json`. It applies directly to committed data now, bridges the gap between flat 58-way subtype probes and *SamasaChakram*'s hierarchical *Klammerdiagramm* trees, and gives an immediate ACL-comparable baseline.
 
 ---
 

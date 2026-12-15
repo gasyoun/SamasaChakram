@@ -391,8 +391,34 @@ def check_links():
     return bad
 
 
+def print_metrics():
+    """Print recomputable taxonomy and frequency-layer summary metrics."""
+    n_leaves = len(LEAVES)
+    n_fams = len(FAM_IDS)
+    n_freq = len(FREQ)
+    measured_leaf = sum(
+        1 for e in FREQ if e.get("kind") == "share" and e.get("scope") == "leaf"
+    )
+    est_leaf = sum(
+        1 for e in FREQ if e.get("kind") == "estimate" and e.get("scope") == "leaf"
+    )
+    est_group = sum(
+        1 for e in FREQ if e.get("kind") == "estimate" and e.get("scope") == "group"
+    )
+    other = n_freq - measured_leaf - est_leaf - est_group
+    cov = (n_freq / n_leaves * 100.0) if n_leaves else 0.0
+    print("\n--- Field-Standard Summary Metrics (samasacakra pilot) ---")
+    print(f"Taxonomy: N={n_leaves} leaves, {n_fams} families, {len(ALIAS)} legacy aliases")
+    print(f"Frequency coverage: {n_freq}/{n_leaves} ({cov:.1f}%)")
+    print(
+        f"Breakdown (N={n_freq}): measured_leaf_share={measured_leaf}, "
+        f"leaf_estimate={est_leaf}, group_estimate={est_group}, other={other}"
+    )
+
+
 def main():
     verbose = "-v" in sys.argv
+    show_metrics = "--metrics" in sys.argv
     paras = check_data()
     check_index_html(paras)
     check_lessons_html()
@@ -404,6 +430,8 @@ def main():
         if verbose or not ok:
             print(f"{'PASS' if ok else 'FAIL'}  {name}" + (f"  [{detail}]" if detail and not ok else ""))
     print(f"\n{len(RESULTS) - len(fails)}/{len(RESULTS)} checks pass")
+    if show_metrics:
+        print_metrics()
     if fails:
         print("FAILED:")
         for name, _, detail in fails:

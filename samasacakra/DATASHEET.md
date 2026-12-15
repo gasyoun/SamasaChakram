@@ -1,0 +1,108 @@
+# Samasacakram (`samasacakra`) — Datasheet for Datasets & Eval Card
+
+_Created: 15-12-2026 via `/acl-uplift samasachakra` (Shape 4: Datasheet + Eval Card, with Shape 1 benchmark fit, Shape 2 field-standard metrics, and Shape 3 annotator-validity status)_
+
+## 1. Motivation
+
+- **Purpose:** Pedagogical and analytical resource for Sanskrit compound (*samāsa*) taxonomy, interactive wheel visualization (`samasacakra-wheel.html` / `docs/index.html`), five-lesson reading pilot (`pilot_data.json`), assessed learner pilot (`assessment_data.json`), 58-way subtype choice probe (`jev-subtype-choice-results.json`), and corpus/base-productivity derivatives (`top1000/`).
+- **Owner & Maintainer:** [`gasyoun/SamasaChakram`](https://github.com/gasyoun/SamasaChakram) (Dr. Mārcis Gasūns).
+- **Primary Doctrinal Authority:** É. Z. Leitan's *samāsa* conspectus (`docs/SAMASA_Leitan_COMPLETE.docx`, `leitan/leitan-samasa-konspekt-export-15-07-2026.txt`), governed by [`docs/adr/0001-leitan-source-and-editorial-differences.md`](https://github.com/gasyoun/SamasaChakram/blob/main/docs/adr/0001-leitan-source-and-editorial-differences.md).
+
+## 2. Composition
+
+| Artifact | Path | Unit & Verified Count | Notes & Rights |
+|---|---|---|---|
+| Taxonomy | `samasacakra/samasacakra-taxonomy.json` | `4` classes, `9` families, `N=58` leaves | *Tatpuruṣa* (`4` families, `25` leaves), *Bahuvrīhi* (`3` families, `20` leaves), *Dvandva* (`1` family, `2` leaves), *Avyayībhāva* (`1` family, `11` leaves); plus `1` off-wheel *kevala-samāsa* card in `pilot_data.json`. |
+| Pilot & Frequency Layer | `samasacakra/pilot_data.json` | `5` lessons, `2` legacy aliases, `10` frequency entries | Of `N=10` frequency entries: `5` measured Table-5 shares (`kind="share"`, `scope="leaf"`, Kulkarni & Kumar 2013 over `≈64,000` binary compounds), `4` § 14 leaf estimates (`kind="estimate"`, `scope="leaf"`), `1` § 14 group estimate (`kind="estimate"`, `scope="group"`). Separated per [ADR 0002](https://github.com/gasyoun/SamasaChakram/blob/main/docs/adr/0002-corpus-frequency-and-wheel-labels.md) and [ADR 0003](https://github.com/gasyoun/SamasaChakram/blob/main/docs/adr/0003-corpus-share-band-scale.md). |
+| Assessed Pilot | `samasacakra/assessment_data.json` | `4` items (`simple`, `nested`, `context`, `unseen`), `3` readiness gates | `2`-skill rubric (`total_max=6`, partial credit; classifier never assigns scores). |
+| Teaching Pack | `teaching-pack/example_pack_manifest.json` | `N=20` rendered *Klammerdiagramm* examples (`19` approved, `1` withheld) | `uddama-plate-historical` withheld as superseded reading (MG vote D5). |
+| Subtype Choice Probe | `samasacakra/jev-subtype-choice-results.json` | `N=18` gold-gallery compounds (`58` options, `model=jev-1.13.0`) | Leak-free lexical glosses + traditional *vigraha*; scored against curator-linked taxonomy leaves. |
+| Typed Corpus Sample | `samasacakra/top1000/data/top1000_typed.tsv` | `N=1,000` DCS compounds (`348` measured surface freq., `652` member proxies) | Classifier outputs (`mode=live`), NOT human corpus gold annotations; DCS CC BY 4.0. |
+| Base Productivity | `samasacakra/top1000/data/base_productivity.tsv` | `48,791` rows across `99` bases from `58` canonical examples | Derived from DCS `cmps.csv` (CC BY 4.0) and `MWderivations/compounds/compounds.txt` (public domain); `count` = distinct compound count, NOT token frequency. |
+| Scharf Receipt | `samasacakra/top1000/data/scharf_rights_receipt.md` | `0` extracted rows (`permission verdict: unknown`) | Fail-closed rights guard (`check_scharf_receipt.py`). |
+
+- **Fonts & Licensing:** Repository code and docs are Apache 2.0 (`LICENSE`). Embedded Devanāgarī subset (`samasacakra/noto-deva-klammer-subset.woff2`) is licensed under `samasacakra/OFL-NotoSerifDevanagari.txt` (SIL OFL 1.1).
+
+## 3. Collection, Build Pipeline & Provenance
+
+- **Deterministic Generators:**
+  - `samasacakra/build_samasacakra.py` → `samasacakra/samasacakra-wheel.html`, `docs/index.html`, `samasacakra-wheel.svg`, `samasacakra-wheel.png` (wheel + embedded 58-leaf quiz built from a single `META` object).
+  - `samasacakra/build_pilot.py` → `docs/uroki/*.html` (`5` lessons) and `docs/paragrafy/index.html` (`67` § entries).
+  - `samasacakra/build_assessment.py` → `docs/ocenka/index.html` and `docs/ocenka/readout_template.csv`.
+  - `samasacakra/build_frequency.py` → `docs/chastotnosti/index.html` (guarded by `.githooks/pre-commit` + `check_frequency.py --selftest`).
+  - `samasacakra/build_samasa_indexes.py` → `docs/samasa-indexes.html`.
+  - `samasacakra/top1000/run_pipeline.py` and `build_base_productivity.py` → `samasacakra/top1000/data/*`.
+- **Generated-Artifact Rule:** Generated HTML/CSV pages must never be hand-edited; byte-identical regeneration gates enforce parity.
+- **Optional External Cache:** `..\MWderivations` → `just mw-cache` → `.cache/mwderivations.sqlite` (gitignored) → `just mine-candidates`.
+
+## 4. Benchmark Fit & Canonical ACL Spine (Shape 1)
+
+| Task Axis | Live-Verified ACL Reference | SamasaChakram Equivalent & Placement |
+|---|---|---|
+| **Coarse 4-Class SaCTI** | [Krishna et al., WSSANLP 2016 (`W16-3701`)](https://aclanthology.org/W16-3701/); [Sandhan et al., ISCLS 2019 (`W19-7503`)](https://aclanthology.org/W19-7503/) | Standardizes 4 Pāṇinian classes (`>32,000` compounds / `9,952`-item split). `samasacakra` refines these into `N=58` leaves across `9` families; `top1000/evaluate.py` maps predictions back to the 4 coarse classes. |
+| **Compound Segmentation** | [Krishna et al., SIGHUM 2017 (`W17-2214`)](https://aclanthology.org/W17-2214/) | `scripts/eval_sandhi_split.py` evaluates constituent-boundary P/R/F0.5 (`N=19` approved manifest compounds, stratified `m=2` vs. `m>=4`; accepts `--preds` and `--dcs-conllu`). |
+| **Nested Compound Typing (NeCTI)** | [Sandhan et al., EMNLP 2023 Findings (`2023.findings-emnlp.914`)](https://aclanthology.org/2023.findings-emnlp.914/); [Kulkarni et al., ISCLS 2026 (`2026.iscls-1.8`)](https://aclanthology.org/2026.iscls-1.8/); [Ray et al., EMNLP 2026 (`2026.emnlp-main.2378`)](https://aclanthology.org/2026.emnlp-main.2378/) | `klammerdiagramm/*.json` bracket trees and `scripts/eval_samasachakram.py` depth stratification (`len(constituent_groups)`) align with nested compound typing, but `samasacakra` is a curated pedagogical gold gallery (`N=19` approved, `N=18` probed), not a large-scale nested sequence-labeling corpus. |
+| **Pedagogical NLP Toolkit** | [Sandhan et al., ACL 2023 Demo (`2023.acl-demo.10`)](https://aclanthology.org/2023.acl-demo.10/) | `SanskritShala` provides neural web demos; `samasacakra` + `drumam/` focus on deterministic Pāṇinian/Leitan bracket pedagogy and fail-closed verification gates. |
+
+## 5. Field-Standard Metrics, Two-Gates Separation & Recomputed Baseline (Shape 2)
+
+### Two-Gates Principle
+
+Shipping/publishing gates and research metrics serve distinct roles and are never relaxed into one another:
+
+- **Shipping Hard Gates:** `samasacakra/check_pilot.py` (`267/267` checks), `samasacakra/check_quiz.py` (`PASS`), `samasacakra/check_frequency.py --selftest` (`PASS`, byte-identical canary + mutation refusal), `samasacakra/check_assessment.py` (`PASS`), `samasacakra/top1000/check_scharf_receipt.py` (`PASS`), and `samasacakra/top1000/evaluate.py::gate()` (`coarse_accuracy >= 0.70` AND `coverage >= 0.80` to block abstention inflation).
+- **Research Metrics:** Unconditional `overall_accuracy` (with Wilson 95% CI), `macro_f1`, micro-`F0.5`, Expected Calibration Error (`ECE`), Spearman `rho`, Gini concentration, and `harm` / selective-abstention rates.
+
+### Recomputed Baseline Metrics (from committed scripts on `main`)
+
+1. **H5278 Depth-Stratified 58-Way Subtype Probe (`python scripts/eval_samasachakram.py --json`, `model=jev-1.13.0`, `N=18` matched compounds):**
+   - `all` (`N=18`): `11/18` hits, accuracy `0.6111`, F0.5 `0.6111`, macro-F1 `0.5263`, mean conf `0.6217`, ECE `0.0106`, gated (`conf >= 0.60`) coverage `0.6111` (`11/18`), gated precision `1.0000` (`11/11`).
+   - `d == 1` (`N=5`): `5/5`, accuracy `1.0000`, macro-F1 `1.0000`, mean conf `0.8660`.
+   - `d == 2` (`N=2`): `1/2`, accuracy `0.5000`, macro-F1 `0.3333`, mean conf `0.6500`.
+   - `d >= 3` (`N=11`): `5/11`, accuracy `0.4545`, macro-F1 `0.3333`, mean conf `0.5055`, gated (`conf >= 0.60`) coverage `0.4545`, gated precision `1.0000`.
+   - Depth vs. error correlation: Spearman `rho = 0.5289` (`N=18`).
+2. **Wheel Diagram Coverage Funnel (`python scripts/eval_samasachakram.py --json`, `N=58` leaves):**
+   - Linked leaves: `17/58` (`0` family-illustration proxy links, `17` exact-word *Klammerdiagramm* links).
+   - Exact-word precision `1.0000` (`17/17`), recall `0.2931` (`17/58`), F0.5 `0.6746`, F1 `0.4533`.
+3. **Corpus Frequency Skew (`python scripts/eval_samasachakram.py --json`, `N=10` mapped entries, total count `44,702`):**
+   - Gini across `58` leaves = `0.9529`. **Caveat:** `48/58` leaves have zero mapped counts in `pilot_data.json` (`5` measured Table-5 shares + `5` § 14 estimates), so Gini reflects documented coverage sparsity rather than full corpus incidence.
+4. **Top-1000 Classifier Validation (`samasacakra/top1000/data/top1000_manifest.json`, `N=60` holdout):**
+   - Coverage `1.0000` (`60/60`), coarse accuracy `0.7333` (`44/60`), unknown rate `0.0000`, shipping gate (`>=0.70`, coverage `>=0.80`) `PASS`.
+   - **Unvalidated-Instrument / Skew Caveat:** The `60`-item holdout and few-shot prompts come from Sangram P4 (`H989`), a *tatpuruṣa*-only pilot; `0.7333` is NOT a class-balanced estimate across *bahuvrīhi*, *dvandva*, and *avyayībhāva* (`samasacakra/top1000/data/TOP1000_TYPED_REPORT.md`).
+5. **Pilot Composition Metrics (`python samasacakra/check_pilot.py --metrics`):**
+   - Taxonomy: `N=58` leaves, `9` families, `2` legacy aliases.
+   - Frequency coverage: `10/58` (`17.2%`) — breakdown (`N=10`): `measured_leaf_share=5`, `leaf_estimate=4`, `group_estimate=1`.
+
+## 6. Annotator Validity & Agreement Status (Shape 3)
+
+- **Current Status:** `samasacakra` taxonomy, pilot lessons, and H5278 gold labels (`N=18`) are single-curator (`human`) annotations anchored to Leitan's conspectus. Running `python scripts/eval_cross_family_kappa.py` currently reports only the `human×model` baseline (`jev-1.13.0` on `N=18` items):
+  - All items (`N=18`): Cohen's `κ = 0.5896`, Krippendorff's `α = 0.5977` (`human×model`).
+  - Non-*tatpuruṣa* items (`N=5`): Cohen's `κ = 1.0000`, Krippendorff's `α = 1.0000` (`human×model`).
+- **Required Protocol Before Benchmark Claims:**
+  1. Run a **cross-family** second model annotator (non-Anthropic, e.g., DeepSeek) **blinded** to pass provenance and score via `scripts/eval_cross_family_kappa.py --other <json>`.
+  2. Anchor against a stratified `human×human` double-annotated seed (`N >= 50` compounds).
+  3. Report every agreement figure with explicit channel labels (`human×human`, `human×model`, `model×model` — never relabel model channels as `human×human`).
+
+## 7. Intended & Out-of-Scope Uses
+
+- **Intended:** Sanskrit *samāsa* instruction, interactive wheel/quiz self-study, *Klammerdiagramm* worked-example teaching, and reproducible diagnostic evaluation (`eval_samasachakram.py`, `eval_sandhi_split.py`, `eval_cross_family_kappa.py`).
+- **Out-of-Scope / Misuse Warnings:**
+  - Do NOT treat `top1000_typed.tsv` classifier outputs as human corpus gold annotations.
+  - Do NOT interpret `base_productivity.tsv` `count` as corpus token frequency (it counts distinct attested compounds sharing a base).
+  - Do NOT extrapolate `0.7333` accuracy on the `N=60` H989 *tatpuruṣa* holdout to other compound classes.
+  - Do NOT extract derivative records from P. M. Scharf's *Rāmopākhyāna* excerpt while `scharf_rights_receipt.md` records `permission verdict: unknown`.
+
+## 8. Distribution & Reproducibility
+
+- **Canonical Repository:** [`gasyoun/SamasaChakram`](https://github.com/gasyoun/SamasaChakram).
+- **Full Local & CI Verification (13 gates):**
+  ```bash
+  python scripts/run_all_checks.py
+  ```
+- **Module & Eval Commands:**
+  ```bash
+  python samasacakra/check_pilot.py --metrics
+  python samasacakra/check_assessment.py
+  python scripts/eval_samasachakram.py --json
+  python scripts/eval_cross_family_kappa.py
+  ```

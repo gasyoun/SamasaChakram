@@ -44,13 +44,21 @@ for (const [w, v] of Object.entries(db)) {
 const sorted = Object.keys(leitanSecs).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
 const leitanCount = Object.values(leitanSecs).reduce((a, b) => a + b.length, 0);
 
+const paragrafyHtml = fs.readFileSync('docs/paragrafy/index.html', 'utf8');
+const allParagrafy = [...new Set([...paragrafyHtml.matchAll(/§\s*(\d+(?:\.\d+)*)/g)].map((m) => m[1]))].sort(
+  (a, b) => a.localeCompare(b, undefined, { numeric: true })
+);
+const coveredSet = new Set(sorted);
+const uncovered = allParagrafy.filter((s) => !coveredSet.has(s));
+
 const lines = [
   '# Leitan §§ Coverage Audit in CANONICAL_DB (W1.1)',
   '',
-  '_Generated: 15-12-2026 from `docs/drumam/index.html`_',
+  '_Generated: 15-12-2026 from `docs/drumam/index.html` and `docs/paragrafy/index.html`_',
   '',
   `- **\`CANONICAL_DB\` total:** ${Object.keys(db).length} entries`,
-  `- **Leitan-anchored entries:** ${leitanCount} across **${sorted.length}** distinct \`Leitan §\` sections`,
+  `- **Leitan-anchored entries:** ${leitanCount} across **${sorted.length}** / **${allParagrafy.length}** \`Leitan §\` sections`,
+  `- **Uncovered \`Leitan §\` sections:** ${uncovered.length}`,
   `- **Non-Leitan / other-source entries:** ${nonLeitan}`,
   `- **\`CANONICAL_DB_EDITORIAL\` (drafts):** ${Object.keys(ed).length} entries`,
   '',
@@ -65,6 +73,10 @@ const lines = [
         .map((w) => `\`${w}\``)
         .join(', ')}${leitanSecs[s].length > 5 ? ', …' : ''} |`
   ),
+  '',
+  '## Uncovered Leitan §§',
+  '',
+  uncovered.length ? uncovered.map((s) => `- §${s}`).join('\n') : '_None — all sections covered._',
   '',
   '## Editorial Drafts (`CANONICAL_DB_EDITORIAL`)',
   '',

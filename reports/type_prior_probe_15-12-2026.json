@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "gold_rows_total": 9091,
+    "gold_compounds": 580,
+    "ambiguous_lemmas_dropped": 2,
+    "seed": 20261215,
+    "gold_path": "gita_morphology_gold.tsv",
+    "gold_sha256": "6f6e78f50e4a757c36010a79a7bb837808d2c958ebe92e251653abe4596906b5",
+    "train_n": 464,
+    "test_n": 116,
+    "test_class_counts": {
+      "bahuvrihi": 49,
+      "tatpurusa": 67
+    },
+    "baseline_accuracy_test": 0.5776,
+    "canonical_n_stemmed": 152
+  },
+  "ungated": {
+    "support_min": 1,
+    "majority_min": 0.0,
+    "answered": 78,
+    "coverage": 0.6724137931034483,
+    "accuracy_answered": 0.8205128205128205,
+    "gains": 23,
+    "harms": 7,
+    "mcnemar_chi2": 7.5
+  },
+  "gates": [
+    {
+      "support_min": 1,
+      "majority_min": 0.6,
+      "answered": 73,
+      "coverage": 0.6293103448275862,
+      "accuracy_answered": 0.8356164383561644,
+      "gains": 21,
+      "harms": 5,
+      "mcnemar_chi2": 8.6538
+    },
+    {
+      "support_min": 1,
+      "majority_min": 0.7,
+      "answered": 63,
+      "coverage": 0.5431034482758621,
+      "accuracy_answered": 0.8571428571428571,
+      "gains": 18,
+      "harms": 3,
+      "mcnemar_chi2": 9.3333
+    },
+    {
+      "support_min": 3,
+      "majority_min": 0.6,
+      "answered": 47,
+      "coverage": 0.4051724137931034,
+      "accuracy_answered": 0.8085106382978723,
+      "gains": 12,
+      "harms": 4,
+      "mcnemar_chi2": 3.0625
+    },
+    {
+      "support_min": 3,
+      "majority_min": 0.7,
+      "answered": 37,
+      "coverage": 0.31896551724137934,
+      "accuracy_answered": 0.8378378378378378,
+      "gains": 9,
+      "harms": 2,
+      "mcnemar_chi2": 3.2727
+    },
+    {
+      "support_min": 3,
+      "majority_min": 0.8,
+      "answered": 35,
+      "coverage": 0.3017241379310345,
+      "accuracy_answered": 0.8285714285714286,
+      "gains": 9,
+      "harms": 2,
+      "mcnemar_chi2": 3.2727
+    },
+    {
+      "support_min": 5,
+      "majority_min": 0.7,
+      "answered": 18,
+      "coverage": 0.15517241379310345,
+      "accuracy_answered": 0.8888888888888888,
+      "gains": 2,
+      "harms": 0,
+      "mcnemar_chi2": 0.5
+    },
+    {
+      "support_min": 5,
+      "majority_min": 0.8,
+      "answered": 16,
+      "coverage": 0.13793103448275862,
+      "accuracy_answered": 0.875,
+      "gains": 2,
+      "harms": 0,
+      "mcnemar_chi2": 0.5
+    }
+  ],
+  "pass_bar_met": false,
+  "passing_gates": [],
+  "canonical_sim_full_train": {
+    "ungated": {
+      "support_min": 1,
+      "majority_min": 0.0,
+      "answered": 45,
+      "coverage": 0.29605263157894735,
+      "accuracy_answered": 0.7555555555555555,
+      "gains": 4,
+      "harms": 11,
+      "mcnemar_chi2": 2.4
+    },
+    "support3_majority0.7": {
+      "support_min": 3,
+      "majority_min": 0.7,
+      "answered": 19,
+      "coverage": 0.125,
+      "accuracy_answered": 0.8947368421052632,
+      "gains": 4,
+      "harms": 2,
+      "mcnemar_chi2": 0.1667
+    }
+  }
+}

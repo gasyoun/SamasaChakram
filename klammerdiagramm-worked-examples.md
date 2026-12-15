@@ -314,6 +314,27 @@ the two real members. I/II часть spans omitted (notation demo).
   near its bar) — the ghost demo exposed it; the fix retro-filled the same hole in four
   committed renders (uddāma-Leitan, cakrapāṇi…, śaṅkhacakra…, yat-pāda…), hatch-only diffs.
 
+## `nīla-utpala-mālā` (W2.3)
+
+- *nīlam utpalam* (*karmadhāraya*, A) → *nīlotpalānāṃ mālā* (*ṣaṣṭhī-tatpuruṣa*, B).
+- Files: [SVG](https://github.com/gasyoun/SamasaChakram/blob/main/klammerdiagramm/klammerdiagramm-nilotpalamaala.svg) ·
+  [embedded-font HTML](https://github.com/gasyoun/SamasaChakram/blob/main/klammerdiagramm/klammerdiagramm-nilotpalamaala.html) ·
+  [config JSON](https://github.com/gasyoun/SamasaChakram/blob/main/klammerdiagramm/klammerdiagramm-nilotpalamaala.json)
+
+## `mahā-rāja-putraḥ` (W2.3)
+
+- *mahān rājā* (*karmadhāraya*, A) → *mahārājasya putraḥ* (*ṣaṣṭhī-tatpuruṣa*, B).
+- Files: [SVG](https://github.com/gasyoun/SamasaChakram/blob/main/klammerdiagramm/klammerdiagramm-maharajaputra.svg) ·
+  [embedded-font HTML](https://github.com/gasyoun/SamasaChakram/blob/main/klammerdiagramm/klammerdiagramm-maharajaputra.html) ·
+  [config JSON](https://github.com/gasyoun/SamasaChakram/blob/main/klammerdiagramm/klammerdiagramm-maharajaputra.json)
+
+## `parama-ātma-jñānam` (W2.3)
+
+- *paramaḥ ātmā* (*karmadhāraya*, A) → *paramātmanaḥ jñānam* (*ṣaṣṭhī-tatpuruṣa*, B).
+- Files: [SVG](https://github.com/gasyoun/SamasaChakram/blob/main/klammerdiagramm/klammerdiagramm-paramatmajnanam.svg) ·
+  [embedded-font HTML](https://github.com/gasyoun/SamasaChakram/blob/main/klammerdiagramm/klammerdiagramm-paramatmajnanam.html) ·
+  [config JSON](https://github.com/gasyoun/SamasaChakram/blob/main/klammerdiagramm/klammerdiagramm-paramatmajnanam.json)
+
 ## Adding the next compound
 
 1. Copy [klammerdiagramm-abhijnanasakuntalam.json](https://github.com/gasyoun/SamasaChakram/blob/main/klammerdiagramm/klammerdiagramm-abhijnanasakuntalam.json)

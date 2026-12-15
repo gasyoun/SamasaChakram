@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Single source of truth for every verification gate (retro 15-12-2026).
 
-Both entry points run this exact list, fail-fast, in order:
+Both entry points run this exact list:
 
   - local:  `just check` (justfile recipe is a thin wrapper around this file)
   - CI:     .github/workflows/pytest.yml step "Run tests and verification gates"
@@ -16,12 +16,25 @@ ubuntu runner `taiki-e/install-just-action` did not resolve
 
 Stdlib only. Each gate is an argv list; `sys.executable` pins the
 interpreter that launched this script (CI python 3.11, local python).
+
+Execution (optimisation pass 15-12-2026, issue #150): gates are
+independent read-only checks, so they run concurrently (default
+--jobs 4) instead of sequentially; every gate always runs and every
+failure is reported (exit code = first failing gate's, in list order).
+Per-gate output is buffered and printed as one intact block per gate
+as it finishes, headed by gate index, status and wall duration.
+`--serial` (or `--jobs 1`) restores one-at-a-time execution for
+bisecting a slow or flaky gate. Gate semantics are unchanged: same
+list, same commands, same pass/fail per gate.
 """
 
 from __future__ import annotations
 
+import argparse
 import subprocess
 import sys
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -45,14 +58,43 @@ GATES: list[list[str]] = [
 ]
 
 
-def main() -> int:
-    for i, cmd in enumerate(GATES, 1):
-        print(f"[{i}/{len(GATES)}] $ {' '.join(cmd)}", flush=True)
-        rc = subprocess.run(cmd, cwd=REPO_ROOT).returncode
-        if rc != 0:
-            print(f"FAIL gate {i}/{len(GATES)} exited {rc}: {' '.join(cmd)}", file=sys.stderr)
-            return rc
-    print(f"all {len(GATES)} gates green")
+def _run_one(item: tuple[int, list[str]]) -> tuple[int, list[str], int, float, str, str]:
+    i, cmd = item
+    t0 = time.perf_counter()
+    proc = subprocess.run(
+        cmd, cwd=REPO_ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace"
+    )
+    return i, cmd, proc.returncode, time.perf_counter() - t0, proc.stdout, proc.stderr
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Run all verification gates (single source; see module docstring).")
+    parser.add_argument("--jobs", type=int, default=4, help="concurrent gates (default 4)")
+    parser.add_argument("--serial", action="store_true", help="run one gate at a time")
+    args = parser.parse_args(argv)
+    jobs = 1 if args.serial else args.jobs
+    if jobs < 1:
+        parser.error("--jobs must be >= 1")
+
+    total = len(GATES)
+    results: dict[int, tuple[list[str], int, float, str, str]] = {}
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        futures = {pool.submit(_run_one, (i, cmd)): i for i, cmd in enumerate(GATES, 1)}
+        for fut in as_completed(futures):
+            i, cmd, rc, dur, out, err = fut.result()
+            results[i] = (cmd, rc, dur, out, err)
+            status = "OK" if rc == 0 else f"FAIL rc={rc}"
+            print(f"[{i}/{total}] {status} {dur:.1f}s $ {' '.join(cmd)}", flush=True)
+            if out:
+                print(out, end="" if out.endswith("\n") else "\n", flush=True)
+            if err:
+                print(err, file=sys.stderr, end="" if err.endswith("\n") else "\n", flush=True)
+
+    failures = [i for i in sorted(results) if results[i][1] != 0]
+    if failures:
+        print(f"FAIL {len(failures)}/{total} gate(s) failed: {failures}", file=sys.stderr)
+        return results[failures[0]][1]
+    print(f"all {total} gates green")
     return 0
 
 

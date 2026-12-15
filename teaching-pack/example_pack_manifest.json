@@ -21,7 +21,7 @@
       "rendered_examples": 20,
       "taxonomy_leaves": 58,
       "taxonomy_leaves_with_diagram_link": 17,
-      "family_illustration_links": 8,
+      "family_illustration_links": 9,
       "correction_canaries": 3
     },
     "exclusions": [
@@ -615,6 +615,7 @@
   "taxonomy_link_audit": {
     "method": "For each of the 17 samasacakra-taxonomy.json leaves carrying a `diagram` link: file must exist (hard check); the linked render must contain the leaf's example word (soft check — a miss means the link is a family/type illustration, not this example's own render).",
     "family_illustration_links": [
+      {"leaf": "prathama", "ex": "pūrvakāyaḥ", "render": "klammerdiagramm-rajadanta-example.svg"},
       {"leaf": "sasthi", "ex": "rājaputraḥ", "render": "klammerdiagramm-sankhabherinadahastyasvaghosapurnanagaram-example.svg"},
       {"leaf": "upapada", "ex": "kumbhakāraḥ", "render": "klammerdiagramm-sitosnasukhaduhkhadah-example.svg"},
       {"leaf": "madhyamapadalopin", "ex": "śāka-[priya]-pārthivaḥ", "render": "klammerdiagramm-abhijnanasakuntalam-example.svg"},
@@ -643,7 +644,7 @@
   "unresolved": [
     {
       "id": "Q1",
-      "question": "Are the 8 taxonomy `diagram` links whose render does not contain the leaf's own example word deliberate family/type illustrations, or stale pointers? (taxonomy_link_audit.family_illustration_links)",
+      "question": "Are the 9 taxonomy `diagram` links whose render does not contain the leaf's own example word deliberate family/type illustrations, or stale pointers? (taxonomy_link_audit.family_illustration_links)",
       "status": "open — recorded, not resolved by guess (H8028 stop-budget)",
       "route": "editorial decision (@DECIDE class) before any taxonomy edit"
     },

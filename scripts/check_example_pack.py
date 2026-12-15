@@ -13,10 +13,13 @@ Contract (Uprava H8028, class: data):
   4. canary C-D5         — leitan config II_START == 7 and joins Q+D; historical config II_START == 4;
                            both renders exist; gallery documents the D5 recut.
   5. canary C-ACCDUAL    — sanskrit-right-to-left-reading.md carries the Acc. dual correction (and
-                           NOT a locative reading of the -e dual); the canary HTML carries the label.
-  6. taxonomy links      — all 17 diagram link targets resolve (file-exists); soft word-match produces
-                           the family-illustration finding list (compared against the manifest's
-                           recorded audit — divergence = FAIL, so the audit cannot rot).
+                           NOT a locative reading of the -e dual); the canary HTML carries the label,
+                           and every slash-separated example it displays as the locative dual
+                           genuinely ends in -yoḥ (finding-as-test for the H8860 F1 repair).
+  6. taxonomy links      — all diagram link targets resolve (file-exists); the authored
+                           family-illustration audit is count-locked to scope.coverage and every entry
+                           must point at a real render (the classification stays an authored editorial
+                           finding, deliberately not an auto-classifier — sandhi vs analytic forms).
 
 Exit 0 = all hard checks green. Exit 1 = at least one hard failure (printed).
 Run: python scripts/check_example_pack.py            (repo root)
@@ -226,6 +229,30 @@ def check_d5() -> None:
             fail(f"C-D5: missing render {rel}")
 
 
+def assert_dual_examples(ctext: str) -> None:
+    """H8860 F1 finding-as-test: the canary's displayed locative-dual list must be -yoḥ forms only.
+
+    The list follows the ratified rule text (`-yoḥ:` + <i>…</i>) in
+    sanskrit-right-to-left-reading.md §Discipline, which names `tayoḥ` / `…layoḥ`.
+    A form such as `manasī` (Nom./Acc. dual) must make this gate FAIL, not pass silently.
+    """
+    anchor = re.search(r"-yoḥ</b>\s*:\s*<i>(.*?)</i>", ctext, re.S)
+    if not anchor:
+        fail("C-ACCDUAL: canary shows no '-yoḥ:' example list to assert on")
+        return
+    shown = re.sub(r"<[^>]+>", "", anchor.group(1))
+    items = [x.strip() for x in shown.split("/") if x.strip()]
+    if not items:
+        fail("C-ACCDUAL: '-yoḥ' example list is empty (need at least one -yoḥ form)")
+        return
+    bad = [x for x in items if not x.endswith("yoḥ")]
+    if bad:
+        fail(f"C-ACCDUAL: displayed '-yoḥ' example(s) do not end in -yoḥ: {bad}")
+    else:
+        ok(f"C-ACCDUAL: all {len(items)} displayed '-yoḥ' examples end in -yoḥ "
+           f"({' / '.join(items)})")
+
+
 def check_accdual(m: dict) -> None:
     doc = norm(RTL_DOC.read_text(encoding="utf-8"))
     if not re.search(r"Acc\.\s*dual", doc):
@@ -252,6 +279,7 @@ def check_accdual(m: dict) -> None:
             fail("C-ACCDUAL: canary HTML lacks the worked form abhijñānaśākuntale")
         else:
             ok("C-ACCDUAL: canary HTML carries Acc. dual + worked form")
+        assert_dual_examples(ctext)
 
 
 _FOLD = str.maketrans({

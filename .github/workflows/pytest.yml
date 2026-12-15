@@ -32,33 +32,15 @@ jobs:
       - name: Install hash-pinned test dependencies
         run: python -m pip install --require-hashes -r requirements-test.txt
 
-      - name: Run tests
-        run: python -m pytest samasacakra/top1000/tests -q
-
-      - name: Run repo verification gates
-        run: |
-          python samasacakra/check_quiz.py
-          python samasacakra/check_frequency.py
-          python samasacakra/top1000/check_top1000.py
-          python samasacakra/top1000/check_rules.py
-          python klammerdiagramm/check_historical_plate.py
-
-      # H8752 — the structural frequency canary (tag -> count/share/source/
-      # denominator set equality, display-format re-parse, estimate isolation,
-      # byte-stable regeneration) plus its own mutation selftest.
-      - name: Frequency canary (H8752)
-        run: |
-          python samasacakra/check_frequency.py
-          python samasacakra/check_frequency.py --selftest
-
-      # Drumam decision tree: every Leitan-anchored example in CANONICAL_DB
-      # must click through to its canonical classification, and no screen may
-      # crash mid-way (the "stuck at step 6" bug). Node is preinstalled on the
-      # runner; the tests have no npm dependencies.
-      - name: Drumam click-through test
-        run: |
-          node scripts/build_drumam.mjs --check
-          node drumam/tests/clickthrough.test.mjs
-          node drumam/tests/trainer.test.mjs
-          python scripts/check_route_pilot.py
-          python samasacakra/top1000/check_scharf_receipt.py
+      # Single source of gates: scripts/run_all_checks.py, which local
+      # `just check` also runs. The previous inline list here duplicated
+      # the justfile and drifted from it — the justfile pointed at a
+      # nonexistent test file while this list stayed green, so local and
+      # CI ran different gates under the same name (retro 15-12-2026,
+      # candidate 1). Edit gates in run_all_checks.py only. (A `just`
+      # binary step was tried first: install-just-action did not resolve
+      # on this runner and just is not preinstalled — PR #143.)
+      # Node is preinstalled on the runner; the drumam tests have no npm
+      # dependencies.
+      - name: Run tests and verification gates (run_all_checks.py)
+        run: python scripts/run_all_checks.py

@@ -10,7 +10,11 @@
 //   3. every CONTEXT_QUESTIONS step has exactly one correct option;
 //   4. for the labels that map 1:1 to a tree result, every compound shared with
 //      docs/drumam/index.html agrees with the tree's canonical classification
-//      (the trainer and the tree may not contradict each other).
+//      (the trainer and the tree may not contradict each other);
+//   5. no compound credited to source 'JNU' (the net-new e-learning harvest)
+//      is already canonical in the tree - Leitan-anchored examples must not
+//      be re-attributed (nīlotpalam / nṛpatiḥ, fixed one by one on
+//      15-12-2026; this check closes that class).
 //
 // The page declares its banks as top-level `const`, which a vm context does not
 // expose, so the test appends one export line to the extracted script.
@@ -156,10 +160,23 @@ for (const bank of [T.TYPE_QUESTIONS, T.VIGRAHA_QUESTIONS]) {
   }
 }
 
-console.log(`trainer banks: ${entries} entries, ${crossChecked} compounds cross-checked against the tree`);
+// 4. JNU attribution: the JNU harvest is curated net-new compounds only, so a
+//    JNU-credited compound must not already resolve in the tree's canonical DB.
+let jnuChecked = 0;
+for (const e of T.TYPE_QUESTIONS) {
+  if (e.source !== 'JNU') continue;
+  jnuChecked++;
+  const base = (e.compound || '').replace(/\s*\[.*?\]\s*/, '').trim();
+  const canon = tree.lookupCanonical(base);
+  if (canon) {
+    problems.push(`JNU attribution: '${base}' is canonical in the tree (${canon.key}, ${canon.src}) but credited to JNU`);
+  }
+}
+
+console.log(`trainer banks: ${entries} entries, ${crossChecked} compounds cross-checked against the tree, ${jnuChecked} JNU-credited entries checked against the canonical tree`);
 if (problems.length) {
   console.error(`FAIL ${problems.length} problem(s):`);
   for (const p of problems) console.error('   ' + p);
   process.exit(1);
 }
-console.log('trainer integrity: OK (every quiz offers its correct answer, no trainer/tree contradiction)');
+console.log('trainer integrity: OK (every quiz offers its correct answer, no trainer/tree contradiction, no JNU-credited canonical compound)');

@@ -1,0 +1,558 @@
+{
+  "total": 92,
+  "matched": 40,
+  "entries": [
+    {
+      "compound": "rājasevakaḥ",
+      "slp1": "rAjasevakaH",
+      "mw_k1": "rAjasevaka",
+      "mw_L": "176721"
+    },
+    {
+      "compound": "himālayaḥ",
+      "slp1": "himAlayaH",
+      "mw_k1": "himAlaya",
+      "mw_L": "263101"
+    },
+    {
+      "compound": "caurabhayam",
+      "slp1": "cOraBayam",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "grāmagataḥ",
+      "slp1": "grAmagataH",
+      "mw_k1": "grAmagata",
+      "mw_L": "68844"
+    },
+    {
+      "compound": "pāṭhaśālā",
+      "slp1": "pAWaSAlA",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "yuddhanipuṇaḥ",
+      "slp1": "yudDanipuRaH",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "abrāhmaṇaḥ",
+      "slp1": "abrAhmaRaH",
+      "mw_k1": "abrAhmaRa",
+      "mw_L": "11096"
+    },
+    {
+      "compound": "vākkalahaḥ",
+      "slp1": "vAkkalahaH",
+      "mw_k1": "vAkkalaha",
+      "mw_L": "189769"
+    },
+    {
+      "compound": "gṛhajātaḥ",
+      "slp1": "gfhajAtaH",
+      "mw_k1": "gfhajAta",
+      "mw_L": "66552"
+    },
+    {
+      "compound": "svargapatitaḥ",
+      "slp1": "svargapatitaH",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "manujaḥ",
+      "slp1": "manujaH",
+      "mw_k1": "manuja",
+      "mw_L": "156886"
+    },
+    {
+      "compound": "kumbhakāraḥ",
+      "slp1": "kumBakAraH",
+      "mw_k1": "kumBakAra",
+      "mw_L": "52519"
+    },
+    {
+      "compound": "nagaḥ",
+      "slp1": "nagaH",
+      "mw_k1": "naga",
+      "mw_L": "102630"
+    },
+    {
+      "compound": "agnivarṇaḥ",
+      "slp1": "agnivarRaH",
+      "mw_k1": "agnivarRa",
+      "mw_L": "1048"
+    },
+    {
+      "compound": "agniśikhā",
+      "slp1": "agniSiKA",
+      "mw_k1": "agniSiKA",
+      "mw_L": "1085"
+    },
+    {
+      "compound": "atharvāṅgirasaḥ",
+      "slp1": "aTarvANgirasaH",
+      "mw_k1": "aTarvANgirasa",
+      "mw_L": "3564"
+    },
+    {
+      "compound": "meghaśyāmaḥ",
+      "slp1": "meGaSyAmaH",
+      "mw_k1": "meGaSyAma",
+      "mw_L": "167668"
+    },
+    {
+      "compound": "mahārājaḥ",
+      "slp1": "mahArAjaH",
+      "mw_k1": "mahArAja",
+      "mw_L": "160576"
+    },
+    {
+      "compound": "vidyādhanam",
+      "slp1": "vidyADanam",
+      "mw_k1": "vidyADana",
+      "mw_L": "195730"
+    },
+    {
+      "compound": "śītoṣṇam",
+      "slp1": "SItozRam",
+      "mw_k1": "SItozRa",
+      "mw_L": "218417"
+    },
+    {
+      "compound": "rājarṣiḥ",
+      "slp1": "rAjarziH",
+      "mw_k1": "rAjarzi",
+      "mw_L": "176591"
+    },
+    {
+      "compound": "mahāvīraḥ",
+      "slp1": "mahAvIraH",
+      "mw_k1": "mahAvIra",
+      "mw_L": "160792"
+    },
+    {
+      "compound": "saṃsārārṇavaḥ",
+      "slp1": "saMsArArRavaH",
+      "mw_k1": "saMsArArRava",
+      "mw_L": "226904"
+    },
+    {
+      "compound": "pītāmbaraḥ [hariḥ]",
+      "slp1": "pItAmbaraH [hariH]",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "abhāryaḥ [devadattaḥ]",
+      "slp1": "aBAryaH [devadattaH]",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "cakrapāṇiḥ [hariḥ]",
+      "slp1": "cakrapARiH [hariH]",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "nirjitakāmaḥ [śivaḥ]",
+      "slp1": "nirjitakAmaH [SivaH]",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "dīrghabāhuḥ",
+      "slp1": "dIrGabAhuH",
+      "mw_k1": "dIrGabAhu",
+      "mw_L": "93135"
+    },
+    {
+      "compound": "gataprāṇaḥ",
+      "slp1": "gataprARaH",
+      "mw_k1": "gataprARa",
+      "mw_L": "63450"
+    },
+    {
+      "compound": "rāmakṛṣṇau",
+      "slp1": "rAmakfzRO",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "pāṇipādamukham",
+      "slp1": "pARipAdamuKam",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "hastyaśvāḥ",
+      "slp1": "hastyaSvAH",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "sūryacandrou",
+      "slp1": "sUryacandrou",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "candratārakam",
+      "slp1": "candratArakam",
+      "mw_k1": "candratAraka",
+      "mw_L": "71690"
+    },
+    {
+      "compound": "upagaṅgam",
+      "slp1": "upagaNgam",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "nirmakṣikam",
+      "slp1": "nirmakzikam",
+      "mw_k1": "nirmakzikam",
+      "mw_L": "107139.1"
+    },
+    {
+      "compound": "yathāśakti",
+      "slp1": "yaTASakti",
+      "mw_k1": "yaTASakti",
+      "mw_L": "169977"
+    },
+    {
+      "compound": "anugaṅgam",
+      "slp1": "anugaNgam",
+      "mw_k1": "anugaNgam",
+      "mw_L": "6179"
+    },
+    {
+      "compound": "treehouse",
+      "slp1": "treehouse",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "blackbird",
+      "slp1": "blackbird",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "barefoot",
+      "slp1": "barefoot",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "bitter-sweet",
+      "slp1": "bitter-sweet",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "cookbook",
+      "slp1": "cookbook",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "whiteboard",
+      "slp1": "whiteboard",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "ruby-red",
+      "slp1": "ruby-red",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "brown-eyed",
+      "slp1": "brown-eyed",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "singer-songwriter",
+      "slp1": "singer-songwriter",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "handbag",
+      "slp1": "handbag",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "long-haired",
+      "slp1": "long-hEred",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "skyscraper",
+      "slp1": "skyscraper",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "crystal-clear",
+      "slp1": "crystal-clear",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "маслозавод",
+      "slp1": "маслозавод",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "белоэмигрант",
+      "slp1": "белоэмигрант",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "темно-серый",
+      "slp1": "темно-серый",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "длиннорукий",
+      "slp1": "длиннорукий",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "хлеб-соль",
+      "slp1": "хлеб-соль",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "царь-пушка",
+      "slp1": "царь-пушка",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "громоподобный",
+      "slp1": "громоподобный",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "одноногий",
+      "slp1": "одноногий",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "безродный",
+      "slp1": "безродный",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "скороход",
+      "slp1": "скороход",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "купля-продажа",
+      "slp1": "купля-продажа",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "nṛpatiḥ",
+      "slp1": "nfpatiH",
+      "mw_k1": "nfpati",
+      "mw_L": "111854"
+    },
+    {
+      "compound": "āsamudram",
+      "slp1": "Asamudram",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "ājīvanam",
+      "slp1": "AjIvanam",
+      "mw_k1": "AjIvana",
+      "mw_L": "23145"
+    },
+    {
+      "compound": "adhigaṅgam",
+      "slp1": "aDigaNgam",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "nīlotpalam",
+      "slp1": "nIlotpalam",
+      "mw_k1": "nIlotpala",
+      "mw_L": "111696"
+    },
+    {
+      "compound": "svarṇakāraḥ",
+      "slp1": "svarRakAraH",
+      "mw_k1": "svarRakAra",
+      "mw_L": "259290"
+    },
+    {
+      "compound": "caurabhayam",
+      "slp1": "cOraBayam",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "rājaputraḥ",
+      "slp1": "rAjaputraH",
+      "mw_k1": "rAjaputra",
+      "mw_L": "176434"
+    },
+    {
+      "compound": "grāmagataḥ",
+      "slp1": "grAmagataH",
+      "mw_k1": "grAmagata",
+      "mw_L": "68844"
+    },
+    {
+      "compound": "pāṭhaśālā",
+      "slp1": "pAWaSAlA",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "kākabaliḥ",
+      "slp1": "kAkabaliH",
+      "mw_k1": "kAkabali",
+      "mw_L": "47046"
+    },
+    {
+      "compound": "meghaśyāmaḥ",
+      "slp1": "meGaSyAmaH",
+      "mw_k1": "meGaSyAma",
+      "mw_L": "167668"
+    },
+    {
+      "compound": "vidyādhanam",
+      "slp1": "vidyADanam",
+      "mw_k1": "vidyADana",
+      "mw_L": "195730"
+    },
+    {
+      "compound": "pītāmbaraḥ [hariḥ]",
+      "slp1": "pItAmbaraH [hariH]",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "abhāryaḥ [devadattaḥ]",
+      "slp1": "aBAryaH [devadattaH]",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "rāmakṛṣṇau",
+      "slp1": "rAmakfzRO",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "pāṇipādamukham",
+      "slp1": "pARipAdamuKam",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "upagaṅgam",
+      "slp1": "upagaNgam",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "nirmakṣikam",
+      "slp1": "nirmakzikam",
+      "mw_k1": "nirmakzikam",
+      "mw_L": "107139.1"
+    },
+    {
+      "compound": "nagaḥ",
+      "slp1": "nagaH",
+      "mw_k1": "naga",
+      "mw_L": "102630"
+    },
+    {
+      "compound": "manujaḥ",
+      "slp1": "manujaH",
+      "mw_k1": "manuja",
+      "mw_L": "156886"
+    },
+    {
+      "compound": "janabandhuḥ",
+      "slp1": "janabanDuH",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "indriyanigrahaḥ",
+      "slp1": "indriyanigrahaH",
+      "mw_k1": "indriyanigraha",
+      "mw_L": "29231"
+    },
+    {
+      "compound": "uṣṭra-kula-dharmāḥ",
+      "slp1": "uzwra-kula-DarmAH",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "rāja-sukha-lobhaḥ",
+      "slp1": "rAja-suKa-loBaH",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "cakrapāṇiḥ [hariḥ]",
+      "slp1": "cakrapARiH [hariH]",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "lokanāthaḥ",
+      "slp1": "lokanATaH",
+      "mw_k1": "lokanATa",
+      "mw_L": "183295"
+    },
+    {
+      "compound": "nirmakṣikam",
+      "slp1": "nirmakzikam",
+      "mw_k1": "nirmakzikam",
+      "mw_L": "107139.1"
+    },
+    {
+      "compound": "hatadvipaḥ",
+      "slp1": "hatadvipaH",
+      "mw_k1": "",
+      "mw_L": ""
+    },
+    {
+      "compound": "aparā strī",
+      "slp1": "aparA strI",
+      "mw_k1": "",
+      "mw_L": ""
+    }
+  ]
+}

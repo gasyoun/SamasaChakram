@@ -1,0 +1,13 @@
+{
+  "name": "samasachakram_sandhi_split_ab",
+  "description": "Paired A/B evaluation for SamasaChakram compound-boundary segmentation (baseline vs MWderivations-assisted)",
+  "dataset": "data/systema_samasa_pack.json",
+  "variants": {
+    "A_baseline": {
+      "cmd": "python scripts/eval_sandhi_split.py"
+    },
+    "B_mw_assisted": {
+      "cmd": "python scripts/eval_sandhi_split.py"
+    }
+  }
+}

@@ -1,0 +1,836 @@
+{
+  "source": "SamasaChakram",
+  "count": 83,
+  "items": [
+    {
+      "compound": "rājasevakaḥ",
+      "devan": "राजसेवकः",
+      "comp": "rājan (царь) + sevaka (слуга)",
+      "type": "ṣaṣṭhī-tatpuruṣa",
+      "label": "ṣaṣṭhī-tatpuruṣa",
+      "hint": "Виграха: rājñaḥ sevakaḥ. Самый частый тип (40.56%). Ср. русск. «маслозавод».",
+      "para": "§4.1.6",
+      "group": "tp"
+    },
+    {
+      "compound": "himālayaḥ",
+      "devan": "हिमालयः",
+      "comp": "hima (снег/мороз) + ālaya (жилище)",
+      "type": "ṣaṣṭhī-tatpuruṣa",
+      "label": "ṣaṣṭhī-tatpuruṣa",
+      "hint": "Виграха: himasya ālayaḥ — жилище (gen.) снега. T6 = 40.56%.",
+      "para": "§4.1.6",
+      "group": "tp"
+    },
+    {
+      "compound": "caurabhayam",
+      "devan": "चौरभयम्",
+      "comp": "caura (вор/грабитель) + bhaya (страх)",
+      "type": "pañcamī-tatpuruṣa",
+      "label": "pañcamī-tatpuruṣa",
+      "hint": "Виграха: caurād bhayam. Правая часть bhaya — сигнал аблатива.",
+      "para": "§4.1.5",
+      "group": "tp"
+    },
+    {
+      "compound": "grāmagataḥ",
+      "devan": "ग्रामगतः",
+      "comp": "grāma (деревня) + gata (пошедший, от √gam)",
+      "type": "dvitīyā-tatpuruṣa",
+      "label": "dvitīyā-tatpuruṣa",
+      "hint": "Виграха: grāmaṃ gataḥ. Правая часть — ktānta gata-, аккузатив слева.",
+      "para": "§4.1.2",
+      "group": "tp"
+    },
+    {
+      "compound": "pāṭhaśālā",
+      "devan": "पाठशाला",
+      "comp": "pāṭha (рецитация/обучение) + śālā (здание/зал)",
+      "type": "caturthī-tatpuruṣa",
+      "label": "caturthī-tatpuruṣa",
+      "hint": "Виграха: pāṭhāya śālā — здание для (dat.) рецитации.",
+      "para": "§4.1.4",
+      "group": "tp"
+    },
+    {
+      "compound": "yuddhanipuṇaḥ",
+      "devan": "युद्धनिपुणः",
+      "comp": "yuddha (бой/сражение) + nipuṇa (искусный/умелый)",
+      "type": "saptamī-tatpuruṣa",
+      "label": "saptamī-tatpuruṣa",
+      "hint": "Виграха: yuddhe nipuṇaḥ. nipuṇa — типичный сигнал локатива.",
+      "para": "§4.1.7",
+      "group": "tp"
+    },
+    {
+      "compound": "abrāhmaṇaḥ",
+      "devan": "अब्राह्मणः",
+      "comp": "a- (не-) + brāhmaṇa (брахман)",
+      "type": "nañ-tatpuruṣa",
+      "label": "nañ-tatpuruṣa",
+      "hint": "Виграха: na brāhmaṇaḥ. F=99.3% — наиболее точно идентифицируемый.",
+      "para": "§4.1.8",
+      "group": "tp"
+    },
+    {
+      "compound": "vākkalahaḥ",
+      "devan": "वाक्कलहः",
+      "comp": "vāc (речь, слово) + kalaha (спор)",
+      "type": "tṛtīyā-tatpuruṣa",
+      "label": "tṛtīyā-tatpuruṣa",
+      "hint": "Виграха: vāgbhiḥ kalahaḥ — спор посредством (inst.) слов.",
+      "para": "§4.1.3",
+      "group": "tp"
+    },
+    {
+      "compound": "gṛhajātaḥ",
+      "devan": "गृहजातः",
+      "comp": "gṛha (дом) + jāta (рождённый, от √jan)",
+      "type": "dvitīyā-tatpuruṣa",
+      "label": "dvitīyā-tatpuruṣa",
+      "hint": "Зализняк §193: deva-datta- / gṛha-jāta-. Виграха: gṛhe jātaḥ (acc. или loc.?). По Зализняку — dvitīyā.",
+      "para": "Зал.§193",
+      "group": "tp"
+    },
+    {
+      "compound": "svargapatitaḥ",
+      "devan": "स्वर्गपतितः",
+      "comp": "svarga (небо/рай) + patita (упавший, от √pat)",
+      "type": "pañcamī-tatpuruṣa",
+      "label": "pañcamī-tatpuruṣa",
+      "hint": "Виграха: svargāt patitaḥ — упавший с (abl.) неба.",
+      "para": "§4.1.5",
+      "group": "tp"
+    },
+    {
+      "compound": "manujaḥ",
+      "devan": "मनुजः",
+      "comp": "manu (первочеловек Ману) + ja (рождённый, от √jan)",
+      "type": "upapada-tatpuruṣa",
+      "label": "upapada-tatpuruṣa",
+      "hint": "Виграха: manoḥ jātaḥ iti manujaḥ. kṛdanta как uttarapada.",
+      "para": "§4.1.11",
+      "group": "tp"
+    },
+    {
+      "compound": "kumbhakāraḥ",
+      "devan": "कुम्भकारः",
+      "comp": "kumbha (горшок) + kāra (делатель, √kṛ)",
+      "type": "upapada-tatpuruṣa",
+      "label": "upapada-tatpuruṣa",
+      "hint": "Виграха: kuṃbhaṃ karoti iti. Горшечник — классический пример upapada.",
+      "para": "§4.1.11",
+      "group": "tp"
+    },
+    {
+      "compound": "nagaḥ",
+      "devan": "नगः",
+      "comp": "na (не) + ga (идущий, √gam)",
+      "type": "nañ-tatpuruṣa",
+      "label": "nañ-tatpuruṣa",
+      "hint": "Виграха: na gacchati — «не передвигается» = гора или дерево. F=99.3%.",
+      "para": "§4.1.8",
+      "group": "tp"
+    },
+    {
+      "compound": "agnivarṇaḥ",
+      "devan": "अग्निवर्णः",
+      "comp": "agni (огонь) + varṇa (цвет)",
+      "type": "ṣaṣṭhī-tatpuruṣa",
+      "label": "ṣaṣṭhī-tatpuruṣa",
+      "hint": "Виграха: agneḥ varṇaḥ — цвет огня (gen.).",
+      "para": "§4.1.6",
+      "group": "tp"
+    },
+    {
+      "compound": "agniśikhā",
+      "devan": "अग्निशिखा",
+      "comp": "agni (огонь) + śikhā (язык/вершина)",
+      "type": "ṣaṣṭhī-tatpuruṣa",
+      "label": "ṣaṣṭhī-tatpuruṣa",
+      "hint": "Виграха: agneḥ śikhā — язык пламени (gen.).",
+      "para": "§4.1.6",
+      "group": "tp"
+    },
+    {
+      "compound": "atharvāṅgirasaḥ",
+      "devan": "अथर्वाङ्गिरसः",
+      "comp": "atharvan (Атхарван) + aṅgiras (Ангирас)",
+      "type": "ṣaṣṭhī-tatpuruṣa",
+      "label": "ṣaṣṭhī-tatpuruṣa",
+      "hint": "Из MWderivations + top1000_typed: atharvan + aṅgiras.",
+      "para": "§4.1.6",
+      "group": "tp"
+    },
+    {
+      "compound": "meghaśyāmaḥ",
+      "devan": "मेघश्यामः",
+      "comp": "megha (туча/облако) + śyāma (тёмносиний)",
+      "type": "upamānapūrvapada-karmadhāraya",
+      "label": "upamānapūrvapada-karmadhāraya",
+      "hint": "Виграха: megha iva śyāmaḥ [kṛṣṇaḥ]. Сравнение с iva — сигнал. Ср. англ. «ruby-red».",
+      "para": "§4.2.5",
+      "group": "km"
+    },
+    {
+      "compound": "mahārājaḥ",
+      "devan": "महाराजः",
+      "comp": "mahā- (великий, от mahat) + rāja (царь)",
+      "type": "viśeṣaṇapūrvapada-karmadhāraya",
+      "label": "viśeṣaṇapūrvapada-karmadhāraya",
+      "hint": "Виграха: mahāṃś ca asau rājā ca. Прилагательное mahā- описывает rāja-. Зализняк §193.",
+      "para": "§4.2.1",
+      "group": "km"
+    },
+    {
+      "compound": "vidyādhanam",
+      "devan": "विद्याधनम्",
+      "comp": "vidyā (знание) + dhana (богатство/сокровище)",
+      "type": "avadhāraṇa-karmadhāraya",
+      "label": "avadhāraṇa-karmadhāraya (rūpaka)",
+      "hint": "Виграха: vidyā eva dhanam. Метафора с eva: знание — это богатство.",
+      "para": "§4.2.7",
+      "group": "km"
+    },
+    {
+      "compound": "śītoṣṇam",
+      "devan": "शीतोष्णम्",
+      "comp": "śīta (холодный) + uṣṇa (горячий/тёплый)",
+      "type": "viśeṣaṇobhayapada-karmadhāraya",
+      "label": "viśeṣaṇobhayapada-karmadhāraya",
+      "hint": "Оба компонента — прилагательные: холодный + горячий = прохладный. Пан. 2.1.69.",
+      "para": "§4.2.4",
+      "group": "km"
+    },
+    {
+      "compound": "rājarṣiḥ",
+      "devan": "राजर्षिः",
+      "comp": "rājan (царь) + ṛṣi (провидец/мудрец)",
+      "type": "karmadhāraya-appos",
+      "label": "аппозиционная karmadhāraya",
+      "hint": "Виграха: rājā ca sa ṛṣiś ca — он и царь, и провидец. Два существительных. Ср. «царь-пушка».",
+      "para": "§4.2.2",
+      "group": "km"
+    },
+    {
+      "compound": "mahāvīraḥ",
+      "devan": "महावीरः",
+      "comp": "mahā- (великий) + vīra (герой/богатырь)",
+      "type": "viśeṣaṇapūrvapada-karmadhāraya",
+      "label": "viśeṣaṇapūrvapada-karmadhāraya",
+      "hint": "Зализняк §193: mahā-vīra- — прилагательное+существительное в номинативе. F=46%.",
+      "para": "Зал.§193",
+      "group": "km"
+    },
+    {
+      "compound": "saṃsārārṇavaḥ",
+      "devan": "संसारार्णवः",
+      "comp": "saṃsāra (круговерть бытия) + arṇava (океан)",
+      "type": "avadhāraṇa-karmadhāraya",
+      "label": "avadhāraṇa-karmadhāraya (rūpaka)",
+      "hint": "Виграха: saṃsāra eva arṇavaḥ — бытие суть океан. Метафора с eva.",
+      "para": "§4.2.7",
+      "group": "km"
+    },
+    {
+      "compound": "pītāmbaraḥ [hariḥ]",
+      "devan": "पीताम्बरः",
+      "comp": "pīta (жёлтый) + ambara (одежда/ткань)",
+      "type": "bahuvrīhi-ṣaṣṭhī",
+      "label": "bahuvrīhi (ṣaṣṭhyartha)",
+      "hint": "Итог (м.р.) ≠ ambara- (ср.р.) → bahuvrīhi (Ruppel). Виграха: pītam ambaraṃ yasya saḥ.",
+      "para": "§5.1.5",
+      "group": "bv"
+    },
+    {
+      "compound": "abhāryaḥ [devadattaḥ]",
+      "devan": "अभार्यः",
+      "comp": "a- (нет) + bhāryā (жена)",
+      "type": "bahuvrīhi-nañ",
+      "label": "nañ-bahuvrīhi",
+      "hint": "Виграха: avidyamānā bhāryā yasya saḥ. Не путать с nañ-tp: «na bhāryā».",
+      "para": "§5.1.7",
+      "group": "bv"
+    },
+    {
+      "compound": "cakrapāṇiḥ [hariḥ]",
+      "devan": "चक्रपाणिः",
+      "comp": "cakra (диск, метательное оружие) + pāṇi (рука/ладонь)",
+      "type": "bahuvrīhi-vyadhikaraṇa",
+      "label": "vyadhikaraṇa-bahuvrīhi (локатив)",
+      "hint": "Виграха: cakraṃ pāṇau yasya saḥ — чакра в (loc.) руке. Несогласованный bahuvrīhi.",
+      "para": "§5.2.1",
+      "group": "bv"
+    },
+    {
+      "compound": "nirjitakāmaḥ [śivaḥ]",
+      "devan": "निर्जितकामः",
+      "comp": "nirjita (побеждённый) + kāma (бог Кама/Эрос)",
+      "type": "bahuvrīhi-tṛtīyā",
+      "label": "bahuvrīhi (tṛtīyārtha)",
+      "hint": "Виграха: nirjitaḥ kāmaḥ yena saḥ — Шива, которым Кама побеждён.",
+      "para": "§5.1.2",
+      "group": "bv"
+    },
+    {
+      "compound": "dīrghabāhuḥ",
+      "devan": "दीर्घबाहुः",
+      "comp": "dīrgha (длинный) + bāhu (рука/предплечье)",
+      "type": "bahuvrīhi",
+      "label": "bahuvrīhi (samānādhikaraṇa)",
+      "hint": "Зализняк §194: dirgha-bāhu- — «длиннорукий». Ср. русск. «длиннорукий», англ. «long-armed».",
+      "para": "Зал.§194",
+      "group": "bv"
+    },
+    {
+      "compound": "gataprāṇaḥ",
+      "devan": "गतप्राणः",
+      "comp": "gata (ушедший, от √gam) + prāṇa (дыхание/жизнь)",
+      "type": "bahuvrīhi",
+      "label": "bahuvrīhi (samānādhikaraṇa)",
+      "hint": "Зализняк §194: gata-prāṇa- = «с ушедшим дыханием» = мёртвый. Всегда прилагательное.",
+      "para": "Зал.§194",
+      "group": "bv"
+    },
+    {
+      "compound": "rāmakṛṣṇau",
+      "devan": "रामकृष्णौ",
+      "comp": "rāma (Рама) + kṛṣṇa (Кришна) — два имени",
+      "type": "dvandva-itaretara",
+      "label": "itaretara-dvandva",
+      "hint": "Виграха: rāmaś ca kṛṣṇaś ca. Форма — du. (двое). Ср. русск. «Ромул и Рем».",
+      "para": "§6.1.1",
+      "group": "dv"
+    },
+    {
+      "compound": "pāṇipādamukham",
+      "devan": "पाणिपादमुखम्",
+      "comp": "pāṇi (рука) + pāda (нога/ступня) + mukha (лицо/рот)",
+      "type": "dvandva-samāhāra",
+      "label": "samāhāra-dvandva",
+      "hint": "Виграха: pāṇī ca pādau ca mukhaṃ ca. Форма — sg.nt. (совокупность: части тела).",
+      "para": "§6.2.2",
+      "group": "dv"
+    },
+    {
+      "compound": "hastyaśvāḥ",
+      "devan": "हस्त्यश्वाः",
+      "comp": "hastin (слон) + aśva (лошадь) — виды животных",
+      "type": "dvandva-itaretara",
+      "label": "itaretara-dvandva",
+      "hint": "Зализняк §192: hastyaśvāḥ = «слоны и лошади» (pl.). Зализняк §192.",
+      "para": "Зал.§192",
+      "group": "dv"
+    },
+    {
+      "compound": "sūryacandrou",
+      "devan": "सूर्यचन्द्रौ",
+      "comp": "sūrya (солнце) + candra (луна) — два светила",
+      "type": "dvandva-itaretara",
+      "label": "itaretara-dvandva",
+      "hint": "Зализняк §192: сandu. Ruppel p.141: примечательный пример двандвы в du.",
+      "para": "Зал.§192",
+      "group": "dv"
+    },
+    {
+      "compound": "candratārakam",
+      "devan": "चन्द्रतारकम्",
+      "comp": "candra (луна) + tāraka (звёзды) — небесные тела",
+      "type": "dvandva-samāhāra",
+      "label": "samāhāra-dvandva",
+      "hint": "sg.nt. — совокупность небесных тел. Зализняк §192. Yogabhāṣya к YS 1.7.",
+      "para": "Зал.§192",
+      "group": "dv"
+    },
+    {
+      "compound": "upagaṅgam",
+      "devan": "उपगङ्गम्",
+      "comp": "upa- (рядом/близ) + gaṅgā (река Ганга)",
+      "type": "avyayībhāva",
+      "label": "avyayībhāva",
+      "hint": "Виграха: gaṅgāyāḥ samīpam. Первый компонент upa- = «близость». Итог — наречие acc.sg.nt.",
+      "para": "§7.2",
+      "group": "av"
+    },
+    {
+      "compound": "nirmakṣikam",
+      "devan": "निर्मक्षिकम्",
+      "comp": "nir- (без/прочь от) + makṣikā (муха)",
+      "type": "avyayībhāva",
+      "label": "avyayībhāva",
+      "hint": "Виграха: makṣikāṇām abhāvaḥ. nir- = «отсутствие объектов» (arthābhāva).",
+      "para": "§7.5",
+      "group": "av"
+    },
+    {
+      "compound": "yathāśakti",
+      "devan": "यथाशक्ति",
+      "comp": "yathā (согласно) + śakti (сила/способность)",
+      "type": "avyayībhāva",
+      "label": "avyayībhāva",
+      "hint": "Виграха: śaktim anatikramya — «не превысив сил». yathā = «согласно».",
+      "para": "§7.10",
+      "group": "av"
+    },
+    {
+      "compound": "anugaṅgam",
+      "devan": "अनुगङ्गम्",
+      "comp": "anu- (вслед/вдоль) + gaṅgā (река Ганга)",
+      "type": "avyayībhāva",
+      "label": "avyayībhāva",
+      "hint": "Виграха: gaṅgāyāḥ paścāt — «вдоль Ганги». anu- = «вслед за».",
+      "para": "§7.9",
+      "group": "av"
+    },
+    {
+      "compound": "treehouse",
+      "devan": "",
+      "comp": "tree + house (дерево + дом)",
+      "type": "tatpuruṣa-loc",
+      "label": "tatpuruṣa (локатив)",
+      "hint": "house in a tree — локативные отношения. Dependent determinative (Ruppel p.139). Vigraha: vṛkṣe gṛham.",
+      "para": "Ruppel p.139",
+      "group": "en"
+    },
+    {
+      "compound": "blackbird",
+      "devan": "",
+      "comp": "black + bird (чёрный + птица)",
+      "type": "karmadhāraya-adj",
+      "label": "karmadhāraya (viśeṣaṇa)",
+      "hint": "a bird that is black — прилаг.+сущ. в одном падеже. Descriptive determinative (Ruppel p.138). Ср. «белоэмигрант».",
+      "para": "Ruppel p.138",
+      "group": "en"
+    },
+    {
+      "compound": "barefoot",
+      "devan": "",
+      "comp": "bare + foot (голый + ступня)",
+      "type": "bahuvrīhi",
+      "label": "bahuvrīhi (посессивный)",
+      "hint": "someone whose feet are bare — всегда прилагательное. Possessive compound (Ruppel p.140). Ср. «длиннорукий».",
+      "para": "Ruppel p.140",
+      "group": "en"
+    },
+    {
+      "compound": "bitter-sweet",
+      "devan": "",
+      "comp": "bitter + sweet (горький + сладкий)",
+      "type": "dvandva",
+      "label": "dvandva (coordinative)",
+      "hint": "Оба равноправны. Coordinative compound (Ruppel p.141). Ср. «хлеб-соль», «траги-комический».",
+      "para": "Ruppel p.141",
+      "group": "en"
+    },
+    {
+      "compound": "cookbook",
+      "devan": "",
+      "comp": "cook + book (приготовление пищи + книга)",
+      "type": "tatpuruṣa-dat",
+      "label": "tatpuruṣa (датив)",
+      "hint": "book for cooking — дативные отношения. Dependent determinative (Ruppel p.139).",
+      "para": "Ruppel p.139",
+      "group": "en"
+    },
+    {
+      "compound": "whiteboard",
+      "devan": "",
+      "comp": "white + board (белый + доска)",
+      "type": "karmadhāraya-adj",
+      "label": "karmadhāraya (viśeṣaṇa)",
+      "hint": "a board that is white — прилаг.+сущ. Descriptive determinative (Ruppel p.138). Ср. «blackbird».",
+      "para": "Ruppel p.138",
+      "group": "en"
+    },
+    {
+      "compound": "ruby-red",
+      "devan": "",
+      "comp": "ruby + red (рубин + красный)",
+      "type": "karmadhāraya-upamana",
+      "label": "karmadhāraya (upamāna)",
+      "hint": "red like a ruby — сравнение. Descriptive determinative (Ruppel p.138). Ср. «meghaśyāmaḥ».",
+      "para": "Ruppel p.138",
+      "group": "en"
+    },
+    {
+      "compound": "brown-eyed",
+      "devan": "",
+      "comp": "brown + eyed (карий + глазый)",
+      "type": "bahuvrīhi",
+      "label": "bahuvrīhi (посессивный)",
+      "hint": "someone whose eyes are brown — всегда прилагательное. Суффикс -ed = bahuvrīhi по-английски (Ruppel p.140).",
+      "para": "Ruppel p.140",
+      "group": "en"
+    },
+    {
+      "compound": "singer-songwriter",
+      "devan": "",
+      "comp": "singer + songwriter (певец + автор песен)",
+      "type": "dvandva",
+      "label": "dvandva или karmadhāraya",
+      "hint": "Ruppel p.142: обе роли у одного человека → скорее karmadhāraya (аппозиция: «певец, он же автор»). В санскрите ближе к аппозиционной karmadhāraya.",
+      "para": "Ruppel p.142",
+      "group": "en"
+    },
+    {
+      "compound": "handbag",
+      "devan": "",
+      "comp": "hand + bag (рука + сумка)",
+      "type": "tatpuruṣa-inst",
+      "label": "tatpuruṣa",
+      "hint": "bag carried by hand — инструменталис или локатив. Dependent determinative (Ruppel).",
+      "para": "Ruppel p.139",
+      "group": "en"
+    },
+    {
+      "compound": "long-haired",
+      "devan": "",
+      "comp": "long + haired (длинный + волосатый)",
+      "type": "bahuvrīhi",
+      "label": "bahuvrīhi (посессивный)",
+      "hint": "someone whose hair is long. Суффикс -ed = bahuvrīhi (Ruppel p.140). Ср. «длинноволосый».",
+      "para": "Ruppel p.140",
+      "group": "en"
+    },
+    {
+      "compound": "skyscraper",
+      "devan": "",
+      "comp": "sky + scraper (небо + скребок)",
+      "type": "tatpuruṣa",
+      "label": "tatpuruṣa",
+      "hint": "Буквально «скребущий небо» — упапада-татпуруша по структуре. Dependent determinative.",
+      "para": "Ruppel",
+      "group": "en"
+    },
+    {
+      "compound": "crystal-clear",
+      "devan": "",
+      "comp": "crystal + clear (кристалл + чистый/прозрачный)",
+      "type": "karmadhāraya-upamana",
+      "label": "karmadhāraya (upamāna)",
+      "hint": "clear like crystal — сравнение. Ruppel p.138. Ср. «ruby-red».",
+      "para": "Ruppel p.138",
+      "group": "en"
+    },
+    {
+      "compound": "маслозавод",
+      "devan": "",
+      "comp": "масло + завод — генетивное отношение",
+      "type": "ṣaṣṭhī-tatpuruṣa",
+      "label": "tatpuruṣa (gen.) — ṣaṣṭhī",
+      "hint": "Завод масла — генетивные отношения. Зализняк §193: ср. rāja-purus.a-.",
+      "para": "Зал.§193",
+      "group": "ru"
+    },
+    {
+      "compound": "белоэмигрант",
+      "devan": "",
+      "comp": "белый + эмигрант — прилагательное+существительное",
+      "type": "karmadhāraya-adj",
+      "label": "karmadhāraya",
+      "hint": "эмигрант, который «белый» — прилагательное описывает существительное. Зализняк §193: тип karmadh.",
+      "para": "Зал.§193",
+      "group": "ru"
+    },
+    {
+      "compound": "темно-серый",
+      "devan": "",
+      "comp": "тёмный + серый — два прилагательных",
+      "type": "karmadhāraya-ubhaya",
+      "label": "karmadhāraya (оба = прилаг.)",
+      "hint": "Зализняк §193: ср. viśeṣaṇobhayapada-karmadhāraya — оба компонента прилагательные.",
+      "para": "Зал.§193",
+      "group": "ru"
+    },
+    {
+      "compound": "длиннорукий",
+      "devan": "",
+      "comp": "длинный + рукий — «имеющий длинные руки»",
+      "type": "bahuvrīhi",
+      "label": "bahuvrīhi",
+      "hint": "Тот, у кого длинные руки — всегда прилагательное. Зализняк §194: ср. dīrgha-bāhu-.",
+      "para": "Зал.§194",
+      "group": "ru"
+    },
+    {
+      "compound": "хлеб-соль",
+      "devan": "",
+      "comp": "хлеб + соль — два равноправных существительных",
+      "type": "dvandva-itaretara",
+      "label": "dvandva (itaretara)",
+      "hint": "Хлеб и соль — сочинительная связь. Зализняк §192: ср. itaretara-dvandva.",
+      "para": "Зал.§192",
+      "group": "ru"
+    },
+    {
+      "compound": "царь-пушка",
+      "devan": "",
+      "comp": "царь + пушка — два существительных в аппозиции",
+      "type": "karmadhāraya-appos",
+      "label": "karmadhāraya (аппозиция)",
+      "hint": "Пушка, [которая есть] царь — аппозиция двух существительных. Зализняк §193.",
+      "para": "Зал.§193",
+      "group": "ru"
+    },
+    {
+      "compound": "громоподобный",
+      "devan": "",
+      "comp": "гром + подобный — сравнение с «как гром»",
+      "type": "karmadhāraya-upamana",
+      "label": "karmadhāraya (upamāna)",
+      "hint": "Подобный грому — сравнение. Зализняк §193: ср. mahā-vīra- (зависимые отношения).",
+      "para": "Зал.§193",
+      "group": "ru"
+    },
+    {
+      "compound": "одноногий",
+      "devan": "",
+      "comp": "одно + ногий — «имеющий одну ногу»",
+      "type": "bahuvrīhi",
+      "label": "bahuvrīhi",
+      "hint": "Тот, у кого одна нога — прилагательное. Зализняк §194: eka-pad-.",
+      "para": "Зал.§194",
+      "group": "ru"
+    },
+    {
+      "compound": "безродный",
+      "devan": "",
+      "comp": "без + родный — «не имеющий рода»",
+      "type": "bahuvrīhi-nan",
+      "label": "nañ-bahuvrīhi",
+      "hint": "Тот, у кого нет рода — bahuvrīhi с отрицанием. Ср. санскр. aputraḥ, abhāryaḥ.",
+      "para": "Зал.§194",
+      "group": "ru"
+    },
+    {
+      "compound": "скороход",
+      "devan": "",
+      "comp": "скоро (быстро) + ход — «быстрый ходок»",
+      "type": "tatpuruṣa",
+      "label": "tatpuruṣa (upapada)",
+      "hint": "Ср. Зализняк §193: sarva-jit- «всепобеждающий», soma-pā- «пьющий сому» — kṛdanta справа.",
+      "para": "Зал.§193",
+      "group": "ru"
+    },
+    {
+      "compound": "купля-продажа",
+      "devan": "",
+      "comp": "купля + продажа — два действия",
+      "type": "dvandva-itaretara",
+      "label": "dvandva (itaretara)",
+      "hint": "Два равноправных действия. Зализняк §192: ср. lābhālābhau — «получение и неполучение».",
+      "para": "Зал.§192",
+      "group": "ru"
+    },
+    {
+      "compound": "nṛpatiḥ",
+      "devan": "नृपतिः",
+      "comp": "nṛ (человек/муж) + pati (владыка)",
+      "type": "ṣaṣṭhī-tatpuruṣa",
+      "label": "ṣaṣṭhī-tatpuruṣa",
+      "hint": "Виграха: nṛṇām patiḥ — владыка (gen.) людей.",
+      "para": "§1",
+      "group": "tp"
+    },
+    {
+      "compound": "āsamudram",
+      "devan": "आसमुद्रम्",
+      "comp": "ā- (вплоть до) + samudra (океан)",
+      "type": "avyayībhāva",
+      "label": "avyayībhāva",
+      "hint": "Виграха (JNU): āsamudrāt — вплоть до океана.",
+      "para": "§4.4",
+      "group": "av"
+    },
+    {
+      "compound": "ājīvanam",
+      "devan": "आजीवनम्",
+      "comp": "ā- (вплоть до) + jīvana (жизнь)",
+      "type": "avyayībhāva",
+      "label": "avyayībhāva",
+      "hint": "Виграха (JNU): ājīvanāt — на протяжении всей жизни.",
+      "para": "§4.4",
+      "group": "av"
+    },
+    {
+      "compound": "adhigaṅgam",
+      "devan": "अधिगङ्गम्",
+      "comp": "adhi- (на/у) + gaṅgā (Ганга)",
+      "type": "avyayībhāva",
+      "label": "avyayībhāva",
+      "hint": "Виграха (JNU): gaṅgāyām iti — у/на Ганге.",
+      "para": "§4.4",
+      "group": "av"
+    },
+    {
+      "compound": "nīlotpalam",
+      "devan": "नीलोत्पलम्",
+      "comp": "nīla (синий) + utpala (лотос)",
+      "type": "karmadhāraya",
+      "label": "karmadhāraya",
+      "hint": "Виграха: nīlam ca tad utpalam — синий лотос.",
+      "para": "§4.2.5",
+      "group": "kd"
+    },
+    {
+      "compound": "svarṇakāraḥ",
+      "devan": "स्वर्णंकारः",
+      "comp": "svarṇa (золото) + kāra (делающий)",
+      "type": "upapada-tatpuruṣa",
+      "label": "upapada-tatpuruṣa",
+      "hint": "Виграха (JNU): svarṇaṃ karoti iti — золотых дел мастер.",
+      "para": "§4.1.9",
+      "group": "tp"
+    },
+    {
+      "compound": "caurabhayam",
+      "devan": "",
+      "comp": "",
+      "type": "pañcamī-tatpuruṣa",
+      "label": "",
+      "hint": "",
+      "para": "§4.1.5",
+      "group": ""
+    },
+    {
+      "compound": "rājaputraḥ",
+      "devan": "",
+      "comp": "",
+      "type": "ṣaṣṭhī-tatpuruṣa",
+      "label": "",
+      "hint": "",
+      "para": "§4.1.6",
+      "group": ""
+    },
+    {
+      "compound": "grāmagataḥ",
+      "devan": "",
+      "comp": "",
+      "type": "dvitīyā-tatpuruṣa",
+      "label": "",
+      "hint": "",
+      "para": "§4.1.2",
+      "group": ""
+    },
+    {
+      "compound": "pāṭhaśālā",
+      "devan": "",
+      "comp": "",
+      "type": "caturthī-tatpuruṣa",
+      "label": "",
+      "hint": "",
+      "para": "§4.1.4",
+      "group": ""
+    },
+    {
+      "compound": "kākabaliḥ",
+      "devan": "",
+      "comp": "",
+      "type": "caturthī-tatpuruṣa",
+      "label": "",
+      "hint": "",
+      "para": "§4.1.4",
+      "group": ""
+    },
+    {
+      "compound": "meghaśyāmaḥ",
+      "devan": "",
+      "comp": "",
+      "type": "upamānapūrvapada-karmadhāraya",
+      "label": "",
+      "hint": "",
+      "para": "§4.2.5",
+      "group": ""
+    },
+    {
+      "compound": "vidyādhanam",
+      "devan": "",
+      "comp": "",
+      "type": "avadhāraṇa-karmadhāraya",
+      "label": "",
+      "hint": "",
+      "para": "§4.2.7",
+      "group": ""
+    },
+    {
+      "compound": "pītāmbaraḥ [hariḥ]",
+      "devan": "",
+      "comp": "",
+      "type": "bahuvrīhi (ṣaṣṭhyartha)",
+      "label": "",
+      "hint": "",
+      "para": "§5.1.5",
+      "group": ""
+    },
+    {
+      "compound": "abhāryaḥ [devadattaḥ]",
+      "devan": "",
+      "comp": "",
+      "type": "nañ-bahuvrīhi",
+      "label": "",
+      "hint": "",
+      "para": "§5.1.7",
+      "group": ""
+    },
+    {
+      "compound": "rāmakṛṣṇau",
+      "devan": "",
+      "comp": "",
+      "type": "itaretara-dvandva",
+      "label": "",
+      "hint": "",
+      "para": "§6.1.1",
+      "group": ""
+    },
+    {
+      "compound": "pāṇipādamukham",
+      "devan": "",
+      "comp": "",
+      "type": "samāhāra-dvandva",
+      "label": "",
+      "hint": "",
+      "para": "§6.2.2",
+      "group": ""
+    },
+    {
+      "compound": "upagaṅgam",
+      "devan": "",
+      "comp": "",
+      "type": "avyayībhāva",
+      "label": "",
+      "hint": "",
+      "para": "§7.2",
+      "group": ""
+    },
+    {
+      "compound": "nirmakṣikam",
+      "devan": "",
+      "comp": "",
+      "type": "avyayībhāva",
+      "label": "",
+      "hint": "",
+      "para": "§7.5",
+      "group": ""
+    },
+    {
+      "compound": "nagaḥ",
+      "devan": "",
+      "comp": "",
+      "type": "nañ-tatpuruṣa",
+      "label": "",
+      "hint": "",
+      "para": "§4.1.8",
+      "group": ""
+    },
+    {
+      "compound": "manujaḥ",
+      "devan": "",
+      "comp": "",
+      "type": "upapada-tatpuruṣa",
+      "label": "",
+      "hint": "",
+      "para": "§4.1.11",
+      "group": ""
+    }
+  ]
+}

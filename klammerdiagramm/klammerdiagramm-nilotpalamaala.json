@@ -1,0 +1,9 @@
+{
+  "title": "nīlotpalamālā",
+  "tokens": ["nīla", "utpala", "mālā"],
+  "nodes": [
+    ["A", 0, 1, 140],
+    ["B", "A", 2, 240]
+  ],
+  "notes": "nīlam utpalam (karmadhāraya, A) → nīlotpalānāṃ mālā (ṣaṣṭhī-tatpuruṣa, B)"
+}

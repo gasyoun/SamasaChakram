@@ -1,0 +1,40 @@
+<svg viewBox="0 0 402 360" xmlns="http://www.w3.org/2000/svg" role="img" font-family="'Klammer Serif', 'Charis SIL', Charis, 'Gentium Plus', Georgia, serif">
+<title>mahārājaputraḥ</title>
+<desc>German-Indological bracket diagram of the uddāma compound in E. Leitan's constituency (MG vote D5, 16-07-2026): the {uddāma-ajñāna-rūpa} block joins the right-branching prabalatama-tamaḥ-stoma-soma-svabhāvā tail at the outermost node; the I/II часть ‖-mark falls before svabhāvā, the ultimate head.</desc>
+<defs>
+<pattern id="hatch" width="5.5" height="5.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5.5" stroke="currentColor" stroke-width="0.8"/></pattern>
+</defs>
+<text y="126" font-size="39" fill="currentColor">
+<tspan x="44.0">mahā-</tspan>
+<tspan x="151.7">rāja-</tspan>
+<tspan x="230.5">putraḥ-</tspan>
+</text>
+<rect x="48" y="162" width="87" height="84" fill="url(#hatch)"/>
+<path d="M48 146 L44 157 L52 157 Z" fill="currentColor"/>
+<path d="M135 146 L131 157 L140 157 Z" fill="currentColor"/>
+<line x1="48" y1="155" x2="48" y2="246" stroke="currentColor" stroke-width="1.3"/>
+<line x1="135" y1="155" x2="135" y2="198" stroke="currentColor" stroke-width="1.3"/>
+<line x1="135" y1="198" x2="123" y2="198" stroke="currentColor" stroke-width="1.3"/>
+<line x1="48" y1="246" x2="123" y2="246" stroke="currentColor" stroke-width="1.3"/>
+<line x1="123" y1="198" x2="123" y2="246" stroke="currentColor" stroke-width="1.3"/>
+<rect x="156" y="162" width="58" height="36" fill="url(#hatch)"/>
+<rect x="157" y="198" width="57" height="48" fill="url(#hatch)"/>
+<path d="M156 146 L151 157 L160 157 Z" fill="currentColor"/>
+<path d="M214 146 L210 157 L219 157 Z" fill="currentColor"/>
+<line x1="156" y1="155" x2="156" y2="198" stroke="currentColor" stroke-width="1.3"/>
+<line x1="214" y1="155" x2="214" y2="246" stroke="currentColor" stroke-width="1.3"/>
+<line x1="157" y1="198" x2="157" y2="246" stroke="currentColor" stroke-width="1.3"/>
+<line x1="157" y1="246" x2="214" y2="246" stroke="currentColor" stroke-width="1.3"/>
+<text x="140" y="231" font-size="26" text-anchor="middle" fill="currentColor">A</text>
+<rect x="242" y="162" width="92" height="154" fill="url(#hatch)"/>
+<path d="M242 146 L237 157 L246 157 Z" fill="currentColor"/>
+<path d="M334 146 L329 157 L338 157 Z" fill="currentColor"/>
+<line x1="334" y1="155" x2="334" y2="316" stroke="currentColor" stroke-width="1.3"/>
+<line x1="242" y1="155" x2="242" y2="268" stroke="currentColor" stroke-width="1.3"/>
+<line x1="257" y1="268" x2="242" y2="268" stroke="currentColor" stroke-width="1.3"/>
+<line x1="257" y1="316" x2="334" y2="316" stroke="currentColor" stroke-width="1.3"/>
+<line x1="257" y1="268" x2="257" y2="316" stroke="currentColor" stroke-width="1.3"/>
+<line x1="223" y1="292" x2="140" y2="292" stroke="currentColor" stroke-width="1.3"/>
+<line x1="140" y1="292" x2="140" y2="248" stroke="currentColor" stroke-width="1.3"/>
+<text x="240" y="301" font-size="26" text-anchor="middle" fill="currentColor">B</text>
+</svg>

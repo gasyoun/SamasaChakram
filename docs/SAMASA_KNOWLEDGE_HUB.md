@@ -1,6 +1,6 @@
 # Хаб знаний по samaсам — указатель активов поместья
 
-_Создан: 25-11-2026 · Last updated: 01-12-2026 · Статус: указатель, не копия данных_
+_Создан: 25-11-2026 · Last updated: 15-12-2026 · Статус: указатель, не копия данных_
 
 _к.ф.н. М.Ю. Гасунс_
 
@@ -24,7 +24,7 @@ _к.ф.н. М.Ю. Гасунс_
 | Пять уроков, указатель 67 §§ | [/uroki/](uroki/index.html), [/paragrafy/](paragrafy/index.html) |
 | Частотная страница — **сгенерированное представление** (хаб держит source-context, страница — показ): 5 измеренных долей, полосы, оценки § 14 и лакуны | [/chastotnosti/](chastotnosti/index.html) ← [`samasacakra/build_frequency.py`](../samasacakra/build_frequency.py), гейт [`check_frequency.py`](../samasacakra/check_frequency.py) (H8606) |
 | Конспект Лейтана и приложения | [`leitan/`](../leitan), [`docs/SAMASA_Leitan_COMPLETE.docx`](SAMASA_Leitan_COMPLETE.docx), [`docs/samasa_additions.docx`](samasa_additions.docx), [`docs/samasa_checklists.docx`](samasa_checklists.docx), [`docs/samasa_formal_features.docx`](samasa_formal_features.docx) |
-| Приёмка | [`check_pilot.py`](../samasacakra/check_pilot.py), [`check_quiz.py`](../samasacakra/check_quiz.py), [`check_example_pack.py`](../scripts/check_example_pack.py) |
+| Приёмка и datasheet | [`check_pilot.py`](../samasacakra/check_pilot.py) (`--metrics`), [`check_quiz.py`](../samasacakra/check_quiz.py), [`check_example_pack.py`](../scripts/check_example_pack.py), [`DATASHEET.md`](../samasacakra/DATASHEET.md) |
 | Продуктивность основ: какие ещё композиты образуют основы 58 примеров | [`samasacakra/top1000/data/base_productivity.tsv`](../samasacakra/top1000/data/base_productivity.tsv), сборщик [`build_base_productivity.py`](../samasacakra/top1000/build_base_productivity.py), пересчёт [`check_base_productivity.py`](../scripts/check_base_productivity.py), отчёт [`BASE_PRODUCTIVITY_26-11-2026.md`](../reports/BASE_PRODUCTIVITY_26-11-2026.md) |
 | Глоссарий | [`CONTEXT.md`](../CONTEXT.md) |
 

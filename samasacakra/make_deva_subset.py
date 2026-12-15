@@ -21,7 +21,9 @@ sys.stdout.reconfigure(encoding="utf-8")
 from fontTools.subset import Options, Subsetter
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
-from indic_transliteration import sanscript
+
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+from scripts._sanskrit_util import iast_to_devanagari as deva
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "noto-deva-klammer-subset.woff2")
@@ -29,9 +31,6 @@ NEW_FAMILY = "Klammer Deva"
 
 def has_cyrillic(s):
     return any("а" <= ch.lower() <= "я" or ch.lower() == "ё" for ch in s)
-
-def deva(s):
-    return sanscript.transliterate(s, sanscript.IAST, sanscript.DEVANAGARI)
 
 T = json.load(open(os.path.join(HERE, "samasacakra-taxonomy.json"), encoding="utf-8"))
 texts = ["समास", "चक्र", "।॥०१२३४५६७८९"]

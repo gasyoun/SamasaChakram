@@ -5,7 +5,9 @@ import os
 import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
-from indic_transliteration import sanscript
+
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+from scripts._sanskrit_util import iast_to_devanagari as _iast_to_deva
 
 
 def _has_cyr(t):
@@ -15,7 +17,7 @@ def deva(t):
     # Devanagari twin of an IAST label; non-Sanskrit (RU/mixed) labels stay as-is
     if _has_cyr(t):
         return t
-    return sanscript.transliterate(t, sanscript.IAST, sanscript.DEVANAGARI)
+    return _iast_to_deva(t)
 
 # ---------------------------------------------------------------------------
 # The samāsa-cakra wheel (H1016, 16-07-2026) — the repo's eponymous deliverable:

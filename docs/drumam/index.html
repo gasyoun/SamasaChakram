@@ -1090,6 +1090,9 @@ function getWordHints(word) {
 
 // ── IAST → SLP1 conversion & MW dictionary link ─────────────────────────────
 function iastToSlp1(s) {
+  if (typeof window !== 'undefined' && window.sanskritUtil && typeof window.sanskritUtil.to_slp1 === 'function') {
+    return window.sanskritUtil.to_slp1(s.toLowerCase());
+  }
   var map = [
     // Multi-char first (order matters!)
     ['ai','E'],['au','O'],['kh','K'],['gh','G'],['ch','C'],['jh','J'],

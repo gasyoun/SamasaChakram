@@ -1,11 +1,13 @@
 {
   "summary": {
-    "total_examples": 68,
-    "mapped_stems": 68,
+    "trainer_examples": 68,
+    "known_split_added": 137,
+    "total_examples": 205,
+    "mapped_stems": 205,
     "unmapped_count": 0,
     "unmapped": [],
-    "with_purvapada_mates": 14,
-    "with_uttarapada_mates": 14
+    "with_purvapada_mates": 40,
+    "with_uttarapada_mates": 52
   },
   "results": [
     {
@@ -1473,6 +1475,2974 @@
       ],
       "uttarapada_mates": [],
       "total_purvapada_mates": 16,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "abhāryaḥ",
+      "comp": "a + bhārya",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "a",
+      "uttarapada": "bhārya",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "adhihari",
+      "comp": "adhi + hari",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "adhi",
+      "uttarapada": "hari",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "ajñānam",
+      "comp": "a + jñāna",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "a",
+      "uttarapada": "jñāna",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "akāraṇam",
+      "comp": "a + kāraṇa",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "a",
+      "uttarapada": "kāraṇa",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "akṣadhūrtaḥ",
+      "comp": "akṣa + dhūrta",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "akṣa",
+      "uttarapada": "dhūrta",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "akṣaśauṇḍaḥ",
+      "comp": "akṣa + śauṇḍa",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "akṣa",
+      "uttarapada": "śauṇḍa",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "anumānam",
+      "comp": "anu + māna",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "anu",
+      "uttarapada": "māna",
+      "purvapada_mates": [
+        {
+          "stem": "vi",
+          "compound": "vimāna",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "bahu",
+          "compound": "bahumāna",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "śata",
+          "compound": "śatamāna",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "śāta",
+          "compound": "śātamāna",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 4,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "aputraḥ",
+      "comp": "a + putra",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "a",
+      "uttarapada": "putra",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "ardhapippalī",
+      "comp": "ardha + pippalī",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "ardha",
+      "uttarapada": "pippalī",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "arthakuśalaḥ",
+      "comp": "artha + kuśala",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "artha",
+      "uttarapada": "kuśala",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "arthopārjanam",
+      "comp": "artha + upārjana",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "artha",
+      "uttarapada": "upārjana",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "bhikṣāṭanam",
+      "comp": "bhikṣā + aṭana",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "bhikṣā",
+      "uttarapada": "aṭana",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "bhūtabaliḥ",
+      "comp": "bhūta + bali",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "bhūta",
+      "uttarapada": "bali",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "brāhmaṇahitam",
+      "comp": "brāhmaṇa + hita",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "brāhmaṇa",
+      "uttarapada": "hita",
+      "purvapada_mates": [
+        {
+          "stem": "vi",
+          "compound": "vihita",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "puro",
+          "compound": "purohita",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "su",
+          "compound": "suhita",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 3,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "cakrapāṇiḥ",
+      "comp": "cakra + pāṇi",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "cakra",
+      "uttarapada": "pāṇi",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "vartin",
+          "compound": "cakravartin",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "vāla",
+          "compound": "cakravāla",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 2
+    },
+    {
+      "compound": "candramukham",
+      "comp": "candra + mukha",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "candra",
+      "uttarapada": "mukha",
+      "purvapada_mates": [
+        {
+          "stem": "parāṅ",
+          "compound": "parāṅmukha",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [
+        {
+          "stem": "kalā",
+          "compound": "candrakalā",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "sūri",
+          "compound": "candrasūri",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 1,
+      "total_uttarapada_mates": 2
+    },
+    {
+      "compound": "caturānanaḥ",
+      "comp": "catur + ānana",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "catur",
+      "uttarapada": "ānana",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "aha",
+          "compound": "caturaha",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "aśra",
+          "compound": "caturaśra",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "daśa",
+          "compound": "caturdaśa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 3
+    },
+    {
+      "compound": "daśarathaputraḥ",
+      "comp": "daśaratha + putra",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "daśaratha",
+      "uttarapada": "putra",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "devabrāhmaṇaḥ",
+      "comp": "deva(pūjaka) + brāhmaṇa",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "deva",
+      "uttarapada": "brāhmaṇa",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "devi",
+          "compound": "devi",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 1
+    },
+    {
+      "compound": "devadattaḥ",
+      "comp": "deva + datta",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "deva",
+      "uttarapada": "datta",
+      "purvapada_mates": [
+        {
+          "stem": "gopa",
+          "compound": "gopadatta",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "yajña",
+          "compound": "yajñadatta",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [
+        {
+          "stem": "devi",
+          "compound": "devi",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        }
+      ],
+      "total_purvapada_mates": 2,
+      "total_uttarapada_mates": 1
+    },
+    {
+      "compound": "devamandiram",
+      "comp": "deva + mandira",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "deva",
+      "uttarapada": "mandira",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "devi",
+          "compound": "devi",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 1
+    },
+    {
+      "compound": "devapūjā",
+      "comp": "deva + pūjā",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "deva",
+      "uttarapada": "pūjā",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "devi",
+          "compound": "devi",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 1
+    },
+    {
+      "compound": "dhanalobhaḥ",
+      "comp": "dhana + lobha",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "dhana",
+      "uttarapada": "lobha",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "dharmabhraṣṭaḥ",
+      "comp": "dharma + bhraṣṭa",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "dharma",
+      "uttarapada": "bhraṣṭa",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "dharmalakṣaṇam",
+      "comp": "dharma + lakṣaṇa",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "dharma",
+      "uttarapada": "lakṣaṇa",
+      "purvapada_mates": [
+        {
+          "stem": "sva",
+          "compound": "svalakṣaṇa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 1,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "dharmaśīlaḥ",
+      "comp": "dharma + śīla",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "dharma",
+      "uttarapada": "śīla",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "dharmārthakāmamokṣāḥ",
+      "comp": "dharma + artha+kāma+mokṣa",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "dharma",
+      "uttarapada": "mokṣa",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "dhānyārthaḥ",
+      "comp": "dhānya + artha",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "dhānya",
+      "uttarapada": "artha",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "divijaḥ",
+      "comp": "divi + ja",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "divi",
+      "uttarapada": "ja",
+      "purvapada_mates": [
+        {
+          "stem": "ku",
+          "compound": "kuja",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "kara",
+          "compound": "karaja",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "manu",
+          "compound": "manuja",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "saro",
+          "compound": "saroja",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "tanu",
+          "compound": "tanuja",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "bala",
+          "compound": "balaja",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "kośa",
+          "compound": "kośaja",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "nīra",
+          "compound": "nīraja",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 15,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "durganipuṇaḥ",
+      "comp": "durga + nipuṇa",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "durga",
+      "uttarapada": "nipuṇa",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "duḥkhātītaḥ",
+      "comp": "duḥkha + atīta",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "duḥkha",
+      "uttarapada": "atīta",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "gaṇeśaḥ",
+      "comp": "gaṇa + īśa",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "gaṇa",
+      "uttarapada": "īśa",
+      "purvapada_mates": [
+        {
+          "stem": "gir",
+          "compound": "girīśa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "vāg",
+          "compound": "vāgīśa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [
+        {
+          "stem": "pati",
+          "compound": "gaṇapati",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 2,
+      "total_uttarapada_mates": 1
+    },
+    {
+      "compound": "gorakṣitam",
+      "comp": "go + rakṣita",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "go",
+      "uttarapada": "rakṣita",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "min",
+          "compound": "gomin",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "tra",
+          "compound": "gotra",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "cara",
+          "compound": "gocara",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "nasa",
+          "compound": "gonasa",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "vinda",
+          "compound": "govinda",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "gomaya",
+          "compound": "gomaya",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "pā",
+          "compound": "gopā",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "sa",
+          "compound": "gosa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 16
+    },
+    {
+      "compound": "gosukham",
+      "comp": "go + sukha",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "go",
+      "uttarapada": "sukha",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "min",
+          "compound": "gomin",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "tra",
+          "compound": "gotra",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "cara",
+          "compound": "gocara",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "nasa",
+          "compound": "gonasa",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "vinda",
+          "compound": "govinda",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "gomaya",
+          "compound": "gomaya",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "pā",
+          "compound": "gopā",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "sa",
+          "compound": "gosa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 16
+    },
+    {
+      "compound": "grāmevāsī",
+      "comp": "grāme + vāsin",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "grāme",
+      "uttarapada": "vāsin",
+      "purvapada_mates": [
+        {
+          "stem": "saha",
+          "compound": "sahavāsin",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 1,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "guṇabuddhiḥ",
+      "comp": "guṇa + buddhi",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "guṇa",
+      "uttarapada": "buddhi",
+      "purvapada_mates": [
+        {
+          "stem": "dur",
+          "compound": "durbuddhi",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 1,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "haritrātaḥ",
+      "comp": "hari + trāta",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "hari",
+      "uttarapada": "trāta",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "vaṃśa",
+          "compound": "harivaṃśa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 1
+    },
+    {
+      "compound": "haritāruṇam",
+      "comp": "harita + aruṇa",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "harita",
+      "uttarapada": "aruṇa",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "hṛdayagrāhī",
+      "comp": "hṛdaya + grāhin",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "hṛdaya",
+      "uttarapada": "grāhin",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "indraviṣṇū",
+      "comp": "indra + viṣṇu",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "indra",
+      "uttarapada": "viṣṇu",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "indriyanigrahaḥ",
+      "comp": "indriya + nigraha",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "indriya",
+      "uttarapada": "nigraha",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "kalpanāpoḍhaḥ",
+      "comp": "kalpanā + apoḍha",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "kalpanā",
+      "uttarapada": "apoḍha",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "kalāpravīṇaḥ",
+      "comp": "kalā + pravīṇa",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "kalā",
+      "uttarapada": "pravīṇa",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "nidhi",
+          "compound": "kalānidhi",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "kalā@pa",
+          "compound": "kalāpa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "kalāpin",
+          "compound": "kalāpin",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "kalāpaka",
+          "compound": "kalāpaka",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 4
+    },
+    {
+      "compound": "karmaśūraḥ",
+      "comp": "karman + śūra",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "karman",
+      "uttarapada": "śūra",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "kaṇṭhābharaṇam",
+      "comp": "kaṇṭha + ābharaṇa",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "kaṇṭha",
+      "uttarapada": "ābharaṇa",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "kulaguruḥ",
+      "comp": "kula + guru",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "kula",
+      "uttarapada": "guru",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "kulapatiḥ",
+      "comp": "kula + pati",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "kula",
+      "uttarapada": "pati",
+      "purvapada_mates": [
+        {
+          "stem": "nara",
+          "compound": "narapati",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "nṛ",
+          "compound": "nṛpati",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "bhū",
+          "compound": "bhūpati",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "gaṇa",
+          "compound": "gaṇapati",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "gṛha",
+          "compound": "gṛhapati",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "mahī",
+          "compound": "mahīpati",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "paśu",
+          "compound": "paśupati",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "stha",
+          "compound": "sthapati",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 10,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "kumbhamṛttikā",
+      "comp": "kumbha + mṛttikā",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "kumbha",
+      "uttarapada": "mṛttikā",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "kākabaliḥ",
+      "comp": "kāka + bali",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "kāka",
+      "uttarapada": "bali",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "kṛṣṇasarpaḥ",
+      "comp": "kṛṣṇa + sarpa",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "kṛṣṇa",
+      "uttarapada": "sarpa",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "kṛṣṇaśritaḥ",
+      "comp": "kṛṣṇa + śrita",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "kṛṣṇa",
+      "uttarapada": "śrita",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "lokanāthaḥ",
+      "comp": "loka + nātha",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "loka",
+      "uttarapada": "nātha",
+      "purvapada_mates": [
+        {
+          "stem": "sa",
+          "compound": "sanātha",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 1,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "mahābāhuḥ",
+      "comp": "mahā + bāhu",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "mahā",
+      "uttarapada": "bāhu",
+      "purvapada_mates": [
+        {
+          "stem": "prati",
+          "compound": "pratibāhu",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [
+        {
+          "stem": "kalpa",
+          "compound": "mahākalpa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "mātra",
+          "compound": "mahāmātra",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "yajña",
+          "compound": "mahāyajña",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "bhāṣya",
+          "compound": "mahābhāṣya",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "pātakin",
+          "compound": "mahāpātakin",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 1,
+      "total_uttarapada_mates": 5
+    },
+    {
+      "compound": "muhūrtasukham",
+      "comp": "muhūrta + sukha",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "muhūrta",
+      "uttarapada": "sukha",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "mātāpitarau",
+      "comp": "mātṛ + pitṛ",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "mātṛ",
+      "uttarapada": "pitṛ",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "mūrtipūjā",
+      "comp": "mūrti + pūjā",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "mūrti",
+      "uttarapada": "pūjā",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "dhara",
+          "compound": "mūrtidhara",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 1
+    },
+    {
+      "compound": "nagaragāmī",
+      "comp": "nagara + gāmin",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "nagara",
+      "uttarapada": "gāmin",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "nirjitakāmaḥ",
+      "comp": "nirjita + kāma",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "nirjita",
+      "uttarapada": "kāma",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "nirjitaḥ",
+      "comp": "nir + jita",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "nir",
+      "uttarapada": "jita",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "mala",
+          "compound": "nirmala",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "veda",
+          "compound": "nirveda",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "lajja",
+          "compound": "nirlajja",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "vacana",
+          "compound": "nirvacana",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "āsa",
+          "compound": "nirāsa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "ūḍha",
+          "compound": "nirūḍha",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "bhaya",
+          "compound": "nirbhaya",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "bhoga",
+          "compound": "nirbhoga",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 21
+    },
+    {
+      "compound": "nīlameghaḥ",
+      "comp": "nīla + megha",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "nīla",
+      "uttarapada": "megha",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "maṇi",
+          "compound": "nīlamaṇi",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "kaṇṭha",
+          "compound": "nīlakaṇṭha",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 2
+    },
+    {
+      "compound": "nṛpabhītiḥ",
+      "comp": "nṛpa + bhīti",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "nṛpa",
+      "uttarapada": "bhīti",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "nṛpahitam",
+      "comp": "nṛpa + hita",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "nṛpa",
+      "uttarapada": "hita",
+      "purvapada_mates": [
+        {
+          "stem": "vi",
+          "compound": "vihita",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "puro",
+          "compound": "purohita",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "su",
+          "compound": "suhita",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 3,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "padmanābhaḥ",
+      "comp": "padma + nābha",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "padma",
+      "uttarapada": "nābha",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "praparṇaḥ",
+      "comp": "pra + parṇa",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "pra",
+      "uttarapada": "parṇa",
+      "purvapada_mates": [
+        {
+          "stem": "su",
+          "compound": "suparṇa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 1,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "prapitāmahaḥ",
+      "comp": "pra + pitāmaha",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "pra",
+      "uttarapada": "pitāmaha",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "pratiagniṣṭomam",
+      "comp": "prati + agniṣṭoma",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "prati",
+      "uttarapada": "agniṣṭoma",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "pad",
+          "compound": "pratipad",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "loma",
+          "compound": "pratiloma",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "bimba",
+          "compound": "pratibimba",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "pratibimba",
+          "compound": "pratibimba",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "bāhu",
+          "compound": "pratibāhu",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "kūla",
+          "compound": "pratikūla",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "bhaya",
+          "compound": "pratibhaya",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "bhuja",
+          "compound": "pratibhuja",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 14
+    },
+    {
+      "compound": "pravrājitaḥ",
+      "comp": "pra + vrājita",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "pra",
+      "uttarapada": "vrājita",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "pravātaḥ",
+      "comp": "pra + vāta",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "pra",
+      "uttarapada": "vāta",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "premadhūrtaḥ",
+      "comp": "preman + dhūrta",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "preman",
+      "uttarapada": "dhūrta",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "priyadattaḥ",
+      "comp": "priya + datta",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "priya",
+      "uttarapada": "datta",
+      "purvapada_mates": [
+        {
+          "stem": "gopa",
+          "compound": "gopadatta",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "yajña",
+          "compound": "yajñadatta",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 2,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "prācāryaḥ",
+      "comp": "pra + ācārya",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "pra",
+      "uttarapada": "ācārya",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "prāñjaliḥ",
+      "comp": "pra + añjali",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "pra",
+      "uttarapada": "añjali",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "puruṣavyāghraḥ",
+      "comp": "puruṣa + vyāghra",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "puruṣa",
+      "uttarapada": "vyāghra",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "pācikābhāryaḥ",
+      "comp": "pācikā + bhārya",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "pācikā",
+      "uttarapada": "bhārya",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "pāpabhīruḥ",
+      "comp": "pāpa + bhīru",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "pāpa",
+      "uttarapada": "bhīru",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "pītāmbaram",
+      "comp": "pīta + ambara",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "pīta",
+      "uttarapada": "ambara",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "pītāmbaraḥ",
+      "comp": "pīta + ambara",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "pīta",
+      "uttarapada": "ambara",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "pūrvakāyaḥ",
+      "comp": "pūrva + kāya",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "pūrva",
+      "uttarapada": "kāya",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "raṇapaṇḍitaḥ",
+      "comp": "raṇa + paṇḍita",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "raṇa",
+      "uttarapada": "paṇḍita",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "rājalakṣmīḥ",
+      "comp": "rājan + lakṣmī",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "rājan",
+      "uttarapada": "lakṣmī",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "rājaparicārakaḥ",
+      "comp": "rājan + paricāraka",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "rājan",
+      "uttarapada": "paricāraka",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "rājapuruṣaḥ",
+      "comp": "rājan + puruṣa",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "rājan",
+      "uttarapada": "puruṣa",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "rājaputraḥ",
+      "comp": "rājan + putra",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "rājan",
+      "uttarapada": "putra",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "rāmadūtaḥ",
+      "comp": "rāma + dūta",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "rāma",
+      "uttarapada": "dūta",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "rāmāyaṇa",
+          "compound": "rāmāyaṇa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 1
+    },
+    {
+      "compound": "rāmalakṣmaṇau",
+      "comp": "rāma + lakṣmaṇa",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "rāma",
+      "uttarapada": "lakṣmaṇa",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "rāmāyaṇa",
+          "compound": "rāmāyaṇa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 1
+    },
+    {
+      "compound": "rāmavacanam",
+      "comp": "rāma + vacana",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "rāma",
+      "uttarapada": "vacana",
+      "purvapada_mates": [
+        {
+          "stem": "nir",
+          "compound": "nirvacana",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        }
+      ],
+      "uttarapada_mates": [
+        {
+          "stem": "rāmāyaṇa",
+          "compound": "rāmāyaṇa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 1,
+      "total_uttarapada_mates": 1
+    },
+    {
+      "compound": "sakṛṣṇaḥ",
+      "comp": "sa + kṛṣṇa",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "sa",
+      "uttarapada": "kṛṣṇa",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "vana",
+          "compound": "savana",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "deśa",
+          "compound": "sadeśa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "guṇa",
+          "compound": "saguṇa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "nīḍa",
+          "compound": "sanīḍa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "raṇa",
+          "compound": "saraṇa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "veśa",
+          "compound": "saveśa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "bhāga",
+          "compound": "sabhāga",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "nātha",
+          "compound": "sanātha",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 15
+    },
+    {
+      "compound": "samadhvaḥ",
+      "comp": "sam + adhvan",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "sam",
+      "uttarapada": "adhvan",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "saptarṣayaḥ",
+      "comp": "sapta + ṛṣi",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "sapta",
+      "uttarapada": "ṛṣi",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "daśa",
+          "compound": "saptadaśa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 1
+    },
+    {
+      "compound": "saputraḥ",
+      "comp": "sa + putra",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "sa",
+      "uttarapada": "putra",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "vana",
+          "compound": "savana",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "deśa",
+          "compound": "sadeśa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "guṇa",
+          "compound": "saguṇa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "nīḍa",
+          "compound": "sanīḍa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "raṇa",
+          "compound": "saraṇa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "veśa",
+          "compound": "saveśa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "bhāga",
+          "compound": "sabhāga",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "nātha",
+          "compound": "sanātha",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 15
+    },
+    {
+      "compound": "sarāmaḥ",
+      "comp": "sa + rāma",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "sa",
+      "uttarapada": "rāma",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "vana",
+          "compound": "savana",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "deśa",
+          "compound": "sadeśa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "guṇa",
+          "compound": "saguṇa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "nīḍa",
+          "compound": "sanīḍa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "raṇa",
+          "compound": "saraṇa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "veśa",
+          "compound": "saveśa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "bhāga",
+          "compound": "sabhāga",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "nātha",
+          "compound": "sanātha",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 15
+    },
+    {
+      "compound": "satyadhṛtiḥ",
+      "comp": "satya + dhṛti",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "satya",
+      "uttarapada": "dhṛti",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "saṃjñā",
+      "comp": "sam + jñā",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "sam",
+      "uttarapada": "jñā",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "saṃkaṭamuktaḥ",
+      "comp": "saṃkaṭa + mukta",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "saṃkaṭa",
+      "uttarapada": "mukta",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "siṃhabhayam",
+      "comp": "siṃha + bhaya",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "siṃha",
+      "uttarapada": "bhaya",
+      "purvapada_mates": [
+        {
+          "stem": "nir",
+          "compound": "nirbhaya",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "prati",
+          "compound": "pratibhaya",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 2,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "snānārtham",
+      "comp": "snāna + artha",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "snāna",
+      "uttarapada": "artha",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "sukāpetaḥ",
+      "comp": "sukha + apeta",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "sukha",
+      "uttarapada": "apeta",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "sureśaḥ",
+      "comp": "sura + īśa",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "sura",
+      "uttarapada": "īśa",
+      "purvapada_mates": [
+        {
+          "stem": "gir",
+          "compound": "girīśa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "vāg",
+          "compound": "vāgīśa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 2,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "svargagataḥ",
+      "comp": "svarga + gata",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "svarga",
+      "uttarapada": "gata",
+      "purvapada_mates": [
+        {
+          "stem": "dur",
+          "compound": "durgata",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "vi",
+          "compound": "vigata",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 2,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "trilokaḥ",
+      "comp": "tri + loka",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "tri",
+      "uttarapada": "loka",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "kakud",
+          "compound": "trikakud",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "vṛt",
+          "compound": "trivṛt",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "koṇa",
+          "compound": "trikoṇa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "kūṭa",
+          "compound": "trikūṭa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "veṇu",
+          "compound": "triveṇu",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "vṛtā",
+          "compound": "trivṛtā",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "yāma",
+          "compound": "triyāma",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "śata",
+          "compound": "triśata",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 15
+    },
+    {
+      "compound": "upaviṣṭaḥ",
+      "comp": "upa + viṣṭa",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "upa",
+      "uttarapada": "viṣṭa",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "vanavāsaḥ",
+      "comp": "vana + vāsa",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "vana",
+      "uttarapada": "vāsa",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "s-pati",
+          "compound": "vanaspati",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 1
+    },
+    {
+      "compound": "vidyālayaḥ",
+      "comp": "vidyā + ālaya",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "vidyā",
+      "uttarapada": "ālaya",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "dhara",
+          "compound": "vidyādhara",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 1
+    },
+    {
+      "compound": "vidyāpraṇītaḥ",
+      "comp": "vidyā + praṇīta",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "vidyā",
+      "uttarapada": "praṇīta",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "dhara",
+          "compound": "vidyādhara",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 1
+    },
+    {
+      "compound": "vijñānam",
+      "comp": "vi + jñāna",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "vi",
+      "uttarapada": "jñāna",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "dala",
+          "compound": "vidala",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "dyut",
+          "compound": "vidyut",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "hita",
+          "compound": "vihita",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "rasa",
+          "compound": "virasa",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "tala",
+          "compound": "vitala",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "graha",
+          "compound": "vigraha",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "kalpa",
+          "compound": "vikalpa",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "krama",
+          "compound": "vikrama",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 36
+    },
+    {
+      "compound": "vyāghrabhītaḥ",
+      "comp": "vyāghra + bhīta",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "vyāghra",
+      "uttarapada": "bhīta",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "vākyapadīyam",
+      "comp": "vākya + pada",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "vākya",
+      "uttarapada": "pada",
+      "purvapada_mates": [
+        {
+          "stem": "jana",
+          "compound": "janapada",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "goṣ",
+          "compound": "goṣpada",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "ṣaṭ",
+          "compound": "ṣaṭpada",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "bhādra",
+          "compound": "bhādrapada",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 4,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "vīrapuruṣaḥ",
+      "comp": "vīra + puruṣa",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "vīra",
+      "uttarapada": "puruṣa",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "vṛkabhītiḥ",
+      "comp": "vṛka + bhīti",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "vṛka",
+      "uttarapada": "bhīti",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "vṛkṣapatitaḥ",
+      "comp": "vṛkṣa + patita",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "vṛkṣa",
+      "uttarapada": "patita",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "yajñadīkṣitaḥ",
+      "comp": "yajña + dīkṣita",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "yajña",
+      "uttarapada": "dīkṣita",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "datta",
+          "compound": "yajñadatta",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 1
+    },
+    {
+      "compound": "yogaśālā",
+      "comp": "yoga + śālā",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "yoga",
+      "uttarapada": "śālā",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "yudhiṣṭhiraḥ",
+      "comp": "yudhi + sthira",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "yudhi",
+      "uttarapada": "sthira",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "yūpadāruḥ",
+      "comp": "yūpa + dāru",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "yūpa",
+      "uttarapada": "dāru",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "yūthapatiḥ",
+      "comp": "yūtha + pati",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "yūtha",
+      "uttarapada": "pati",
+      "purvapada_mates": [
+        {
+          "stem": "nara",
+          "compound": "narapati",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "nṛ",
+          "compound": "nṛpati",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "bhū",
+          "compound": "bhūpati",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "gaṇa",
+          "compound": "gaṇapati",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "gṛha",
+          "compound": "gṛhapati",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "mahī",
+          "compound": "mahīpati",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "paśu",
+          "compound": "paśupati",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "stha",
+          "compound": "sthapati",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [
+        {
+          "stem": "pa",
+          "compound": "yūthapa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 10,
+      "total_uttarapada_mates": 1
+    },
+    {
+      "compound": "ātmaviśvāsaḥ",
+      "comp": "ātman + viśvāsa",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "ātman",
+      "uttarapada": "viśvāsa",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "śivabhaktaḥ",
+      "comp": "śiva + bhakta",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "śiva",
+      "uttarapada": "bhakta",
+      "purvapada_mates": [
+        {
+          "stem": "nir",
+          "compound": "nirbhakta",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [
+        {
+          "stem": "śivā@ṭikā",
+          "compound": "śivāṭikā",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 1,
+      "total_uttarapada_mates": 1
+    },
+    {
+      "compound": "śivābhaktaḥ",
+      "comp": "śiva + bhakta",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "śiva",
+      "uttarapada": "bhakta",
+      "purvapada_mates": [
+        {
+          "stem": "nir",
+          "compound": "nirbhakta",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [
+        {
+          "stem": "śivā@ṭikā",
+          "compound": "śivāṭikā",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 1,
+      "total_uttarapada_mates": 1
+    },
+    {
+      "compound": "śmaśānaḥ",
+      "comp": "śava + śayana",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "śava",
+      "uttarapada": "śayana",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "śākapārthivaḥ",
+      "comp": "śāka(priya) + pārthiva",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "śāka",
+      "uttarapada": "pārthiva",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "śāstrakuśalaḥ",
+      "comp": "śāstra + kuśala",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "śāstra",
+      "uttarapada": "kuśala",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "brahmarṣiḥ",
+      "comp": "brahman + ṛṣi",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "brahman",
+      "uttarapada": "ṛṣi",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "jalamagnaḥ",
+      "comp": "jala + magna",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "jala",
+      "uttarapada": "magna",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "da",
+          "compound": "jalada",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "dhāra",
+          "compound": "jaladhāra",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "jalau@kas",
+          "compound": "jalaukas",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "jalā@yukā",
+          "compound": "jalāyukā",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 4
+    },
+    {
+      "compound": "kāryacaturaḥ",
+      "comp": "kārya + catura",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "kārya",
+      "uttarapada": "catura",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "kāryadakṣaḥ",
+      "comp": "kārya + dakṣa",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "kārya",
+      "uttarapada": "dakṣa",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "nyāyapaṇḍitaḥ",
+      "comp": "nyāya + paṇḍita",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "nyāya",
+      "uttarapada": "paṇḍita",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "saṃgraha",
+          "compound": "nyāyasaṃgraha",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 1
+    },
+    {
+      "compound": "nītinipuṇaḥ",
+      "comp": "nīti + nipuṇa",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "nīti",
+      "uttarapada": "nipuṇa",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "puraḥphalaḥ",
+      "comp": "puras + phala",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "puras",
+      "uttarapada": "phala",
+      "purvapada_mates": [
+        {
+          "stem": "niṣ",
+          "compound": "niṣphala",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "muktā",
+          "compound": "muktāphala",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [
+        {
+          "stem": "kāra",
+          "compound": "puraskāra",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 2,
+      "total_uttarapada_mates": 1
+    },
+    {
+      "compound": "raktalatā",
+      "comp": "rakta + latā",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "rakta",
+      "uttarapada": "latā",
+      "purvapada_mates": [
+        {
+          "stem": "kalpa",
+          "compound": "kalpalatā",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 1,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "sthālīpakvaḥ",
+      "comp": "sthālī + pakva",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "sthālī",
+      "uttarapada": "pakva",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "sundarakanyā",
+      "comp": "sundara + kanyā",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "sundara",
+      "uttarapada": "kanyā",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "tuṅgavṛkṣaḥ",
+      "comp": "tuṅga + vṛkṣa",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "tuṅga",
+      "uttarapada": "vṛkṣa",
+      "purvapada_mates": [
+        {
+          "stem": "kalpa",
+          "compound": "kalpavṛkṣa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 1,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "vanadevī",
+      "comp": "vana + devī",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "vana",
+      "uttarapada": "devī",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "s-pati",
+          "compound": "vanaspati",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 1
+    },
+    {
+      "compound": "vākpaṭuḥ",
+      "comp": "vāc + paṭu",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "vāc",
+      "uttarapada": "paṭu",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "yogasiddhiḥ",
+      "comp": "yoga + siddhi",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "yoga",
+      "uttarapada": "siddhi",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "ātapaśuṣkaḥ",
+      "comp": "ātapa + śuṣka",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "ātapa",
+      "uttarapada": "śuṣka",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "tra",
+          "compound": "ātapatra",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 1
+    },
+    {
+      "compound": "īśvarādhīnaḥ",
+      "comp": "īśvara + adhīna",
+      "type": "known-split",
+      "para": "",
+      "purvapada": "īśvara",
+      "uttarapada": "adhīna",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
       "total_uttarapada_mates": 0
     }
   ]

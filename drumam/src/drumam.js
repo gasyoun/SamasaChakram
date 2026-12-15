@@ -670,6 +670,57 @@ var CANONICAL_DB = {
   'upaviṣṭaḥ':        {key:'r_tp_pradi', src:'prādi-tatpuruṣa: upa- + viṣṭa-'},
   'nirjitaḥ':         {key:'r_tp_pradi', src:'prādi-tatpuruṣa: nir- + jita-'},
   'saṃjñā':           {key:'r_tp_pradi', src:'prādi-tatpuruṣa: sam- + jñā-'},
+  'arthakuśalaḥ':  {key:'r_tp_loc',     src:'Leitan §4.1.7 (kuśala-rule)',       vigraha:'arthe kuśalaḥ'},
+  'bhikṣāṭanam':   {key:'r_tp_dat',     src:'Leitan §4.1.4',                     vigraha:'bhikṣāyai aṭanam'},
+  'dharmaśīlaḥ':   {key:'r_bahuvrishi', src:'MW: mfn. of a virtuous disposition; DCS cmps: bahuvrihi', vigraha:'dharmaḥ śīlaṃ yasya saḥ'},
+  'durganipuṇaḥ':  {key:'r_tp_loc',     src:'Leitan §4.1.7 (nipuṇa-rule)',       vigraha:'durge nipuṇaḥ'},
+  'hṛdayagrāhī':   {key:'r_tp_upapada', src:'Leitan §4.1.11 (upapada: kṛdanta)', vigraha:'hṛdayaṃ gṛhṇāti iti'},
+  'pāpabhīruḥ':    {key:'r_tp_abl',     src:'Leitan §4.1.5 (fear-rule: bhī-)',   vigraha:'pāpād bhīruḥ'},
+  'raṇapaṇḍitaḥ':  {key:'r_tp_loc',     src:'Leitan §4.1.7 (paṇḍita-rule)',      vigraha:'raṇe paṇḍitaḥ'},
+  'ātmaviśvāsaḥ':  {key:'r_tp_gen',     src:'ṣaṣṭhī default',                   vigraha:'ātmanaḥ viśvāsaḥ'},
+  'pratidinam':       {key:'r_avyayibhava', src:'Leitan §7.4: dine dine iti', trans:'dine dine iti — каждый день'},
+  'puruṣavyāghraḥ':   {key:'r_km_upamana', src:'Leitan §4.2.3: puruṣaḥ vyāghra iva', trans:'puruṣaḥ vyāghra iva — муж-тигр'},
+  'śākapārthivaḥ':    {key:'r_km_madhyama', src:'Leitan §4.2.6: śākapriyaḥ pārthivaḥ', trans:'śākapriyaḥ pārthivaḥ — царь-вегетарианец'},
+  'pītāmbaraḥ':       {key:'r_bahuvrishi', src:'Leitan §5.1.1: pītam ambaraṃ yasya saḥ', trans:'pītam ambaraṃ yasya saḥ — в жёлтых одеждах'},
+  'aputraḥ':          {key:'r_bahuvrishi', src:'Leitan §5.1.6: na vidyate putro yasya saḥ', trans:'na vidyate putro yasya saḥ — бездетный'},
+  'praparṇaḥ':        {key:'r_bv_pradi', src:'Leitan §5.2.2: prapatitāni parṇāni yasya saḥ', trans:'prapatitāni parṇāni yasya saḥ — безлистный'},
+  'ardharātraḥ':      {key:'r_tp_gen', src:'Leitan §4.1.1: ardhaṃ rātreḥ', trans:'ardhaṃ rātreḥ — полночь'},
+  'nīlotpalam':       {key:'r_km_adj', src:'Leitan §4.2.5: nīlam utpalam', trans:'nīlam utpalam — синий лотос'},
+  'pañcagavam':       {key:'r_km_dvigu', src:'Leitan §4.2.8: pañcānāṃ gavāṃ samāhāraḥ', trans:'pañcānāṃ gavāṃ samāhāraḥ — пять коров'},
+  'saputraḥ':         {key:'r_bv_saha', src:'Leitan §5.1.8: putreṇa saha', trans:'putreṇa saha — с сыном'},
+  'pāṇipādam':        {key:'r_dv_samahara', src:'Leitan §6.1.3: pāṇī ca pādau ca', trans:'pāṇī ca pādau ca — руки и ноги'},
+  'rāmalakṣmaṇau':    {key:'r_dv_itaretara', src:'Leitan §6.2.3: rāmaś ca lakṣmaṇaś ca', trans:'rāmaś ca lakṣmaṇaś ca — Рама и Лакшмана'},
+  'pratyakṣam':       {key:'r_avyayibhava', src:'Leitan §7.7: akṣṇoḥ prati', trans:'akṣṇoḥ prati — наглядно, перед глазами'},
+  'anurūpam':         {key:'r_avyayibhava', src:'Leitan §7.8: rūpasya yogyam', trans:'rūpasya yogyam — соответственно'},
+  'daṇḍādaṇḍi':       {key:'r_bahuvrishi', src:'Leitan §8: daṇḍaiś ca daṇḍaiś ca prahṛtya', trans:'daṇḍaiś ca daṇḍaiś ca — палка на палку'},
+  'nṛpatiḥ':          {key:'r_tp_gen', src:'Leitan §1: nṝṇāṃ patiḥ', trans:'nṝṇāṃ patiḥ — владыка людей'},
+  'devadattaḥ':       {key:'r_tp_inst', src:'Leitan §2: devena dattaḥ', trans:'devena dattaḥ — данный богом'},
+  'rāmaputraḥ':       {key:'r_tp_gen', src:'Leitan §3: rāmasya putraḥ', trans:'rāmasya putraḥ — сын Рамы'},
+  'kṛṣṇāśritaḥ':      {key:'r_tp_acc', src:'Leitan §4.1.2: kṛṣṇam āśritaḥ', trans:'kṛṣṇam āśritaḥ — прибегнувший к Кришне'},
+  'agnihotram':       {key:'r_tp_dat', src:'Leitan §4.1.4: agnaye hotram', trans:'agnaye hotram — жертва Агни'},
+  'rājapuruṣaḥ':      {key:'r_tp_gen', src:'Leitan §4.1.6: rājñaḥ puruṣaḥ', trans:'rājñaḥ puruṣaḥ — слуга царя'},
+  'ghanaśyāmaḥ':      {key:'r_km_upamana', src:'Leitan §4.2.2: ghana iva śyāmaḥ', trans:'ghana iva śyāmaḥ — тёмный как туча'},
+  'vidyādhanaṃ':      {key:'r_km_rupaka', src:'Leitan §4.2.4: vidyā eva dhanam', trans:'vidyā eva dhanam — знание-богатство'},
+  'śītoṣṇam':         {key:'r_dv_samahara', src:'Leitan §6.1.1: śītaṃ ca uṣṇaṃ ca', trans:'śītaṃ ca uṣṇaṃ ca — холод и жар'},
+  'upakṛṣṇam':        {key:'r_avyayibhava', src:'Leitan §7.1: kṛṣṇasya samīpam', trans:'kṛṣṇasya samīpam — близ Кришны'},
+  'haritrātaḥ':       {key:'r_tp_inst', src:'Leitan §4.1.3: hariṇā trātaḥ', trans:'hariṇā trātaḥ — спасённый Хари'},
+  'corabhayam':       {key:'r_tp_abl', src:'Leitan §4.1.5: corād bhayam', trans:'corād bhayam — страх перед вором'},
+  'akṣaśauṇḍaḥ':      {key:'r_tp_loc', src:'Leitan §4.1.7: akṣeṣu śauṇḍaḥ', trans:'akṣeṣu śauṇḍaḥ — искусный в игре в кости'},
+  'cakrapāṇiḥ':       {key:'r_bahuvrishi', src:'Leitan §5.1.2: cakraṃ pāṇau yasya saḥ', trans:'cakraṃ pāṇau yasya saḥ — с диском в руке'},
+  'caturmukhaḥ':      {key:'r_bahuvrishi', src:'Leitan §5.1.3: catvāri mukhāni yasya saḥ', trans:'catvāri mukhāni yasya saḥ — четырёхликий'},
+  'nirmakṣikam':      {key:'r_avyayibhava', src:'Leitan §7.2: makṣikāṇām abhāvaḥ', trans:'makṣikāṇām abhāvaḥ — без мух'},
+  'yudhiṣṭhiraḥ':     {key:'r_tp_aluk', src:'Leitan §4.1.8: yudhi sthiraḥ', trans:'yudhi sthiraḥ — стойкий в бою'},
+  'kṛṣṇasarpaḥ':      {key:'r_km_adj', src:'Leitan §4.2.1: kṛṣṇaḥ sarpaḥ', trans:'kṛṣṇaḥ sarpaḥ — чёрная змея'},
+  'śītoṣṇaḥ':         {key:'r_km_ubhaya', src:'Leitan §4.2.7: śītaś ca uṣṇaś ca', trans:'śītaś ca uṣṇaś ca — холодно-горячий'},
+  'mahābāhuḥ':        {key:'r_bahuvrishi', src:'Leitan §5.1.4: mahāntau bāhū yasya saḥ', trans:'mahāntau bāhū yasya saḥ — могучерукий'},
+  'yathāśakti':       {key:'r_avyayibhava', src:'Leitan §7.3: śaktim anatikramya', trans:'śaktim anatikramya — по мере сил'},
+  'atimālaḥ':         {key:'r_tp_pradi', src:'Leitan §4.1.9: atikrānto mālām', trans:'atikrānto mālām — превзошедший гирлянду'},
+  'kumbhakāraḥ':      {key:'r_tp_upapada', src:'Leitan §4.1.11: kumbhaṃ karoti iti', trans:'kumbhaṃ karoti iti — горшечник'},
+  'vīrapuruṣakaḥ':    {key:'r_bahuvrishi', src:'Leitan §5.1.5: vīrāḥ puruṣāḥ yasmin saḥ', trans:'vīrāḥ puruṣāḥ yasmin — с храбрыми мужами'},
+  'sukhaduḥkham':     {key:'r_dv_samahara', src:'Leitan §6.1.4: sukhaṃ ca duḥkhaṃ ca', trans:'sukhaṃ ca duḥkhaṃ ca — счастье и горе'},
+  'putrādiḥ':         {key:'r_bahuvrishi', src:'Leitan §5.1.7: putra ādiḥ yeṣāṃ te', trans:'putra ādiḥ yeṣāṃ te — сыновья и прочие'},
+  'vyāghrapādaḥ':     {key:'r_bahuvrishi', src:'Leitan §5.2.1: vyāghrasya pādau iva pādau yasya saḥ', trans:'vyāghrasya pādau iva — с тигриными лапами'},
+  'devāsurāḥ':        {key:'r_dv_itaretara', src:'Leitan §6.2.2: devāś ca asurāś ca', trans:'devāś ca asurāś ca — боги и асуры'},
 };
 
 // ── CANONICAL DB · editorial sublist (draft references) ──────────────────────
@@ -679,17 +730,9 @@ var CANONICAL_DB = {
 // listed there); 'editorial draft' rows are NOT from Leitan and await MG's
 // review before they count as teaching truth.
 var CANONICAL_DB_EDITORIAL = {
-  'arthakuśalaḥ':  {key:'r_tp_loc',     src:'Leitan §4.1.7 (kuśala-rule)',       vigraha:'arthe kuśalaḥ',          conf:'high'},
-  'bhikṣāṭanam':   {key:'r_tp_dat',     src:'Leitan §4.1.4',                     vigraha:'bhikṣāyai aṭanam',       conf:'high'},
-  'dharmaśīlaḥ':   {key:'r_bahuvrishi', src:'editorial draft (MW: mfn. of a virtuous disposition; DCS cmps: bahuvrihi)', vigraha:'dharmaḥ śīlaṃ yasya saḥ', conf:'high'},
-  'durganipuṇaḥ':  {key:'r_tp_loc',     src:'Leitan §4.1.7 (nipuṇa-rule)',       vigraha:'durge nipuṇaḥ',          conf:'high'},
-  'hṛdayagrāhī':   {key:'r_tp_upapada', src:'Leitan §4.1.11 (upapada: kṛdanta)', vigraha:'hṛdayaṃ gṛhṇāti iti',    conf:'high'},
   'karmaśūraḥ':    {key:'r_tp_loc',     src:'editorial draft',                   vigraha:'karmaṇi śūraḥ',          conf:'medium'},
-  'pāpabhīruḥ':    {key:'r_tp_abl',     src:'Leitan §4.1.5 (fear-rule: bhī-)',   vigraha:'pāpād bhīruḥ',           conf:'high'},
-  'raṇapaṇḍitaḥ':  {key:'r_tp_loc',     src:'Leitan §4.1.7 (paṇḍita-rule)',      vigraha:'raṇe paṇḍitaḥ',          conf:'high'},
   'satyadhṛtiḥ':   {key:'r_bahuvrishi', src:'editorial draft',                   vigraha:'satyā dhṛtir yasya saḥ', conf:'medium'},
   'yajñadīkṣitaḥ': {key:'r_tp_loc',     src:'editorial draft',                   vigraha:'yajñe dīkṣitaḥ',         conf:'medium'},
-  'ātmaviśvāsaḥ':  {key:'r_tp_gen',     src:'editorial draft (ṣaṣṭhī default)',   vigraha:'ātmanaḥ viśvāsaḥ',       conf:'high'},
 };
 // Merge into the lookup table; the sublist object stays introspectable so the
 // click-through test can report (and MG can review) it separately.
@@ -1106,7 +1149,17 @@ var NODES = {
     freq:[['K1 = 12.29% corpus (2nd most frequent)','fh'],['Pāṇini rules: F=46.5%','fm']],
     refs:{ru:['<a href="https://ashtadhyayi.com/sutraani/2/1/49" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Пан. 2.1.49–72</a>','Лейтан §4.2','Зализняк §193','Ruppel p.138'],
           en:['<a href="https://ashtadhyayi.com/sutraani/2/1/49" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Pāṇ. 2.1.49–72</a>','Leitan §4.2','Zaliznyak §193','Ruppel p.138']},
-    yes:'ask_km_type', no:'ask_tp_special', step:4, total:6
+    yes:'ask_km_type', no:'ask_tp_numeral', step:4, total:6
+  },
+  ask_tp_numeral:{
+    q:function(){return L('Первая часть — числительное, а слово целиком обозначает совокупность или цену (dvigu)?',
+                          'Is the first member a numeral and does the whole compound denote a collection or price (dvigu)?')},
+    hint:function(){return L('<em>Samāhāra-dvigu</em> (напр. <em>trilokaḥ</em> = <em>trayāṇāṃ lokānāṃ samāhāraḥ</em>) в виграхе имеет генетив, поэтому попадает сюда. Если это не совокупность/цена → <strong>Нет</strong>.',
+                             '<em>Samāhāra-dvigu</em> (e.g. <em>trilokaḥ</em> = <em>trayāṇāṃ lokānāṃ samāhāraḥ</em>) has a genitive vigraha, so it lands here. If not a collection/price → <strong>No</strong>.')},
+    freq:[['Pāṇ. 2.1.51–52','fm']],
+    refs:{ru:['<a href="https://ashtadhyayi.com/sutraani/2/1/51" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Пан. 2.1.51–52</a>','Лейтан §I.3'],
+          en:['<a href="https://ashtadhyayi.com/sutraani/2/1/51" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Pāṇ. 2.1.51–52</a>','Leitan §I.3']},
+    yes:'r_km_dvigu', no:'ask_tp_special', step:5, total:6
   },
   ask_km_type:{
     q:function(){return L('Выберите подтип karmadhāraya:','Select the karmadhāraya subtype:')},
@@ -2084,6 +2137,24 @@ function getAutoSuggestion(nodeId, word) {
   var w = word.trim().toLowerCase();
   var p = detectPrefix(word);
 
+  // ── ask_tp_numeral: numeral first member in tatpuruṣa branch (samāhāra-dvigu) ──
+  if (nodeId === 'ask_tp_numeral') {
+    var tpNum = detectNumeral(word);
+    var tpNumFirst = firstMemberOf(word);
+    if (tpNum && (!tpNumFirst || foldStem(tpNumFirst) === foldStem(tpNum.pre))) {
+      return {
+        suggest: 'yes', certainty: 'likely',
+        msg: L('Первая часть — числительное <strong>' + tpNum.label + '</strong> → вероятен <strong>dvigu</strong> (совокупность/цена).',
+               'First member is a numeral <strong>' + tpNum.label + '</strong> → likely <strong>dvigu</strong> (collection/price).')
+      };
+    }
+    return {
+      suggest: 'no', certainty: 'likely',
+      msg: L('Числительное в первой части не обнаружено → вероятно <strong>Нет</strong>.',
+             'No numeral detected in the first member → likely <strong>No</strong>.')
+    };
+  }
+
   // ── ask_km_type: a numeral first member points at the dvigu option ──
   if (nodeId === 'ask_km_type') {
     var kmNum = detectNumeral(word);
@@ -2281,6 +2352,25 @@ function getAutoSuggestion(nodeId, word) {
           };
         }
       }
+    }
+    var tpFirst = firstMemberOf(word);
+    if (preverbForStem(tpFirst) || detectAlukEnding(word) || (suggestCaseByUttarapada(word) || []).length > 0) {
+      return {
+        suggest: 'no', certainty: 'likely',
+        msg: L('Обнаружен признак prādi-, aluk- или падежного tatpuruṣa → вероятно <strong>Нет</strong> (не upapada).',
+               'Detected prādi-, aluk-, or case-tatpuruṣa marker → likely <strong>No</strong> (not upapada).')
+      };
+    }
+  }
+
+  // ── ask_same_case: aluk or uttarapada case marker points to tatpuruṣa (No) ──
+  if (nodeId === 'ask_same_case') {
+    if (detectAlukEnding(word) || (suggestCaseByUttarapada(word) || []).length > 0) {
+      return {
+        suggest: 'no', certainty: 'likely',
+        msg: L('Обнаружен признак падежного или aluk-tatpuruṣa (разные падежи в виграхе) → вероятно <strong>Нет</strong>.',
+               'Detected case- or aluk-tatpuruṣa marker (different cases in vigraha) → likely <strong>No</strong>.')
+      };
     }
   }
 

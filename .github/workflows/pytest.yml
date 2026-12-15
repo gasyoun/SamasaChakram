@@ -57,5 +57,6 @@ jobs:
       # runner; the tests have no npm dependencies.
       - name: Drumam click-through test
         run: |
+          node scripts/build_drumam.mjs --check
           node drumam/tests/clickthrough.test.mjs
           node drumam/tests/trainer.test.mjs

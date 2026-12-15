@@ -9,7 +9,7 @@ _Created: 13-09-2026 · Last updated: 07-12-2026_
 - Harnesses: Claude Code / Codex / OpenCode / Grok (this AGENTS.md) — org
   default all four.
 - CI: [pytest.yml](https://github.com/gasyoun/SamasaChakram/blob/main/.github/workflows/pytest.yml)
-  ("Run Python tests" — runs `scripts/run_all_checks.py`, the same 13 gates as
+  ("Run Python tests" — runs `scripts/run_all_checks.py`, the same 14 gates as
   local `just check`), [codeql.yml](https://github.com/gasyoun/SamasaChakram/blob/main/.github/workflows/codeql.yml),
   [secret-scan.yml](https://github.com/gasyoun/SamasaChakram/blob/main/.github/workflows/secret-scan.yml),
   [changelog-lint.yml](https://github.com/gasyoun/SamasaChakram/blob/main/.github/workflows/changelog-lint.yml),
@@ -25,6 +25,7 @@ _Created: 13-09-2026 · Last updated: 07-12-2026_
 ## Generated files & local verification
 
 - `drumam/src/*` → `node scripts/build_drumam.mjs` → `docs/drumam/index.html` (do not hand-edit `docs/drumam/index.html`).
+- `drumam/src/samasa_trainer.template.html` + `drumam/src/trainer_data.js` → `node scripts/build_trainer.mjs` → `docs/drumam/samasa_trainer.html` (do not hand-edit `docs/drumam/samasa_trainer.html`).
 - `samasacakra/build_samasa_indexes.py` → `docs/samasa-indexes.html` (do not hand-edit `docs/samasa-indexes.html`).
 - `..\MWderivations` → `just mw-cache` → `.cache/mwderivations.sqlite` (gitignored) → `just mine-candidates`.
 - Run all CI verification gates locally with `just check`.

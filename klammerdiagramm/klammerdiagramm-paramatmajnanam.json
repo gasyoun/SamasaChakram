@@ -1,0 +1,9 @@
+{
+  "title": "paramātmajñānam",
+  "tokens": ["parama", "ātma", "jñānam"],
+  "nodes": [
+    ["A", 0, 1, 140],
+    ["B", "A", 2, 240]
+  ],
+  "notes": "paramaḥ ātmā (karmadhāraya, A) → paramātmanaḥ jñānam (ṣaṣṭhī-tatpuruṣa, B)"
+}

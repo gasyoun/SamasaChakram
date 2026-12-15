@@ -1,0 +1,9 @@
+{
+  "title": "mahārājaputraḥ",
+  "tokens": ["mahā", "rāja", "putraḥ"],
+  "nodes": [
+    ["A", 0, 1, 140],
+    ["B", "A", 2, 240]
+  ],
+  "notes": "mahān rājā (karmadhāraya, A) → mahārājasya putraḥ (ṣaṣṭhī-tatpuruṣa, B)"
+}

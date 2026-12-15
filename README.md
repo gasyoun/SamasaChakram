@@ -161,6 +161,12 @@ Pages H1036 → пилот H8573 → встроенный квиз #40. Теку
 (одна пересборка обновит колесо и сайт), а его слово о копии конспекта — окончательное.
 Журнал сессий: [.ai_state.md](https://github.com/gasyoun/SamasaChakram/blob/main/.ai_state.md).
 
+## Сборка и проверка
+
+- `drumam/src/*` → `node scripts/build_drumam.mjs` → `docs/drumam/index.html` (не редактировать вручную).
+- `samasacakra/build_samasa_indexes.py` → `docs/samasa-indexes.html` (не редактировать вручную).
+- Локальная проверка всех ворот CI: `just check`.
+
 ## Лицензия
 
 [Apache License 2.0](https://github.com/gasyoun/SamasaChakram/blob/main/LICENSE).

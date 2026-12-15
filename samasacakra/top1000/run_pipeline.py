@@ -3,8 +3,8 @@ import hashlib
 import json
 from pathlib import Path
 
-from build_top1000 import combine_rankings, rank_from_lemma_proxy, rank_from_wordfreq
 from batch import batched, classify_batch
+from build_top1000 import combine_rankings, rank_from_lemma_proxy, rank_from_wordfreq
 from evaluate import evaluate, gate
 from gold import load_h989, split_fewshot
 

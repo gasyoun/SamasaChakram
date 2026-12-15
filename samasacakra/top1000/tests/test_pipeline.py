@@ -44,6 +44,7 @@ def test_combine_rankings_dedupes_and_marks_basis():
 
 def test_assemble_refuses_when_gate_failed(tmp_path, monkeypatch):
     import argparse
+
     import chunked
     monkeypatch.setattr(chunked, "D", tmp_path)
     (tmp_path / "ranked.json").write_text("[]", encoding="utf-8")

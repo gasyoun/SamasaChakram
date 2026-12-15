@@ -413,8 +413,7 @@ def build(cmps_path: Path, compounds_path: Path, labels_path: Path | None = None
 def write_tsv(path: Path, columns, rows) -> None:
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write("\t".join(columns) + "\n")
-        for row in rows:
-            fh.write("\t".join(str(row[c]) for c in columns) + "\n")
+        fh.writelines("\t".join(str(row[c]) for c in columns) + "\n" for row in rows)
 
 
 def main() -> int:

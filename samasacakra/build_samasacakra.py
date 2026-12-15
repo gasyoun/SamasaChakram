@@ -1,6 +1,12 @@
-import sys, os, json, math, base64
+import base64
+import json
+import math
+import os
+import sys
+
 sys.stdout.reconfigure(encoding="utf-8")
 from indic_transliteration import sanscript
+
 
 def _has_cyr(t):
     return any("а" <= ch.lower() <= "я" or ch.lower() == "ё" for ch in t)

@@ -16,12 +16,12 @@ The checks are of two kinds.
      Each mutation MUST be refused — a validator that cannot refuse proves
      nothing.
 """
+import copy
+import html
+import json
 import os
 import re
 import sys
-import json
-import copy
-import html
 
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -104,7 +104,7 @@ def validate(data, leaves=None, freq=None):
         err.append("rubric.version is not semver")
     for s in skills:
         pts = [c.get("points") for c in s.get("criteria", [])]
-        if pts != list(range(0, s.get("max", 0) + 1)):
+        if pts != list(range(s.get("max", 0) + 1)):
             err.append(f"rubric skill {s.get('id')} criteria are not 0..{s.get('max')}")
 
     # items

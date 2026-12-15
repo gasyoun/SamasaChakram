@@ -1,5 +1,3 @@
-import sys
-from pathlib import Path
 
 from classify import classify
 from semantics import load_probe, parse_answers

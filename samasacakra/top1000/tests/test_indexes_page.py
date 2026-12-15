@@ -28,7 +28,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO / "samasacakra"))
 
-import build_samasa_indexes as idx  # noqa: E402
+import build_samasa_indexes as idx
 
 PAGE_PATH = REPO / "docs" / "samasa-indexes.html"
 WHEEL_PATH = REPO / "docs" / "index.html"
@@ -90,6 +90,7 @@ def test_committed_page_is_generator_output():
         "docs/samasa-indexes.html diverged from the generator — "
         "rerun `python samasacakra/build_samasa_indexes.py` instead of "
         "hand-editing the page")
+    assert len(rendered.encode("utf-8")) <= 120_000, "docs/samasa-indexes.html exceeded 120 KB size ceiling"
 
 
 # --- anchors ----------------------------------------------------------------

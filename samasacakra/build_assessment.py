@@ -16,10 +16,9 @@ Outputs:
 
 check_assessment.py re-renders both in memory and refuses a byte drift.
 """
+import json
 import os
 import sys
-import json
-import html
 
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -30,7 +29,7 @@ OUT_DIR = os.path.join(DOCS, "ocenka")
 PAGE = os.path.join(OUT_DIR, "index.html")
 CSV = os.path.join(OUT_DIR, "readout_template.csv")
 
-from build_pilot import CSS, esc, PAGES  # noqa: E402  (shared visual language)
+from build_pilot import CSS, esc
 
 DATA = json.load(open(os.path.join(HERE, "assessment_data.json"), encoding="utf-8"))
 META = DATA["meta"]
@@ -166,8 +165,8 @@ def render_readout():
         out.append(f"<tr><td><span class=\"pin\">{esc(c['id'])}</span></td><td>{esc(c['ru'])}</td></tr>")
     out.append("</tbody></table>")
     out.append(f"<p>{esc(READOUT['preserved'])} {esc(READOUT['deidentified'])}</p>")
-    out.append(f"<p>Пустой бланк: <a href=\"readout_template.csv\"><code>readout_template.csv</code></a> — "
-               f"только заголовок; попытки ведутся в Systema, не здесь.</p>")
+    out.append("<p>Пустой бланк: <a href=\"readout_template.csv\"><code>readout_template.csv</code></a> — "
+               "только заголовок; попытки ведутся в Systema, не здесь.</p>")
     return "\n".join(out)
 
 
@@ -201,7 +200,7 @@ def build():
     title = "Оцениваемый пилот: разбор и виграха — набор %s" % META["version"]
     parts = [head(title)]
     parts.append("<main class=\"assess\">")
-    parts.append(f"<h1>Оцениваемый пилот: разбор самасы и виграха</h1>")
+    parts.append("<h1>Оцениваемый пилот: разбор самасы и виграха</h1>")
     parts.append("<div class=\"verline\">"
                  f"<span class=\"chip\">набор {esc(META['version'])}</span>"
                  f"<span class=\"chip\">рублика {esc(RUBRIC['version'])}</span>"

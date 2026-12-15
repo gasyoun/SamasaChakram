@@ -1,7 +1,6 @@
 """Independent browser replay and native pixel comparison for H8424."""
 import argparse
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 import numpy as np
 from PIL import Image

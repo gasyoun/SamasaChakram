@@ -1,7 +1,6 @@
 import csv
 import hashlib
 import json
-import sys
 from pathlib import Path
 
 COLUMNS = ["rank", "compound", "members", "freq", "type_coarse", "type_fine",

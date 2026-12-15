@@ -21,14 +21,14 @@ and no rank, and two on-disk generator runs must produce a byte-identical page.
 missing row, estimate carrying a band) and over an unmutated control: every
 mutation must be refused, the control must pass.
 """
+import html
+import json
 import os
 import re
-import sys
-import json
-import html
 import shutil
+import sys
 import tempfile
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
 
 sys.stdout.reconfigure(encoding="utf-8")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -48,7 +48,7 @@ LEAF_IDS = {f'{c["id"]}--{f["id"]}--{l["id"]}'
             for c in TAX["classes"] for f in c["families"] for l in f["leaves"]}
 
 sys.path.insert(0, HERE)
-import build_frequency  # noqa: E402
+import build_frequency
 
 RESULTS = []
 
@@ -72,18 +72,18 @@ def fmt_pct(p):
 
 
 def section(text, name):
-    m = re.search(rf'<section id="{name}">(.*?)</section>', text, re.S)
+    m = re.search(rf'<section id="{name}">(.*?)</section>', text, re.DOTALL)
     return m.group(1) if m else ""
 
 
 def body_rows(text):
-    m = re.search(r"<tbody>(.*?)</tbody>", text, re.S)
-    return re.findall(r"<tr>(.*?)</tr>", m.group(1) if m else "", re.S)
+    m = re.search(r"<tbody>(.*?)</tbody>", text, re.DOTALL)
+    return re.findall(r"<tr>(.*?)</tr>", m.group(1) if m else "", re.DOTALL)
 
 
 def cells(row):
     return [html.unescape(re.sub(r"<[^>]+>", "", c)).strip()
-            for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", row, re.S)]
+            for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", row, re.DOTALL)]
 
 
 def hub_rows(text):
@@ -255,10 +255,10 @@ def run_checks(page, deep=True):
           denom_ok, denom_detail)
 
     # scope: a measured tag is displayed in its own row only
-    tb = re.search(r"<tbody>(.*?)</tbody>", section(page, "measured"), re.S)
+    tb = re.search(r"<tbody>(.*?)</tbody>", section(page, "measured"), re.DOTALL)
     measured_body = tb.group(1) if tb else ""
     row_html = {}
-    for r in re.findall(r"<tr>.*?</tr>", measured_body, re.S):
+    for r in re.findall(r"<tr>.*?</tr>", measured_body, re.DOTALL):
         cs = cells(r)
         if cs:
             row_html[cs[0]] = r
@@ -281,7 +281,7 @@ def run_checks(page, deep=True):
 
     # ---- § 14 estimates: a separate set, never coloured, banded or ranked
     est = section(page, "estimates")
-    est_body = re.search(r"<tbody>(.*?)</tbody>", est, re.S)
+    est_body = re.search(r"<tbody>(.*?)</tbody>", est, re.DOTALL)
     est_body = est_body.group(1) if est_body else ""
     est_text = html.unescape(est_body)
     est_rows = estimate_rows(page)
@@ -407,10 +407,10 @@ def byte_stability_canary():
 # --selftest: every mutation must be refused, the control must pass
 # --------------------------------------------------------------------------
 def _replace_measured(page, mutate):
-    m = re.search(r'(<section id="measured">.*?<tbody>)(.*?)(</tbody>)', page, re.S)
+    m = re.search(r'(<section id="measured">.*?<tbody>)(.*?)(</tbody>)', page, re.DOTALL)
     if not m:
         raise SystemExit("selftest: measured tbody not found")
-    rows = re.findall(r"<tr>.*?</tr>", m.group(2), re.S)
+    rows = re.findall(r"<tr>.*?</tr>", m.group(2), re.DOTALL)
     return page[:m.start(2)] + mutate(rows) + page[m.end(2):]
 
 
@@ -435,7 +435,7 @@ def selftest():
         return "".join(kept)
 
     def estimate_with_band(p):
-        m = re.search(r'(<section id="estimates">.*?<tbody>.*?<tr>)(.*?)(</tr>)', p, re.S)
+        m = re.search(r'(<section id="estimates">.*?<tbody>.*?<tr>)(.*?)(</tr>)', p, re.DOTALL)
         if not m:
             raise SystemExit("selftest: estimate row not found")
         return p[:m.end(2)] + '<td class="band">≥ 20%</td>' + p[m.end(2):]

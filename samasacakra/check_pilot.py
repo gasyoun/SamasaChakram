@@ -17,11 +17,12 @@ not earn. The checks cover the design's own verification list
   * one end-to-end example each for prathamā / ekadeśin, kevala-samāsa and an
     ambiguous compound, with card -> analysis -> exercise -> explanation.
 """
+import json
+import math
 import os
 import re
 import sys
-import json
-import math
+
 import docx
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -253,7 +254,7 @@ def check_wheel_html():
     check("wheel: legacy alias map embedded",
           '"ekadesin": "tatpurusa--vibhakti--prathama"' in h)
 
-    m = re.search(r"const META = (\{.*?\});\nconst GAL", h, re.S)
+    m = re.search(r"const META = (\{.*?\});\nconst GAL", h, re.DOTALL)
     meta = json.loads(m.group(1)) if m else {}
     check("wheel: META parsed", bool(meta), f"{len(meta)} cards")
     check("wheel: kevala card exists", "kevala" in meta)

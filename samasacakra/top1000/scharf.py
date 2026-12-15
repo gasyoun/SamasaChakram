@@ -3,10 +3,10 @@ import re
 from pathlib import Path
 
 LABELS = [
-    (re.compile(r"ṣaṣṭhī|tatpuruṣa|upapada|nañ|gati|prādi", re.I), "tatpurusa"),
-    (re.compile(r"karmadhāraya|dvigu", re.I), "karmadharaya"),
-    (re.compile(r"dvandva", re.I), "dvandva"),
-    (re.compile(r"bahuvrīhi", re.I), "bahuvrihi"),
+    (re.compile(r"ṣaṣṭhī|tatpuruṣa|upapada|nañ|gati|prādi", re.IGNORECASE), "tatpurusa"),
+    (re.compile(r"karmadhāraya|dvigu", re.IGNORECASE), "karmadharaya"),
+    (re.compile(r"dvandva", re.IGNORECASE), "dvandva"),
+    (re.compile(r"bahuvrīhi", re.IGNORECASE), "bahuvrihi"),
 ]
 
 
@@ -39,6 +39,7 @@ def load_scharf(path: Path) -> list:
 
 if __name__ == "__main__":
     import argparse
+
     from pypdf import PdfReader
     ap = argparse.ArgumentParser()
     ap.add_argument("--pdf", required=True)

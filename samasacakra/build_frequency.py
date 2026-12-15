@@ -15,11 +15,11 @@ The page carries no number bank of its own: every share, count and estimate is
 read from pilot_data.json, and every "other source" row is read out of the hub.
 check_frequency.py re-renders in memory and refuses a byte drift.
 """
+import html
+import json
 import os
 import re
 import sys
-import json
-import html
 
 sys.stdout.reconfigure(encoding="utf-8")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -30,7 +30,7 @@ HUB = os.path.join(DOCS, "SAMASA_KNOWLEDGE_HUB.md")
 ADR2 = "adr/0002-corpus-frequency-and-wheel-labels.md"
 ADR3 = "adr/0003-corpus-share-band-scale.md"
 
-from build_pilot import CSS, esc, PAGES  # noqa: E402  (shared visual language)
+from build_pilot import CSS, PAGES, esc
 
 PILOT = json.load(open(os.path.join(HERE, "pilot_data.json"), encoding="utf-8"))
 TAX = json.load(open(os.path.join(HERE, "samasacakra-taxonomy.json"), encoding="utf-8"))

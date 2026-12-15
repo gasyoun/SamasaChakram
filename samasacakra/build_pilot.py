@@ -16,11 +16,11 @@ Outputs:
 
 Design: reports/DRUMAM_WHEEL_DESIGN_24-11-2026.md (branch design/drumam-wheel).
 """
+import html
+import json
 import os
 import re
 import sys
-import json
-import html
 
 sys.stdout.reconfigure(encoding="utf-8")
 HERE = os.path.dirname(os.path.abspath(__file__))

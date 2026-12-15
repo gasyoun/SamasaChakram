@@ -1,5 +1,5 @@
 def test_extract_known_labels_and_ambiguous():
-    from scharf import extract_scharf, coarse_of
+    from scharf import coarse_of, extract_scharf
     text = ("rājaputraḥ — ṣaṣṭhī-tatpuruṣa\n"
             "śītoṣṇam — karmadhāraya\n"
             "rāmakṛṣṇau — dvandva\n"

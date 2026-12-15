@@ -152,6 +152,7 @@ function renderWordInput() {
     + '</div>';
 }
 
+var _wordInputTimer = null;
 function onWordInput(val) {
   var newWord = val.trim();
   currentWord = newWord;
@@ -169,12 +170,15 @@ function onWordInput(val) {
   if (isResultState && newWord && newWord !== lastAnalyzedWord) {
     showAutoRestartNotice();
   }
-  // Re-render the card to update auto-suggestions and word hints
+  // Debounce card re-render so rapid typing doesn't rebuild the DOM on every keystroke
   if (!isResultState) {
-    render();
-    // Restore focus to word input so user can keep typing
-    var field = document.getElementById('word-field');
-    if (field) { field.focus(); field.selectionStart = field.selectionEnd = field.value.length; }
+    clearTimeout(_wordInputTimer);
+    _wordInputTimer = setTimeout(function() {
+      render();
+      // Restore focus to word input so user can keep typing
+      var field = document.getElementById('word-field');
+      if (field) { field.focus(); field.selectionStart = field.selectionEnd = field.value.length; }
+    }, 120);
   }
 }
 

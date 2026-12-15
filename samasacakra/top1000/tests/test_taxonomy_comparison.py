@@ -25,3 +25,11 @@ def test_didactics_backlog_has_plan():
     assert "# Didactics Backlog" in backlog
     assert "## Implementation Plan" in backlog
 
+
+def test_samasacakra_taxonomy_has_classes():
+    import json
+
+    data = json.loads((ROOT / "samasacakra" / "samasacakra-taxonomy.json").read_text(encoding="utf-8"))
+    assert len(data.get("classes", [])) >= 4
+
+

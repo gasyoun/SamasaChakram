@@ -2363,6 +2363,17 @@ function getAutoSuggestion(nodeId, word) {
     }
   }
 
+  // ── ask_bv_role: aluk or uttarapada case marker points away from bahuvrīhi (No) ──
+  if (nodeId === 'ask_bv_role') {
+    if (detectAlukEnding(word) || (suggestCaseByUttarapada(word) || []).length > 0) {
+      return {
+        suggest: 'no', certainty: 'likely',
+        msg: L('Обнаружен признак падежного или aluk-tatpuruṣa → вероятно <strong>Нет</strong> (не bahuvrīhi).',
+               'Detected case- or aluk-tatpuruṣa marker → likely <strong>No</strong> (not bahuvrīhi).')
+      };
+    }
+  }
+
   // ── ask_same_case: aluk or uttarapada case marker points to tatpuruṣa (No) ──
   if (nodeId === 'ask_same_case') {
     if (detectAlukEnding(word) || (suggestCaseByUttarapada(word) || []).length > 0) {

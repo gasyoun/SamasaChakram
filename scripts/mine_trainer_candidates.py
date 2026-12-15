@@ -44,6 +44,12 @@ def load_both_sides(path: Path) -> dict[str, tuple[int, int]]:
         }
 
 
+def normalize_mw_child(child: str, parent: str) -> str:
+    """Normalize MWderivations child token (e.g. '+deva', 'su—kara') to plain IAST."""
+    s = (parent + child[1:]) if child.startswith("+") else child
+    return s.replace("—", "").replace("-", "").replace("@", "")
+
+
 def mine(
     compounds_path: Path,
     typed_tsv: Path,
@@ -68,18 +74,19 @@ def mine(
                 continue
             _, parent, children_str = parts
             for child in children_str.split():
-                if child in existing or child in seen or child not in typed:
+                norm = normalize_mw_child(child, parent)
+                if norm in existing or norm in seen or norm not in typed:
                     continue
-                row = typed[child]
+                row = typed[norm]
                 if not row.get("type_fine"):
                     continue
-                uttarapada = infer_uttarapada(child, parent, row.get("members", ""))
+                uttarapada = infer_uttarapada(norm, parent, row.get("members", ""))
                 utt_class = reverse_classes.get(uttarapada, "") if reverse_classes else ""
                 if exclude_taddhita and utt_class.startswith("TADDHITA_SUFFIX"):
                     continue
-                seen.add(child)
+                seen.add(norm)
                 item: dict[str, object] = {
-                    "compound": child,
+                    "compound": norm,
                     "parent": parent,
                     "members": row.get("members", ""),
                     "type_coarse": row.get("type_coarse", ""),
@@ -122,11 +129,12 @@ def mine_contrast_pairs(compounds_path: Path, typed_tsv: Path, limit: int) -> li
                 continue
             _, parent, children_str = parts
             for child in children_str.split():
-                row = typed.get(child, {})
+                norm = normalize_mw_child(child, parent)
+                row = typed.get(norm, {})
                 members = row.get("members", "")
-                uttarapada = infer_uttarapada(child, parent, members)
+                uttarapada = infer_uttarapada(norm, parent, members)
                 item = {
-                    "compound": child,
+                    "compound": norm,
                     "purvapada": parent,
                     "uttarapada": uttarapada,
                     "members": members,
@@ -134,9 +142,9 @@ def mine_contrast_pairs(compounds_path: Path, typed_tsv: Path, limit: int) -> li
                     "type_fine": row.get("type_fine", ""),
                 }
                 for role, key in (("purvapada", parent), ("uttarapada", uttarapada)):
-                    if not key or (role, key, child) in seen_pairs:
+                    if not key or (role, key, norm) in seen_pairs:
                         continue
-                    seen_pairs.add((role, key, child))
+                    seen_pairs.add((role, key, norm))
                     by_key.setdefault((role, key), []).append(item)
 
     groups = []

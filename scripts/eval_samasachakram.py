@@ -123,6 +123,10 @@ def evaluate(manifest_path: Path = MANIFEST_PATH, probe_path: Path = PROBE_PATH)
         n = len(subset)
         hits = sum(1 for x in subset if x["hit"])
         acc = hits / n if n else 0.0
+        mean_conf = sum(x["confidence"] for x in subset) / n if n else 0.0
+        gated = [x for x in subset if x["confidence"] >= 0.60]
+        gate_cov = len(gated) / n if n else 0.0
+        gate_prec = (sum(1 for x in gated if x["hit"]) / len(gated)) if gated else 0.0
         # For single-label classification over n items, micro-P = micro-R = acc,
         # so micro-F0.5 = acc; we also report macro-F1 across present classes.
         return {
@@ -131,7 +135,10 @@ def evaluate(manifest_path: Path = MANIFEST_PATH, probe_path: Path = PROBE_PATH)
             "accuracy": round(acc, 4),
             "f05": round(_f_beta(acc, acc, 0.5), 4),
             "macro_f1": round(_macro_f1(subset), 4),
-            "mean_conf": round(sum(x["confidence"] for x in subset) / n, 4) if n else 0.0,
+            "mean_conf": round(mean_conf, 4),
+            "ece": round(abs(mean_conf - acc), 4),
+            "gate_060_cov": round(gate_cov, 4),
+            "gate_060_prec": round(gate_prec, 4),
         }
 
     strata = {
@@ -240,12 +247,13 @@ def _print_report(result: dict) -> None:
     print(f"# SamasaChakram SC-H1 Depth-Stratified Eval ({result['model']})")
     print(f"Matched items: {result['n_matched']} | Unmatched: {len(result['unmatched_stems'])}")
     print(f"Spearman rho (depth vs. error): {result['spearman_rho_depth_vs_error']}\n")
-    print("| Stratum | N | Hits | Accuracy | F0.5 | Macro-F1 | Mean Conf |")
-    print("|---|---:|---:|---:|---:|---:|---:|")
+    print("| Stratum | N | Hits | Accuracy | F0.5 | Macro-F1 | Mean Conf | ECE | Gate>=0.6 Cov | Gate>=0.6 Prec |")
+    print("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
     for name, s in result["strata"].items():
         print(
             f"| {name} | {s['n']} | {s['hits']} | "
-            f"{s['accuracy']:.4f} | {s['f05']:.4f} | {s['macro_f1']:.4f} | {s['mean_conf']:.4f} |"
+            f"{s['accuracy']:.4f} | {s['f05']:.4f} | {s['macro_f1']:.4f} | {s['mean_conf']:.4f} | "
+            f"{s['ece']:.4f} | {s['gate_060_cov']:.4f} | {s['gate_060_prec']:.4f} |"
         )
     print("\n## By Exact Depth (`len(constituent_groups)`)")
     print("| Depth | N | Hits | Accuracy | F0.5 | Macro-F1 | Mean Conf |")

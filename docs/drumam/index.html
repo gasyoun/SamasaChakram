@@ -2815,9 +2815,15 @@ function recordStep(qFull, label, isYes) {
 var hintRevealed = false;
 var STEP_NUDGES = {
   ask_dvandva: function() { return L('Можно ли соединить части союзом «и» / «или»?', 'Can the members be joined with "and" / "or"?'); },
+  ask_dvandva_type: function() { return L('Это перечень отдельных предметов (itaretara) или собирательное единственное число (samāhāra)?', 'Is it a list of individuals (itaretara) or a singular collective (samāhāra)?'); },
   ask_bv_role: function() { return L('Описывает ли всё слово внешний предмет («имеющий X»)?', 'Does the whole compound describe an external referent ("having X")?'); },
   ask_same_case: function() { return L('Согласуются ли оба члена в одном падеже, или первый зависит от второго?', 'Are both members in the same case, or does the first depend on the second?'); },
-  ask_tp_aluk: function() { return L('Сохранилось ли падежное окончание у первого члена?', 'Is a case ending preserved on the first member?'); }
+  ask_km_type: function() { return L('Это определение+существительное, приложение, сравнение (upamāna) или метафора (rūpaka)?', 'Is it adjective+noun, apposition, comparison (upamāna), or metaphor (rūpaka)?'); },
+  ask_tp_numeral: function() { return L('Является ли первый член числительным (tri-, pañca-, dvi-)?', 'Is the first member a numeral (tri-, pañca-, dvi-)?'); },
+  ask_tp_special: function() { return L('Является ли первый член неизменяемым словом, upapada или особой основой?', 'Is the first member an indeclinable, upapada, or special stem?'); },
+  ask_tp_prefix: function() { return L('Начинается ли слово с отрицания (a-/an-/na-) или приставки (ku-/su-/pra-)?', 'Does it start with a negative (a-/an-/na-) or prefix (ku-/su-/pra-)?'); },
+  ask_tp_aluk: function() { return L('Сохранилось ли падежное окончание у первого члена?', 'Is a case ending preserved on the first member?'); },
+  ask_tp_case: function() { return L('Какой падеж (Acc., Instr., Dat., Abl., Gen., Loc.) связывает первый член со вторым в виграхе?', 'Which case (Acc., Instr., Dat., Abl., Gen., Loc.) links the first member to the second in the vigraha?'); }
 };
 function revealHint() { hintRevealed = true; render(); }
 

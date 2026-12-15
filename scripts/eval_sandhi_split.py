@@ -34,13 +34,54 @@ def _gold_boundaries(source_text: str) -> tuple[int, set[int]]:
     return len(parts), offsets
 
 
+def _load_dcs_conllu(path: Path, limit: int) -> list[dict]:
+    """Extract multi-word compound tokens (containing Case=Cpd) from CoNLL-U files."""
+    files = [path] if path.is_file() else sorted(path.rglob("*.conllu"))
+    items: list[dict] = []
+    for f in files:
+        lines = f.read_text(encoding="utf-8").splitlines()
+        i = 0
+        while i < len(lines) and len(items) < limit:
+            line = lines[i]
+            if line and not line.startswith("#"):
+                cols = line.split("\t")
+                if len(cols) >= 6 and "-" in cols[0]:
+                    start, end = (int(x) for x in cols[0].split("-", 1))
+                    span_len = end - start + 1
+                    members = []
+                    has_cpd = False
+                    for j in range(1, span_len + 1):
+                        if i + j < len(lines):
+                            mcols = lines[i + j].split("\t")
+                            if len(mcols) >= 6:
+                                members.append(mcols[1])
+                                if "Case=Cpd" in mcols[5]:
+                                    has_cpd = True
+                    if has_cpd and len(members) >= 2:
+                        items.append({
+                            "id": f"{f.stem}:{cols[0]}:{cols[1]}",
+                            "source_text": "-".join(members),
+                        })
+                    i += span_len + 1
+                    continue
+            i += 1
+        if len(items) >= limit:
+            break
+    return items
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="SC-H7 compound-boundary eval.")
     parser.add_argument("--preds", type=Path, default=None, help="Optional predictions JSON.")
+    parser.add_argument("--dcs-conllu", type=Path, default=None, help="Optional dcs-conllu file or directory.")
+    parser.add_argument("--limit", type=int, default=200, help="Max compounds to sample from dcs-conllu.")
     args = parser.parse_args()
 
-    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    approved = [e for e in manifest.get("examples", []) if e.get("review_status") == "approved"]
+    if args.dcs_conllu is not None:
+        approved = _load_dcs_conllu(args.dcs_conllu, args.limit)
+    else:
+        manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+        approved = [e for e in manifest.get("examples", []) if e.get("review_status") == "approved"]
 
     preds_map: dict[str, list[int]] = {}
     if args.preds is not None:

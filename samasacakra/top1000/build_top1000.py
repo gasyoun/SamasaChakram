@@ -40,7 +40,11 @@ def rank_from_wordfreq(cmps, freq_path, cap=1000, extra_stop=()):
     from csl-apidev/simple-search/wf0/word_frequency_norm.txt (SLP1). Surfaces
     are transliterated IAST -> SLP1 before lookup.
     """
-    from indic_transliteration import sanscript
+    import sys
+    _repo_root = str(Path(__file__).resolve().parents[2])
+    if _repo_root not in sys.path:
+        sys.path.insert(0, _repo_root)
+    from scripts._sanskrit_util import to_slp1 as _to_slp1
     freq = {}
     with Path(freq_path).open(encoding="utf-8-sig") as fh:
         for line in fh:
@@ -62,7 +66,7 @@ def rank_from_wordfreq(cmps, freq_path, cap=1000, extra_stop=()):
                 continue
             if sum(1 for m in members if len(m) >= 3 and m not in stop) < 2:
                 continue
-            key = sanscript.transliterate(surface, sanscript.IAST, sanscript.SLP1)
+            key = _to_slp1(surface)
             if key in freq and freq[key] > 0:
                 ranked.append({"compound": surface, "members": members, "freq": freq[key]})
     ranked.sort(key=lambda r: (-r["freq"], r["compound"]))
@@ -76,7 +80,11 @@ def rank_from_lemma_proxy(cmps, lemma_tsv, cap=1000, extra_stop=()):
     it is a member-frequency proxy used only to fill the ranked list to 1000
     after the measured compound surfaces run out (351). The report says so.
     """
-    from indic_transliteration import sanscript
+    import sys
+    _repo_root = str(Path(__file__).resolve().parents[2])
+    if _repo_root not in sys.path:
+        sys.path.insert(0, _repo_root)
+    from scripts._sanskrit_util import to_slp1 as _to_slp1
     counts = {}
     with Path(lemma_tsv).open(encoding="utf-8") as fh:
         next(fh)
@@ -99,7 +107,7 @@ def rank_from_lemma_proxy(cmps, lemma_tsv, cap=1000, extra_stop=()):
             if (surface in seen or len(surface) < 6 or len(members) < 2 or surface in stop
                     or sum(1 for m in members if len(m) >= 3 and m not in stop) < 2):
                 continue
-            keys = [sanscript.transliterate(m, sanscript.IAST, sanscript.SLP1) for m in members]
+            keys = [_to_slp1(m) for m in members]
             vals = [counts[k] for k in keys if k in counts]
             if len(vals) < 2:
                 continue

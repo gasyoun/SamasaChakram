@@ -421,6 +421,7 @@ def main() -> int:
     parser.add_argument("--cmps", required=True, type=Path)
     parser.add_argument("--compounds", required=True, type=Path)
     parser.add_argument("--labels", type=Path, default=None)
+    parser.add_argument("--both-sides", type=Path, default=None, help="Optional MWderivations/issue15/compounds_both_sides.tsv")
     parser.add_argument("--out-dir", type=Path, default=OUT_DIR)
     parser.add_argument("--date", default="26-11-2026")
     args = parser.parse_args()
@@ -430,27 +431,39 @@ def main() -> int:
 
     write_tsv(args.out_dir / "base_productivity.tsv", COLUMNS, rows)
 
+    both_sides: dict[str, tuple[int, int]] = {}
+    if args.both_sides is not None:
+        with args.both_sides.open(encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f, delimiter="\t"):
+                both_sides[r["word"]] = (int(r["as_left"]), int(r["as_right"]))
+
     summary_rows = []
     for item in summary:
-        summary_rows.append(
-            {
-                "key": item["key"],
-                "class": item["class"],
-                "family": item["family"],
-                "leaf": item["leaf"],
-                "ex": item["ex"],
-                "vigraha": item["vigraha"],
-                "purvapada": item["purvapada"]["base"],
-                "purvapada_count": item["purvapada"]["count"],
-                "purvapada_cmps": item["purvapada"]["count_cmps"],
-                "purvapada_compounds_txt": item["purvapada"]["count_compounds_txt"],
-                "uttarapada": item["uttarapada"]["base"],
-                "uttarapada_count": item["uttarapada"]["count"],
-                "uttarapada_cmps": item["uttarapada"]["count_cmps"],
-                "uttarapada_compounds_txt": item["uttarapada"]["count_compounds_txt"],
-                "basis": item["basis"],
-            }
-        )
+        srow = {
+            "key": item["key"],
+            "class": item["class"],
+            "family": item["family"],
+            "leaf": item["leaf"],
+            "ex": item["ex"],
+            "vigraha": item["vigraha"],
+            "purvapada": item["purvapada"]["base"],
+            "purvapada_count": item["purvapada"]["count"],
+            "purvapada_cmps": item["purvapada"]["count_cmps"],
+            "purvapada_compounds_txt": item["purvapada"]["count_compounds_txt"],
+            "uttarapada": item["uttarapada"]["base"],
+            "uttarapada_count": item["uttarapada"]["count"],
+            "uttarapada_cmps": item["uttarapada"]["count_cmps"],
+            "uttarapada_compounds_txt": item["uttarapada"]["count_compounds_txt"],
+            "basis": item["basis"],
+        }
+        if args.both_sides is not None:
+            pl, pr = both_sides.get(item["purvapada"]["base"], (0, 0))
+            ul, ur = both_sides.get(item["uttarapada"]["base"], (0, 0))
+            srow["purvapada_mw_as_left"] = pl
+            srow["purvapada_mw_as_right"] = pr
+            srow["uttarapada_mw_as_left"] = ul
+            srow["uttarapada_mw_as_right"] = ur
+        summary_rows.append(srow)
     write_tsv(
         args.out_dir / "base_productivity_examples.tsv",
         list(summary_rows[0].keys()),
@@ -486,6 +499,11 @@ def main() -> int:
             "this_tsv": "derived view; attribute DCS CC BY 4.0",
         },
     }
+    if args.both_sides is not None:
+        manifest["inputs"]["compounds_both_sides.tsv"] = {
+            "sha256": sha256(args.both_sides),
+            "path": "MWderivations issue15/compounds_both_sides.tsv",
+        }
     (args.out_dir / "base_productivity_manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )

@@ -1,6 +1,7 @@
-# Run all local verification gates (mirrors .github/workflows/pytest.yml)
+# Run all verification gates. Single source: CI (.github/workflows/pytest.yml) runs `just check`.
 check:
-    python -m pytest samasacakra/top1000/tests scripts/test_eval_sandhi_split.py -q
+    python -m pytest samasacakra/top1000/tests -q
+    python scripts/eval_sandhi_split.py
     python samasacakra/check_quiz.py
     python samasacakra/check_frequency.py
     python samasacakra/check_frequency.py --selftest

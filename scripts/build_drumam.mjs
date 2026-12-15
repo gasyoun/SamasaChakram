@@ -20,6 +20,7 @@ const TARGETS = [
     outPath: path.join(root, 'docs/drumam/index.html'),
     marker: '// __DRUMAM_JS__',
     extras: [
+      { marker: '// __ATTESTED_SPLITS__', path: path.join(root, 'drumam/src/attested_splits.js') },
       { marker: '// __MW_SLOT_MATES__', path: path.join(root, 'drumam/src/mw_slot_mates.js') },
     ],
   },

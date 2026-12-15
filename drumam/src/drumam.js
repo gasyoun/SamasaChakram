@@ -812,9 +812,11 @@ function getWordHints(word) {
   // Suppress nañ hint if compound splits with a known first member not starting with a-/an-
   if (nañ) {
     var ks = KNOWN_SPLITS[w] || KNOWN_SPLITS[word.trim()];
-    if (ks && ks[0].length > 1 && !/^an?[^aāiīuūṛeēo]/.test(ks[0])) {
+    var atsN = (typeof ATTESTED_SPLITS !== 'undefined') && (ATTESTED_SPLITS[w] || ATTESTED_SPLITS[word.trim()]);
+    var ksFirst = ks ? ks[0] : (atsN ? atsN[0] : null);
+    if (ksFirst && ksFirst.length > 1 && !/^an?[^aāiīuūṛeēo]/.test(ksFirst)) {
       nañ = false; // e.g. anu+māna, ardha+pippalī — not nañ
-    } else if (!ks && typeof splitCompound === 'function') {
+    } else if (!ks && !atsN && typeof splitCompound === 'function') {
       var sp = splitCompound(word);
       if (sp && sp[0] && sp[0].first.length > 1 && !/^an?[^aāiīuūṛeēo]/.test(sp[0].first)) {
         nañ = false;
@@ -853,6 +855,12 @@ function getWordHints(word) {
     splitMsg += mwLink(word) + ': ';
     splitMsg += mwLink(knownSplit[0]) + ' + ' + mwLink(knownSplit[1]);
     hints.unshift(splitMsg);
+  } else if (typeof ATTESTED_SPLITS !== 'undefined' && (ATTESTED_SPLITS[w] || ATTESTED_SPLITS[word.trim()])) {
+    var attestedSplit = ATTESTED_SPLITS[w] || ATTESTED_SPLITS[word.trim()];
+    var attestedMsg = L('Разбиение сложного слова ', 'Compound split ');
+    attestedMsg += mwLink(word) + ': ';
+    attestedMsg += mwLink(attestedSplit[0]) + ' + ' + mwLink(attestedSplit[1]);
+    hints.unshift(attestedMsg);
   } else if (typeof splitCompound === 'function') {
     var splits = splitCompound(word);
     if (splits && splits.length > 0) {
@@ -1896,6 +1904,8 @@ function firstMemberOf(word) {
   var w = word.trim();
   var ks = (typeof KNOWN_SPLITS !== 'undefined') && (KNOWN_SPLITS[w] || KNOWN_SPLITS[w.toLowerCase()]);
   if (ks && ks[0]) return ks[0].split('+')[0].replace(/\(.*?\)/g, '');
+  var ats = (typeof ATTESTED_SPLITS !== 'undefined') && (ATTESTED_SPLITS[w] || ATTESTED_SPLITS[w.toLowerCase()]);
+  if (ats && ats[0]) return ats[0].split('+')[0].replace(/\(.*?\)/g, '');
   var sp = typeof splitCompound === 'function' ? splitCompound(word) : null;
   return sp && sp[0] ? sp[0].first : null;
 }

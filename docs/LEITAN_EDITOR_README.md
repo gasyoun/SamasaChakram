@@ -12,7 +12,7 @@
 
 ## Где посмотреть пилот
 
-- Три карточки маршрута и их ответы собраны в черновике. Схему, формулировки и изменения можно открыть по ссылкам проекта. [Черновик маршрута](https://github.com/gasyoun/SamasaChakram/pull/51) · [HTML маршрута в рабочей ветке](https://github.com/gasyoun/SamasaChakram/blob/h8620-verified-route-pilot-1126/docs/route/index.html)
+- Три карточки маршрута и их ответы собраны в черновике. Схему, формулировки и изменения можно открыть по ссылкам проекта. [Черновик маршрута](https://github.com/gasyoun/SamasaChakram/pull/51) · [HTML маршрута на main](https://github.com/gasyoun/SamasaChakram/blob/main/docs/route/index.html)
 - Опубликованные уроки показывают, как устроены задания проекта. Для ответа на первый вопрос достаточно карточки ниже. [Пять уроков](https://gasyoun.github.io/SamasaChakram/uroki/)
 
 ## Первая карточка · 66.1 · опоры в переводе

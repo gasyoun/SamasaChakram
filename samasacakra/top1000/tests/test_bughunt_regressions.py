@@ -60,7 +60,7 @@ def test_m4_chunk_is_idempotent_and_assemble_rejects_duplicates(tmp_path, monkey
     import chunked
 
     monkeypatch.setattr(chunked, "D", tmp_path)
-    monkeypatch.setattr(chunked, "load_rules", lambda: {})
+    monkeypatch.setattr(chunked, "load_rules", dict)
     (tmp_path / "fewshot.json").write_text("[]", encoding="utf-8")
     (tmp_path / "ranked.json").write_text(json.dumps([
         {"rank": 1, "compound": "rājaputra", "members": ["rājan", "putra"], "freq": 10},

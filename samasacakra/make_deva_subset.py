@@ -1,4 +1,7 @@
-import sys, os, json
+import json
+import os
+import sys
+
 sys.stdout.reconfigure(encoding="utf-8")
 
 # ---------------------------------------------------------------------------
@@ -15,9 +18,9 @@ sys.stdout.reconfigure(encoding="utf-8")
 # Usage: python make_deva_subset.py <path-to-NotoSerifDevanagari-variable.ttf>
 # ---------------------------------------------------------------------------
 
+from fontTools.subset import Options, Subsetter
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
-from fontTools.subset import Subsetter, Options
 from indic_transliteration import sanscript
 
 HERE = os.path.dirname(os.path.abspath(__file__))

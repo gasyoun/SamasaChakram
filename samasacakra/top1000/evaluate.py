@@ -10,8 +10,8 @@ Implements the two-gates principle:
   `majority_baseline_accuracy` for skewed compound distributions.
 """
 
-from collections import Counter, defaultdict
 import math
+from collections import Counter, defaultdict
 
 THRESHOLD = 0.70
 MIN_COVERAGE = 0.80

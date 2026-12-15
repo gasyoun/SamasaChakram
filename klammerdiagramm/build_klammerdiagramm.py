@@ -1,4 +1,10 @@
-import sys, os, re, json, base64, argparse
+import argparse
+import base64
+import json
+import os
+import re
+import sys
+
 sys.stdout.reconfigure(encoding="utf-8")
 
 # ---------------------------------------------------------------------------

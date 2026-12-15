@@ -28,12 +28,17 @@ if (!template.includes(marker)) {
 const built = template.replace(marker, () => js);
 
 if (process.argv.includes('--check')) {
+  const MAX_BYTES = 500_000;
   const current = fs.existsSync(outPath) ? fs.readFileSync(outPath, 'utf8') : '';
   if (current !== built) {
     console.error(`OUT OF DATE: ${outPath} does not match drumam/src/* (run: node scripts/build_drumam.mjs)`);
     process.exit(1);
   }
-  console.log(`OK: ${outPath} is up to date (${built.length} bytes)`);
+  if (built.length > MAX_BYTES) {
+    console.error(`BLOAT: ${outPath} is ${built.length} bytes (limit ${MAX_BYTES})`);
+    process.exit(1);
+  }
+  console.log(`OK: ${outPath} is up to date (${built.length} bytes, limit ${MAX_BYTES})`);
 } else {
   fs.writeFileSync(outPath, built, 'utf8');
   console.log(`Built ${outPath} (${built.length} bytes)`);

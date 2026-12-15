@@ -35,7 +35,7 @@ import json
 import sys
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_UPRAVA_TOOLS = HERE.parent.parent / "Uprava" / "tools"
@@ -77,7 +77,7 @@ GOLD = {
 # source + overall translation + (where tradition gives one) the vigraha.
 # NO structural terms (class/subtype names) anywhere in these strings.
 # ---------------------------------------------------------------------------
-STATES: Dict[str, Dict[str, Any]] = {
+STATES: dict[str, dict[str, Any]] = {
     "sankhabherinadahastyasvaghosapurnanagaram": {
         "members": [
             ("śaṅkha", "conch-shell"), ("bherī", "kettledrum"),
@@ -279,10 +279,10 @@ def load_jev_module(uprava_tools: Path):
     return mod
 
 
-def load_leaves(taxonomy_path: Path) -> List[Dict[str, Any]]:
+def load_leaves(taxonomy_path: Path) -> list[dict[str, Any]]:
     """Flat list of the 58 leaf subtypes with class/family provenance."""
     tax = json.loads(taxonomy_path.read_text(encoding="utf-8"))
-    leaves: List[Dict[str, Any]] = []
+    leaves: list[dict[str, Any]] = []
     for cls in tax["classes"]:
         for fam in cls.get("families", []):
             for lf in fam.get("leaves", []):
@@ -303,8 +303,8 @@ def load_leaves(taxonomy_path: Path) -> List[Dict[str, Any]]:
     return leaves
 
 
-def build_criteria(leaves: List[Dict[str, Any]]) -> Dict[str, str]:
-    out: Dict[str, str] = {}
+def build_criteria(leaves: list[dict[str, Any]]) -> dict[str, str]:
+    out: dict[str, str] = {}
     for l in leaves:
         bits = [f"{l['class']} / {l['family']}: {l['term']}"]
         if l["ru"]:
@@ -334,7 +334,7 @@ def build_state(stem: str, hint: str = "") -> str:
     return "\n".join(lines)
 
 
-def apply_prior(leaves: List[Dict[str, Any]], prior_path: Path):
+def apply_prior(leaves: list[dict[str, Any]], prior_path: Path):
     """ADR 0006 type-order prior: reorder candidate leaves so tatpuruṣa
     (and its most frequent subtypes) come first. Order only — no counts.
     Returns (leaves, hint_line, prior_meta). Unlisted leaves keep taxonomy
@@ -358,7 +358,7 @@ def apply_prior(leaves: List[Dict[str, Any]], prior_path: Path):
     }
 
 
-def call_with_retry(jev, req: Dict[str, Any], api_key: str, endpoint: str,
+def call_with_retry(jev, req: dict[str, Any], api_key: str, endpoint: str,
                     attempts: int = 3, backoff_s: float = 5.0):
     """Live call with ×3 retry + linear backoff on transport/5xx."""
     last = (0, {"error": "no attempt"})
@@ -397,7 +397,7 @@ def main() -> int:
 
     jev = load_jev_module(args.uprava_tools)
     leaves = load_leaves(args.taxonomy)
-    prior_meta: Dict[str, Any] = {"enabled": False}
+    prior_meta: dict[str, Any] = {"enabled": False}
     hint = ""
     if args.prior:
         prior_file = args.prior_file or args.taxonomy.parent / "type_prior.json"
@@ -412,7 +412,7 @@ def main() -> int:
     if args.limit:
         stems = stems[: args.limit]
 
-    results: List[Dict[str, Any]] = []
+    results: list[dict[str, Any]] = []
     for n, stem in enumerate(stems, 1):
         state = build_state(stem, hint)
         req = {

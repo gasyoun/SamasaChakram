@@ -1,4 +1,5 @@
 import sys
+
 sys.stdout.reconfigure(encoding="utf-8")
 
 # ---------------------------------------------------------------------------
@@ -19,7 +20,8 @@ sys.stdout.reconfigure(encoding="utf-8")
 # ---------------------------------------------------------------------------
 
 import os
-from fontTools.subset import Subsetter, Options
+
+from fontTools.subset import Options, Subsetter
 from fontTools.ttLib import TTFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))

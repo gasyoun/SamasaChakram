@@ -123,13 +123,13 @@
     "teacher_brief": {
       "label": "Приглашение к научной редактуре (решения 1–12)",
       "kind": "editorial-guide",
-      "url": "https://github.com/gasyoun/SamasaChakram/blob/148135d61226423df805c3c8bb2f2d282c19511a/docs/LEITAN_EDITOR_README.md",
+      "url": "https://github.com/gasyoun/SamasaChakram/blob/main/docs/LEITAN_EDITOR_README.md",
       "locator": "Первая карточка и резервные решения 4–12, включая блок 66.1 и приложенные ссылки на маршрут PR #51"
     },
     "visual_annotation": {
       "label": "Упражнение на чтение, блок 66.1: скобки источника, палитра и комментаторский слой",
       "kind": "editorial-guide",
-      "url": "https://github.com/gasyoun/SamasaChakram/blob/148135d61226423df805c3c8bb2f2d282c19511a/docs/LEITAN_VISUAL_ANNOTATION.md",
+      "url": "https://github.com/gasyoun/SamasaChakram/blob/main/docs/LEITAN_VISUAL_ANNOTATION.md",
       "locator": "66.1: круглые/фигурные/квадратные скобки с локальными ролями, палитра #00B050/#00B0F0/#7030A0 с подписями без цвета, комментаторский слой Маллинатхи"
     },
     "tubb_boose": {

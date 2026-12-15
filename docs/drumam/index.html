@@ -1312,7 +1312,17 @@ var NODES = {
     freq:[['K1 = 12.29% corpus (2nd most frequent)','fh'],['Pāṇini rules: F=46.5%','fm']],
     refs:{ru:['<a href="https://ashtadhyayi.com/sutraani/2/1/49" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Пан. 2.1.49–72</a>','Лейтан §4.2','Зализняк §193','Ruppel p.138'],
           en:['<a href="https://ashtadhyayi.com/sutraani/2/1/49" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Pāṇ. 2.1.49–72</a>','Leitan §4.2','Zaliznyak §193','Ruppel p.138']},
-    yes:'ask_km_type', no:'ask_tp_special', step:4, total:6
+    yes:'ask_km_type', no:'ask_tp_numeral', step:4, total:6
+  },
+  ask_tp_numeral:{
+    q:function(){return L('Первая часть — числительное, а слово целиком обозначает совокупность или цену (dvigu)?',
+                          'Is the first member a numeral and does the whole compound denote a collection or price (dvigu)?')},
+    hint:function(){return L('<em>Samāhāra-dvigu</em> (напр. <em>trilokaḥ</em> = <em>trayāṇāṃ lokānāṃ samāhāraḥ</em>) в виграхе имеет генетив, поэтому попадает сюда. Если это не совокупность/цена → <strong>Нет</strong>.',
+                             '<em>Samāhāra-dvigu</em> (e.g. <em>trilokaḥ</em> = <em>trayāṇāṃ lokānāṃ samāhāraḥ</em>) has a genitive vigraha, so it lands here. If not a collection/price → <strong>No</strong>.')},
+    freq:[['Pāṇ. 2.1.51–52','fm']],
+    refs:{ru:['<a href="https://ashtadhyayi.com/sutraani/2/1/51" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Пан. 2.1.51–52</a>','Лейтан §I.3'],
+          en:['<a href="https://ashtadhyayi.com/sutraani/2/1/51" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Pāṇ. 2.1.51–52</a>','Leitan §I.3']},
+    yes:'r_km_dvigu', no:'ask_tp_special', step:5, total:6
   },
   ask_km_type:{
     q:function(){return L('Выберите подтип karmadhāraya:','Select the karmadhāraya subtype:')},
@@ -2290,6 +2300,24 @@ function getAutoSuggestion(nodeId, word) {
   var w = word.trim().toLowerCase();
   var p = detectPrefix(word);
 
+  // ── ask_tp_numeral: numeral first member in tatpuruṣa branch (samāhāra-dvigu) ──
+  if (nodeId === 'ask_tp_numeral') {
+    var tpNum = detectNumeral(word);
+    var tpNumFirst = firstMemberOf(word);
+    if (tpNum && (!tpNumFirst || foldStem(tpNumFirst) === foldStem(tpNum.pre))) {
+      return {
+        suggest: 'yes', certainty: 'likely',
+        msg: L('Первая часть — числительное <strong>' + tpNum.label + '</strong> → вероятен <strong>dvigu</strong> (совокупность/цена).',
+               'First member is a numeral <strong>' + tpNum.label + '</strong> → likely <strong>dvigu</strong> (collection/price).')
+      };
+    }
+    return {
+      suggest: 'no', certainty: 'likely',
+      msg: L('Числительное в первой части не обнаружено → вероятно <strong>Нет</strong>.',
+             'No numeral detected in the first member → likely <strong>No</strong>.')
+    };
+  }
+
   // ── ask_km_type: a numeral first member points at the dvigu option ──
   if (nodeId === 'ask_km_type') {
     var kmNum = detectNumeral(word);
@@ -2487,6 +2515,25 @@ function getAutoSuggestion(nodeId, word) {
           };
         }
       }
+    }
+    var tpFirst = firstMemberOf(word);
+    if (preverbForStem(tpFirst) || detectAlukEnding(word) || (suggestCaseByUttarapada(word) || []).length > 0) {
+      return {
+        suggest: 'no', certainty: 'likely',
+        msg: L('Обнаружен признак prādi-, aluk- или падежного tatpuruṣa → вероятно <strong>Нет</strong> (не upapada).',
+               'Detected prādi-, aluk-, or case-tatpuruṣa marker → likely <strong>No</strong> (not upapada).')
+      };
+    }
+  }
+
+  // ── ask_same_case: aluk or uttarapada case marker points to tatpuruṣa (No) ──
+  if (nodeId === 'ask_same_case') {
+    if (detectAlukEnding(word) || (suggestCaseByUttarapada(word) || []).length > 0) {
+      return {
+        suggest: 'no', certainty: 'likely',
+        msg: L('Обнаружен признак падежного или aluk-tatpuruṣa (разные падежи в виграхе) → вероятно <strong>Нет</strong>.',
+               'Detected case- or aluk-tatpuruṣa marker (different cases in vigraha) → likely <strong>No</strong>.')
+      };
     }
   }
 

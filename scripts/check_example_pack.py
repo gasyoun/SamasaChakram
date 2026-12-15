@@ -161,7 +161,7 @@ def check_parity(m: dict) -> None:
         pairs_seen += 1
         if regen_svg != committed:
             # decide: desc/title-only drift vs geometry drift
-            strip = lambda t: re.sub(r"<desc>.*?</desc>|<title>.*?</title>", "", t, flags=re.S)
+            strip = lambda t: re.sub(r"<desc>.*?</desc>|<title>.*?</title>", "", t, flags=re.DOTALL)
             if strip(regen_svg) == strip(committed):
                 fail(f"{ex['id']}: stale render metadata — regen differs from committed "
                      f"{svg_rel} only in <desc>/<title> (rerun builder, commit the fresh render)")
@@ -187,11 +187,11 @@ def check_d4(m: dict) -> None:
     else:
         ok(f"C-D4: SVG renders [priya] ({svg.count('[priya]')}×)")
     # ghost must not be a bar/arrow/node: no bar/arrow element may carry priya, no node index on the run
-    if re.search(r'<(line|path)[^>]*(priya|ghost)[^>]*>', svg, re.I):
+    if re.search(r'<(line|path)[^>]*(priya|ghost)[^>]*>', svg, re.IGNORECASE):
         fail("C-D4: ghost has a bar/arrow (must be editorial-only)")
-    if re.search(r'class="(?:bar|arrow|arrowlabel)"[^>]*>.*priya', svg, re.I | re.S):
+    if re.search(r'class="(?:bar|arrow|arrowlabel)"[^>]*>.*priya', svg, re.IGNORECASE | re.DOTALL):
         fail("C-D4: ghost appears inside bar/arrow markup")
-    if re.search(r'\[priya\][^<]*<tspan[^>]*class="(?:node|idx|label)', svg, re.I):
+    if re.search(r'\[priya\][^<]*<tspan[^>]*class="(?:node|idx|label)', svg, re.IGNORECASE):
         fail("C-D4: ghost run carries a node index")
     if not re.search(r"ghosts", json.dumps(cfg)):
         fail("C-D4: config has no ghosts key")
@@ -236,7 +236,7 @@ def assert_dual_examples(ctext: str) -> None:
     sanskrit-right-to-left-reading.md §Discipline, which names `tayoḥ` / `…layoḥ`.
     A form such as `manasī` (Nom./Acc. dual) must make this gate FAIL, not pass silently.
     """
-    anchor = re.search(r"-yoḥ</b>\s*:\s*<i>(.*?)</i>", ctext, re.S)
+    anchor = re.search(r"-yoḥ</b>\s*:\s*<i>(.*?)</i>", ctext, re.DOTALL)
     if not anchor:
         fail("C-ACCDUAL: canary shows no '-yoḥ:' example list to assert on")
         return
@@ -264,7 +264,7 @@ def check_accdual(m: dict) -> None:
         # fall back: the documented sentence must pair Acc. dual with the -e explanation
         if not re.search(r"Acc\.\s*dual[^\n]{0,200}-e", doc):
             fail("C-ACCDUAL: RTL doc does not document the -e dual = Nom./Acc. (not locative) correction")
-    if re.search(r"loc\w*\s*dual[^)]*abhij", doc, re.I):
+    if re.search(r"loc\w*\s*dual[^)]*abhij", doc, re.IGNORECASE):
         fail("C-ACCDUAL: doc still labels the worked-sentence dual as locative")
     canary = ROOT / "teaching-pack/canaries/acc-dual-canary.html"
     if not canary.is_file():
@@ -273,7 +273,7 @@ def check_accdual(m: dict) -> None:
         ctext = canary.read_text(encoding="utf-8")
         if not re.search(r"Acc\.\s*dual", ctext):
             fail("C-ACCDUAL: canary HTML lacks the 'Acc. dual' label")
-        if re.search(r"locative", ctext) and not re.search(r"not locative|не локатив", ctext, re.I):
+        if re.search(r"locative", ctext) and not re.search(r"not locative|не локатив", ctext, re.IGNORECASE):
             fail("C-ACCDUAL: canary HTML mentions locative without the negation")
         if "abhijñānaśākuntale" not in ctext and "abhijnanasakuntale" not in ctext:
             fail("C-ACCDUAL: canary HTML lacks the worked form abhijñānaśākuntale")
@@ -295,8 +295,8 @@ def fold(s: str) -> str:
 
 def words(text: str) -> set[str]:
     """Folded word tokens from <text> element contents only (word line + labels), no desc/title."""
-    body = re.sub(r"<desc>.*?</desc>|<title>.*?</title>", "", text, flags=re.S)
-    content = "".join(re.findall(r"<text[^>]*>(.*?)</text>", body, flags=re.S))
+    body = re.sub(r"<desc>.*?</desc>|<title>.*?</title>", "", text, flags=re.DOTALL)
+    content = "".join(re.findall(r"<text[^>]*>(.*?)</text>", body, flags=re.DOTALL))
     content = re.sub(r"<[^>]+>", "", content)
     return {w for w in (fold(t) for t in re.split(r"[^A-Za-zāīūṛṝḷḹṃḥṅñṭḍṇśṣ\-]+", content)) if len(w) >= 4}
 

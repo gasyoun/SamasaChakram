@@ -19,7 +19,7 @@ _Created: 15-12-2026 via `/acl-uplift samasachakra` (Shape 4: Datasheet + Eval C
 | Subtype Choice Probe | `samasacakra/jev-subtype-choice-results.json` | `N=18` gold-gallery compounds (`58` options, `model=jev-1.13.0`) | Leak-free lexical glosses + traditional *vigraha*; scored against curator-linked taxonomy leaves. |
 | Typed Corpus Sample | `samasacakra/top1000/data/top1000_typed.tsv` | `N=1,000` DCS compounds (`348` measured surface freq., `652` member proxies) | Classifier outputs (`mode=live`), NOT human corpus gold annotations; DCS CC BY 4.0. |
 | Base Productivity | `samasacakra/top1000/data/base_productivity.tsv` | `48,791` rows across `99` bases from `58` canonical examples | Derived from DCS `cmps.csv` (CC BY 4.0) and `MWderivations/compounds/compounds.txt` (public domain); `count` = distinct compound count, NOT token frequency. |
-| Scharf Receipt | `samasacakra/top1000/data/scharf_rights_receipt.md` | `0` extracted rows (`permission verdict: unknown`) | Fail-closed rights guard (`check_scharf_receipt.py`). |
+| Scharf Fragment Gold & Receipt | `samasacakra/top1000/data/scharf_gold.tsv` · `scharf_rights_receipt.md` | `N=32` cleared compound rows (`permission verdict: granted`) | Cleared 15-12-2026 (W3.3 / Z67, MG ruling) for excerpt `scharf-ramopakhyana-2003-compounds` (printed pp. 38–59); guarded by `check_scharf_receipt.py`, `0` PDFs/chapters committed. |
 
 - **Fonts & Licensing:** Repository code and docs are Apache 2.0 (`LICENSE`). Embedded Devanāgarī subset (`samasacakra/noto-deva-klammer-subset.woff2`) is licensed under `samasacakra/OFL-NotoSerifDevanagari.txt` (SIL OFL 1.1).
 
@@ -90,7 +90,7 @@ Shipping/publishing gates and research metrics serve distinct roles and are neve
   - Do NOT treat `top1000_typed.tsv` classifier outputs as human corpus gold annotations.
   - Do NOT interpret `base_productivity.tsv` `count` as corpus token frequency (it counts distinct attested compounds sharing a base).
   - Do NOT extrapolate `0.7333` accuracy on the `N=60` H989 *tatpuruṣa* holdout to other compound classes.
-  - Do NOT extract derivative records from P. M. Scharf's *Rāmopākhyāna* excerpt while `scharf_rights_receipt.md` records `permission verdict: unknown`.
+  - Do NOT treat `scharf_gold.tsv` (`N=32`, fragment pp. 38–59) as the complete 2023 *Rāmopākhyāna* glossary, and never commit the source PDF or full prose chapters.
 
 ## 8. Distribution & Reproducibility
 

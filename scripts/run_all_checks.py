@@ -53,6 +53,7 @@ GATES: list[list[str]] = [
     ["node", "scripts/build_trainer.mjs", "--check"],
     ["node", "drumam/tests/clickthrough.test.mjs"],
     ["node", "drumam/tests/trainer.test.mjs"],
+    ["node", "drumam/tests/attested_splits.test.mjs"],
     [PY, "scripts/check_route_pilot.py"],
     [PY, "samasacakra/top1000/check_scharf_receipt.py"],
 ]

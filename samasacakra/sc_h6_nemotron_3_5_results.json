@@ -1,0 +1,376 @@
+{
+ "probe": "SC-H6 cross-family samasa-subtype choice",
+ "provider": "nvidia",
+ "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "n_options": 58,
+ "temperature": 0.0,
+ "prior": {
+  "enabled": false
+ },
+ "hits": 11,
+ "total": 18,
+ "accuracy": 0.6111,
+ "total_cost_usd": 0,
+ "items": [
+  {
+   "stem": "sankhabherinadahastyasvaghosapurnanagaram",
+   "gold": "sasthi",
+   "predicted": "taddhitarthe",
+   "confidence": 0.95,
+   "hit": false,
+   "usage": {
+    "prompt_tokens": 3676,
+    "completion_tokens": 21,
+    "total_tokens": 3697,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+  },
+  {
+   "stem": "sitosnasukhaduhkhadah",
+   "gold": "upapada",
+   "predicted": "ubhayapada",
+   "confidence": 0.95,
+   "hit": false,
+   "usage": {
+    "prompt_tokens": 3665,
+    "completion_tokens": 20,
+    "total_tokens": 3685,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+  },
+  {
+   "stem": "sakapriyaparthivah",
+   "gold": "madhyamapadalopin",
+   "predicted": "madhyamapadalopin",
+   "confidence": 0.95,
+   "hit": true,
+   "usage": {
+    "prompt_tokens": 3652,
+    "completion_tokens": 23,
+    "total_tokens": 3675,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+  },
+  {
+   "stem": "abhijnanasakuntalam",
+   "gold": "madhyamapadalopin",
+   "predicted": "prathama",
+   "confidence": 0.95,
+   "hit": false,
+   "usage": {
+    "prompt_tokens": 3655,
+    "completion_tokens": 19,
+    "total_tokens": 3674,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+  },
+  {
+   "stem": "rajadanta",
+   "gold": "prathama",
+   "predicted": "prathama",
+   "confidence": 0.95,
+   "hit": true,
+   "usage": {
+    "prompt_tokens": 3611,
+    "completion_tokens": 19,
+    "total_tokens": 3630,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+  },
+  {
+   "stem": "vanantara",
+   "gold": "mayura",
+   "predicted": "mayura",
+   "confidence": 0.95,
+   "hit": true,
+   "usage": {
+    "prompt_tokens": 3602,
+    "completion_tokens": 18,
+    "total_tokens": 3620,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+  },
+  {
+   "stem": "rajarsivamsah",
+   "gold": "appositional",
+   "predicted": "appositional",
+   "confidence": 0.95,
+   "hit": true,
+   "usage": {
+    "prompt_tokens": 3631,
+    "completion_tokens": 19,
+    "total_tokens": 3650,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+  },
+  {
+   "stem": "sitosna",
+   "gold": "ubhayapada",
+   "predicted": "ubhayapada",
+   "confidence": 0.95,
+   "hit": true,
+   "usage": {
+    "prompt_tokens": 3595,
+    "completion_tokens": 20,
+    "total_tokens": 3615,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+  },
+  {
+   "stem": "sankhacakragadapanicaranakamalaseva",
+   "gold": "upamita",
+   "predicted": "prathama",
+   "confidence": 0.95,
+   "hit": false,
+   "usage": {
+    "prompt_tokens": 3697,
+    "completion_tokens": 19,
+    "total_tokens": 3716,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+  },
+  {
+   "stem": "yathavidhigandhapuspanilakanthapadapadmapujaphalam",
+   "gold": "rupaka",
+   "predicted": "prathama",
+   "confidence": 0.95,
+   "hit": false,
+   "usage": {
+    "prompt_tokens": 3700,
+    "completion_tokens": 19,
+    "total_tokens": 3719,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+  },
+  {
+   "stem": "pancagavadhana",
+   "gold": "uttarapade",
+   "predicted": "uttarapade",
+   "confidence": 0.95,
+   "hit": true,
+   "usage": {
+    "prompt_tokens": 3602,
+    "completion_tokens": 20,
+    "total_tokens": 3622,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+  },
+  {
+   "stem": "tribhuvana",
+   "gold": "samahare-dvigu",
+   "predicted": "samahare-dvigu",
+   "confidence": 0.95,
+   "hit": true,
+   "usage": {
+    "prompt_tokens": 3604,
+    "completion_tokens": 22,
+    "total_tokens": 3626,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+  },
+  {
+   "stem": "cakrapanicaranakamalasevaphalam",
+   "gold": "loc-bv",
+   "predicted": "loc-bv",
+   "confidence": 0.95,
+   "hit": true,
+   "usage": {
+    "prompt_tokens": 3668,
+    "completion_tokens": 19,
+    "total_tokens": 3687,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+  },
+  {
+   "stem": "janmarogamaranadi",
+   "gold": "adi",
+   "predicted": "adi",
+   "confidence": 0.95,
+   "hit": true,
+   "usage": {
+    "prompt_tokens": 3616,
+    "completion_tokens": 17,
+    "total_tokens": 3633,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+  },
+  {
+   "stem": "hastyasvarathaghosah",
+   "gold": "itaretara",
+   "predicted": "prathama",
+   "confidence": 0.95,
+   "hit": false,
+   "usage": {
+    "prompt_tokens": 3627,
+    "completion_tokens": 19,
+    "total_tokens": 3646,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+  },
+  {
+   "stem": "panipadamukha",
+   "gold": "samahara-dv",
+   "predicted": "samahara-dv",
+   "confidence": 0.95,
+   "hit": true,
+   "usage": {
+    "prompt_tokens": 3608,
+    "completion_tokens": 21,
+    "total_tokens": 3629,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+  },
+  {
+   "stem": "yathasaktidattannapanadanapunyaphalabhagi",
+   "gold": "yatha",
+   "predicted": "yatha",
+   "confidence": 0.92,
+   "hit": true,
+   "usage": {
+    "prompt_tokens": 3668,
+    "completion_tokens": 18,
+    "total_tokens": 3686,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+  },
+  {
+   "stem": "uddama-leitan",
+   "gold": "sasthyartha",
+   "predicted": "prathama",
+   "confidence": 0.95,
+   "hit": false,
+   "usage": {
+    "prompt_tokens": 3682,
+    "completion_tokens": 19,
+    "total_tokens": 3701,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+  }
+ ]
+}

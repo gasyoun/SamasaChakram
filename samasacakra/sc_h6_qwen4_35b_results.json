@@ -1,0 +1,376 @@
+{
+ "probe": "SC-H6 cross-family samasa-subtype choice",
+ "provider": "nvidia",
+ "model": "qwen/qwen4-35b-a3b",
+ "n_options": 58,
+ "temperature": 0.0,
+ "prior": {
+  "enabled": false
+ },
+ "hits": 7,
+ "total": 18,
+ "accuracy": 0.3889,
+ "total_cost_usd": 0,
+ "items": [
+  {
+   "stem": "sankhabherinadahastyasvaghosapurnanagaram",
+   "gold": "sasthi",
+   "predicted": "saptamyartha",
+   "confidence": 0.72,
+   "hit": false,
+   "usage": {
+    "prompt_tokens": 3838,
+    "completion_tokens": 326,
+    "total_tokens": 4164,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "qwen/qwen4-35b-a3b"
+  },
+  {
+   "stem": "sitosnasukhaduhkhadah",
+   "gold": "upapada",
+   "predicted": "sasthyartha",
+   "confidence": 0.95,
+   "hit": false,
+   "usage": {
+    "prompt_tokens": 3827,
+    "completion_tokens": 20,
+    "total_tokens": 3847,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "qwen/qwen4-35b-a3b"
+  },
+  {
+   "stem": "sakapriyaparthivah",
+   "gold": "madhyamapadalopin",
+   "predicted": "madhyamapadalopin",
+   "confidence": 0.99,
+   "hit": true,
+   "usage": {
+    "prompt_tokens": 3810,
+    "completion_tokens": 21,
+    "total_tokens": 3831,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "qwen/qwen4-35b-a3b"
+  },
+  {
+   "stem": "abhijnanasakuntalam",
+   "gold": "madhyamapadalopin",
+   "predicted": "sasthi",
+   "confidence": 0.92,
+   "hit": false,
+   "usage": {
+    "prompt_tokens": 3813,
+    "completion_tokens": 18,
+    "total_tokens": 3831,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "qwen/qwen4-35b-a3b"
+  },
+  {
+   "stem": "rajadanta",
+   "gold": "prathama",
+   "predicted": "sasthi",
+   "confidence": 0.92,
+   "hit": false,
+   "usage": {
+    "prompt_tokens": 3769,
+    "completion_tokens": 18,
+    "total_tokens": 3787,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "qwen/qwen4-35b-a3b"
+  },
+  {
+   "stem": "vanantara",
+   "gold": "mayura",
+   "predicted": "mayura",
+   "confidence": 0.97,
+   "hit": true,
+   "usage": {
+    "prompt_tokens": 3761,
+    "completion_tokens": 17,
+    "total_tokens": 3778,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "qwen/qwen4-35b-a3b"
+  },
+  {
+   "stem": "rajarsivamsah",
+   "gold": "appositional",
+   "predicted": "sasthi",
+   "confidence": 0.95,
+   "hit": false,
+   "usage": {
+    "prompt_tokens": 3796,
+    "completion_tokens": 18,
+    "total_tokens": 3814,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "qwen/qwen4-35b-a3b"
+  },
+  {
+   "stem": "sitosna",
+   "gold": "ubhayapada",
+   "predicted": "ubhayapada",
+   "confidence": 0.97,
+   "hit": true,
+   "usage": {
+    "prompt_tokens": 3754,
+    "completion_tokens": 19,
+    "total_tokens": 3773,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "qwen/qwen4-35b-a3b"
+  },
+  {
+   "stem": "sankhacakragadapanicaranakamalaseva",
+   "gold": "upamita",
+   "predicted": "sasthi",
+   "confidence": 0.95,
+   "hit": false,
+   "usage": {
+    "prompt_tokens": 3868,
+    "completion_tokens": 18,
+    "total_tokens": 3886,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "qwen/qwen4-35b-a3b"
+  },
+  {
+   "stem": "yathavidhigandhapuspanilakanthapadapadmapujaphalam",
+   "gold": "rupaka",
+   "predicted": "sasthi",
+   "confidence": 0.92,
+   "hit": false,
+   "usage": {
+    "prompt_tokens": 3855,
+    "completion_tokens": 18,
+    "total_tokens": 3873,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "qwen/qwen4-35b-a3b"
+  },
+  {
+   "stem": "pancagavadhana",
+   "gold": "uttarapade",
+   "predicted": "uttarapade",
+   "confidence": 0.97,
+   "hit": true,
+   "usage": {
+    "prompt_tokens": 3760,
+    "completion_tokens": 19,
+    "total_tokens": 3779,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "qwen/qwen4-35b-a3b"
+  },
+  {
+   "stem": "tribhuvana",
+   "gold": "samahare-dvigu",
+   "predicted": "samahare-dvigu",
+   "confidence": 0.97,
+   "hit": true,
+   "usage": {
+    "prompt_tokens": 3763,
+    "completion_tokens": 21,
+    "total_tokens": 3784,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "qwen/qwen4-35b-a3b"
+  },
+  {
+   "stem": "cakrapanicaranakamalasevaphalam",
+   "gold": "loc-bv",
+   "predicted": "sasthi",
+   "confidence": 0.82,
+   "hit": false,
+   "usage": {
+    "prompt_tokens": 3829,
+    "completion_tokens": 334,
+    "total_tokens": 4163,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "qwen/qwen4-35b-a3b"
+  },
+  {
+   "stem": "janmarogamaranadi",
+   "gold": "adi",
+   "predicted": "samahara-dv",
+   "confidence": 0.92,
+   "hit": false,
+   "usage": {
+    "prompt_tokens": 3774,
+    "completion_tokens": 20,
+    "total_tokens": 3794,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "qwen/qwen4-35b-a3b"
+  },
+  {
+   "stem": "hastyasvarathaghosah",
+   "gold": "itaretara",
+   "predicted": "sasthi",
+   "confidence": 0.95,
+   "hit": false,
+   "usage": {
+    "prompt_tokens": 3787,
+    "completion_tokens": 18,
+    "total_tokens": 3805,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "qwen/qwen4-35b-a3b"
+  },
+  {
+   "stem": "panipadamukha",
+   "gold": "samahara-dv",
+   "predicted": "samahara-dv",
+   "confidence": 0.99,
+   "hit": true,
+   "usage": {
+    "prompt_tokens": 3767,
+    "completion_tokens": 20,
+    "total_tokens": 3787,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "qwen/qwen4-35b-a3b"
+  },
+  {
+   "stem": "yathasaktidattannapanadanapunyaphalabhagi",
+   "gold": "yatha",
+   "predicted": "sasthyartha",
+   "confidence": 0.93,
+   "hit": false,
+   "usage": {
+    "prompt_tokens": 3825,
+    "completion_tokens": 20,
+    "total_tokens": 3845,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "qwen/qwen4-35b-a3b"
+  },
+  {
+   "stem": "uddama-leitan",
+   "gold": "sasthyartha",
+   "predicted": "sasthyartha",
+   "confidence": 0.92,
+   "hit": true,
+   "usage": {
+    "prompt_tokens": 3837,
+    "completion_tokens": 20,
+    "total_tokens": 3857,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_usd": null,
+   "model": "qwen/qwen4-35b-a3b"
+  }
+ ]
+}

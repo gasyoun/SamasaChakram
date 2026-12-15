@@ -679,11 +679,17 @@ function setMode(mode, btn) {
 }
 
 const TIER_ORDER = { tatpurusa: 1, karmadharaya: 1, dvandva: 1, bahuvrihi: 1, avyayibhava: 2, dvigu: 2 };
+function seededRand10Min(salt) {
+  // Deterministic 10-minute UTC bucket so all students see the same order
+  let x = (Math.floor(Date.now() / 600000) ^ (salt * 2654435761)) >>> 0;
+  x ^= x << 13; x ^= x >>> 17; x ^= x << 5;
+  return (x >>> 0) / 4294967296;
+}
 function shufflePool(mode) {
   const pool = mode === 'all' ? TYPE_QUESTIONS : TYPE_QUESTIONS.filter(q => q.group === mode);
-  // Frequency-ordered difficulty curve: shuffle within each tier, high-frequency classes first
+  // Frequency-ordered difficulty curve: deterministic 10-min shuffle within each tier
   return [...pool]
-    .map(q => ({ q, r: Math.random(), t: TIER_ORDER[q.group] || 3 }))
+    .map((q, i) => ({ q, r: seededRand10Min(i + 1), t: TIER_ORDER[q.group] || 3 }))
     .sort((a, b) => a.t - b.t || a.r - b.r)
     .map(x => x.q);
 }

@@ -37,6 +37,7 @@ GATES: list[list[str]] = [
     [PY, "samasacakra/top1000/check_rules.py"],
     [PY, "klammerdiagramm/check_historical_plate.py"],
     ["node", "scripts/build_drumam.mjs", "--check"],
+    ["node", "scripts/build_trainer.mjs", "--check"],
     ["node", "drumam/tests/clickthrough.test.mjs"],
     ["node", "drumam/tests/trainer.test.mjs"],
     [PY, "scripts/check_route_pilot.py"],

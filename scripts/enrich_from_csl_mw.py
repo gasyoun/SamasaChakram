@@ -5,17 +5,28 @@
 
 import json
 import re
+import sqlite3
+import sys
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT.parent / "sanskrit-util" / "py"))
+from sanskrit_util import to_slp1
 
 ROOT = Path(__file__).resolve().parent.parent
 TRAINER_DATA = ROOT / "drumam" / "src" / "trainer_data.js"
 MW_TXT = ROOT.parent / "csl-orig" / "v02" / "mw" / "mw.txt"
+CACHE_DB = ROOT / ".cache" / "mw_headwords.sqlite"
 OUT_PATH = ROOT / "data" / "csl_mw_headwords.json"
-
-from _sanskrit_util import to_slp1
 
 
 def load_mw_index(path: Path) -> dict[str, str]:
+    if CACHE_DB.exists() and CACHE_DB.stat().st_mtime >= path.stat().st_mtime:
+        conn = sqlite3.connect(CACHE_DB)
+        idx = dict(conn.execute("SELECT k1, l_id FROM headwords").fetchall())
+        conn.close()
+        return idx
+
     index = {}
     with path.open(encoding="utf-8", errors="ignore") as f:
         for line in f:
@@ -26,6 +37,14 @@ def load_mw_index(path: Path) -> dict[str, str]:
                     k1 = k1_m.group(1).strip()
                     if k1 not in index:
                         index[k1] = l_m.group(1).strip()
+
+    CACHE_DB.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(CACHE_DB)
+    conn.execute("CREATE TABLE IF NOT EXISTS headwords (k1 TEXT PRIMARY KEY, l_id TEXT)")
+    conn.execute("DELETE FROM headwords")
+    conn.executemany("INSERT INTO headwords (k1, l_id) VALUES (?, ?)", index.items())
+    conn.commit()
+    conn.close()
     return index
 
 

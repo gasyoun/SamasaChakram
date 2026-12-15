@@ -54,3 +54,8 @@ Run:  git add docs/chastotnosti/index.html   (Override: ALLOW_STALE_FREQUENCY_PA
 EOF
     exit 1
 fi
+
+# Verify docs/drumam/*.html is up to date with drumam/src/*
+if command -v node >/dev/null 2>&1; then
+  node scripts/build_drumam.mjs --check || exit 1
+fi

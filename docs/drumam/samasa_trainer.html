@@ -678,9 +678,14 @@ function setMode(mode, btn) {
   renderQ1();
 }
 
+const TIER_ORDER = { tatpurusa: 1, karmadharaya: 1, dvandva: 1, bahuvrihi: 1, avyayibhava: 2, dvigu: 2 };
 function shufflePool(mode) {
   const pool = mode === 'all' ? TYPE_QUESTIONS : TYPE_QUESTIONS.filter(q => q.group === mode);
-  return [...pool].sort(() => Math.random() - 0.5);
+  // Frequency-ordered difficulty curve: shuffle within each tier, high-frequency classes first
+  return [...pool]
+    .map(q => ({ q, r: Math.random(), t: TIER_ORDER[q.group] || 3 }))
+    .sort((a, b) => a.t - b.t || a.r - b.r)
+    .map(x => x.q);
 }
 
 function renderQ1() {

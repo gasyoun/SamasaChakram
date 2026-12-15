@@ -1,0 +1,879 @@
+{
+  "tool": "tools/document_check.py",
+  "skill": "/document",
+  "legacy_name": "/artifact-propagate",
+  "generated": "2026-12-15 21:36:37",
+  "artifacts": [
+    {
+      "artifact": "C:\\Users\\COMPUTER\\Documents\\GitHub\\SamasaChakram\\scripts\\run_all_checks.py",
+      "repo": "C:\\Users\\COMPUTER\\Documents\\GitHub\\SamasaChakram",
+      "kind": "interface",
+      "surfaces": [
+        {
+          "id": "readme",
+          "phase": 1,
+          "label": "README.md",
+          "scope": "repo",
+          "status": "present",
+          "evidence": "C:\\Users\\COMPUTER\\Documents\\GitHub\\SamasaDocWT\\README.md:170: - Локальная проверка всех ворот CI: `just check` (`scripts/run_all_checks.py` — единый список ворот локально и в CI)."
+        },
+        {
+          "id": "claude_md",
+          "phase": 1,
+          "label": "CLAUDE.md",
+          "scope": "repo",
+          "status": "n/a",
+          "evidence": "no CLAUDE.md by design; AGENTS.md is the agent contract (cold-start present via AGENTS.md), updated in PRs #144/#147/#154"
+        },
+        {
+          "id": "cold_start",
+          "phase": 1,
+          "label": "Cold-start doc (GEMINI.md / equivalent)",
+          "scope": "repo",
+          "status": "present",
+          "evidence": "C:\\Users\\COMPUTER\\Documents\\GitHub\\SamasaDocWT\\AGENTS.md:12: (\"Run Python tests\" — runs `scripts/run_all_checks.py`, the same 14 gates as"
+        },
+        {
+          "id": "sibling_domain_docs",
+          "phase": 1,
+          "label": "Sibling domain docs (manual/roadmap/method docs)",
+          "scope": "repo",
+          "status": "n/a",
+          "evidence": "dated addendum appended to reports/DRUMAM_HINT_SAFETY_08-12-2026.md in this sweep PR (Q1-Q5 closed, current counters, PRs #143/#147/#154, ch.1/ch.2 backlog)"
+        },
+        {
+          "id": "metadoc",
+          "phase": 1,
+          "label": "Metadoc (<name>.meta.md)",
+          "scope": "repo",
+          "status": "n/a",
+          "evidence": "SamasaChakram has no .meta.md convention (0 files repo-wide, 0 rows in METADOCS_INDEX); governing docs are AGENTS.md generated-files section + .ai_state.md"
+        },
+        {
+          "id": "changelog",
+          "phase": 1,
+          "label": "CHANGELOG.md -> release (/cut-release)",
+          "scope": "repo",
+          "status": "n/a",
+          "evidence": "entries land in changelog_queue/ per H3355 convention (CHANGELOG.md Unreleased pointer; direct bullets hook-blocked); two queue entries added in this sweep PR, consumed at next cut-release"
+        },
+        {
+          "id": "ai_state",
+          "phase": 1,
+          "label": ".ai_state.md",
+          "scope": "repo",
+          "status": "present",
+          "evidence": "C:\\Users\\COMPUTER\\Documents\\GitHub\\SamasaDocWT\\.ai_state.md:4: - **15-12-2026 (retro A, issue #142):** mechanical PR #143 landed - `just check` repaired (was dead on a nonexistent `scripts/test_eval_sandhi_split.py`), gates"
+        },
+        {
+          "id": "issues",
+          "phase": 1,
+          "label": "Issues (per-person task issues)",
+          "scope": "repo",
+          "status": "n/a",
+          "evidence": "shipped via pilot issues #142/#146/#148/#150/#153, all closed by their PRs; no per-person issue comments owed"
+        },
+        {
+          "id": "gtd",
+          "phase": 2,
+          "label": "Uprava/GTD_NEXT_ACTIONS.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "ZLH resolved via plumbing after PR #147; sweep findings minted ZLP (duplicate builders) and ZLQ (FEATURES_INDEX drumam row) on origin/main"
+        },
+        {
+          "id": "handoffs_registry",
+          "phase": 2,
+          "label": "Uprava/handoffs/README.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "issue-pilot repo: units tracked as GitHub issues #142/#146/#148/#150/#153 closed by their PRs; no Uprava handoffs minted"
+        },
+        {
+          "id": "features_index",
+          "phase": 2,
+          "label": "SanskritLexicography/FEATURES_INDEX.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "index carries zero SamasaChakram/drumam rows by current coverage (grep 0); registering the drumam interface is GTD row ZLQ, a separate unit"
+        },
+        {
+          "id": "reuse_index",
+          "phase": 2,
+          "label": "Uprava/REUSE_INDEX.md (reusable assets)",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "pattern row added in Uprava PR #9433 (merged 15-12-2026); hub main-tree checkout stale at sweep time"
+        },
+        {
+          "id": "kosha_manifest",
+          "phase": 2,
+          "label": "kosha/data/manifest/datasets.json",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "not a derived dataset"
+        },
+        {
+          "id": "data_layers_census",
+          "phase": 2,
+          "label": "Uprava/DATA_LAYERS_CENSUS.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "not large/local-only data (risk) and no open statistics cell to close"
+        },
+        {
+          "id": "project_interlinks",
+          "phase": 2,
+          "label": "Uprava/PROJECT_INTERLINKS.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "SamasaChakram section note + 2 TSV consumption edges added in Uprava PR #9433 (merged 15-12-2026); hub main-tree checkout stale at sweep time"
+        },
+        {
+          "id": "skills_index",
+          "phase": 2,
+          "label": "root SKILLS_INDEX.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "artifact is not itself a skill/command"
+        },
+        {
+          "id": "articles",
+          "phase": 2,
+          "label": "Uprava/ARTICLES.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "artifact is not a paper (delegate to /articles-update when it is)"
+        },
+        {
+          "id": "danger_facts",
+          "phase": 2,
+          "label": "Uprava/DANGER_FACTS.md + context_facts.yaml",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "emptying class mitigated by builder --check + pre-commit trigger + generator in git history (PR #154); no unguarded destructive surface remains"
+        },
+        {
+          "id": "questions_log",
+          "phase": 2,
+          "label": "Uprava/QUESTIONS_LOG.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "no new open question created; duplicate-builder backlog routed to GTD ZLP instead of a repeated-question bump"
+        },
+        {
+          "id": "megabook",
+          "phase": 2,
+          "label": "Uprava/MEGABOOK.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "routine operational units; thesis-level synthesis n/a"
+        },
+        {
+          "id": "skills_manual_ru",
+          "phase": 2,
+          "label": "Uprava/SKILLS_MANUAL_RU.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "no skill/tool contract changed"
+        },
+        {
+          "id": "hooks_index",
+          "phase": 2,
+          "label": "claude-config HOOKS_INDEX.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "roster covers claude-config hooks; Samasa .githooks/pre-commit is repo-local, documented in Samasa AGENTS.md and PRs #143/#147/#154"
+        },
+        {
+          "id": "repo_status_rollup",
+          "phase": 2,
+          "label": "Uprava/REPO_STATUS_ROLLUP.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "no repo status shift; active repo with routine merges"
+        },
+        {
+          "id": "hub_manifest",
+          "phase": 2,
+          "label": "Uprava/tools/hub_manifest.json",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "no hub file added or removed; edits to existing hub files only"
+        },
+        {
+          "id": "auto_derived_views",
+          "phase": 2,
+          "label": "Auto-derived views (NEXT_UP/BOTTLENECKS/kanban/dashboards/HUB_STALENESS_REPORT)",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "auto -- never hand-edit; verify their SOURCES carry the change instead"
+        },
+        {
+          "id": "epistemic_registries",
+          "phase": 2,
+          "label": "FINDINGS x2 + 7 epistemic registries (ASSUMPTIONS/CONTRADICTIONS/GAPS/DEAD_ENDS/RECIPES/STALENESS/GLOSSARY, Uprava + SanskritLexicography)",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "FINDINGS section 1773 appended in Uprava PR #9433 (merged 15-12-2026); hub main-tree checkout stale at sweep time"
+        }
+      ],
+      "worktree_artifact": "C:\\Users\\COMPUTER\\Documents\\GitHub\\SamasaDocWT\\scripts\\run_all_checks.py",
+      "worktree": "C:\\Users\\COMPUTER\\Documents\\GitHub\\SamasaDocWT"
+    },
+    {
+      "artifact": "C:\\Users\\COMPUTER\\Documents\\GitHub\\SamasaDocWT\\scripts\\build_trainer.mjs",
+      "repo": "C:\\Users\\COMPUTER\\Documents\\GitHub\\SamasaDocWT",
+      "kind": "interface",
+      "surfaces": [
+        {
+          "id": "readme",
+          "phase": 1,
+          "label": "README.md",
+          "scope": "repo",
+          "status": "present",
+          "evidence": "C:\\Users\\COMPUTER\\Documents\\GitHub\\SamasaDocWT\\README.md:167: - `drumam/src/samasa_trainer.template.html` + `drumam/src/trainer_data.js` → `node scripts/build_trainer.mjs` → `docs/drumam/samasa_trainer.html` (не редактиров"
+        },
+        {
+          "id": "claude_md",
+          "phase": 1,
+          "label": "CLAUDE.md",
+          "scope": "repo",
+          "status": "n/a",
+          "evidence": "no CLAUDE.md by design; AGENTS.md is the agent contract (cold-start present via AGENTS.md), updated in PRs #144/#147/#154"
+        },
+        {
+          "id": "cold_start",
+          "phase": 1,
+          "label": "Cold-start doc (GEMINI.md / equivalent)",
+          "scope": "repo",
+          "status": "present",
+          "evidence": "C:\\Users\\COMPUTER\\Documents\\GitHub\\SamasaDocWT\\AGENTS.md:29: - `drumam/src/samasa_trainer.template.html` + `drumam/src/trainer_data.js` → `node scripts/build_trainer.mjs` → `docs/drumam/samasa_trainer.html` (do not hand-e"
+        },
+        {
+          "id": "sibling_domain_docs",
+          "phase": 1,
+          "label": "Sibling domain docs (manual/roadmap/method docs)",
+          "scope": "repo",
+          "status": "n/a",
+          "evidence": "dated addendum appended to reports/DRUMAM_HINT_SAFETY_08-12-2026.md in this sweep PR (Q1-Q5 closed, current counters, PRs #143/#147/#154, ch.1/ch.2 backlog)"
+        },
+        {
+          "id": "metadoc",
+          "phase": 1,
+          "label": "Metadoc (<name>.meta.md)",
+          "scope": "repo",
+          "status": "n/a",
+          "evidence": "SamasaChakram has no .meta.md convention (0 files repo-wide, 0 rows in METADOCS_INDEX); governing docs are AGENTS.md generated-files section + .ai_state.md"
+        },
+        {
+          "id": "changelog",
+          "phase": 1,
+          "label": "CHANGELOG.md -> release (/cut-release)",
+          "scope": "repo",
+          "status": "n/a",
+          "evidence": "entries land in changelog_queue/ per H3355 convention (CHANGELOG.md Unreleased pointer; direct bullets hook-blocked); two queue entries added in this sweep PR, consumed at next cut-release"
+        },
+        {
+          "id": "ai_state",
+          "phase": 1,
+          "label": ".ai_state.md",
+          "scope": "repo",
+          "status": "present",
+          "evidence": "C:\\Users\\COMPUTER\\Documents\\GitHub\\SamasaDocWT\\.ai_state.md:3: - **15-12-2026 (evening units + /document sweep):** PR #147 trainer builder --check (scripts/build_trainer.mjs, GTD ZLH resolved), #149 test_eval wired into gat"
+        },
+        {
+          "id": "issues",
+          "phase": 1,
+          "label": "Issues (per-person task issues)",
+          "scope": "repo",
+          "status": "n/a",
+          "evidence": "shipped via pilot issues #142/#146/#148/#150/#153, all closed by their PRs; no per-person issue comments owed"
+        },
+        {
+          "id": "gtd",
+          "phase": 2,
+          "label": "Uprava/GTD_NEXT_ACTIONS.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "ZLH resolved via plumbing after PR #147; sweep findings minted ZLP (duplicate builders) and ZLQ (FEATURES_INDEX drumam row) on origin/main"
+        },
+        {
+          "id": "handoffs_registry",
+          "phase": 2,
+          "label": "Uprava/handoffs/README.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "issue-pilot repo: units tracked as GitHub issues #142/#146/#148/#150/#153 closed by their PRs; no Uprava handoffs minted"
+        },
+        {
+          "id": "features_index",
+          "phase": 2,
+          "label": "SanskritLexicography/FEATURES_INDEX.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "index carries zero SamasaChakram/drumam rows by current coverage (grep 0); registering the drumam interface is GTD row ZLQ, a separate unit"
+        },
+        {
+          "id": "reuse_index",
+          "phase": 2,
+          "label": "Uprava/REUSE_INDEX.md (reusable assets)",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "pattern row added in Uprava PR #9433 (merged 15-12-2026); hub main-tree checkout stale at sweep time"
+        },
+        {
+          "id": "kosha_manifest",
+          "phase": 2,
+          "label": "kosha/data/manifest/datasets.json",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "not a derived dataset"
+        },
+        {
+          "id": "data_layers_census",
+          "phase": 2,
+          "label": "Uprava/DATA_LAYERS_CENSUS.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "not large/local-only data (risk) and no open statistics cell to close"
+        },
+        {
+          "id": "project_interlinks",
+          "phase": 2,
+          "label": "Uprava/PROJECT_INTERLINKS.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "SamasaChakram section note + 2 TSV consumption edges added in Uprava PR #9433 (merged 15-12-2026); hub main-tree checkout stale at sweep time"
+        },
+        {
+          "id": "skills_index",
+          "phase": 2,
+          "label": "root SKILLS_INDEX.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "artifact is not itself a skill/command"
+        },
+        {
+          "id": "articles",
+          "phase": 2,
+          "label": "Uprava/ARTICLES.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "artifact is not a paper (delegate to /articles-update when it is)"
+        },
+        {
+          "id": "danger_facts",
+          "phase": 2,
+          "label": "Uprava/DANGER_FACTS.md + context_facts.yaml",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "emptying class mitigated by builder --check + pre-commit trigger + generator in git history (PR #154); no unguarded destructive surface remains"
+        },
+        {
+          "id": "questions_log",
+          "phase": 2,
+          "label": "Uprava/QUESTIONS_LOG.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "no new open question created; duplicate-builder backlog routed to GTD ZLP instead of a repeated-question bump"
+        },
+        {
+          "id": "megabook",
+          "phase": 2,
+          "label": "Uprava/MEGABOOK.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "routine operational units; thesis-level synthesis n/a"
+        },
+        {
+          "id": "skills_manual_ru",
+          "phase": 2,
+          "label": "Uprava/SKILLS_MANUAL_RU.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "no skill/tool contract changed"
+        },
+        {
+          "id": "hooks_index",
+          "phase": 2,
+          "label": "claude-config HOOKS_INDEX.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "roster covers claude-config hooks; Samasa .githooks/pre-commit is repo-local, documented in Samasa AGENTS.md and PRs #143/#147/#154"
+        },
+        {
+          "id": "repo_status_rollup",
+          "phase": 2,
+          "label": "Uprava/REPO_STATUS_ROLLUP.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "no repo status shift; active repo with routine merges"
+        },
+        {
+          "id": "hub_manifest",
+          "phase": 2,
+          "label": "Uprava/tools/hub_manifest.json",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "no hub file added or removed; edits to existing hub files only"
+        },
+        {
+          "id": "auto_derived_views",
+          "phase": 2,
+          "label": "Auto-derived views (NEXT_UP/BOTTLENECKS/kanban/dashboards/HUB_STALENESS_REPORT)",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "auto -- never hand-edit; verify their SOURCES carry the change instead"
+        },
+        {
+          "id": "epistemic_registries",
+          "phase": 2,
+          "label": "FINDINGS x2 + 7 epistemic registries (ASSUMPTIONS/CONTRADICTIONS/GAPS/DEAD_ENDS/RECIPES/STALENESS/GLOSSARY, Uprava + SanskritLexicography)",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "FINDINGS section 1773 appended in Uprava PR #9433 (merged 15-12-2026); hub main-tree checkout stale at sweep time"
+        }
+      ]
+    },
+    {
+      "artifact": "C:\\Users\\COMPUTER\\Documents\\GitHub\\SamasaChakram\\drumam\\src\\mw_slot_mates.js",
+      "repo": "C:\\Users\\COMPUTER\\Documents\\GitHub\\SamasaChakram",
+      "kind": "dataset",
+      "surfaces": [
+        {
+          "id": "readme",
+          "phase": 1,
+          "label": "README.md",
+          "scope": "repo",
+          "status": "present",
+          "evidence": "C:\\Users\\COMPUTER\\Documents\\GitHub\\SamasaDocWT\\README.md:168: - `drumam/src/mw_slot_mates.js` (генерируется `scripts/leitan_mw_exchange.py` из `.cache/mwderivations.sqlite` + VisualDCS summary — не редактировать вручную) →"
+        },
+        {
+          "id": "claude_md",
+          "phase": 1,
+          "label": "CLAUDE.md",
+          "scope": "repo",
+          "status": "n/a",
+          "evidence": "no CLAUDE.md by design; AGENTS.md is the agent contract (cold-start present via AGENTS.md), updated in PRs #144/#147/#154"
+        },
+        {
+          "id": "cold_start",
+          "phase": 1,
+          "label": "Cold-start doc (GEMINI.md / equivalent)",
+          "scope": "repo",
+          "status": "present",
+          "evidence": "C:\\Users\\COMPUTER\\Documents\\GitHub\\SamasaDocWT\\AGENTS.md:28: - `drumam/src/mw_slot_mates.js` (generated by `scripts/leitan_mw_exchange.py` from `.cache/mwderivations.sqlite` + VisualDCS summary — do not hand-edit) → inlin"
+        },
+        {
+          "id": "sibling_domain_docs",
+          "phase": 1,
+          "label": "Sibling domain docs (manual/roadmap/method docs)",
+          "scope": "repo",
+          "status": "n/a",
+          "evidence": "dated addendum appended to reports/DRUMAM_HINT_SAFETY_08-12-2026.md in this sweep PR (Q1-Q5 closed, current counters, PRs #143/#147/#154, ch.1/ch.2 backlog)"
+        },
+        {
+          "id": "metadoc",
+          "phase": 1,
+          "label": "Metadoc (<name>.meta.md)",
+          "scope": "repo",
+          "status": "n/a",
+          "evidence": "SamasaChakram has no .meta.md convention (0 files repo-wide, 0 rows in METADOCS_INDEX); governing docs are AGENTS.md generated-files section + .ai_state.md"
+        },
+        {
+          "id": "changelog",
+          "phase": 1,
+          "label": "CHANGELOG.md -> release (/cut-release)",
+          "scope": "repo",
+          "status": "n/a",
+          "evidence": "entries land in changelog_queue/ per H3355 convention (CHANGELOG.md Unreleased pointer; direct bullets hook-blocked); two queue entries added in this sweep PR, consumed at next cut-release"
+        },
+        {
+          "id": "ai_state",
+          "phase": 1,
+          "label": ".ai_state.md",
+          "scope": "repo",
+          "status": "present",
+          "evidence": "C:\\Users\\COMPUTER\\Documents\\GitHub\\SamasaDocWT\\.ai_state.md:3: - **15-12-2026 (evening units + /document sweep):** PR #147 trainer builder --check (scripts/build_trainer.mjs, GTD ZLH resolved), #149 test_eval wired into gat"
+        },
+        {
+          "id": "issues",
+          "phase": 1,
+          "label": "Issues (per-person task issues)",
+          "scope": "repo",
+          "status": "n/a",
+          "evidence": "shipped via pilot issues #142/#146/#148/#150/#153, all closed by their PRs; no per-person issue comments owed"
+        },
+        {
+          "id": "gtd",
+          "phase": 2,
+          "label": "Uprava/GTD_NEXT_ACTIONS.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "ZLH resolved via plumbing after PR #147; sweep findings minted ZLP (duplicate builders) and ZLQ (FEATURES_INDEX drumam row) on origin/main"
+        },
+        {
+          "id": "handoffs_registry",
+          "phase": 2,
+          "label": "Uprava/handoffs/README.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "issue-pilot repo: units tracked as GitHub issues #142/#146/#148/#150/#153 closed by their PRs; no Uprava handoffs minted"
+        },
+        {
+          "id": "features_index",
+          "phase": 2,
+          "label": "SanskritLexicography/FEATURES_INDEX.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "index carries zero SamasaChakram/drumam rows by current coverage (grep 0); registering the drumam interface is GTD row ZLQ, a separate unit"
+        },
+        {
+          "id": "reuse_index",
+          "phase": 2,
+          "label": "Uprava/REUSE_INDEX.md (reusable assets)",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "pattern row added in Uprava PR #9433 (merged 15-12-2026); hub main-tree checkout stale at sweep time"
+        },
+        {
+          "id": "kosha_manifest",
+          "phase": 2,
+          "label": "kosha/data/manifest/datasets.json",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "in-repo generated artifact (drumam/src/mw_slot_mates.js, 2.9KB), not a kosha dataset intake; source datasets MWderivations/VisualDCS registered upstream"
+        },
+        {
+          "id": "data_layers_census",
+          "phase": 2,
+          "label": "Uprava/DATA_LAYERS_CENSUS.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "regeneration of an existing generated file; no new or renamed data layer placed"
+        },
+        {
+          "id": "project_interlinks",
+          "phase": 2,
+          "label": "Uprava/PROJECT_INTERLINKS.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "SamasaChakram section note + 2 TSV consumption edges added in Uprava PR #9433 (merged 15-12-2026); hub main-tree checkout stale at sweep time"
+        },
+        {
+          "id": "skills_index",
+          "phase": 2,
+          "label": "root SKILLS_INDEX.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "artifact is not itself a skill/command"
+        },
+        {
+          "id": "articles",
+          "phase": 2,
+          "label": "Uprava/ARTICLES.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "artifact is not a paper (delegate to /articles-update when it is)"
+        },
+        {
+          "id": "danger_facts",
+          "phase": 2,
+          "label": "Uprava/DANGER_FACTS.md + context_facts.yaml",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "emptying class mitigated by builder --check + pre-commit trigger + generator in git history (PR #154); no unguarded destructive surface remains"
+        },
+        {
+          "id": "questions_log",
+          "phase": 2,
+          "label": "Uprava/QUESTIONS_LOG.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "no new open question created; duplicate-builder backlog routed to GTD ZLP instead of a repeated-question bump"
+        },
+        {
+          "id": "megabook",
+          "phase": 2,
+          "label": "Uprava/MEGABOOK.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "routine operational units; thesis-level synthesis n/a"
+        },
+        {
+          "id": "skills_manual_ru",
+          "phase": 2,
+          "label": "Uprava/SKILLS_MANUAL_RU.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "no skill/tool contract changed"
+        },
+        {
+          "id": "hooks_index",
+          "phase": 2,
+          "label": "claude-config HOOKS_INDEX.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "roster covers claude-config hooks; Samasa .githooks/pre-commit is repo-local, documented in Samasa AGENTS.md and PRs #143/#147/#154"
+        },
+        {
+          "id": "repo_status_rollup",
+          "phase": 2,
+          "label": "Uprava/REPO_STATUS_ROLLUP.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "no repo status shift; active repo with routine merges"
+        },
+        {
+          "id": "hub_manifest",
+          "phase": 2,
+          "label": "Uprava/tools/hub_manifest.json",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "no hub file added or removed; edits to existing hub files only"
+        },
+        {
+          "id": "auto_derived_views",
+          "phase": 2,
+          "label": "Auto-derived views (NEXT_UP/BOTTLENECKS/kanban/dashboards/HUB_STALENESS_REPORT)",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "auto -- never hand-edit; verify their SOURCES carry the change instead"
+        },
+        {
+          "id": "epistemic_registries",
+          "phase": 2,
+          "label": "FINDINGS x2 + 7 epistemic registries (ASSUMPTIONS/CONTRADICTIONS/GAPS/DEAD_ENDS/RECIPES/STALENESS/GLOSSARY, Uprava + SanskritLexicography)",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "FINDINGS section 1773 appended in Uprava PR #9433 (merged 15-12-2026); hub main-tree checkout stale at sweep time"
+        }
+      ],
+      "worktree_artifact": "C:\\Users\\COMPUTER\\Documents\\GitHub\\SamasaDocWT\\drumam\\src\\mw_slot_mates.js",
+      "worktree": "C:\\Users\\COMPUTER\\Documents\\GitHub\\SamasaDocWT"
+    },
+    {
+      "artifact": "C:\\Users\\COMPUTER\\Documents\\GitHub\\SamasaChakram\\scripts\\build_drumam.mjs",
+      "repo": "C:\\Users\\COMPUTER\\Documents\\GitHub\\SamasaChakram",
+      "kind": "interface",
+      "surfaces": [
+        {
+          "id": "readme",
+          "phase": 1,
+          "label": "README.md",
+          "scope": "repo",
+          "status": "present",
+          "evidence": "C:\\Users\\COMPUTER\\Documents\\GitHub\\SamasaDocWT\\README.md:166: - `drumam/src/*` → `node scripts/build_drumam.mjs` → `docs/drumam/index.html` (не редактировать вручную)."
+        },
+        {
+          "id": "claude_md",
+          "phase": 1,
+          "label": "CLAUDE.md",
+          "scope": "repo",
+          "status": "n/a",
+          "evidence": "no CLAUDE.md by design; AGENTS.md is the agent contract (cold-start present via AGENTS.md), updated in PRs #144/#147/#154"
+        },
+        {
+          "id": "cold_start",
+          "phase": 1,
+          "label": "Cold-start doc (GEMINI.md / equivalent)",
+          "scope": "repo",
+          "status": "present",
+          "evidence": "C:\\Users\\COMPUTER\\Documents\\GitHub\\SamasaDocWT\\AGENTS.md:27: - `drumam/src/*` → `node scripts/build_drumam.mjs` → `docs/drumam/index.html` (do not hand-edit `docs/drumam/index.html`)."
+        },
+        {
+          "id": "sibling_domain_docs",
+          "phase": 1,
+          "label": "Sibling domain docs (manual/roadmap/method docs)",
+          "scope": "repo",
+          "status": "n/a",
+          "evidence": "dated addendum appended to reports/DRUMAM_HINT_SAFETY_08-12-2026.md in this sweep PR (Q1-Q5 closed, current counters, PRs #143/#147/#154, ch.1/ch.2 backlog)"
+        },
+        {
+          "id": "metadoc",
+          "phase": 1,
+          "label": "Metadoc (<name>.meta.md)",
+          "scope": "repo",
+          "status": "n/a",
+          "evidence": "SamasaChakram has no .meta.md convention (0 files repo-wide, 0 rows in METADOCS_INDEX); governing docs are AGENTS.md generated-files section + .ai_state.md"
+        },
+        {
+          "id": "changelog",
+          "phase": 1,
+          "label": "CHANGELOG.md -> release (/cut-release)",
+          "scope": "repo",
+          "status": "n/a",
+          "evidence": "entries land in changelog_queue/ per H3355 convention (CHANGELOG.md Unreleased pointer; direct bullets hook-blocked); two queue entries added in this sweep PR, consumed at next cut-release"
+        },
+        {
+          "id": "ai_state",
+          "phase": 1,
+          "label": ".ai_state.md",
+          "scope": "repo",
+          "status": "present",
+          "evidence": "C:\\Users\\COMPUTER\\Documents\\GitHub\\SamasaDocWT\\.ai_state.md:25: - `docs/drumam/index.html` is generated (`node scripts/build_drumam.mjs` from `drumam/src/*`) - do not hand-edit; `build_drumam.mjs --check` must pass (`.githoo"
+        },
+        {
+          "id": "issues",
+          "phase": 1,
+          "label": "Issues (per-person task issues)",
+          "scope": "repo",
+          "status": "n/a",
+          "evidence": "shipped via pilot issues #142/#146/#148/#150/#153, all closed by their PRs; no per-person issue comments owed"
+        },
+        {
+          "id": "gtd",
+          "phase": 2,
+          "label": "Uprava/GTD_NEXT_ACTIONS.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "ZLH resolved via plumbing after PR #147; sweep findings minted ZLP (duplicate builders) and ZLQ (FEATURES_INDEX drumam row) on origin/main"
+        },
+        {
+          "id": "handoffs_registry",
+          "phase": 2,
+          "label": "Uprava/handoffs/README.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "issue-pilot repo: units tracked as GitHub issues #142/#146/#148/#150/#153 closed by their PRs; no Uprava handoffs minted"
+        },
+        {
+          "id": "features_index",
+          "phase": 2,
+          "label": "SanskritLexicography/FEATURES_INDEX.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "index carries zero SamasaChakram/drumam rows by current coverage (grep 0); registering the drumam interface is GTD row ZLQ, a separate unit"
+        },
+        {
+          "id": "reuse_index",
+          "phase": 2,
+          "label": "Uprava/REUSE_INDEX.md (reusable assets)",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "pattern row added in Uprava PR #9433 (merged 15-12-2026); hub main-tree checkout stale at sweep time"
+        },
+        {
+          "id": "kosha_manifest",
+          "phase": 2,
+          "label": "kosha/data/manifest/datasets.json",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "not a derived dataset"
+        },
+        {
+          "id": "data_layers_census",
+          "phase": 2,
+          "label": "Uprava/DATA_LAYERS_CENSUS.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "not large/local-only data (risk) and no open statistics cell to close"
+        },
+        {
+          "id": "project_interlinks",
+          "phase": 2,
+          "label": "Uprava/PROJECT_INTERLINKS.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "SamasaChakram section note + 2 TSV consumption edges added in Uprava PR #9433 (merged 15-12-2026); hub main-tree checkout stale at sweep time"
+        },
+        {
+          "id": "skills_index",
+          "phase": 2,
+          "label": "root SKILLS_INDEX.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "artifact is not itself a skill/command"
+        },
+        {
+          "id": "articles",
+          "phase": 2,
+          "label": "Uprava/ARTICLES.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "artifact is not a paper (delegate to /articles-update when it is)"
+        },
+        {
+          "id": "danger_facts",
+          "phase": 2,
+          "label": "Uprava/DANGER_FACTS.md + context_facts.yaml",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "emptying class mitigated by builder --check + pre-commit trigger + generator in git history (PR #154); no unguarded destructive surface remains"
+        },
+        {
+          "id": "questions_log",
+          "phase": 2,
+          "label": "Uprava/QUESTIONS_LOG.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "no new open question created; duplicate-builder backlog routed to GTD ZLP instead of a repeated-question bump"
+        },
+        {
+          "id": "megabook",
+          "phase": 2,
+          "label": "Uprava/MEGABOOK.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "routine operational units; thesis-level synthesis n/a"
+        },
+        {
+          "id": "skills_manual_ru",
+          "phase": 2,
+          "label": "Uprava/SKILLS_MANUAL_RU.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "no skill/tool contract changed"
+        },
+        {
+          "id": "hooks_index",
+          "phase": 2,
+          "label": "claude-config HOOKS_INDEX.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "roster covers claude-config hooks; Samasa .githooks/pre-commit is repo-local, documented in Samasa AGENTS.md and PRs #143/#147/#154"
+        },
+        {
+          "id": "repo_status_rollup",
+          "phase": 2,
+          "label": "Uprava/REPO_STATUS_ROLLUP.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "no repo status shift; active repo with routine merges"
+        },
+        {
+          "id": "hub_manifest",
+          "phase": 2,
+          "label": "Uprava/tools/hub_manifest.json",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "no hub file added or removed; edits to existing hub files only"
+        },
+        {
+          "id": "auto_derived_views",
+          "phase": 2,
+          "label": "Auto-derived views (NEXT_UP/BOTTLENECKS/kanban/dashboards/HUB_STALENESS_REPORT)",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "auto -- never hand-edit; verify their SOURCES carry the change instead"
+        },
+        {
+          "id": "epistemic_registries",
+          "phase": 2,
+          "label": "FINDINGS x2 + 7 epistemic registries (ASSUMPTIONS/CONTRADICTIONS/GAPS/DEAD_ENDS/RECIPES/STALENESS/GLOSSARY, Uprava + SanskritLexicography)",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "FINDINGS section 1773 appended in Uprava PR #9433 (merged 15-12-2026); hub main-tree checkout stale at sweep time"
+        }
+      ],
+      "worktree_artifact": "C:\\Users\\COMPUTER\\Documents\\GitHub\\SamasaDocWT\\scripts\\build_drumam.mjs",
+      "worktree": "C:\\Users\\COMPUTER\\Documents\\GitHub\\SamasaDocWT"
+    }
+  ],
+  "provenance": {
+    "host": "DESKTOP-8N57E9U",
+    "git_head": "47f01fb3b906dfa889ee6309fb3f3b39e3e826b1",
+    "git_branch": "docs/document-sweep-15-12"
+  }
+}

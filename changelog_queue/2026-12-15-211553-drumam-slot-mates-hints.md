@@ -1,0 +1,1 @@
+- Drumam: подсказки дерева решений получили аттестованных slot-mates из MWderivations/DCS (scripts/leitan_mw_exchange.py -> drumam/src/mw_slot_mates.js, инлайн через scripts/build_drumam.mjs): у слова показываются соседи с тем же первым/вторым членом; счётчики clickthrough без регрессий (767/779, 0 harmful) — PR #154.

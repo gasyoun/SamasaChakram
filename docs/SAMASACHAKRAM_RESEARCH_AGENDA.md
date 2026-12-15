@@ -1,4 +1,4 @@
-_Created: 10-12-2026 · Model: Gemini 4 Hydrogen (Low)_
+_Created: 10-12-2026 · Last updated: 15-12-2026 · Model: Gemini 4 Hydrogen (Low)_
 
 # SamasaChakram Research Agenda & Methodology Memo
 
@@ -253,6 +253,8 @@ _Created: 10-12-2026 · Model: Gemini 4 Hydrogen (Low)_
 ---
 
 ## 6. Prioritised Build Backlog
+
+> **15-12-2026 Ground-Truth Delta:** Since 10-12-2026, W0.1–W0.3 (`check_scharf_receipt.py`, dvigu Q-A–Q-D, ADR-0004 `main` links), W1.1–W1.2 (`CANONICAL_DB` +43 Leitan examples, `ask_bv_role` hint), and baseline scripts [`eval_cross_family_kappa.py`](https://github.com/gasyoun/SamasaChakram/blob/main/scripts/eval_cross_family_kappa.py), [`eval_prior_ablation.py`](https://github.com/gasyoun/SamasaChakram/blob/main/scripts/eval_prior_ablation.py), and [`eval_sandhi_split.py`](https://github.com/gasyoun/SamasaChakram/blob/main/scripts/eval_sandhi_split.py) have landed, alongside [`reports/DRUMAM_HINT_COVERAGE_15-12-2026.md`](https://github.com/gasyoun/SamasaChakram/blob/main/reports/DRUMAM_HINT_COVERAGE_15-12-2026.md), [`reports/DRUMAM_SEMANTIC_SIGNALS_15-12-2026.md`](https://github.com/gasyoun/SamasaChakram/blob/main/reports/DRUMAM_SEMANTIC_SIGNALS_15-12-2026.md), and [`reports/LEITAN_COVERAGE_AUDIT_15-12-2026.md`](https://github.com/gasyoun/SamasaChakram/blob/main/reports/LEITAN_COVERAGE_AUDIT_15-12-2026.md).
 
 | Rank | Item | Leverage | Effort | Dependencies | Owning Repo | Tier | Starter Line |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |

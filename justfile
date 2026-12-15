@@ -1,18 +1,8 @@
-# Run all verification gates. Single source: CI (.github/workflows/pytest.yml) runs `just check`.
+# Run all verification gates. Single source: scripts/run_all_checks.py -
+# CI (.github/workflows/pytest.yml) runs the same script, so local and CI
+# execute one gate list and cannot drift (retro 15-12-2026, candidate 1).
 check:
-    python -m pytest samasacakra/top1000/tests -q
-    python scripts/eval_sandhi_split.py
-    python samasacakra/check_quiz.py
-    python samasacakra/check_frequency.py
-    python samasacakra/check_frequency.py --selftest
-    python samasacakra/top1000/check_top1000.py
-    python samasacakra/top1000/check_rules.py
-    python klammerdiagramm/check_historical_plate.py
-    node scripts/build_drumam.mjs --check
-    node drumam/tests/clickthrough.test.mjs
-    node drumam/tests/trainer.test.mjs
-    python scripts/check_route_pilot.py
-    python samasacakra/top1000/check_scharf_receipt.py
+    python scripts/run_all_checks.py
 
 mw-cache mw_dir="../MWderivations":
     python scripts/build_mw_cache.py --mw-dir {{mw_dir}}

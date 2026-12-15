@@ -1,0 +1,1 @@
+- Сборка Drumam: обе страницы собираются билдерами с --check (scripts/build_drumam.mjs, scripts/build_trainer.mjs), ворота сведены к одному источнику scripts/run_all_checks.py (just check = CI, параллельный запуск ~7.6с), pre-commit гейт блокирует stale-сгенерированные страницы и данные — PR #143, #147, #149, #151.

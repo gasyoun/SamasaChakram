@@ -74,3 +74,10 @@ _Created: 08-12-2026 · Last updated: 08-12-2026_
   можно вернуться «Назад», в вред не засчитаны.
 - Подсказки зависят от `splitCompound` (эвристика по списку слов) — часть дефектов
   наследие разбиения, а не детекторов.
+
+## Addendum 15-12-2026
+
+- Пункт 5 закрыт: вопросы Q1–Q5 применены (08-12-2026; `HINT_CASE_MISMATCH_BASELINE = 0` в `drumam/tests/clickthrough.test.mjs`). Таблица выше — снимок на момент написания; текущие baseline все нулевые.
+- Текущие счётчики (15-12-2026, после PR #154): agreement 767/779 (98.5%), harmful 0, ambiguous 74, no suggestion 396; case hints 37/0, option hints 19/0.
+- PR #143: ворота сведены к `scripts/run_all_checks.py` (`just check` = CI), drumam pre-commit гейт на сгенерированные страницы; PR #147: билдер тренажёра с `--check` (`scripts/build_trainer.mjs`); PR #154: MW slot-mates восстановлены (`drumam/src/mw_slot_mates.js`, генератор `scripts/leitan_mw_exchange.py`) и показываются в `getWordHints` как аттестованные соседи (примеры, не ответы; suggest-счётчики не изменились).
+- Дальше (dataset reuse): ch.1 — аттестованные разбиения из `top1000_typed.tsv` / `base_productivity.tsv` в `firstMemberOf`; ch.2 — приоры узлов по `decision_path` с абстиненцией по порогам поддержки (probe `scripts/eval_prior_ablation.py`, ADR 0006).

@@ -164,8 +164,10 @@ Pages H1036 → пилот H8573 → встроенный квиз #40. Теку
 ## Сборка и проверка
 
 - `drumam/src/*` → `node scripts/build_drumam.mjs` → `docs/drumam/index.html` (не редактировать вручную).
+- `drumam/src/samasa_trainer.template.html` + `drumam/src/trainer_data.js` → `node scripts/build_trainer.mjs` → `docs/drumam/samasa_trainer.html` (не редактировать вручную).
+- `drumam/src/mw_slot_mates.js` (генерируется `scripts/leitan_mw_exchange.py` из `.cache/mwderivations.sqlite` + VisualDCS summary — не редактировать вручную) → встраивается `build_drumam.mjs` в `docs/drumam/index.html`.
 - `samasacakra/build_samasa_indexes.py` → `docs/samasa-indexes.html` (не редактировать вручную).
-- Локальная проверка всех ворот CI: `just check`.
+- Локальная проверка всех ворот CI: `just check` (`scripts/run_all_checks.py` — единый список ворот локально и в CI).
 
 ## Лицензия
 

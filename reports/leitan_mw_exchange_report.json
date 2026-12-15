@@ -1,11 +1,11 @@
 {
   "summary": {
-    "total_examples": 62,
-    "mapped_stems": 62,
+    "total_examples": 68,
+    "mapped_stems": 68,
     "unmapped_count": 0,
     "unmapped": [],
-    "with_purvapada_mates": 12,
-    "with_uttarapada_mates": 12
+    "with_purvapada_mates": 14,
+    "with_uttarapada_mates": 14
   },
   "results": [
     {
@@ -1250,6 +1250,229 @@
       "purvapada_mates": [],
       "uttarapada_mates": [],
       "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "nṛpatiḥ",
+      "comp": "nṛ (человек/муж) + pati (владыка)",
+      "type": "ṣaṣṭhī-tatpuruṣa",
+      "para": "§1",
+      "purvapada": "nṛ",
+      "uttarapada": "pati",
+      "purvapada_mates": [
+        {
+          "stem": "nara",
+          "compound": "narapati",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "bhū",
+          "compound": "bhūpati",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "gaṇa",
+          "compound": "gaṇapati",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "gṛha",
+          "compound": "gṛhapati",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "mahī",
+          "compound": "mahīpati",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "paśu",
+          "compound": "paśupati",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "stha",
+          "compound": "sthapati",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "prajā",
+          "compound": "prajāpati",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [
+        {
+          "stem": "pāla",
+          "compound": "nṛpāla",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "siṃha",
+          "compound": "nṛsiṃha",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "śaṃsa",
+          "compound": "nṛśaṃsa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 9,
+      "total_uttarapada_mates": 3
+    },
+    {
+      "compound": "āsamudram",
+      "comp": "ā- (вплоть до) + samudra (океан)",
+      "type": "avyayībhāva",
+      "para": "§4.4",
+      "purvapada": "ā",
+      "uttarapada": "samudra",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "ājīvanam",
+      "comp": "ā- (вплоть до) + jīvana (жизнь)",
+      "type": "avyayībhāva",
+      "para": "§4.4",
+      "purvapada": "ā",
+      "uttarapada": "jīvana",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "adhigaṅgam",
+      "comp": "adhi- (на/у) + gaṅgā (Ганга)",
+      "type": "avyayībhāva",
+      "para": "§4.4",
+      "purvapada": "adhi",
+      "uttarapada": "gaṅgā",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
+    },
+    {
+      "compound": "nīlotpalam",
+      "comp": "nīla (синий) + utpala (лотос)",
+      "type": "karmadhāraya",
+      "para": "§4.2.5",
+      "purvapada": "nīla",
+      "uttarapada": "utpala",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "maṇi",
+          "compound": "nīlamaṇi",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "kaṇṭha",
+          "compound": "nīlakaṇṭha",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 2
+    },
+    {
+      "compound": "svarṇakāraḥ",
+      "comp": "svarṇa (золото) + kāra (делающий)",
+      "type": "upapada-tatpuruṣa",
+      "para": "§4.1.9",
+      "purvapada": "svarṇa",
+      "uttarapada": "kāra",
+      "purvapada_mates": [
+        {
+          "stem": "ha",
+          "compound": "hakāra",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "vi",
+          "compound": "vikāra",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "ya",
+          "compound": "yakāra",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "huṃ",
+          "compound": "huṃkāra",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "sat",
+          "compound": "satkāra",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "svī",
+          "compound": "svīkāra",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "śīt",
+          "compound": "śītkāra",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "ahaṃ",
+          "compound": "ahaṃkāra",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 16,
       "total_uttarapada_mates": 0
     }
   ]

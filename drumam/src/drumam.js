@@ -868,6 +868,26 @@ function getWordHints(word) {
     }
   }
 
+  // Attested slot-mates from MWderivations/DCS (scripts/leitan_mw_exchange.py,
+  // inlined into this page by build_drumam.mjs): neighbours sharing one
+  // member (a = same second member, b = same first member), shown as
+  // examples only - they never become a suggestion.
+  if (typeof MW_SLOT_MATES !== 'undefined') {
+    var mates = MW_SLOT_MATES[word.trim()] || MW_SLOT_MATES[w]
+      || MW_SLOT_MATES[w.replace(/\s*\[.*?\]\s*/, '').trim()];
+    if (mates) {
+      var fmtMates = function(list) {
+        return list.slice(0, 4).map(function(m) { return mwLink(m[1]); }).join(', ');
+      };
+      if (mates.a && mates.a.length) {
+        hints.push(L('Тот же второй член, другие первые (MW/DCS): ', 'Same second member, other first members (MW/DCS): ') + fmtMates(mates.a));
+      }
+      if (mates.b && mates.b.length) {
+        hints.push(L('Тот же первый член, другие вторые (MW/DCS): ', 'Same first member, other second members (MW/DCS): ') + fmtMates(mates.b));
+      }
+    }
+  }
+
   return hints;
 }
 

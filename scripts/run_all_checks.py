@@ -49,8 +49,7 @@ GATES: list[list[str]] = [
     [PY, "samasacakra/top1000/check_top1000.py"],
     [PY, "samasacakra/top1000/check_rules.py"],
     [PY, "klammerdiagramm/check_historical_plate.py"],
-    ["node", "scripts/build_drumam.mjs", "--check"],
-    ["node", "scripts/build_trainer.mjs", "--check"],
+    ["node", "scripts/build_drumam.mjs", "--check"],  # both pages (TARGETS: index + trainer); duplicate build_trainer.mjs retired (GTD ZLP, issue #165)
     ["node", "drumam/tests/clickthrough.test.mjs"],
     ["node", "drumam/tests/trainer.test.mjs"],
     ["node", "drumam/tests/attested_splits.test.mjs"],

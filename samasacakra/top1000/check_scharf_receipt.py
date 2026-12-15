@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""H8602 fail-closed guard on the Scharf rights fork (ADR-free, stdlib only).
+"""H8602 / W3.3 fail-closed guard on the Scharf rights fork (ADR-free, stdlib only).
 
 The card has two branches and no third (H4234 lock):
 
@@ -7,12 +7,8 @@ The card has two branches and no third (H4234 lock):
   fields (``edition``, ``access``, ``permission verdict``) and **zero** extracted
   rows, i.e. ``data/scharf_gold.tsv`` must not exist;
 * cleared branch — a permission verdict that starts with ``granted`` (a
-  documented basis), after which the TSV is the deliverable.
-
-This script refuses the mixed state (receipt without fields, or a TSV while
-permission is still unknown), and requires the dated report to be present.
-`--selftest` builds positive and negative fixtures in a temp dir, so the guard
-is proved to refuse rather than merely to run.
+  documented basis), after which ``data/scharf_gold.tsv`` must exist, be
+  non-empty, carry all required provenance columns, and have unique IDs.
 
 Usage:
     python samasacakra/top1000/check_scharf_receipt.py [--selftest] [--root PATH]
@@ -21,11 +17,31 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import csv
 import sys
 import tempfile
 from pathlib import Path
 
 FIELDS = ("edition", "access", "permission verdict")
+REQUIRED_TSV_COLS = (
+    "id",
+    "form",
+    "type_fine",
+    "vigraha",
+    "page_or_section",
+    "source_id",
+    "provenance",
+    "confidence",
+)
+NON_EMPTY_TSV_COLS = (
+    "id",
+    "form",
+    "type_fine",
+    "page_or_section",
+    "source_id",
+    "provenance",
+    "confidence",
+)
 RECEIPT_REL = Path("samasacakra/top1000/data/scharf_rights_receipt.md")
 TSV_REL = Path("samasacakra/top1000/data/scharf_gold.tsv")
 REPORT_GLOB = "SCHARF_RIGHTS_AND_DEDUP_*.md"
@@ -62,6 +78,31 @@ def parse_fields(text: str) -> dict:
     return out
 
 
+def _validate_cleared_tsv(tsv: Path) -> list[str]:
+    problems: list[str] = []
+    with tsv.open(encoding="utf-8", newline="") as fh:
+        reader = csv.DictReader(fh, delimiter="\t")
+        fieldnames = tuple(reader.fieldnames or ())
+        missing_cols = [c for c in REQUIRED_TSV_COLS if c not in fieldnames]
+        if missing_cols:
+            problems.append(f"scharf_gold.tsv missing required columns: {missing_cols}")
+            return problems
+        rows = list(reader)
+    if not rows:
+        problems.append("permission verdict is `granted` but data/scharf_gold.tsv has 0 rows")
+        return problems
+    seen_ids: set[str] = set()
+    for idx, row in enumerate(rows, 1):
+        for col in NON_EMPTY_TSV_COLS:
+            if not (row.get(col) or "").strip():
+                problems.append(f"scharf_gold.tsv row {idx} has empty `{col}`")
+        rid = (row.get("id") or "").strip()
+        if rid in seen_ids:
+            problems.append(f"scharf_gold.tsv duplicate id `{rid}`")
+        seen_ids.add(rid)
+    return problems
+
+
 def check(root: Path) -> list:
     problems: list = []
     receipt = root / RECEIPT_REL
@@ -77,8 +118,13 @@ def check(root: Path) -> list:
     for name in FIELDS:
         if name in fields and not fields[name].strip():
             problems.append(f"field `{name}` is empty")
-    verdict = fields.get("permission verdict", "").lower()
-    if not verdict.startswith("granted") and tsv.exists():
+    verdict = fields.get("permission verdict", "").strip("` ").lower()
+    if verdict.startswith("granted"):
+        if not tsv.exists():
+            problems.append("permission verdict is `granted` but data/scharf_gold.tsv is missing")
+        else:
+            problems.extend(_validate_cleared_tsv(tsv))
+    elif tsv.exists():
         problems.append(
             "permission verdict is not `granted` but data/scharf_gold.tsv exists — "
             "the blocked branch must extract zero rows"
@@ -89,7 +135,7 @@ def check(root: Path) -> list:
 
 
 def _selftest() -> int:
-    good_receipt = "\n".join(
+    blocked_receipt = "\n".join(
         [
             "# receipt",
             "| field | value |",
@@ -99,20 +145,37 @@ def _selftest() -> int:
             "| `permission verdict` | `unknown` — no basis |",
         ]
     )
+    granted_receipt = blocked_receipt.replace("`unknown` — no basis", "`granted` — MG ruling")
+    good_tsv = "\t".join(REQUIRED_TSV_COLS) + "\n" + "\t".join(
+        [
+            "scharf-ramopakhyana-2003-compounds#p12.1",
+            "rāma-lakṣmaṇa-śatrughna",
+            "itaretara-dvandva",
+            "rāmaḥ ca lakṣmaṇaḥ ca śatrughnaḥ ca",
+            "p.48 (PDF p.12)",
+            "scharf-ramopakhyana-2003-compounds#p12.1",
+            "Ramopakhyana 258.7",
+            "high",
+        ]
+    ) + "\n"
     cases = []
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         (root / RECEIPT_REL).parent.mkdir(parents=True)
         (root / "reports").mkdir()
         (root / "reports" / "SCHARF_RIGHTS_AND_DEDUP_2026-12-05.md").write_text("x", encoding="utf-8")
-        (root / RECEIPT_REL).write_text(good_receipt, encoding="utf-8")
+        (root / RECEIPT_REL).write_text(blocked_receipt, encoding="utf-8")
         cases.append(("positive: blocked receipt + zero rows + report", check(root), 0))
         (root / TSV_REL).write_text("id\n1\n", encoding="utf-8")
         cases.append(("negative: TSV while permission unknown", check(root), 1))
+        (root / RECEIPT_REL).write_text(granted_receipt, encoding="utf-8")
+        (root / TSV_REL).write_text(good_tsv, encoding="utf-8")
+        cases.append(("positive: granted receipt + valid TSV + report", check(root), 0))
         (root / TSV_REL).unlink()
-        (root / RECEIPT_REL).write_text(good_receipt + "\n| `notes` | extra field |\n", encoding="utf-8")
+        cases.append(("negative: granted receipt but missing TSV", check(root), 1))
+        (root / RECEIPT_REL).write_text(blocked_receipt + "\n| `notes` | extra field |\n", encoding="utf-8")
         cases.append(("negative: a fourth field", check(root), 1))
-        (root / RECEIPT_REL).write_text(good_receipt, encoding="utf-8")
+        (root / RECEIPT_REL).write_text(blocked_receipt, encoding="utf-8")
         (root / "reports" / "SCHARF_RIGHTS_AND_DEDUP_2026-12-05.md").unlink()
         cases.append(("negative: report missing", check(root), 1))
     failed = 0
@@ -137,7 +200,12 @@ def main() -> int:
         for p in problems:
             print("REFUSED:", p)
         return 1
-    print("OK: receipt carries exactly the three fields, zero extracted rows, dated report present")
+    tsv = Path(args.root) / TSV_REL
+    if tsv.exists():
+        n_rows = sum(1 for _ in tsv.open(encoding="utf-8")) - 1
+        print(f"OK: receipt granted, {n_rows} rows in {TSV_REL}, dated report present")
+    else:
+        print("OK: receipt carries exactly the three fields, zero extracted rows, dated report present")
     return 0
 
 

@@ -644,6 +644,17 @@ def wrap_html(svg_markup, cfg):
     max_w = min(1280, int(m.group(1)) + 32) if m else 1280
     if "plate" in cfg and m:
         max_w = int(m.group(1))
+    drumam_base = cfg.get("drumam_url", "../drumam/index.html")
+    node_links = [
+        f'<a href="{drumam_base}#{n["drumam_node"]}">{n.get("label", n["drumam_node"])}</a>'
+        for n in cfg.get("nodes", [])
+        if isinstance(n, dict) and n.get("drumam_node")
+    ]
+    links_html = (
+        f'<nav class="drumam-links" style="margin-top:12px;font-size:.85rem;font-family:sans-serif">'
+        f'Drumam: {" · ".join(node_links)}</nav>'
+        if node_links else ""
+    )
     return f"""<!doctype html>
 <html lang="sa">
 <head>
@@ -665,6 +676,7 @@ svg {{ display: block; width: 100%; height: auto; }}
 <body>
 <main>
 {svg_markup}
+{links_html}
 </main>
 </body>
 </html>

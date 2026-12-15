@@ -3052,11 +3052,14 @@ function renderResult(id) {
             + '</div>';
         }
       }
+      var contrastHtml = canon.contrastVigraha
+        ? '<div style="margin-top:4px;font-size:.76rem;color:#666">⚖ ' + L('Ср. близкий виграха:','Contrastive vigraha:') + ' <em>' + canon.contrastVigraha + '</em></div>'
+        : '';
       return '<div style="margin-top:14px;margin-left:12px;padding:12px 15px;border-radius:8px;font-size:.88rem;border:2px solid '+borderColor+';background:'+bgColor+'">'
         + '<strong>' + headline + '</strong><br>'
         + '<em>' + refType + '</em>'
         + ' <span style="font-size:.74rem;color:#777">— ' + canon.src + '</span>'
-        + transHtml + noteHtml + wrongStepHtml + '</div>';
+        + transHtml + noteHtml + contrastHtml + wrongStepHtml + '</div>';
     })()
     /* vigraha table link removed — table not yet implemented */
     +'<br><button class="btn-restart" onclick="restart()">'+L('↺ Новое слово','↺ New word')+'</button>'

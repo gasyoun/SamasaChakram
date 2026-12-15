@@ -8,7 +8,15 @@ _Created: 13-09-2026 · Last updated: 07-12-2026_
   `leitan/`, `samasacakra/`, worked examples and comparison notes.
 - Harnesses: Claude Code / Codex / OpenCode / Grok (this AGENTS.md) — org
   default all four.
-- CI: [dependabot-auto-merge.yml](https://github.com/gasyoun/SamasaChakram/blob/main/.github/workflows/dependabot-auto-merge.yml) only.
+- CI: [pytest.yml](https://github.com/gasyoun/SamasaChakram/blob/main/.github/workflows/pytest.yml)
+  ("Run Python tests" — runs `scripts/run_all_checks.py`, the same 13 gates as
+  local `just check`), [codeql.yml](https://github.com/gasyoun/SamasaChakram/blob/main/.github/workflows/codeql.yml),
+  [secret-scan.yml](https://github.com/gasyoun/SamasaChakram/blob/main/.github/workflows/secret-scan.yml),
+  [changelog-lint.yml](https://github.com/gasyoun/SamasaChakram/blob/main/.github/workflows/changelog-lint.yml),
+  [hub-frequency-gate.yml](https://github.com/gasyoun/SamasaChakram/blob/main/.github/workflows/hub-frequency-gate.yml),
+  [scorecard-weekly.yml](https://github.com/gasyoun/SamasaChakram/blob/main/.github/workflows/scorecard-weekly.yml),
+  [dependabot-auto-merge.yml](https://github.com/gasyoun/SamasaChakram/blob/main/.github/workflows/dependabot-auto-merge.yml)
+  (auto-merge of Dependabot PRs only).
 - Repo-level MCP: none carried (no `.mcp.json`).
 - Landing route: PR + auto-merge (gasyoun-owned, H4086 allowlist v2).
 - Census: tracked by [module-spread census v2](https://github.com/gasyoun/Uprava/blob/main/data/module_spread_census_v2.json)

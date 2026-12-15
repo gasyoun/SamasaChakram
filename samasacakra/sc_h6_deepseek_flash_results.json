@@ -1,0 +1,412 @@
+{
+ "probe": "SC-H6 cross-family samasa-subtype choice",
+ "provider": "deepseek",
+ "model": "deepseek-flash",
+ "n_options": 58,
+ "temperature": 0.0,
+ "prior": {
+  "enabled": false
+ },
+ "hits": 9,
+ "total": 18,
+ "accuracy": 0.5,
+ "total_cost_usd": 0.0,
+ "items": [
+  {
+   "stem": "sankhabherinadahastyasvaghosapurnanagaram",
+   "gold": "sasthi",
+   "predicted": "visesanapurvapada",
+   "confidence": 0.82,
+   "hit": false,
+   "usage": {
+    "prompt_tokens": 3442,
+    "completion_tokens": 2226,
+    "total_tokens": 5668,
+    "prompt_tokens_details": {
+     "cached_tokens": 3200
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 2208
+    },
+    "prompt_cache_hit_tokens": 3200,
+    "prompt_cache_miss_tokens": 242
+   },
+   "cost_usd": null,
+   "model": "deepseek-flash"
+  },
+  {
+   "stem": "sitosnasukhaduhkhadah",
+   "gold": "upapada",
+   "predicted": "upapada",
+   "confidence": 0.82,
+   "hit": true,
+   "usage": {
+    "prompt_tokens": 3419,
+    "completion_tokens": 873,
+    "total_tokens": 4292,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 859
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 3419
+   },
+   "cost_usd": null,
+   "model": "deepseek-flash"
+  },
+  {
+   "stem": "sakapriyaparthivah",
+   "gold": "madhyamapadalopin",
+   "predicted": "madhyamapadalopin",
+   "confidence": 0.99,
+   "hit": true,
+   "usage": {
+    "prompt_tokens": 3414,
+    "completion_tokens": 65,
+    "total_tokens": 3479,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 48
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 3414
+   },
+   "cost_usd": null,
+   "model": "deepseek-flash"
+  },
+  {
+   "stem": "abhijnanasakuntalam",
+   "gold": "madhyamapadalopin",
+   "predicted": "samahara-dv",
+   "confidence": 0.68,
+   "hit": false,
+   "usage": {
+    "prompt_tokens": 3426,
+    "completion_tokens": 1702,
+    "total_tokens": 5128,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1684
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 3426
+   },
+   "cost_usd": null,
+   "model": "deepseek-flash"
+  },
+  {
+   "stem": "rajadanta",
+   "gold": "prathama",
+   "predicted": "sasthyartha",
+   "confidence": 0.78,
+   "hit": false,
+   "usage": {
+    "prompt_tokens": 3382,
+    "completion_tokens": 3084,
+    "total_tokens": 6466,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 3066
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 3382
+   },
+   "cost_usd": null,
+   "model": "deepseek-flash"
+  },
+  {
+   "stem": "vanantara",
+   "gold": "mayura",
+   "predicted": "mayura",
+   "confidence": 0.97,
+   "hit": true,
+   "usage": {
+    "prompt_tokens": 3368,
+    "completion_tokens": 116,
+    "total_tokens": 3484,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 100
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 3368
+   },
+   "cost_usd": null,
+   "model": "deepseek-flash"
+  },
+  {
+   "stem": "rajarsivamsah",
+   "gold": "appositional",
+   "predicted": "sasthi",
+   "confidence": 0.95,
+   "hit": false,
+   "usage": {
+    "prompt_tokens": 3397,
+    "completion_tokens": 226,
+    "total_tokens": 3623,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 209
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 3397
+   },
+   "cost_usd": null,
+   "model": "deepseek-flash"
+  },
+  {
+   "stem": "sitosna",
+   "gold": "ubhayapada",
+   "predicted": "ubhayapada",
+   "confidence": 0.85,
+   "hit": true,
+   "usage": {
+    "prompt_tokens": 3360,
+    "completion_tokens": 690,
+    "total_tokens": 4050,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 672
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 3360
+   },
+   "cost_usd": null,
+   "model": "deepseek-flash"
+  },
+  {
+   "stem": "sankhacakragadapanicaranakamalaseva",
+   "gold": "upamita",
+   "predicted": "sasthi",
+   "confidence": 0.95,
+   "hit": false,
+   "usage": {
+    "prompt_tokens": 3456,
+    "completion_tokens": 327,
+    "total_tokens": 3783,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 313
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 3456
+   },
+   "cost_usd": null,
+   "model": "deepseek-flash"
+  },
+  {
+   "stem": "yathavidhigandhapuspanilakanthapadapadmapujaphalam",
+   "gold": "rupaka",
+   "predicted": "sasthi",
+   "confidence": 0.88,
+   "hit": false,
+   "usage": {
+    "prompt_tokens": 3461,
+    "completion_tokens": 187,
+    "total_tokens": 3648,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 170
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 3461
+   },
+   "cost_usd": null,
+   "model": "deepseek-flash"
+  },
+  {
+   "stem": "pancagavadhana",
+   "gold": "uttarapade",
+   "predicted": "uttarapade",
+   "confidence": 0.99,
+   "hit": true,
+   "usage": {
+    "prompt_tokens": 3374,
+    "completion_tokens": 205,
+    "total_tokens": 3579,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 190
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 3374
+   },
+   "cost_usd": null,
+   "model": "deepseek-flash"
+  },
+  {
+   "stem": "tribhuvana",
+   "gold": "samahare-dvigu",
+   "predicted": "samahare-dvigu",
+   "confidence": 0.98,
+   "hit": true,
+   "usage": {
+    "prompt_tokens": 3373,
+    "completion_tokens": 83,
+    "total_tokens": 3456,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 63
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 3373
+   },
+   "cost_usd": null,
+   "model": "deepseek-flash"
+  },
+  {
+   "stem": "cakrapanicaranakamalasevaphalam",
+   "gold": "loc-bv",
+   "predicted": "sasthi",
+   "confidence": 0.88,
+   "hit": false,
+   "usage": {
+    "prompt_tokens": 3431,
+    "completion_tokens": 274,
+    "total_tokens": 3705,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 260
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 3431
+   },
+   "cost_usd": null,
+   "model": "deepseek-flash"
+  },
+  {
+   "stem": "janmarogamaranadi",
+   "gold": "adi",
+   "predicted": "adi",
+   "confidence": 0.96,
+   "hit": true,
+   "usage": {
+    "prompt_tokens": 3383,
+    "completion_tokens": 1603,
+    "total_tokens": 4986,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1588
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 3383
+   },
+   "cost_usd": null,
+   "model": "deepseek-flash"
+  },
+  {
+   "stem": "hastyasvarathaghosah",
+   "gold": "itaretara",
+   "predicted": "sasthi",
+   "confidence": 0.93,
+   "hit": false,
+   "usage": {
+    "prompt_tokens": 3394,
+    "completion_tokens": 426,
+    "total_tokens": 3820,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 409
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 3394
+   },
+   "cost_usd": null,
+   "model": "deepseek-flash"
+  },
+  {
+   "stem": "panipadamukha",
+   "gold": "samahara-dv",
+   "predicted": "samahara-dv",
+   "confidence": 0.99,
+   "hit": true,
+   "usage": {
+    "prompt_tokens": 3377,
+    "completion_tokens": 96,
+    "total_tokens": 3473,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 78
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 3377
+   },
+   "cost_usd": null,
+   "model": "deepseek-flash"
+  },
+  {
+   "stem": "yathasaktidattannapanadanapunyaphalabhagi",
+   "gold": "yatha",
+   "predicted": "sasthi",
+   "confidence": 0.78,
+   "hit": false,
+   "usage": {
+    "prompt_tokens": 3438,
+    "completion_tokens": 6387,
+    "total_tokens": 9825,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 6370
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 3438
+   },
+   "cost_usd": null,
+   "model": "deepseek-flash"
+  },
+  {
+   "stem": "uddama-leitan",
+   "gold": "sasthyartha",
+   "predicted": "sasthyartha",
+   "confidence": 0.62,
+   "hit": true,
+   "usage": {
+    "prompt_tokens": 3447,
+    "completion_tokens": 21174,
+    "total_tokens": 24621,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 21156
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 3447
+   },
+   "cost_usd": null,
+   "model": "deepseek-flash"
+  }
+ ]
+}

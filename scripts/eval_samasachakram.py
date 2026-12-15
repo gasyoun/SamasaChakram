@@ -107,12 +107,14 @@ def evaluate(manifest_path: Path = MANIFEST_PATH, probe_path: Path = PROBE_PATH)
         if depth is None:
             unmatched.append(stem)
             continue
-        hit = item["gold"] == item["predicted"]
+        gold = "prathama" if item["gold"] == "ekadesin" else item["gold"]
+        pred = "prathama" if item["predicted"] == "ekadesin" else item["predicted"]
+        hit = gold == pred
         enriched.append({
             "stem": stem,
             "depth": depth,
-            "gold": item["gold"],
-            "predicted": item["predicted"],
+            "gold": gold,
+            "predicted": pred,
             "confidence": float(item.get("confidence", 0.0)),
             "hit": hit,
             "error": 0.0 if hit else 1.0,
@@ -288,9 +290,10 @@ def _print_report(result: dict) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="SC-H1, SC-H3 & SC-H5 evaluation.")
+    parser.add_argument("--probe", type=Path, default=PROBE_PATH, help="Probe results JSON path.")
     parser.add_argument("--json", action="store_true", help="Emit JSON instead of Markdown.")
     args = parser.parse_args()
-    result = evaluate()
+    result = evaluate(probe_path=args.probe)
     result["wheel_coverage"] = evaluate_wheel_coverage()
     result["corpus_gini"] = evaluate_corpus_gini(
         total_leaves=result["wheel_coverage"]["total_leaves"]

@@ -16,7 +16,7 @@ _Created: 15-12-2026 via `/acl-uplift samasachakra` (Shape 4: Datasheet + Eval C
 | Pilot & Frequency Layer | `samasacakra/pilot_data.json` | `5` lessons, `2` legacy aliases, `10` frequency entries | Of `N=10` frequency entries: `5` measured Table-5 shares (`kind="share"`, `scope="leaf"`, Kulkarni & Kumar 2013 over `≈64,000` binary compounds), `4` § 14 leaf estimates (`kind="estimate"`, `scope="leaf"`), `1` § 14 group estimate (`kind="estimate"`, `scope="group"`). Separated per [ADR 0002](https://github.com/gasyoun/SamasaChakram/blob/main/docs/adr/0002-corpus-frequency-and-wheel-labels.md) and [ADR 0003](https://github.com/gasyoun/SamasaChakram/blob/main/docs/adr/0003-corpus-share-band-scale.md). |
 | Assessed Pilot | `samasacakra/assessment_data.json` | `4` items (`simple`, `nested`, `context`, `unseen`), `3` readiness gates | `2`-skill rubric (`total_max=6`, partial credit; classifier never assigns scores). |
 | Teaching Pack | `teaching-pack/example_pack_manifest.json` | `N=20` rendered *Klammerdiagramm* examples (`19` approved, `1` withheld) | `uddama-plate-historical` withheld as superseded reading (MG vote D5). |
-| Subtype Choice Probe | `samasacakra/jev-subtype-choice-results.json` | `N=18` gold-gallery compounds (`58` options, `model=jev-1.13.0`) | Leak-free lexical glosses + traditional *vigraha*; scored against curator-linked taxonomy leaves. |
+| Subtype Choice Probe | `samasacakra/jev-subtype-choice-results.json` · `sc_h6_*_results.json` | `N=18` gold-gallery compounds (`58` options, `4` model families) | Leak-free lexical glosses + traditional *vigraha*; scored against curator-linked taxonomy leaves (`jev-1.13.0`, `deepseek-flash`, `qwen/qwen4-35b-a3b`, `nvidia/nemotron-3.5-lightning-30b-a3b`). |
 | Typed Corpus Sample | `samasacakra/top1000/data/top1000_typed.tsv` | `N=1,000` DCS compounds (`348` measured surface freq., `652` member proxies) | Classifier outputs (`mode=live`), NOT human corpus gold annotations; DCS CC BY 4.0. |
 | Base Productivity | `samasacakra/top1000/data/base_productivity.tsv` | `48,791` rows across `99` bases from `58` canonical examples | Derived from DCS `cmps.csv` (CC BY 4.0) and `MWderivations/compounds/compounds.txt` (public domain); `count` = distinct compound count, NOT token frequency. |
 | Scharf Fragment Gold & Receipt | `samasacakra/top1000/data/scharf_gold.tsv` · `scharf_rights_receipt.md` | `N=32` cleared compound rows (`permission verdict: granted`) | Cleared 15-12-2026 (W3.3 / Z67, MG ruling) for excerpt `scharf-ramopakhyana-2003-compounds` (printed pp. 38–59); guarded by `check_scharf_receipt.py`, `0` PDFs/chapters committed. |
@@ -75,12 +75,15 @@ Shipping/publishing gates and research metrics serve distinct roles and are neve
 
 ## 6. Annotator Validity & Agreement Status (Shape 3)
 
-- **Current Status:** `samasacakra` taxonomy, pilot lessons, and H5278 gold labels (`N=18`) are single-curator (`human`) annotations anchored to Leitan's conspectus. Running `python scripts/eval_cross_family_kappa.py` currently reports only the `human×model` baseline (`jev-1.13.0` on `N=18` items):
-  - All items (`N=18`): Cohen's `κ = 0.5896`, Krippendorff's `α = 0.5977` (`human×model`).
-  - Non-*tatpuruṣa* items (`N=5`): Cohen's `κ = 1.0000`, Krippendorff's `α = 1.0000` (`human×model`).
-- **Required Protocol Before Benchmark Claims:**
-  1. Run a **cross-family** second model annotator (non-Anthropic, e.g., DeepSeek) **blinded** to pass provenance and score via `scripts/eval_cross_family_kappa.py --other <json>`.
-  2. Anchor against a stratified `human×human` double-annotated seed (`N >= 50` compounds).
+- **Current Status:** `samasacakra` taxonomy, pilot lessons, and H5278 gold labels (`N=18`) are single-curator (`human`) annotations anchored to Leitan's conspectus. On 15-12-2026, `scripts/eval_cross_family_kappa.py` fixed a substring bug (`NON_TATPURUSA_PREFIXES` previously misclassified `samahare-dvigu` as non-*tatpuruṣa* and missed `itaretara` / `sasthyartha`) and ran live cross-family evaluation across **4 distinct model families** (`reports/SC_H6_CROSS_FAMILY_AGREEMENT_2026-12-15.md`):
+  - **`human×model` (`jev-1.13.0`, corrected `N=18`):** All `κ = 0.5896`, `α = 0.5977` (`11/18`); Non-*tatpuruṣa* (`N=6`) `κ = 0.6250`, `α = 0.6452` (`4/6`).
+  - **`human×model` (`nvidia/nemotron-3.5-lightning-30b-a3b`):** Fine `κ = 0.5882`, `α = 0.5882` (`11/18`), Coarse 4-class `16/18 (88.9%)`, `κ = 0.7551`; Non-*tatpuruṣa* `κ = 0.6250` (`4/6`).
+  - **`human×model` (`deepseek-flash`):** Fine `κ = 0.4706`, `α = 0.4697` (`9/18`); Non-*tatpuruṣa* `κ = 0.4545` (`3/6`), *ṣaṣṭhī*-collapse (`6/9` misses).
+  - **`human×model` (`qwen/qwen4-35b-a3b`):** Fine `κ = 0.3529`, `α = 0.3430` (`7/18`); Non-*tatpuruṣa* `κ = 0.2500` (`2/6`).
+  - **`model×model` (6 pairwise pairs + 4-rater `α`):** All 6 pairs stay below `κ < 0.65` on non-*tatpuruṣa* (`0.1176–0.6250`); 4-rater nominal Krippendorff's `α = 0.4415` overall (`0.3664` non-*tatpuruṣa*, `0.3528` coarse 4-class), confirming **`SC-H6`**. Generative JSON confidences fail H5278's `conf >= 0.60` gate (`ECE = 0.3372–0.5406`, `prec = 38.9%–61.1%` vs. `jev-1.13.0` `100%`).
+- **Remaining Protocol Gap (`human×human`):**
+  1. Cross-family `model×model` & `human×model` baselines are now complete and committed (`sc_h6_*_results.json`, strict `temp=0`, `--prior` OFF).
+  2. Anchor against a stratified **`human×human`** double-annotated seed (`N >= 50` compounds).
   3. Report every agreement figure with explicit channel labels (`human×human`, `human×model`, `model×model` — never relabel model channels as `human×human`).
 
 ## 7. Intended & Out-of-Scope Uses
@@ -104,5 +107,5 @@ Shipping/publishing gates and research metrics serve distinct roles and are neve
   python samasacakra/check_pilot.py --metrics
   python samasacakra/check_assessment.py
   python scripts/eval_samasachakram.py --json
-  python scripts/eval_cross_family_kappa.py
+  python scripts/eval_cross_family_kappa.py --other samasacakra/sc_h6_deepseek_flash_results.json --other samasacakra/sc_h6_qwen4_35b_results.json --other samasacakra/sc_h6_nemotron_3_5_results.json
   ```

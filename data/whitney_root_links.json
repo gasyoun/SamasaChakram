@@ -1,0 +1,25 @@
+{
+  "total_roots": 4,
+  "links": [
+    {
+      "root": "gam",
+      "whitney_matched": true,
+      "whitney_id": ""
+    },
+    {
+      "root": "jan",
+      "whitney_matched": true,
+      "whitney_id": ""
+    },
+    {
+      "root": "kṛ",
+      "whitney_matched": true,
+      "whitney_id": ""
+    },
+    {
+      "root": "pat",
+      "whitney_matched": true,
+      "whitney_id": ""
+    }
+  ]
+}

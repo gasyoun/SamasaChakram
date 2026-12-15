@@ -2719,8 +2719,20 @@ function render() {
         + '⚡ ' + autoSug.msg + '</div>';
     }
   } else if (!currentWord) {
-    autoSugHtml = '<div style="margin:6px 0 8px;padding:7px 11px;background:#f5f3ee;border-left:3px solid #e0ddd4;border-radius:4px;font-size:.79rem;color:#aaa;font-style:italic">'
-      + '⚡ ' + L('Подсказка появится после ввода слова','Suggestion will appear after entering a word') + '</div>';
+    if (current === 'ask_dvandva') {
+      autoSugHtml = '<div style="margin:6px 0 8px;padding:8px 11px;background:#f5f3ee;border-left:3px solid #c9b98b;border-radius:4px;font-size:.81rem;color:#5c4d26">'
+        + '<div><strong>' + L('Как начать:', 'Quick start:') + '</strong> '
+        + L('1) выберите или введите слово → 2) отвечайте Да/Нет (💡 подсказка рядом) → 3) изучите виграху.',
+            '1) pick or type a compound → 2) answer Yes/No (💡 hint available) → 3) read the vigraha.') + '</div>'
+        + '<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px">'
+        + '<button onclick="loadExample(\'rāmaputraḥ\')" style="padding:2px 8px;font-size:.78rem;border:1px solid #c9b98b;border-radius:12px;background:#fff;cursor:pointer">rāmaputraḥ</button>'
+        + '<button onclick="loadExample(\'mātāpitarau\')" style="padding:2px 8px;font-size:.78rem;border:1px solid #c9b98b;border-radius:12px;background:#fff;cursor:pointer">mātāpitarau</button>'
+        + '<button onclick="loadExample(\'pītāmbaraḥ\')" style="padding:2px 8px;font-size:.78rem;border:1px solid #c9b98b;border-radius:12px;background:#fff;cursor:pointer">pītāmbaraḥ</button>'
+        + '</div></div>';
+    } else {
+      autoSugHtml = '<div style="margin:6px 0 8px;padding:7px 11px;background:#f5f3ee;border-left:3px solid #e0ddd4;border-radius:4px;font-size:.79rem;color:#aaa;font-style:italic">'
+        + '⚡ ' + L('Подсказка появится после ввода слова','Suggestion will appear after entering a word') + '</div>';
+    }
   }
 
   var html = '';

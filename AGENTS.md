@@ -14,6 +14,12 @@ _Created: 13-09-2026 · Last updated: 07-12-2026_
 - Census: tracked by [module-spread census v2](https://github.com/gasyoun/Uprava/blob/main/data/module_spread_census_v2.json)
   (`mcp_config` marker, H4525).
 
+## Generated files & local verification
+
+- `drumam/src/*` → `node scripts/build_drumam.mjs` → `docs/drumam/index.html` (do not hand-edit `docs/drumam/index.html`).
+- `samasacakra/build_samasa_indexes.py` → `docs/samasa-indexes.html` (do not hand-edit `docs/samasa-indexes.html`).
+- Run all CI verification gates locally with `just check`.
+
 ## Memory store
 
 This repo keeps a committed memory store at [`.claude/projects/SamasaChakram/memory/`](https://github.com/gasyoun/SamasaChakram/tree/main/.claude/projects/SamasaChakram/memory) per the org Memory-routing rule ([`/danger-memory`](https://github.com/gasyoun/claude-config/blob/main/commands/danger-memory.md)) — write dangerous/durable facts there and index each in its `MEMORY.md` (H4547).

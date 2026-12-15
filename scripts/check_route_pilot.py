@@ -71,7 +71,7 @@ def load() -> dict:
 
 def wheel_ids() -> set[str]:
     html = WHEEL.read_text(encoding="utf-8")
-    m = re.search(r"const META = (\{.*?\});\nconst GAL", html, re.S)
+    m = re.search(r"const META = (\{.*?\});\nconst GAL", html, re.DOTALL)
     if not m:
         raise SystemExit("FAIL  docs/index.html: META block not found (wheel page unreadable)")
     return set(json.loads(m.group(1)))
@@ -80,7 +80,7 @@ def wheel_ids() -> set[str]:
 def wheel_names() -> dict[str, str]:
     """Human-readable card names: the route page shows names, not internal slugs."""
     html = WHEEL.read_text(encoding="utf-8")
-    m = re.search(r"const META = (\{.*?\});\nconst GAL", html, re.S)
+    m = re.search(r"const META = (\{.*?\});\nconst GAL", html, re.DOTALL)
     return {k: v.get("name", k) for k, v in json.loads(m.group(1)).items()}
 
 
@@ -289,7 +289,7 @@ def check_honesty(d: dict) -> None:
              " " + (nan.get("vigraha", {}).get("reason") or "")
     # a claim of DIFFERENT segmentation is forbidden; the explicit disclaimer is fine
     bad_seg = [m for m in re.finditer(r"различ\w*\s+членени|разное членение|разными членениями",
-                                      reason, re.I)
+                                      reason, re.IGNORECASE)
                if not re.search(r"не утвержд|общее|только", reason[max(0, m.start() - 60):m.end() + 60])]
     if bad_seg:
         fail("honesty: an analysis must not claim DIFFERENT segmentation for aputraḥ")

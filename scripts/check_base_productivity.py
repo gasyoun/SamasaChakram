@@ -22,7 +22,6 @@ import argparse
 import csv
 import random
 import re
-import sys
 import unicodedata
 from pathlib import Path
 
@@ -44,8 +43,7 @@ def fold(text: str) -> str:
     s = re.sub(r"[\u200b\u200c\u200d\ufeff]", "", s)
     for variant in ("\u1e41", "\u1e43", "\u0902"):
         s = s.replace(variant, "\u1e43")
-    if s.endswith("\u1e25"):
-        s = s[:-1]
+    s = s.removesuffix("\u1e25")
     if s.endswith(("\u1e43", "\u1e41")):
         s = s[:-1] + "m"
     s = re.sub("[\u1e43\u1e41](?=[pbm])", "m", s)

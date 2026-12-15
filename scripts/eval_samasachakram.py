@@ -17,7 +17,6 @@ import math
 from collections import defaultdict
 from pathlib import Path
 
-
 REPO_ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = REPO_ROOT / "teaching-pack" / "example_pack_manifest.json"
 PROBE_PATH = REPO_ROOT / "samasacakra" / "jev-subtype-choice-results.json"

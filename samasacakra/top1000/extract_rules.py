@@ -4,6 +4,42 @@ import sys
 from pathlib import Path
 
 
+def _first_l_arg(expr: str) -> str:
+    """Return the first argument of a JS `L(ru, en)` call, collapsing dynamic expressions."""
+    idx = expr.find("L(")
+    if idx < 0:
+        return ""
+    i = idx + 2
+    depth = 1
+    in_sq = False
+    out: list[str] = []
+    n = len(expr)
+    while i < n and depth > 0:
+        ch = expr[i]
+        if ch == "'" and (i == 0 or expr[i - 1] != "\\"):
+            in_sq = not in_sq
+            i += 1
+            continue
+        if in_sq:
+            out.append(ch)
+        else:
+            if ch == "(":
+                depth += 1
+            elif ch == ")":
+                depth -= 1
+                if depth == 0:
+                    break
+            elif ch == "," and depth == 1:
+                break
+            elif ch == "+":
+                out.append("-")
+        i += 1
+    text = "".join(out)
+    text = re.sub(r"-+", "-", text)
+    text = re.sub(r"<[^>]+>", "", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
 def extract(html_path: Path) -> dict:
     s = html_path.read_text(encoding="utf-8")
     blk = s[s.index("var NODES = {"):s.index("var REMAINING = {")]
@@ -17,10 +53,10 @@ def extract(html_path: Path) -> dict:
         ob = re.search(r"options:\[(.*?)\]", body, re.DOTALL)
         if ob:
             for part in re.split(r"\{label:", ob.group(1))[1:]:
-                label = re.search(r"L\(\s*'([^']*)'", part, re.DOTALL)
+                label_text = _first_l_arg(part)
                 nxt = re.search(r"next:'([^']+)'", part)
-                if label and nxt:
-                    options.append({"label": label.group(1), "next": nxt.group(1)})
+                if label_text and nxt:
+                    options.append({"label": label_text, "next": nxt.group(1)})
         if not q or (not (yes and no) and not options):
             continue
         form = nid in {"start", "ask_tp_numeral", "ask_tp_prefix"}
@@ -43,10 +79,25 @@ def extract(html_path: Path) -> dict:
         results[rid] = {"type": coarse, "fine": typ.group(1) if typ else rid}
     av = re.search(r"var AVYAYA_WORDS = \(function\(\) \{(.*?)\}\)\(\);", s, re.DOTALL)
     pv = re.search(r"var PREVERB_LIST = \[(.*?)\];", s, re.DOTALL)
-    nums = ["eka", "dvi", "tri", "catur", "pañca", "ṣaṣ", "sapta"]
+    sn = re.search(r"var SANSKRIT_NUMERALS = \[(.*?)\];", s, re.DOTALL)
+    preverbs = []
+    if pv:
+        # Exclude type:'nan' entries ('an') so nañ negation falls through to ask_tp_case -> r_tp_nan.
+        preverbs = sorted({
+            pm.group(1)
+            for pm in re.finditer(r"\{pre:'([^']+)'[^}]*type:'([^']+)'", pv.group(1))
+            if pm.group(2) != "nan"
+        })
+        if not preverbs:
+            preverbs = sorted(set(re.findall(r"'([^']+)'", pv.group(1))))
+    nums = (
+        sorted(set(re.findall(r"pre:'([^']+)'", sn.group(1))))
+        if sn
+        else ["eka", "dvi", "tri", "catur", "pañca", "ṣaṣ", "sapta"]
+    )
     return {"nodes": nodes, "results": results,
             "avyaya_words": sorted(set(re.findall(r"'([^']+)'", av.group(1)))) if av else [],
-            "preverbs": sorted(set(re.findall(r"'([^']+)'", pv.group(1)))) if pv else [],
+            "preverbs": preverbs,
             "numerals": nums}
 
 

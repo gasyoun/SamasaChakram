@@ -1,0 +1,75 @@
+{
+  "n": 1000,
+  "listed_mw": 326,
+  "listed_pwg": 212,
+  "listed_union": 328,
+  "compositional": 672,
+  "compositional_share": 0.672,
+  "by_member_count": {
+    "2": {
+      "n": 719,
+      "listed_mw": 324,
+      "listed_pwg": 212,
+      "listed_union": 326,
+      "compositional": 393,
+      "compositional_share": 0.5466
+    },
+    "3": {
+      "n": 223,
+      "listed_mw": 2,
+      "listed_pwg": 0,
+      "listed_union": 2,
+      "compositional": 221,
+      "compositional_share": 0.991
+    },
+    "4+": {
+      "n": 58,
+      "listed_mw": 0,
+      "listed_pwg": 0,
+      "listed_union": 0,
+      "compositional": 58,
+      "compositional_share": 1.0
+    }
+  },
+  "xref_secondary_lens": {
+    "forms_matched": 71,
+    "in_cdsl_anchored": 71,
+    "in_cdsl_unanchored": 0,
+    "note": "DCS lemma forms form-matching the registered crosswalk; in_cdsl is the crosswalk's own verdict (consumed, not re-derived)."
+  },
+  "hypothesis": {
+    "claim": ">65% of top1000 DCS compounds are compositional (absent as standalone MW/PWG headword forms)",
+    "threshold_share": 0.65
+  },
+  "provenance": {
+    "top1000": {
+      "path": "samasacakra/top1000/data/top1000_typed.tsv",
+      "sha256": "d34cfbd3ac1d9016d80ab9beef2f4b90405d5bb69ca22c8fa82889dc2e17dc09",
+      "rows": 1000
+    },
+    "xref": {
+      "path": "csl-apidev/simple-search/dcs_xref/dcs_cdsl_xref.tsv",
+      "sha256": "208a62862b852077acc67f4aaacc2e581eaf0fe93ac1b8340cd93d6151974a3c",
+      "rows": 15902,
+      "recorded_commit": "ec569682e6cdb01cd4f911bd2016a90f23f17e30 (2026-07-03)"
+    },
+    "headword_exports": {
+      "MW-unique-key1-194084.txt": {
+        "sha256": "fa9190b911f5e0206aa925c7579e16139cea9d8a1a5da9eb09b1224b90e45ed0",
+        "lines": 194084
+      },
+      "MW-unique-key2-198489.txt": {
+        "sha256": "9c72d96e61d86f7c833cf51ca983b54ec1edd723799a953057ea4fdad3222043",
+        "lines": 198489
+      },
+      "PWG-unique-key1-106082.txt": {
+        "sha256": "fac06647a6171872bccfc11f6960c5829181236d9771fbd92c4a2abfa03a16b0",
+        "lines": 106082
+      },
+      "PWG-unique-key2-110438.txt": {
+        "sha256": "06298cc55f97cbe2ae4285a9c01f4c4306eb3e45058cab19a872c53b074b6926",
+        "lines": 110438
+      }
+    }
+  }
+}

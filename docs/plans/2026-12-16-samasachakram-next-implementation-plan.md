@@ -52,8 +52,8 @@ _Revised: 16-12-2026 (critique pass + research-agenda re-baseline): A1/A2/A5 mar
   2. **`W1.2`:** Draft the written per-node semantic hint policy (`ask_bv_role`, `ask_dvandva_or_ubhaya`, `ask_same_case`, `check_avyayi`) grounded in `reports/DRUMAM_SEMANTIC_SIGNALS_15-12-2026.md` under Roadmap ruling `D-6` (`100%` on `CANONICAL_DB` + `0` harm across all states, otherwise `"неоднозначно"`).
   3. **`W1.3`:** Verify remaining *dvigu* card/tree items (`D-2`–`D-4` in `ROADMAP_2026_2027.md`) against `docs/DRUMAM_DVIGU_LOGIC_08-12-2026.md` and `trainer.test.mjs`.
 
-### Unit A7 (Follow-Up) — Re-scoped `SC-H7` Sandhi-Split Eval on Sandhied Surface Forms
-- **Goal:** Benchmark Drumam's `splitCompound` / `firstMemberOf` and an external neural splitter (`DharmaMitra` / `SanskritShala`) on **sandhied surface forms** (`CANONICAL_DB` / `dcs-conllu` multiword `form`, not hyphen-stripped `example_pack` hiatus), stratified by `m=2` vs. `m>=4`.
+### Unit A7 (Follow-Up) — Re-scoped `SC-H7` Sandhi-Split Eval on Sandhied Surface Forms — **DONE**
+- Landed frozen `N=200` `dcs-conllu` sandhied bench (`samasacakra/top1000/data/sc_h7_dcs_sandhi_bench.tsv`), DharmaMitra `unsandhied` snapshot (`sc_h7_dharmamitra_snapshot.json`), extended `scripts/eval_sandhi_split.py --bench`, offline unit tests in `scripts/test_eval_sandhi_split.py`, and `reports/SC_H7_SANDHI_SPLIT_2026-12-16.md` (`MIXED`: `drumam_once` drops `0.8376 -> 0.5644` F0.5, while DharmaMitra valid-only holds `0.9170 -> 0.9152` F0.5 with doubled `m>=4` harm `4.6% -> 9.3%` and `16.0%` bare-token API errors).
 
 ---
 

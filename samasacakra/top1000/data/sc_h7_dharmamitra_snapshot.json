@@ -1,0 +1,1008 @@
+{
+  "benchmark": "SC-H7 DCS sandhied compound bench (N=200)",
+  "date": "2026-12-16",
+  "endpoint": "https://dharmamitra.org/api/tagging/",
+  "mode": "unsandhied",
+  "items": [
+    {
+      "id": "Mahābhārata-0337-MBh, 3, 40-2519:2-3",
+      "surface": "daṇḍadhārasya",
+      "raw": "daṇḍadhārasya_"
+    },
+    {
+      "id": "Mahābhārata-0575-MBh, 3, 278-2856:7-8",
+      "surface": "kṣamānvitaḥ",
+      "raw": "kṣamā_anvitaḥ_"
+    },
+    {
+      "id": "Mahābhārata-0430-MBh, 3, 133-2660:4-5",
+      "surface": "jitendriyāś",
+      "raw": "R_jita_indriyāḥ_"
+    },
+    {
+      "id": "Rāmāyaṇa-0254-Rām, Ār, 68-1802:4-5",
+      "surface": "haṃsayukte",
+      "raw": "R haṃsa_yukte_"
+    },
+    {
+      "id": "Rāmāyaṇa-0083-Rām, Ay, 8-1168:5-6",
+      "surface": "saubhāgyavattayā",
+      "raw": "9_saubhāgyavat_tayā_"
+    },
+    {
+      "id": "Rāmāyaṇa-0059-Rām, Bā, 60-1136:1-2",
+      "surface": "mahāvighnaḥ",
+      "raw": "mahā_vighnaḥ_"
+    },
+    {
+      "id": "Rāmāyaṇa-0156-Rām, Ay, 81-1378:5-6",
+      "surface": "rāghavakāraṇāt",
+      "raw": "rāghava_kāraṇāt_"
+    },
+    {
+      "id": "Rāmāyaṇa-0232-Rām, Ār, 46-1732:1-2",
+      "surface": "niṣkampapattrās",
+      "raw": "niṣkampa_pattrāḥ_"
+    },
+    {
+      "id": "Rāmāyaṇa-0026-Rām, Bā, 27-1095:5-6",
+      "surface": "dṛḍhanābhasunābhakau",
+      "raw": "dṛḍhanābha_sunābhakau_"
+    },
+    {
+      "id": "Rāmāyaṇa-0007-Rām, Bā, 8-1076:2-3",
+      "surface": "śrutadharmāṇo",
+      "raw": "mā_"
+    },
+    {
+      "id": "Mahābhārata-0385-MBh, 3, 88-2583:1-2",
+      "surface": "kāmakṛd",
+      "raw": "kāma_kṛt_"
+    },
+    {
+      "id": "Rāmāyaṇa-0144-Rām, Ay, 69-1352:5-6",
+      "surface": "naṣṭacetanām",
+      "raw": "naṣṭa_cetanām_"
+    },
+    {
+      "id": "Mahābhārata-0455-MBh, 3, 158-2692:1-2",
+      "surface": "rājadviṣṭaṃ",
+      "raw": "rāja_dviṣṭam_"
+    },
+    {
+      "id": "Mahābhārata-0330-MBh, 3, 33-2496:3-4",
+      "surface": "karmaratā",
+      "raw": "tā_"
+    },
+    {
+      "id": "Rāmāyaṇa-0133-Rām, Ay, 58-1262:2-3",
+      "surface": "cāpahasto",
+      "raw": "R cāpa_hastaḥ_"
+    },
+    {
+      "id": "Rāmāyaṇa-0187-Rām, Ār, 1-1510:3-4",
+      "surface": "niyatāhāraiḥ",
+      "raw": "bhiḥ___________"
+    },
+    {
+      "id": "Mahābhārata-0323-MBh, 3, 26-2481:5-6",
+      "surface": "samaprabhāvo",
+      "raw": "prabhāvaḥ_"
+    },
+    {
+      "id": "Rāmāyaṇa-0000-Rām, Bā, 1-1067:5-6",
+      "surface": "priyakāraṇāt",
+      "raw": "priya_kāraṇāt_"
+    },
+    {
+      "id": "Rāmāyaṇa-0033-Rām, Bā, 34-1102:1-2",
+      "surface": "samprahṛṣṭamanā",
+      "raw": "samprahṛṣṭa_manāḥ_"
+    },
+    {
+      "id": "Mahābhārata-0485-MBh, 3, 188-2747:5-6",
+      "surface": "māṃsādāḥ",
+      "raw": "māṃsa_ādāḥ_"
+    },
+    {
+      "id": "Rāmāyaṇa-0104-Rām, Ay, 29-1198:7-8",
+      "surface": "brāhmaṇottamau",
+      "raw": "brāhmaṇa_uttamau_"
+    },
+    {
+      "id": "Mahābhārata-0559-MBh, 3, 262-2836:3-4",
+      "surface": "baddhatūṇīraḥ",
+      "raw": "baddha_tūṇīraḥ_"
+    },
+    {
+      "id": "Rāmāyaṇa-0231-Rām, Ār, 45-1731:4-5",
+      "surface": "rājamantribhiḥ",
+      "raw": "rāja_mantribhiḥ_"
+    },
+    {
+      "id": "Mahābhārata-0487-MBh, 3, 190-2750:11-12",
+      "surface": "kurupravīra",
+      "raw": "kuru_pravīra_"
+    },
+    {
+      "id": "Mahābhārata-0312-MBh, 3, 15-2468:8-9",
+      "surface": "saṃgrāmamūrdhani",
+      "raw": "saṃgrāma_mūrdhani_"
+    },
+    {
+      "id": "Rāmāyaṇa-0167-Rām, Ay, 92-1411:6-7",
+      "surface": "vyālaniṣevitam",
+      "raw": "vyāla_niṣevitam_"
+    },
+    {
+      "id": "Rāmāyaṇa-0177-Rām, Ay, 102-1480:7-8",
+      "surface": "putrajanmani",
+      "raw": "putra_janmani_"
+    },
+    {
+      "id": "Mahābhārata-0569-MBh, 3, 272-2847:5-6",
+      "surface": "vānarapuṃgavam",
+      "raw": "___________"
+    },
+    {
+      "id": "Rāmāyaṇa-0106-Rām, Ay, 31-1206:2-3",
+      "surface": "rājaguṇaiḥ",
+      "raw": "rāja_guṇaiḥ_"
+    },
+    {
+      "id": "Mahābhārata-0572-MBh, 3, 275-2852:2-3",
+      "surface": "devarṣisahitaḥ",
+      "raw": "devarṣi_sahitaḥ_"
+    },
+    {
+      "id": "Mahābhārata-0377-MBh, 3, 80-2569:4-5",
+      "surface": "rājasūyaśatena",
+      "raw": "rājasūya_śatena_"
+    },
+    {
+      "id": "Rāmāyaṇa-0135-Rām, Ay, 60-1290:5-6",
+      "surface": "ambuhīnam",
+      "raw": "hīnam_"
+    },
+    {
+      "id": "Mahābhārata-0512-MBh, 3, 215-2781:5-6",
+      "surface": "lohitabhojanā",
+      "raw": "hita_bhojanā_"
+    },
+    {
+      "id": "Mahābhārata-0375-MBh, 3, 78-2563:1-2",
+      "surface": "akṣajña",
+      "raw": "akṣa_jña_"
+    },
+    {
+      "id": "Mahābhārata-0379-MBh, 3, 82-2573:1-2",
+      "surface": "kṛttikāmaghayoś",
+      "raw": "tikā_maghayoḥ_"
+    },
+    {
+      "id": "Mahābhārata-0574-MBh, 3, 277-2855:1-2",
+      "surface": "svarājye",
+      "raw": "sva_rājye_"
+    },
+    {
+      "id": "Rāmāyaṇa-0014-Rām, Bā, 15-1083:5-6",
+      "surface": "raktāsyaṃ",
+      "raw": "R rakta_āsyam_"
+    },
+    {
+      "id": "Mahābhārata-0418-MBh, 3, 121-2644:7-8",
+      "surface": "mahānadīm",
+      "raw": "mahānadīm_"
+    },
+    {
+      "id": "Rāmāyaṇa-0079-Rām, Ay, 4-1161:1-2",
+      "surface": "lakṣmaṇemāṃ",
+      "raw": "lakṣmaṇa_imām_"
+    },
+    {
+      "id": "Rāmāyaṇa-0208-Rām, Ār, 22-1618:6-7",
+      "surface": "saṃdhyākālaṃ",
+      "raw": "saṃdhyā_kālam_"
+    },
+    {
+      "id": "Rāmāyaṇa-0225-Rām, Ār, 39-1717:2-3",
+      "surface": "tīkṣṇamantrāḥ",
+      "raw": "tīkṣṇa_mantrāḥ_"
+    },
+    {
+      "id": "Rāmāyaṇa-0095-Rām, Ay, 20-1185:6-7",
+      "surface": "duḥkhaharṣayoḥ",
+      "raw": "duḥkha_harṣayoḥ_"
+    },
+    {
+      "id": "Rāmāyaṇa-0257-Rām, Ār, 71-1812:7-8",
+      "surface": "dhātumaṇḍitaḥ",
+      "raw": "7_dhātumaṇḍitaḥ_"
+    },
+    {
+      "id": "Mahābhārata-0561-MBh, 3, 264-2839:4-5",
+      "surface": "tālagatā",
+      "raw": "tāla_gatā_"
+    },
+    {
+      "id": "Mahābhārata-0325-MBh, 3, 28-2483:5-6",
+      "surface": "bāṇaśatāni",
+      "raw": "bāṇa_śatāni_"
+    },
+    {
+      "id": "Mahābhārata-0358-MBh, 3, 61-2539:3-4",
+      "surface": "tapovṛddhān",
+      "raw": "tapaḥ_vṛddhān_"
+    },
+    {
+      "id": "Mahābhārata-0357-MBh, 3, 60-2538:6-7",
+      "surface": "śramakarśitaḥ",
+      "raw": "śrama_karśitaḥ_"
+    },
+    {
+      "id": "Rāmāyaṇa-0000-Rām, Bā, 1-1067:3-4",
+      "surface": "rāmacaritaṃ",
+      "raw": "rāmacaritam_"
+    },
+    {
+      "id": "Mahābhārata-0446-MBh, 3, 149-2682:4-5",
+      "surface": "snigdhagambhīrayā",
+      "raw": "snigdha_gambhīrayā_"
+    },
+    {
+      "id": "Rāmāyaṇa-0133-Rām, Ay, 58-1262:5-6",
+      "surface": "gajajighāṃsunā",
+      "raw": "gaja_jighāṃsunā_"
+    },
+    {
+      "id": "Mahābhārata-0440-MBh, 3, 143-2673:2-3",
+      "surface": "mṛgajātāni",
+      "raw": "mṛga_jātāni_"
+    },
+    {
+      "id": "Rāmāyaṇa-0049-Rām, Bā, 50-1119:1-2",
+      "surface": "prajāpatisutas",
+      "raw": "prajāpati_sutaḥ_"
+    },
+    {
+      "id": "Rāmāyaṇa-0236-Rām, Ār, 50-1744:4-5",
+      "surface": "nīlāṅgaṃ",
+      "raw": "R nīla_aṅgam_"
+    },
+    {
+      "id": "Mahābhārata-0540-MBh, 3, 243-2815:6-7",
+      "surface": "pārśvasthān",
+      "raw": "pārśva_sthān_"
+    },
+    {
+      "id": "Mahābhārata-0354-MBh, 3, 57-2535:6-7",
+      "surface": "nalasārathiḥ",
+      "raw": "nala_sārathiḥ_"
+    },
+    {
+      "id": "Mahābhārata-0521-MBh, 3, 224-2792:1-2",
+      "surface": "bhojanācchādane",
+      "raw": "bhojana_ācchādane_"
+    },
+    {
+      "id": "Mahābhārata-0318-MBh, 3, 21-2474:6-7",
+      "surface": "mahormiṇaḥ",
+      "raw": "mahā_ūrmiṇaḥ_"
+    },
+    {
+      "id": "Mahābhārata-0320-MBh, 3, 23-2476:3-4",
+      "surface": "parvatacitaḥ",
+      "raw": "parvata_citaḥ_"
+    },
+    {
+      "id": "Rāmāyaṇa-0095-Rām, Ay, 20-1185:1-2",
+      "surface": "khaḍgadhārā",
+      "raw": "haḍga_dhārā_"
+    },
+    {
+      "id": "Mahābhārata-0323-MBh, 3, 26-2481:3-4",
+      "surface": "mahānubhāva",
+      "raw": "mahā_anubhāva_"
+    },
+    {
+      "id": "Mahābhārata-0574-MBh, 3, 277-2855:6-7",
+      "surface": "svayambhuvihitād",
+      "raw": "svayambhu_vihitāt_"
+    },
+    {
+      "id": "Rāmāyaṇa-0138-Rām, Ay, 63-1323:3-4",
+      "surface": "dhūmāgraṃ",
+      "raw": "dhūma_agram_"
+    },
+    {
+      "id": "Mahābhārata-0397-MBh, 3, 100-2612:1-2",
+      "surface": "bharadvājāśrame",
+      "raw": "bharadvāja_āśrame_"
+    },
+    {
+      "id": "Mahābhārata-0481-MBh, 3, 184-2741:3-4",
+      "surface": "prītiyuktena",
+      "raw": "prīti_yuktena_"
+    },
+    {
+      "id": "Rāmāyaṇa-0247-Rām, Ār, 61-1769:5-6",
+      "surface": "bhāryāpahāriṇam",
+      "raw": "bhāryā_apahāriṇam_"
+    },
+    {
+      "id": "Mahābhārata-0532-MBh, 3, 235-2806:1-2",
+      "surface": "ajātaśatrus",
+      "raw": "ajātaśatruḥ_"
+    },
+    {
+      "id": "Mahābhārata-0377-MBh, 3, 80-2569:1-2",
+      "surface": "rājasūyāśvamedhābhyāṃ",
+      "raw": "R rājasūya_aśvamedhābhyām_"
+    },
+    {
+      "id": "Mahābhārata-0306-MBh, 3, 9-2462:1-2",
+      "surface": "vanasthāṃs",
+      "raw": "_______"
+    },
+    {
+      "id": "Mahābhārata-0516-MBh, 3, 219-2786:2-3",
+      "surface": "krīḍitukāmo",
+      "raw": "___"
+    },
+    {
+      "id": "Mahābhārata-0389-MBh, 3, 92-2600:5-6",
+      "surface": "hīnavṛttān",
+      "raw": "hīna_vṛttān_"
+    },
+    {
+      "id": "Mahābhārata-0379-MBh, 3, 82-2573:5-6",
+      "surface": "siddhaniṣevitām",
+      "raw": "siddha_niṣevitām_"
+    },
+    {
+      "id": "Mahābhārata-0567-MBh, 3, 270-2845:5-6",
+      "surface": "vajravegapramāthinau",
+      "raw": "R vajravega_pramāthinau_"
+    },
+    {
+      "id": "Mahābhārata-0578-MBh, 3, 281-2860:3-4",
+      "surface": "vanāntāṃś",
+      "raw": "_______"
+    },
+    {
+      "id": "Mahābhārata-0403-MBh, 3, 106-2618:2-3",
+      "surface": "hitakāmena",
+      "raw": "hita_kāmena_"
+    },
+    {
+      "id": "Mahābhārata-0578-MBh, 3, 281-2860:5-6",
+      "surface": "prajāsaṃyamano",
+      "raw": "prajā_saṃyamano_"
+    },
+    {
+      "id": "Rāmāyaṇa-0003-Rām, Bā, 4-1072:1-2",
+      "surface": "prāptarājyasya",
+      "raw": "prāpta_rājyasya_"
+    },
+    {
+      "id": "Mahābhārata-0578-MBh, 3, 281-2860:2-3",
+      "surface": "kaṭhinabhāraṃ",
+      "raw": "kaṭhina_bhāram_"
+    },
+    {
+      "id": "Mahābhārata-0542-MBh, 3, 245-2817:3-4",
+      "surface": "dānadharmo",
+      "raw": "R dāna_dharmaḥ_"
+    },
+    {
+      "id": "Rāmāyaṇa-0067-Rām, Bā, 68-1146:5-6",
+      "surface": "vīryanirjitām",
+      "raw": "R vīrya_nirjitām_"
+    },
+    {
+      "id": "Mahābhārata-0441-MBh, 3, 144-2674:5-6",
+      "surface": "vivarṇavadanāṃ",
+      "raw": "vivarṇa_vadanām_"
+    },
+    {
+      "id": "Rāmāyaṇa-0088-Rām, Ay, 13-1174:4-6",
+      "surface": "maṇividrumatoraṇam",
+      "raw": "maṇi_vidruma_toraṇam_"
+    },
+    {
+      "id": "Rāmāyaṇa-0120-Rām, Ay, 45-1231:1-3",
+      "surface": "harmyaprāsādasampannāṃ",
+      "raw": "harmya_prāsāda_sampannām_"
+    },
+    {
+      "id": "Mahābhārata-0299-MBh, 3, 2-2455:1-3",
+      "surface": "avidyākarmatṛṣṇābhir",
+      "raw": "avidyā_karma_tṛṣṇābhiḥ_"
+    },
+    {
+      "id": "Mahābhārata-0337-MBh, 3, 40-2519:5-7",
+      "surface": "samānavrataveṣayā",
+      "raw": "samāna_vrata_veṣayā_"
+    },
+    {
+      "id": "Mahābhārata-0564-MBh, 3, 267-2842:1-3",
+      "surface": "prabhūtamadhumāṃseṣu",
+      "raw": "prabhūta_madhu_māṃseṣu_"
+    },
+    {
+      "id": "Mahābhārata-0416-MBh, 3, 119-2642:3-5",
+      "surface": "pitṛlokabhūmau",
+      "raw": "pitṛ_loka_bhūmau_"
+    },
+    {
+      "id": "Rāmāyaṇa-0194-Rām, Ār, 8-1545:2-4",
+      "surface": "vaśyendriyatvaṃ",
+      "raw": "vaśyā_indriya_tvam_"
+    },
+    {
+      "id": "Mahābhārata-0442-MBh, 3, 145-2675:1-3",
+      "surface": "balihomārcitaṃ",
+      "raw": "bali_homa_arcitam_"
+    },
+    {
+      "id": "Rāmāyaṇa-0208-Rām, Ār, 22-1618:4-6",
+      "surface": "toyaśoṣitadhāriṇaḥ",
+      "raw": "toya_śoṣita_dhāriṇaḥ_"
+    },
+    {
+      "id": "Mahābhārata-0452-MBh, 3, 155-2689:1-3",
+      "surface": "bahutālasamutsedhāḥ",
+      "raw": "bahu_tāla_samutsedhāḥ_"
+    },
+    {
+      "id": "Mahābhārata-0485-MBh, 3, 188-2747:4-6",
+      "surface": "tapaḥsatyavivarjitāḥ",
+      "raw": "tapaḥ_satya_vivarjitāḥ_"
+    },
+    {
+      "id": "Rāmāyaṇa-0004-Rām, Bā, 5-1073:1-3",
+      "surface": "sāmantarājasaṃghaiś",
+      "raw": "sāmanta_rāja_saṃghaiḥ_"
+    },
+    {
+      "id": "Mahābhārata-0391-MBh, 3, 94-2602:3-5",
+      "surface": "dāsīśatavṛtā",
+      "raw": "R dāsī_śata_vṛtā_"
+    },
+    {
+      "id": "Mahābhārata-0549-MBh, 3, 252-2825:3-5",
+      "surface": "girikūṭakalpam",
+      "raw": "__________"
+    },
+    {
+      "id": "Mahābhārata-0445-MBh, 3, 148-2681:1-3",
+      "surface": "ātmayogasamāyukto",
+      "raw": "R ātma_yoga_samāyuktaḥ_"
+    },
+    {
+      "id": "Rāmāyaṇa-0149-Rām, Ay, 74-1359:4-6",
+      "surface": "viṭaṅkāgravimānakaiḥ",
+      "raw": "___________"
+    },
+    {
+      "id": "Rāmāyaṇa-0071-Rām, Bā, 72-1151:4-6",
+      "surface": "sarvābharaṇabhūṣitaiḥ",
+      "raw": "sarva_ābharaṇa_bhūṣitaiḥ_"
+    },
+    {
+      "id": "Rāmāyaṇa-0128-Rām, Ay, 53-1251:1-3",
+      "surface": "ārtasvaraparimlānā",
+      "raw": "mlānā_"
+    },
+    {
+      "id": "Rāmāyaṇa-0219-Rām, Ār, 33-1691:2-4",
+      "surface": "maharṣigaṇair",
+      "raw": "mahā_ṛṣi_gaṇaiḥ_"
+    },
+    {
+      "id": "Mahābhārata-0565-MBh, 3, 268-2843:4-6",
+      "surface": "mīnanakrasamākulāḥ",
+      "raw": "mīna_nakra_samākulāḥ_"
+    },
+    {
+      "id": "Mahābhārata-0478-MBh, 3, 181-2737:1-3",
+      "surface": "kathāsaṃjananārthāya",
+      "raw": "kathā_saṃjanana_arthāya_"
+    },
+    {
+      "id": "Mahābhārata-0301-MBh, 3, 4-2457:4-6",
+      "surface": "divākarasamadyutiḥ",
+      "raw": "divākara_sama_dyutiḥ_"
+    },
+    {
+      "id": "Rāmāyaṇa-0227-Rām, Ār, 41-1720:5-7",
+      "surface": "maṇiratnasuvarṇinaḥ",
+      "raw": "maṇi_ratna_suvarṇinaḥ_"
+    },
+    {
+      "id": "Rāmāyaṇa-0077-Rām, Ay, 2-1159:2-4",
+      "surface": "dharmārthaviduṣo",
+      "raw": "dharma_artha_viduṣaḥ_"
+    },
+    {
+      "id": "Rāmāyaṇa-0170-Rām, Ay, 95-1440:7-9",
+      "surface": "mṛdaṅgaghoṣapratimo",
+      "raw": "mṛdaṅga_ghoṣa_pratimaḥ_"
+    },
+    {
+      "id": "Mahābhārata-0367-MBh, 3, 70-2555:2-4",
+      "surface": "viṣavimuktātmā",
+      "raw": "_____________"
+    },
+    {
+      "id": "Mahābhārata-0442-MBh, 3, 145-2675:1-3",
+      "surface": "nadījālasamākīrṇān",
+      "raw": "Raiḥ_nadī_jāla_samākīrṇān_"
+    },
+    {
+      "id": "Rāmāyaṇa-0232-Rām, Ār, 46-1732:1-3",
+      "surface": "madbhayārtaḥ",
+      "raw": "mad_bhaya_ārtaḥ_"
+    },
+    {
+      "id": "Mahābhārata-0435-MBh, 3, 138-2667:4-6",
+      "surface": "raibhyāvasathadarśanāt",
+      "raw": "raibhya_āvasatha_darśanāt_"
+    },
+    {
+      "id": "Mahābhārata-0299-MBh, 3, 2-2455:1-3",
+      "surface": "ijyādhyayanadānāni",
+      "raw": "R fl_fl_fl_fl_fl_"
+    },
+    {
+      "id": "Mahābhārata-0490-MBh, 3, 193-2753:1-3",
+      "surface": "putrasaṃkrāmitaśrīs",
+      "raw": "putra_saṃkrāmita_śrī_"
+    },
+    {
+      "id": "Mahābhārata-0454-MBh, 3, 157-2691:1-3",
+      "surface": "suparṇānilavegena",
+      "raw": "suparṇa_anila_vegena_"
+    },
+    {
+      "id": "Rāmāyaṇa-0128-Rām, Ay, 53-1251:4-6",
+      "surface": "dīnanāgaturaṃgamā",
+      "raw": "R dīna_nāga_turaṃgamā_"
+    },
+    {
+      "id": "Rāmāyaṇa-0041-Rām, Bā, 42-1111:4-6",
+      "surface": "sarvapāpavināśinī",
+      "raw": "pāpa_vināśinī_"
+    },
+    {
+      "id": "Rāmāyaṇa-0023-Rām, Bā, 24-1092:6-8",
+      "surface": "rājaputramahātmabhiḥ",
+      "raw": "R rāja_putra_mahātmabhiḥ_"
+    },
+    {
+      "id": "Mahābhārata-0338-MBh, 3, 41-2521:6-8",
+      "surface": "bhaganetrahan",
+      "raw": "bhaga_netra_han_"
+    },
+    {
+      "id": "Mahābhārata-0468-MBh, 3, 171-2708:4-6",
+      "surface": "saṃrūḍhaśaravikṣatam",
+      "raw": "saṃrūḍha_śara_vikṣatam_"
+    },
+    {
+      "id": "Mahābhārata-0384-MBh, 3, 87-2582:5-7",
+      "surface": "vānīravanamālinī",
+      "raw": "R vānīra_vanamālinī_"
+    },
+    {
+      "id": "Mahābhārata-0446-MBh, 3, 149-2682:1-3",
+      "surface": "samucchritamahākāyo",
+      "raw": "ha_"
+    },
+    {
+      "id": "Rāmāyaṇa-0022-Rām, Bā, 23-1091:4-6",
+      "surface": "bilvatindukapāṭalaiḥ",
+      "raw": "bilva_tinduka_pāṭalaiḥ_"
+    },
+    {
+      "id": "Rāmāyaṇa-0230-Rām, Ār, 44-1727:5-8",
+      "surface": "snigdhatālaphalopamau",
+      "raw": "snigdha_tāla_phala_upamau_"
+    },
+    {
+      "id": "Rāmāyaṇa-0222-Rām, Ār, 36-1702:1-4",
+      "surface": "krīḍāratividhijñānāṃ",
+      "raw": "krīḍā_rati_vidhi_jñānām_"
+    },
+    {
+      "id": "Rāmāyaṇa-0192-Rām, Ār, 6-1538:5-8",
+      "surface": "bahupuṣpaphaladrumam",
+      "raw": "bahu_puṣpa_phala_drumam_"
+    },
+    {
+      "id": "Mahābhārata-0431-MBh, 3, 134-2661:3-6",
+      "surface": "śucikarmaikabhaktir",
+      "raw": "śuci_karmā_eka_bhaktiḥ_"
+    },
+    {
+      "id": "Mahābhārata-0330-MBh, 3, 33-2496:5-8",
+      "surface": "iṣṭāniṣṭaphalapradaḥ",
+      "raw": "__________"
+    },
+    {
+      "id": "Mahābhārata-0482-MBh, 3, 185-2742:4-7",
+      "surface": "ārdracīrajaṭādharam",
+      "raw": "haram_"
+    },
+    {
+      "id": "Mahābhārata-0439-MBh, 3, 142-2672:4-7",
+      "surface": "bhīmārjunapadaiṣiṇaḥ",
+      "raw": "bhīma_arjuna_pada_eṣiṇaḥ_"
+    },
+    {
+      "id": "Mahābhārata-0417-MBh, 3, 120-2643:1-5",
+      "surface": "savṛṣṇibhojāndhakayodhamukhyā",
+      "raw": "sa_vṛṣṇi_bhoja_andhaka_yodha_mukhyā_"
+    },
+    {
+      "id": "Mahābhārata-0455-MBh, 3, 158-2692:6-9",
+      "surface": "sarvayakṣagaṇādhipaḥ",
+      "raw": "sarva_yakṣa_gaṇa_adhipaḥ_"
+    },
+    {
+      "id": "Mahābhārata-0513-MBh, 3, 216-2782:5-8",
+      "surface": "kālānalasamadyutim",
+      "raw": "ma_anala_sama_dyutim_"
+    },
+    {
+      "id": "Mahābhārata-0443-MBh, 3, 146-2679:5-8",
+      "surface": "ghṛṣṭopalaśilātalam",
+      "raw": "ghṛṣṭa_upala_śilā_talam_"
+    },
+    {
+      "id": "Rāmāyaṇa-0176-Rām, Ay, 101-1477:1-4",
+      "surface": "dvijātidevātithipūjanaṃ",
+      "raw": "dvijāti_deva_atithi_pūjanam_"
+    },
+    {
+      "id": "Mahābhārata-0471-MBh, 3, 174-2711:1-5",
+      "surface": "tapodamācārasamādhiyuktās",
+      "raw": "tapaḥ_dama_ācāra_samādhi_yuktāḥ_"
+    },
+    {
+      "id": "Rāmāyaṇa-0129-Rām, Ay, 54-1252:3-6",
+      "surface": "pūrṇacandropamaprabham",
+      "raw": "pūrṇa_candra_upama_prabham_"
+    },
+    {
+      "id": "Rāmāyaṇa-0109-Rām, Ay, 34-1210:1-4",
+      "surface": "murajapaṇavameghaghoṣavad",
+      "raw": "muraja_paṇava_megha_ghoṣavat_"
+    },
+    {
+      "id": "Mahābhārata-0382-MBh, 3, 85-2578:5-8",
+      "surface": "rājarṣigaṇasevitām",
+      "raw": "rājarṣi_gaṇa_sevitām_"
+    },
+    {
+      "id": "Mahābhārata-0358-MBh, 3, 61-2539:1-6",
+      "surface": "kuñjaradvīpimahiṣaśārdūlarkṣamṛgān",
+      "raw": "kuñjara_dvīpi_mahiṣa_śārdūla_ṛkṣa_mṛgān_"
+    },
+    {
+      "id": "Rāmāyaṇa-0135-Rām, Ay, 60-1290:4-7",
+      "surface": "hāhābhūtakulāṅganā",
+      "raw": "hāhā_bhūta_kula_aṅganā_"
+    },
+    {
+      "id": "Mahābhārata-0483-MBh, 3, 186-2743:1-4",
+      "surface": "phullapadmaviśālākṣaṃ",
+      "raw": "phulla_padma_viśāla_akṣam_"
+    },
+    {
+      "id": "Mahābhārata-0454-MBh, 3, 157-2691:1-6",
+      "surface": "gadāparighanistriṃśaśaktiśūlaparaśvadhāḥ",
+      "raw": "gadā_parigha_nistriṃśa_śakti_śūla_paraśvadhāḥ_"
+    },
+    {
+      "id": "Rāmāyaṇa-0209-Rām, Ār, 23-1619:4-7",
+      "surface": "ghoravarmāyudhadhvajam",
+      "raw": "__________"
+    },
+    {
+      "id": "Mahābhārata-0467-MBh, 3, 170-2706:4-7",
+      "surface": "māṃsamedovasāśibhiḥ",
+      "raw": "māṃsa_medaḥ_vasā_āśibhiḥ_"
+    },
+    {
+      "id": "Mahābhārata-0476-MBh, 3, 179-2731:5-8",
+      "surface": "sarvabhūtasukhāvahaḥ",
+      "raw": "sarva_bhūta_sukha_āvahaḥ_"
+    },
+    {
+      "id": "Rāmāyaṇa-0216-Rām, Ār, 30-1667:1-4",
+      "surface": "sarvadivyāstrayoktāraṃ",
+      "raw": "tāram_"
+    },
+    {
+      "id": "Rāmāyaṇa-0253-Rām, Ār, 67-1781:4-7",
+      "surface": "bhagnasakthiśiromukhaḥ",
+      "raw": "bhagna_sakthi_śiraḥ_mukhaḥ_"
+    },
+    {
+      "id": "Rāmāyaṇa-0042-Rām, Bā, 43-1112:3-6",
+      "surface": "maharṣisamatejasā",
+      "raw": "mahā_ṛṣi_sama_tejasā_"
+    },
+    {
+      "id": "Mahābhārata-0452-MBh, 3, 155-2689:5-8",
+      "surface": "bālasūryasamaprabhāḥ",
+      "raw": "bāla_sūrya_sama_prabhāḥ_"
+    },
+    {
+      "id": "Mahābhārata-0358-MBh, 3, 61-2539:1-4",
+      "surface": "vasiṣṭhabhṛgvatrisamais",
+      "raw": "___________________"
+    },
+    {
+      "id": "Mahābhārata-0503-MBh, 3, 206-2769:1-4",
+      "surface": "lokavṛttāntavṛttajñā",
+      "raw": "loka_vṛttānta_vṛtta_jñā_"
+    },
+    {
+      "id": "Mahābhārata-0551-MBh, 3, 254-2827:2-5",
+      "surface": "svadharmārthaviniścayajñaṃ",
+      "raw": "svadharma_artha_viniścaya_jñam_"
+    },
+    {
+      "id": "Mahābhārata-0454-MBh, 3, 157-2691:2-7",
+      "surface": "kiṃnaramahānāgamunigandharvarākṣasān",
+      "raw": "kiṃnara_mahā_nāga_muni_gandharva_rākṣasān_"
+    },
+    {
+      "id": "Mahābhārata-0444-MBh, 3, 147-2680:5-8",
+      "surface": "buddhisattvabalānvitaḥ",
+      "raw": "buddhi_sattva_bala_anvitaḥ_"
+    },
+    {
+      "id": "Rāmāyaṇa-0164-Rām, Ay, 89-1398:3-6",
+      "surface": "madhumūlaphalāśanaḥ",
+      "raw": "madhu_mūla_phala_aśanaḥ_"
+    },
+    {
+      "id": "Mahābhārata-0454-MBh, 3, 157-2691:4-7",
+      "surface": "bāṇakhaḍgadhanurdharam",
+      "raw": "bāṇa_khaḍga_dhanuḥ_dharam_"
+    },
+    {
+      "id": "Mahābhārata-0473-MBh, 3, 176-2725:1-4",
+      "surface": "madbāhubalasaṃstabdhau",
+      "raw": "mad_bāhu_bala_saṃstabdhau_"
+    },
+    {
+      "id": "Mahābhārata-0511-MBh, 3, 214-2780:6-9",
+      "surface": "dvādaśākṣibhujakramaḥ",
+      "raw": "dvādaśa_akṣi_bhuja_kramaḥ_"
+    },
+    {
+      "id": "Rāmāyaṇa-0188-Rām, Ār, 2-1511:4-7",
+      "surface": "śaracāpāsidhāriṇau",
+      "raw": "_____________"
+    },
+    {
+      "id": "Mahābhārata-0339-MBh, 3, 42-2523:4-7",
+      "surface": "svakarmaphalanirjitām",
+      "raw": "sva_karma_phala_nirjitām_"
+    },
+    {
+      "id": "Rāmāyaṇa-0052-Rām, Bā, 53-1123:5-8",
+      "surface": "tvadbrahmabalasaṃbhṛtām",
+      "raw": "tvad_brahma_bala_saṃbhṛtām_"
+    },
+    {
+      "id": "Rāmāyaṇa-0200-Rām, Ār, 14-1585:5-8",
+      "surface": "samitpuṣpakuśodakam",
+      "raw": "samidh_puṣpa_kuśa_udakam_"
+    },
+    {
+      "id": "Mahābhārata-0557-MBh, 3, 260-2834:4-7",
+      "surface": "kāmarūpabalānvitān",
+      "raw": "kāma_rūpa_bala_anvitān_"
+    },
+    {
+      "id": "Mahābhārata-0309-MBh, 3, 12-2465:4-7",
+      "surface": "bhinnabherīsamasvanam",
+      "raw": "bhinna_bherī_sama_svanam_"
+    },
+    {
+      "id": "Rāmāyaṇa-0046-Rām, Bā, 47-1116:1-4",
+      "surface": "padmapattraviśālākṣau",
+      "raw": "padma_pattra_viśāla_akṣau_"
+    },
+    {
+      "id": "Mahābhārata-0531-MBh, 3, 234-2805:1-4",
+      "surface": "gadāśaktyasivṛṣṭīs",
+      "raw": "R gadā_śakti_asi_vṛṣṭīḥ_"
+    },
+    {
+      "id": "Rāmāyaṇa-0216-Rām, Ār, 30-1667:1-6",
+      "surface": "devadānavagandharvapiśācapatagoragaiḥ",
+      "raw": "deva_dānava_gandharva_piśāca_pataga_uragaiḥ_"
+    },
+    {
+      "id": "Mahābhārata-0471-MBh, 3, 174-2711:5-9",
+      "surface": "himottarīyāruṇapāṇḍusānau",
+      "raw": "bhima_uttarīya_aruṇa_pāṇḍu_sānau_"
+    },
+    {
+      "id": "Mahābhārata-0561-MBh, 3, 264-2839:1-4",
+      "surface": "tulyārimitratāṃ",
+      "raw": "tulya_ari_mitra_tām_"
+    },
+    {
+      "id": "Rāmāyaṇa-0226-Rām, Ār, 40-1718:1-4",
+      "surface": "maṇipravaraśṛṅgāgraḥ",
+      "raw": "maṇi_pravara_śṛṅga_agraḥ_"
+    },
+    {
+      "id": "Mahābhārata-0470-MBh, 3, 173-2710:1-4",
+      "surface": "tvadarthasiddhyartham",
+      "raw": "tvad_artha_siddhi_artham_"
+    },
+    {
+      "id": "Mahābhārata-0561-MBh, 3, 264-2839:1-7",
+      "surface": "prāsāsiśūlaparaśumudgarālātadhāriṇīḥ",
+      "raw": "prāsa_asi_śūla_paraśu_mudgara_alāta_dhāriṇīḥ_"
+    },
+    {
+      "id": "Mahābhārata-0458-MBh, 3, 161-2696:1-4",
+      "surface": "kādambakāraṇḍavahaṃsajuṣṭāḥ",
+      "raw": "kādamba_kāraṇḍava_haṃsa_juṣṭāḥ_"
+    },
+    {
+      "id": "Mahābhārata-0453-MBh, 3, 156-2690:1-4",
+      "surface": "dānadharmatapaḥśaucair",
+      "raw": "dāna_dharma_tapaḥ_śaucaiḥ_"
+    },
+    {
+      "id": "Rāmāyaṇa-0155-Rām, Ay, 80-1369:1-5",
+      "surface": "vareṣucāpāsidharau",
+      "raw": "__vara_iṣu_cāpa_asi_dharau_"
+    },
+    {
+      "id": "Rāmāyaṇa-0244-Rām, Ār, 58-1755:5-8",
+      "surface": "pakvatālaphalastanī",
+      "raw": "pakva_tāla_phala_stanā_"
+    },
+    {
+      "id": "Rāmāyaṇa-0204-Rām, Ār, 18-1608:4-7",
+      "surface": "cīrakṛṣṇājināmbarau",
+      "raw": "cīra_kṛṣṇa_ajina_ambarau_"
+    },
+    {
+      "id": "Mahābhārata-0443-MBh, 3, 146-2679:1-4",
+      "surface": "kadalīvanamadhyastham",
+      "raw": "madhya_stham_"
+    },
+    {
+      "id": "Rāmāyaṇa-0108-Rām, Ay, 33-1209:2-6",
+      "surface": "mahendropamajātagarbhiṇīṃ",
+      "raw": "mahā_indra_upama_jāta_garbhiṇīm_"
+    },
+    {
+      "id": "Rāmāyaṇa-0181-Rām, Ay, 106-1484:3-7",
+      "surface": "rugṇagajavājirathadhvajām",
+      "raw": "R rugṇa_gaja_vāji_ratha_dhvajām_"
+    },
+    {
+      "id": "Mahābhārata-0588-MBh, 3, 291-2870:1-5",
+      "surface": "tvadvīryarūpasattvaujā",
+      "raw": "tvad_vīrya_rūpa_sattva_ojāḥ_"
+    },
+    {
+      "id": "Mahābhārata-0544-MBh, 3, 247-2819:5-8",
+      "surface": "samaloṣṭāśmakāñcanaḥ",
+      "raw": "sama_loṣṭa_aśma_kāñcanaḥ_"
+    },
+    {
+      "id": "Mahābhārata-0560-MBh, 3, 263-2837:5-8",
+      "surface": "kuśalājaśamīlavaiḥ",
+      "raw": "kuśa_lāja_śamī_lavaiḥ_"
+    },
+    {
+      "id": "Rāmāyaṇa-0226-Rām, Ār, 40-1718:1-4",
+      "surface": "madvadhodyataśastreṇa",
+      "raw": "mad_vadha_udyata_śastreṇa_"
+    },
+    {
+      "id": "Mahābhārata-0447-MBh, 3, 150-2683:4-7",
+      "surface": "bālārkasadṛśadyuti",
+      "raw": "bāla_arka_sadṛśa_dyuti_"
+    },
+    {
+      "id": "Mahābhārata-0408-MBh, 3, 111-2628:5-8",
+      "surface": "svādukāmaphalapradaiḥ",
+      "raw": "svādu_kāma_phala_pradaiḥ_"
+    },
+    {
+      "id": "Mahābhārata-0340-MBh, 3, 43-2524:1-4",
+      "surface": "sitābhrakūṭapratimāḥ",
+      "raw": "sita_abhra_kūṭa_pratimāḥ_"
+    },
+    {
+      "id": "Rāmāyaṇa-0102-Rām, Ay, 27-1196:1-4",
+      "surface": "kuśakāśaśareṣīkā",
+      "raw": "kuśa_kāśa_śara_iṣīkā_"
+    },
+    {
+      "id": "Mahābhārata-0404-MBh, 3, 107-2624:1-4",
+      "surface": "phalamūlāmbubhakṣo",
+      "raw": "phala_mūla_ambu_bhakṣaḥ_"
+    },
+    {
+      "id": "Mahābhārata-0358-MBh, 3, 61-2539:1-4",
+      "surface": "kiṃśukāśokabakulapuṃnāgair",
+      "raw": "kiṃśuka_aśoka_bakula_puṃnāgaiḥ_"
+    },
+    {
+      "id": "Mahābhārata-0572-MBh, 3, 275-2852:2-5",
+      "surface": "sadvṛttamārgasthe",
+      "raw": "sat_vṛtta_mārga_sthe_"
+    },
+    {
+      "id": "Mahābhārata-0322-MBh, 3, 25-2478:1-4",
+      "surface": "mayūradātyūhacakorasaṃghās",
+      "raw": "mayūra_dātyūha_cakora_saṃghāḥ_"
+    },
+    {
+      "id": "Mahābhārata-0348-MBh, 3, 51-1278:1-4",
+      "surface": "hastyaśvarathaghoṣeṇa",
+      "raw": "hasti_aśva_ratha_ghoṣeṇa_"
+    },
+    {
+      "id": "Mahābhārata-0309-MBh, 3, 12-2465:1-4",
+      "surface": "bhīmabāhubalotpiṣṭe",
+      "raw": "bhīma_bāhu_bala_utpiṣṭe_"
+    },
+    {
+      "id": "Mahābhārata-0443-MBh, 3, 146-2679:5-8",
+      "surface": "dhātudrumamṛgāṇḍajaiḥ",
+      "raw": "dhātu_druma_mṛga_aṇḍajaiḥ_"
+    },
+    {
+      "id": "Mahābhārata-0443-MBh, 3, 146-2679:1-4",
+      "surface": "baddhaśrotramanaścakṣur",
+      "raw": "baddha_śrotra_manaḥ_cakṣuḥ_"
+    },
+    {
+      "id": "Rāmāyaṇa-0133-Rām, Ay, 58-1262:3-6",
+      "surface": "putraśokabhayārditam",
+      "raw": "putra_śoka_bhaya_arditam_"
+    },
+    {
+      "id": "Mahābhārata-0520-MBh, 3, 223-2791:1-4",
+      "surface": "mahārhamālyābharaṇāṅgarāgā",
+      "raw": "mahārha_mālya_ābharaṇa_aṅgarāgā_"
+    },
+    {
+      "id": "Rāmāyaṇa-0221-Rām, Ār, 35-1699:1-4",
+      "surface": "dhanurvyāditadīptāsyaṃ",
+      "raw": "dhanuḥ_vyādita_dīpta_āsyam_"
+    },
+    {
+      "id": "Rāmāyaṇa-0088-Rām, Ay, 13-1174:1-4",
+      "surface": "śāradābhraghanaprakhyaṃ",
+      "raw": "śārada_abhra_ghana_prakhyam_"
+    },
+    {
+      "id": "Mahābhārata-0470-MBh, 3, 173-2710:1-5",
+      "surface": "tvadarthayogaprabhavapradhānāḥ",
+      "raw": "tvad_artha_yoga_prabhava_pradhānāḥ_"
+    },
+    {
+      "id": "Mahābhārata-0536-MBh, 3, 239-2810:1-4",
+      "surface": "kuśacīrāmbaradharaḥ",
+      "raw": "kuśa_cīra_ambara_dharaḥ_"
+    }
+  ]
+}

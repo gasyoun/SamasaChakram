@@ -13,6 +13,11 @@ var adminRefResult = '';
 // ── LANGUAGE ──────────────────────────────────────────────────────────────────
 function setLang(l) {
   lang = l;
+  // Rebuild the active breadcrumbs only. Keep the original session export.
+  stepHistory = stepHistory.map(function(s) {
+    var node = NODES[s.nodeId];
+    return s.jump ? s : makeStep(s.nodeId, s.nextId, answerLabel(node, s.nextId), s.yes);
+  });
   try { var u=new URL(location.href); u.searchParams.set('lang',l); history.replaceState(null,'',u); } catch(e) {}
   document.getElementById('btn-ru').classList.toggle('active', l==='ru');
   document.getElementById('btn-en').classList.toggle('active', l==='en');
@@ -23,8 +28,12 @@ function setLang(l) {
   var exLbl = document.getElementById('examples-lbl');
   if (exLbl) exLbl.textContent = l==='ru' ? 'Примеры samāsa' : 'Samāsa examples';
   document.getElementById('admin-toggle').textContent = (l==='ru' ? '⚙ Адм.' : '⚙ Admin');
-  renderWordInput();
-  render();
+  if (isResultState && currentWord === lastAnalyzedWord && wordLog.length) {
+    renderWordInput();
+    drawResult(wordLog[wordLog.length - 1]);
+  } else {
+    render();
+  }
   renderWordLog();
   if (adminMode) renderAdmin();
 }
@@ -112,6 +121,11 @@ function applyRef() {
   wordLog.forEach(function(w) {
     if (w.word === word) {
       w.refResult = RESULTS[ref] ? RESULTS[ref].type() : ref;
+      w.refKey = ref;
+      w.teacherRef = true;
+      var wrong = findWrongStep(w.resultKey, ref, w.steps, w.word);
+      w.wrongStep = wrong ? wrong.stepNum : null;
+      w.wrongNode = wrong ? wrong.nodeId : null;
       // auto-verdict: correct if result key matches
       w.verdict = (w.resultKey === ref) ? 'correct' : 'wrong';
       found = true;
@@ -153,49 +167,42 @@ function renderWordInput() {
 }
 
 var _wordInputTimer = null;
+function cancelWordRender() {
+  if (_wordInputTimer !== null) clearTimeout(_wordInputTimer);
+  _wordInputTimer = null;
+}
 function onWordInput(val) {
-  var newWord = val.trim();
+  var newWord = val.trim().normalize('NFC');
   currentWord = newWord;
   // Toggle checkmark class in-place without full re-render
   var icon = document.querySelector('.word-check-icon');
   if (icon) {
     icon.className = 'word-check-icon ' + (newWord ? 'word-check-on' : 'word-check-off');
+  }
   var knowBtn = document.getElementById('btn-know');
   if (knowBtn) {
     var btnText = newWord ? '☑' : '☐';
     knowBtn.innerHTML = btnText + ' ' + (lang==='ru' ? 'Узнал тип' : 'Know type');
   }
+  // Start the next analysis without dropping the first keystroke. A delayed
+  // restart used to clear even a newly selected example, once per typed key.
+  cancelWordRender();
+  if (isResultState) {
+    if (newWord === lastAnalyzedWord) return;
+    restart(true);
+    focusWordField();
+    return;
   }
-  // If we're on a result screen and user typed a NEW word → auto-restart
-  if (isResultState && newWord && newWord !== lastAnalyzedWord) {
-    showAutoRestartNotice();
-  }
-  // Debounce card re-render so rapid typing doesn't rebuild the DOM on every keystroke
-  if (!isResultState) {
-    clearTimeout(_wordInputTimer);
-    _wordInputTimer = setTimeout(function() {
-      render();
-      // Restore focus to word input so user can keep typing
-      var field = document.getElementById('word-field');
-      if (field) { field.focus(); field.selectionStart = field.selectionEnd = field.value.length; }
-    }, 120);
-  }
+  _wordInputTimer = setTimeout(function() {
+    render();
+    focusWordField();
+  }, 120);
 }
 
-function showAutoRestartNotice() {
-  var notice = document.getElementById('auto-restart-notice');
-  if (!notice) {
-    notice = document.createElement('div');
-    notice.id = 'auto-restart-notice';
-    notice.style.cssText = 'font-size:.78rem;background:#f5f0e6;border-left:3px solid #e0c97a;padding:6px 10px;border-radius:4px;margin-bottom:8px;display:flex;align-items:center;gap:10px';
-    document.getElementById('word-input-area').appendChild(notice);
-  }
-  notice.innerHTML = '↺ ' + (lang==='ru'?'Введено новое слово — перезапуск анализа...':'New word detected — restarting...');
-  setTimeout(function() {
-    restart();
-  }, 900);
+function focusWordField() {
+  var field = document.getElementById('word-field');
+  if (field) { field.focus(); field.selectionStart = field.selectionEnd = field.value.length; }
 }
-
 
 function clearWord() {
   currentWord = '';
@@ -213,6 +220,7 @@ function bcHtml() {
 function bcJump(idx) {
   // Jump back to the node that was active at step idx
   if (idx < 0 || idx >= nodeHistory.length) return;
+  hintRevealed = false;
   current = nodeHistory[idx];
   stepHistory = stepHistory.slice(0, idx);
   nodeHistory = nodeHistory.slice(0, idx);
@@ -225,6 +233,13 @@ function renderStepHistory() {
     return '<div class="hist-item"><span>' + h.qShort + '</span><br>'
       + '<span class="' + (h.yes?'hi-yes':'hi-no') + '">' + h.label + '</span></div>';
   }).join('');
+}
+
+function answerCountLabel(n) {
+  var last = n % 10;
+  var ru = n % 100 >= 11 && n % 100 <= 14 ? 'шагов'
+    : last === 1 ? 'шаг' : last >= 2 && last <= 4 ? 'шага' : 'шагов';
+  return n + ' ' + L(ru, n === 1 ? 'step' : 'steps');
 }
 
 function renderWordLog() {
@@ -262,7 +277,7 @@ function renderWordLog() {
       +'<span style="font-size:.65rem;color:#aaa;float:right">#'+w.id.substr(0,6)+'</span></div>'
       +'<div class="wl-result" style="font-size:.76rem">'+w.result+'</div>'
       +'<div class="wl-steps" style="display:flex;justify-content:space-between">'
-      +'<span>'+w.steps.length+' '+(lang==='ru'?'шагов':'steps')+elapsedStr+'</span>'
+      +'<span>'+answerCountLabel(w.answers)+elapsedStr+'</span>'
       +'<span style="font-size:.65rem;color:#bbb">'+dateStr+' '+timeStr+'</span>'
       +'</div>'
       +'</div>';
@@ -283,6 +298,7 @@ function reviewWord(i) {
   var el = document.getElementById('main-area');
   var dt = new Date(w.timestamp);
   var dtStr = dt.toLocaleString([], {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  var answer = 0;
   el.innerHTML = '<div class="card">'
     + '<div style="text-align:right;font-size:.65rem;color:#aaa;margin-bottom:4px">#' + w.id + ' · ' + dtStr + '</div>'
     + '<div class="step-label">' + (lang==='ru'?'Просмотр записи':'Review entry') + '</div>'
@@ -291,8 +307,9 @@ function reviewWord(i) {
     + (w.refResult ? '<div style="font-size:.82rem;color:#888">' + (lang==='ru'?'Эталон:':'Reference:') + ' ' + w.refResult
       + ' <span class="' + (w.verdict==='correct'?'badge-correct':'badge-wrong') + '">' + (w.verdict==='correct'?'✓':'✗') + '</span></div>' : '')
     + '<div style="font-size:.78rem;color:#888;margin-top:10px">' + (lang==='ru'?'Шаги:':'Steps:') + '</div>'
-    + '<div style="font-size:.78rem;color:#666;margin-top:4px">' + w.steps.map(function(s,j){
-        return (j+1) + '. <em>' + s.qShort + '</em> → <span class="' + (s.yes?'hi-yes':'hi-no') + '">' + s.label + '</span>';
+    + '<div style="font-size:.78rem;color:#666;margin-top:4px">' + w.steps.map(function(s){
+        if (s.jump) return '<em>' + s.qShort + '</em>';
+        return (++answer) + '. <em>' + s.qShort + '</em> → <span class="' + (s.yes?'hi-yes':'hi-no') + '">' + s.label + '</span>';
       }).join('<br>') + '</div>'
     + '<button class="btn-restart" onclick="restart()">' + (lang==='ru'?'↺ Новое слово':'↺ New word') + '</button></div>';
 }
@@ -1005,10 +1022,10 @@ function iastNormalize(s) {
 
 function lookupCanonical(word) {
   if (!word) return null;
-  var w = word.trim().toLowerCase();
+  var w = word.trim().normalize('NFC').toLowerCase();
 
   // 1. Exact match
-  if (CANONICAL_DB[w]) return CANONICAL_DB[w];
+  if (Object.prototype.hasOwnProperty.call(CANONICAL_DB, w)) return CANONICAL_DB[w];
 
   // 2. Strip common case endings and retry exact
   var endings = [
@@ -1016,7 +1033,7 @@ function lookupCanonical(word) {
   ];
   for (var i = 0; i < endings.length; i++) {
     var stem = w.replace(endings[i], '');
-    if (stem && CANONICAL_DB[stem]) return CANONICAL_DB[stem];
+    if (stem && Object.prototype.hasOwnProperty.call(CANONICAL_DB, stem)) return CANONICAL_DB[stem];
     if (stem && CANONICAL_DB[stem+'ḥ']) return CANONICAL_DB[stem+'ḥ'];
     if (stem && CANONICAL_DB[stem+'aḥ']) return CANONICAL_DB[stem+'aḥ'];
   }
@@ -1306,24 +1323,35 @@ var NODES = {
 };
 
 
-// ── REMAINING STEPS LOOKUP ────────────────────────────────────────────────────
-// (min, max steps remaining INCLUDING current node)
-var REMAINING = {
-  'start':         {min:2, max:10},
-  'check_avyayi':  {min:1, max:9},
-  'ask_dvandva_2': {min:2, max:8},
-  'ask_dvandva':   {min:2, max:8},
-  'ask_dvandva_or_ubhaya': {min:1, max:1},
-  'ask_samahara':  {min:1, max:1},
-  'ask_bv_role':   {min:2, max:7},
-  'ask_bv_sub':    {min:1, max:1},
-  'ask_same_case': {min:2, max:6},
-  'ask_km_type':   {min:1, max:1},
-  'ask_tp_special':{min:1, max:5},
-  'ask_tp_prefix': {min:1, max:3},
-  'ask_tp_aluk':   {min:1, max:2},
-  'ask_tp_case':   {min:1, max:1}
-};
+// Remaining answers (including this one). The topology is a DAG; a shared
+// node need not have a single step number. Keep this marker for extract_rules.py.
+var REMAINING = {};
+
+function nextTargets(nodeId, word) {
+  var node = NODES[nodeId];
+  if (!node.options) return [node.yes, node.no];
+  return node.options.filter(function(opt) {
+    return !word || getFormalStatus(opt.next, word).status !== 'impossible';
+  }).map(function(opt) { return opt.next; });
+}
+
+function remainingSteps(nodeId) {
+  if (nodeId.startsWith('r_')) return {min:0, max:0};
+  if (!REMAINING[nodeId]) {
+    var tails = nextTargets(nodeId).map(remainingSteps);
+    REMAINING[nodeId] = {
+      min: 1 + Math.min.apply(null, tails.map(function(t) { return t.min; })),
+      max: 1 + Math.max.apply(null, tails.map(function(t) { return t.max; }))
+    };
+  }
+  return REMAINING[nodeId];
+}
+Object.keys(NODES).forEach(remainingSteps);
+
+function answerCount(steps) {
+  return steps.filter(function(s) { return !s.jump; }).length;
+}
+
 function getStepLabel(nodeId, stepNum) {
   var r = REMAINING[nodeId];
   var base = L('Шаг','Step') + ' ' + stepNum;
@@ -2120,13 +2148,13 @@ var LOST_DIAGNOSTICS = {
   ask_km_type: function(word) {
     return L(
       '<strong>Вы на шаге выбора подтипа karmadhāraya.</strong> Если ничего не подходит, возможно:'
-      + '<br>• Вы ответили «Да» на шаг 4 (одинаковый падеж), хотя при виграхе части стоят в <em>разных</em> падежах → нужно было «Нет» → tatpuruṣa.'
-      + '<br>• Слово вообще <strong>bahuvrīhi</strong>: весь композит описывает <em>внешний</em> объект (род ≠ роду правого компонента). Вернитесь на шаг 3.'
+      + '<br>• Если в виграхе части стоят в <em>разных</em> падежах, на вопрос об одинаковом падеже ответьте «Нет».'
+      + '<br>• Слово вообще <strong>bahuvrīhi</strong>: весь композит описывает <em>внешний</em> объект (род ≠ роду правого компонента). Проверьте вопрос о роли всего композита.'
       + '<br>• Если первый элемент — числительное и итог обозначает совокупность/цену → это <strong>dvigu</strong>: выберите последний вариант.'
       + (word ? '<br>Слово: <em>' + word + '</em>. Проверьте виграху: обе части в номинативе?' : ''),
       '<strong>You are selecting a karmadhāraya subtype.</strong> If nothing fits, perhaps:'
-      + '<br>• You answered "Yes" at step 4 (same case) but the vigraha actually has <em>different</em> cases → should be "No" → tatpuruṣa.'
-      + '<br>• The word is actually a <strong>bahuvrīhi</strong>: the whole compound describes an <em>external</em> referent. Go back to step 3.'
+      + '<br>• If the members have <em>different</em> cases in the vigraha, answer "No" to the same-case question.'
+      + '<br>• The word is actually a <strong>bahuvrīhi</strong>: the whole compound describes an <em>external</em> referent. Check the question about the function of the whole compound.'
       + '<br>• If the first element is a numeral and the compound denotes a collection/price → it\'s <strong>dvigu</strong>: pick the last option.'
       + (word ? '<br>Word: <em>' + word + '</em>. Check vigraha: are both parts in nominative?' : '')
     );
@@ -2134,14 +2162,14 @@ var LOST_DIAGNOSTICS = {
   ask_tp_case: function(word) {
     return L(
       '<strong>Вы на шаге выбора падежа татпуруши.</strong> Если ничего не подходит, возможно:'
-      + '<br>• Это не vибхакти-татпуруша, а <strong>karmadhāraya</strong>: обе части в одном падеже (номинатив). Вернитесь на шаг 4 и ответьте «Да».'
-      + '<br>• Это <strong>upapada-tatpuruṣa</strong>: правая часть — kṛdanta (отглагольное). Вернитесь на шаг 5.'
+      + '<br>• Это не вибхакти-татпуруша, а <strong>karmadhāraya</strong>: обе части в одном падеже (номинатив). На вопрос об одинаковом падеже ответьте «Да».'
+      + '<br>• Это <strong>upapada-tatpuruṣa</strong>: правая часть — kṛdanta (отглагольное). Проверьте, требуется ли дополнение слева.'
       + '<br>• Это <strong>prādi-tatpuruṣa</strong>: левая часть — превербальный префикс (pra-, vi-, sam-…). Вернитесь и проверьте.'
       + '<br>• Это вообще <strong>bahuvrīhi</strong>: весь композит — прилагательное для внешнего объекта.'
       + (word ? '<br>Слово: <em>' + word + '</em>. Какой падеж принимает первая часть при раскрытии (виграхе)?' : ''),
       '<strong>You are selecting the tatpuruṣa case.</strong> If nothing fits, perhaps:'
-      + '<br>• It\'s not vibhakti-tatpuruṣa but <strong>karmadhāraya</strong>: both parts in same case. Go back to step 4 and answer "Yes".'
-      + '<br>• It\'s <strong>upapada-tatpuruṣa</strong>: right member is a kṛdanta. Go back to step 5.'
+      + '<br>• It\'s not vibhakti-tatpuruṣa but <strong>karmadhāraya</strong>: both parts in same case. Answer "Yes" to the same-case question.'
+      + '<br>• It\'s <strong>upapada-tatpuruṣa</strong>: right member is a kṛdanta. Check whether a complement is required on the left.'
       + '<br>• It\'s <strong>prādi-tatpuruṣa</strong>: left is a preverb (pra-, vi-, sam-…). Go back and check.'
       + '<br>• It\'s actually a <strong>bahuvrīhi</strong>: the compound is an adjective for an external referent.'
       + (word ? '<br>Word: <em>' + word + '</em>. What case does the first member take in the vigraha?' : '')
@@ -2150,10 +2178,10 @@ var LOST_DIAGNOSTICS = {
   ask_bv_sub: function(word) {
     return L(
       '<strong>Вы выбираете подтип bahuvrīhi.</strong> Если ничего не подходит, возможно:'
-      + '<br>• Слово — вообще не bahuvrīhi, а <strong>tatpuruṣa</strong> или <strong>karmadhāraya</strong>. Вернитесь на шаг 3 и ответьте «Нет».'
+      + '<br>• Слово — вообще не bahuvrīhi, а <strong>tatpuruṣa</strong> или <strong>karmadhāraya</strong>. На вопрос о роли всего композита ответьте «Нет».'
       + '<br>• Род композита совпадает с родом правого компонента → не bahuvrīhi.',
       '<strong>You are selecting a bahuvrīhi subtype.</strong> If nothing fits, perhaps:'
-      + '<br>• The word is not a bahuvrīhi at all — it\'s a <strong>tatpuruṣa</strong> or <strong>karmadhāraya</strong>. Go back to step 3 and answer "No".'
+      + '<br>• The word is not a bahuvrīhi at all — it\'s a <strong>tatpuruṣa</strong> or <strong>karmadhāraya</strong>. Answer "No" to the question about the function of the whole compound.'
       + '<br>• The gender matches the final member → not bahuvrīhi.'
     );
   },
@@ -2219,7 +2247,7 @@ function getAutoSuggestion(nodeId, word) {
     var kmFirst = firstMemberOf(word);
     if (kmNum && (!kmFirst || foldStem(kmFirst) === foldStem(kmNum.pre))) {
       return {
-        suggest: 'yes', certainty: 'likely',
+        suggest: 'yes', option: 'r_km_dvigu', certainty: 'likely',
         msg: L('Первая часть — числительное <strong>' + kmNum.label + '</strong> → вероятен <strong>dvigu</strong> (<a href="https://ashtadhyayi.com/sutraani/2/1/52" target="_blank" rel="noopener" onclick="window.open(this.href); return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Пан. 2.1.52</a>): вариант «Числительное в первой части (совокупность/цена)». Проверьте, что итог обозначает совокупность или цену, а не внешний предмет.',
                'First member is a numeral <strong>' + kmNum.label + '</strong> → likely <strong>dvigu</strong> (<a href="https://ashtadhyayi.com/sutraani/2/1/52" target="_blank" rel="noopener" onclick="window.open(this.href); return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Pāṇ. 2.1.52</a>): the «Numeral first member (collection/price)» option. Check that the compound denotes a collection or a price, not an external referent.')
       };
@@ -2302,7 +2330,7 @@ function getAutoSuggestion(nodeId, word) {
         'Правая часть <strong>«' + secondWord + '»</strong> (маркер «' + best.marker + '») → вероятен <strong>' + best.info.ru + '</strong> (<a href="https://ashtadhyayi.com/sutraani/2/1/24" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Пан. 2.1.24–41</a>).',
         'Right member <strong>"' + secondWord + '"</strong> (marker "' + best.marker + '") → likely <strong>' + best.info.en + '</strong> (<a href="https://ashtadhyayi.com/sutraani/2/1/24" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Pāṇ. 2.1.24–41</a>).'
       );
-      return {suggest: 'yes', certainty: 'likely', msg: msg};
+      return {suggest: 'yes', option: best.info.key, certainty: 'likely', msg: msg};
     }
   }
 
@@ -2547,12 +2575,14 @@ function getAutoSuggestion(nodeId, word) {
 }
 
 function render() {
+  cancelWordRender();
   isResultState = false;
   updateSideHistory();
   renderWordInput();  // update nav buttons state
   var node = NODES[current];
   if (!node) { renderResult(current); return; }
-  var pct = node.total ? Math.round((node.step-1)/node.total*100) : 0;
+  var answered = answerCount(stepHistory);
+  var pct = Math.round(100 * answered / (answered + REMAINING[current].max));
   document.getElementById('prog').style.width = pct+'%';
 
   // Word analysis hints
@@ -2618,7 +2648,7 @@ function render() {
 
   html += '<div class="card">'+bcHtml()
     +'<div class="step-label">'
-    +getStepLabel(current, node.step)+'</div>'
+    +getStepLabel(current, answered + 1)+'</div>'
     +'<div class="question">'+node.q()+'</div>'
     +hintHtml
     +'<div class="hint">'+node.hint()+'</div>'
@@ -2648,7 +2678,7 @@ function render() {
         + shortcut + opt.label() + badge + '</button>';
     });
     html += '<div style="font-size:.68rem;color:#bbb;margin-top:4px">'
-      + L('Клавиши 1–7 для выбора','Keys 1–7 to select') + '</div>';
+      + L('Клавиши 1–' + node.options.length + ' для выбора','Keys 1–' + node.options.length + ' to select') + '</div>';
     // "None fits" button for option-list nodes
     html += '<button class="btn-opt" onclick="showNoneFits()" style="margin-top:8px;border-color:#e0c97a;background:#fefaed;color:#7a5a00;font-size:.8rem">'
       + '❓ ' + L('Заблудился — ни один не подходит','Lost — none of these fit') + '</button>';
@@ -2665,12 +2695,18 @@ function render() {
   document.getElementById('main-area').innerHTML = html;
 }
 
-function recordStep(qFull, label, isYes) {
+function makeStep(nodeId, nextId, label, isYes) {
+  var qFull = NODES[nodeId].q();
   var qShort = qFull.replace(/<[^>]+>/g,'').substring(0,25).replace(/\s+\S*$/,'')+'…';
   // Truncate long option labels for breadcrumbs (keep first ~25 chars)
   var shortLabel = label.replace(/<[^>]+>/g,'');
   if (shortLabel.length > 30) shortLabel = shortLabel.substring(0,28) + '…';
-  stepHistory.push({qShort:qShort, label:shortLabel, yes:isYes});
+  return {nodeId:nodeId, nextId:nextId, qShort:qShort, label:shortLabel, yes:isYes};
+}
+
+function recordStep(nextId, label, isYes) {
+  stepHistory.push(makeStep(current, nextId, label, isYes));
+  nodeHistory.push(current);
 }
 
 var hintRevealed = false;
@@ -2691,18 +2727,14 @@ function revealHint() { hintRevealed = true; usedHintThisWord = true; render(); 
 
 function goNode(nextId, label, isYes) {
   hintRevealed = false;
-  var node = NODES[current];
-  recordStep(node.q(), label, isYes);
-  nodeHistory.push(current);
+  recordStep(nextId, label, isYes);
   if (nextId.startsWith('r_')) { renderResult(nextId); }
   else if (NODES[nextId]) { current = nextId; render(); }
   else { renderResult(nextId); }
 }
 
 function goResult(id, label) {
-  var node = NODES[current];
-  recordStep(node.q(), label, true);
-  nodeHistory.push(current);
+  recordStep(id, label, true);
   renderResult(id);
 }
 
@@ -2726,7 +2758,8 @@ var JUMP_TARGETS = [
   {group:'', id:'ask_bv_sub', label:function(){return L('  → sa-/prādi-/обычный bv','  → sa-/prādi-/regular bv')}},
   {group:function(){return L('── Karmadhāraya ──','── Karmadhāraya ──')}, id:'ask_same_case', label:function(){return L('④ Одинаковый падеж?','④ Same case?')}},
   {group:'', id:'ask_km_type', label:function(){return L('  → Подтип karmadhāraya','  → Karmadhāraya subtype')}},
-  {group:function(){return L('── Tatpuruṣa ──','── Tatpuruṣa ──')}, id:'ask_tp_special', label:function(){return L('⑤ Upapada (kṛdanta)?','⑤ Upapada (kṛdanta)?')}},
+  {group:function(){return L('── Tatpuruṣa ──','── Tatpuruṣa ──')}, id:'ask_tp_numeral', label:function(){return L('  → Числительное: dvigu?', '  → Numeral: dvigu?')}},
+  {group:'', id:'ask_tp_special', label:function(){return L('⑤ Upapada (kṛdanta)?','⑤ Upapada (kṛdanta)?')}},
   {group:'', id:'ask_tp_prefix', label:function(){return L('  → Prādi-префикс?','  → Prādi prefix?')}},
   {group:'', id:'ask_tp_aluk', label:function(){return L('  → Aluk-samāsa?','  → Aluk-samāsa?')}},
   {group:'', id:'ask_tp_case', label:function(){return L('  → Падеж татпуруши','  → Tatpuruṣa case')}},
@@ -2736,7 +2769,7 @@ function jumpTo(nodeId) {
   hintRevealed = false;
   if (!NODES[nodeId]) return;
   // Record a special "jump" step in history
-  stepHistory.push({qShort: '⤳ ' + nodeId.replace('ask_',''), label: '⤳', yes: null});
+  stepHistory.push({nodeId:current, nextId:nodeId, jump:true, qShort: '⤳ ' + nodeId.replace('ask_',''), label: '⤳', yes: null});
   nodeHistory.push(current);
   current = nodeId;
   isResultState = false;
@@ -2753,99 +2786,127 @@ function toggleQuickNav() {
   panel.style.display = visible ? 'none' : 'block';
 }
 
-function findWrongStep(userResultKey, canonKey, steps) {
-  // Results where step 1 should be 'Yes' (first member IS an avyaya/preverb)
-  var startYesResults = {
-    'r_avyayibhava':1, 'r_tp_pradi':1, 'r_bv_pradi':1
-  };
+// Explanations after the learner answers, not additional classification rules.
+var STEP_CONTRASTS = {
+  start: ['Проверьте, является ли первый член неизменяемым словом, а не просто начинается с тех же букв.',
+          'Check whether the first member is an indeclinable, not just spelled like one at the start.'],
+  check_avyayi: ['Для avyayībhāva важна наречная функция всего слова, а не одно лишь окончание.',
+                 'Avyayībhāva depends on how the whole compound functions as an adverb, not on its ending alone.'],
+  ask_dvandva: ['Dvandva перечисляет равноправные члены («X и Y»), а не подчиняет один другому.',
+                'Dvandva coordinates equal members (“X and Y”), rather than subordinating one to the other.'],
+  ask_dvandva_or_ubhaya: ['Два признака одного предмета отличаются от перечисления двух предметов.',
+                          'Two qualities of one thing are different from two things in a list.'],
+  ask_samahara: ['В samāhāra перечисленное образует одно целое, а в itaretara члены остаются отдельными.',
+                 'Samāhāra treats the members as one collection; itaretara keeps them distinct.'],
+  ask_bv_role: ['Bahuvrīhi описывает внешний предмет («тот, у кого X»), а не сам X.',
+                'Bahuvrīhi describes an external referent (“one who has X”), not X itself.'],
+  ask_bv_sub: ['Сопоставьте первый член с sa- «вместе с» и с превербами prādi.',
+               'Compare the first member with sa- “together with” and the prādi preverbs.'],
+  ask_same_case: ['Для проверки падежей раскройте оба члена в виграхе, а не судите по окончанию всего слова.',
+                  'Compare both members in the vigraha, not just the ending of the compound.'],
+  ask_km_type: ['Сравните роли членов в виграхе: например, iva выражает сравнение, а eva — отождествление.',
+                'Compare the roles in the vigraha: for example, iva signals comparison, eva identification.'],
+  ask_tp_numeral: ['Одного числительного мало: в этой ветви dvigu проверьте значение совокупности или цены.',
+                   'A numeral alone is not enough: in this dvigu branch, check for a collection or price.'],
+  ask_tp_special: ['Проверьте, требует ли отглагольный второй член обязательного дополнения слева.',
+                   'Check whether the verbal derivative on the right requires the first member as its complement.'],
+  ask_tp_prefix: ['Преверб должен быть самостоятельным первым членом разбора, а не частью более длинной основы.',
+                  'A preverb must be the first member, not just the beginning of a longer stem.'],
+  ask_tp_aluk: ['В aluk-tatpuruṣa падежное окончание первого члена сохраняется внутри слова.',
+                'Aluk-tatpuruṣa retains the case ending of its first member inside the compound.'],
+  ask_tp_case: ['Смотрите на падеж первого члена в виграхе, а не на падеж всего сложного слова.',
+                'Look at the case of the first member in the vigraha, not the case of the whole compound.']
+};
 
-  // DFS to find path from 'start' to canonKey
-  // preferNoAtStart: for most results, the correct path starts with No at step 1
-  function pathTo(target, nodeId, path, preferNo) {
-    if (nodeId === target) return path;
-    if (!nodeId || nodeId.startsWith('r_')) return null;
-    var node = NODES[nodeId];
-    if (!node) return null;
-    if (node.options) {
-      for (var i = 0; i < node.options.length; i++) {
-        var opt = node.options[i];
-        if (opt.next === target) return path.concat([{nodeId:nodeId, choice:opt.label(), isOption:true}]);
-      }
-      return null;
-    }
-    if (node.yes === target) return path.concat([{nodeId:nodeId, choice:L('Да →','Yes →'), isYes:true}]);
-    if (node.no  === target) return path.concat([{nodeId:nodeId, choice:L('Нет →','No →'), isYes:false}]);
-    // At 'start': respect the semantic preference
-    var tryYesFirst = (nodeId === 'start') ? !preferNo : true;
-    var first  = tryYesFirst ? node.yes : node.no;
-    var second = tryYesFirst ? node.no  : node.yes;
-    var firstLabel  = tryYesFirst ? L('Да →','Yes →') : L('Нет →','No →');
-    var secondLabel = tryYesFirst ? L('Нет →','No →') : L('Да →','Yes →');
-    var fromFirst = pathTo(target, first,  path.concat([{nodeId:nodeId, choice:firstLabel,  isYes:tryYesFirst}]), preferNo);
-    if (fromFirst) return fromFirst;
-    return pathTo(target, second, path.concat([{nodeId:nodeId, choice:secondLabel, isYes:!tryYesFirst}]), preferNo);
+function contrastFor(nodeId, word) {
+  var id = nodeId === 'ask_dvandva_2' ? 'ask_dvandva' : nodeId;
+  if (id === 'ask_dvandva' && /^vidyādhana[mṃ]$/.test(word)) {
+    return L('В <em>vidyā eva dhanam</em> знание отождествляется с богатством (rūpaka). Это не перечень «знание и богатство» (dvandva).',
+             'In <em>vidyā eva dhanam</em> knowledge is identified with wealth (rūpaka), not listed alongside wealth (dvandva).');
   }
-  if (!steps || !steps.length) return null;
-  // Use No-first at start for most results; Yes-first for avyaya-type results
-  var preferNo = !startYesResults[canonKey];
-  var correctPath = pathTo(canonKey, 'start', [], preferNo);
-  if (!correctPath) return null;
-  for (var i = 0; i < Math.min(correctPath.length, steps.length); i++) {
-    var cStep = correctPath[i];
-    var uStep = steps[i];
-    if (!uStep) break;
-    // Compare choices
-    var correctChoice = cStep.choice;
-    if (uStep.label !== correctChoice) {
-      return {
-        stepNum: i + 1,
-        userLabel: uStep.label,
-        correctLabel: correctChoice,
-        questionText: uStep.qShort   // the question that was asked at this step
-      };
-    }
+  var pair = STEP_CONTRASTS[id];
+  return pair ? L(pair[0], pair[1]) : '';
+}
+
+function answerLabel(node, nextId) {
+  if (!node.options) return node.yes === nextId ? L('Да →','Yes →') : L('Нет →','No →');
+  var opt = node.options.find(function(o) { return o.next === nextId; });
+  if (!opt) return '';
+  // A sample inflection or corpus percentage is not part of the answer.
+  var label = opt.label().replace(/<[^>]+>/g, '');
+  return node === NODES.ask_tp_case ? label.split(/ \(| ★/)[0] : label;
+}
+
+// Several paths can lead to one result (e.g. dvigu via either case branch).
+// A mistake is an edge from which the reference becomes unreachable, not a
+// mismatch with one preferred path. Use IDs: labels are translated/truncated.
+function findWrongStep(userResultKey, canonKey, steps, word) {
+  if (!steps || userResultKey === canonKey || !RESULTS[canonKey]) return null;
+  var live = new Map();
+  function canReach(id) {
+    if (id.startsWith('r_')) return id === canonKey;
+    if (!live.has(id)) live.set(id, nextTargets(id, word).some(canReach));
+    return live.get(id);
+  }
+  // A jump starts a new route. Never blame a learner for navigation, or for
+  // an answer after a jump into a subtree that already excluded the target.
+  for (var i = steps.length - 1; i >= 0; i--) {
+    var step = steps[i];
+    if (step.jump || !step.nodeId || !step.nextId) break;
+    if (!canReach(step.nodeId) || canReach(step.nextId)) continue;
+    var node = NODES[step.nodeId];
+    var correction = nextTargets(step.nodeId, word).find(canReach);
+    return {
+      nodeId: step.nodeId, stepIndex: i, stepNum: answerCount(steps.slice(0, i + 1)),
+      correctNext: correction,
+      userLabel: answerLabel(node, step.nextId),
+      correctLabel: answerLabel(node, correction),
+      questionText: node.q()
+    };
   }
   return null;
 }
 
 function renderResult(id) {
+  cancelWordRender();
   var r = RESULTS[id];
-  updateSideHistory();
-  document.getElementById('prog').style.width = '100%';
-
-  // Log this word
-  var resultLabel = r ? r.type() : id;
   var canon = lookupCanonical(currentWord);
-  var autoVerdict = null, autoRef = null, autoRefKey = null;
-  var wordWasTyped = currentWord && currentWord.trim().length > 0;
-  var canonNotFound = wordWasTyped && !canon;  // typed but not in DB
-  if (canon) {
-    autoRefKey = canon.key;
-    autoRef = RESULTS[canon.key] ? RESULTS[canon.key].type() + ' — ' + canon.src : canon.src;
-    if (canon.note) autoRef += ' [' + canon.note + ']';
-    autoVerdict = (id === canon.key) ? 'correct' : 'wrong';
-  }
-  var entryId = genId();
+  var matchedWord = canon && Object.keys(CANONICAL_DB).find(function(k) { return CANONICAL_DB[k] === canon; });
+  var draft = canon && CANONICAL_DB_EDITORIAL[matchedWord] === canon;
+  var approximate = canon && currentWord.trim().normalize('NFC').toLowerCase() !== matchedWord;
+  // Keep fuzzy suggestions and editorial drafts visible, but don't turn
+  // unverified references into correct/wrong answers or learner scores.
+  var graded = canon && !draft && !approximate;
+  var verdict = graded ? (id === canon.key ? 'correct' : 'wrong') : null;
+  var wrong = verdict === 'wrong' ? findWrongStep(id, canon.key, stepHistory, currentWord) : null;
   var entryTs = Date.now();
+  var entry = {
+    id: genId(), timestamp: entryTs, word: currentWord,
+    result: r ? r.type() : id, resultKey: id,
+    steps: stepHistory.slice(), answers: answerCount(stepHistory),
+    verdict: verdict, refKey: graded ? canon.key : null,
+    refResult: graded ? RESULTS[canon.key].type() + ' — ' + canon.src + (canon.note ? ' [' + canon.note + ']' : '') : null,
+    canonNotFound: !!currentWord && !canon, matchedWord: matchedWord || null,
+    draft: !!draft, approximate: !!approximate,
+    elapsed: Math.max(0, Math.round((entryTs - startTime) / 1000)),
+    wrongStep: wrong ? wrong.stepNum : null, wrongNode: wrong ? wrong.nodeId : null
+  };
   lastAnalyzedWord = currentWord;
   isResultState = true;
-  wordLog.push({
-    id: entryId,
-    timestamp: entryTs,
-    word: currentWord,
-    result: resultLabel,
-    resultKey: id,
-    steps: stepHistory.slice(),
-    verdict: autoVerdict,
-    refResult: autoRef,
-    refKey: autoRefKey,
-    canonNotFound: canonNotFound,
-    elapsed: elapsed
-  });
-  var _wsInfo = (function(){ if (autoVerdict !== 'wrong') return ''; var _canon = CANONICAL_DB[currentWord.toLowerCase().replace(/[ḥṃ]$/,'')]; if (!_canon) return ''; var _ws = findWrongStep(id, _canon.key, stepHistory); return _ws ? _ws.stepNum : ''; })();
-  saveLBEntry(currentWord, id, autoVerdict === 'correct' ? true : autoVerdict === 'wrong' ? false : null, elapsed, stepHistory.length, _wsInfo);
+  wordLog.push(entry);
+  if (graded) saveLBEntry(currentWord, id, verdict === 'correct', entry.elapsed, entry.answers, entry.wrongStep);
   renderWordLog();
   if (adminMode) renderAdmin();
+  drawResult(entry);
+}
+
+// Repaint without recording another attempt or restarting the clock.
+function drawResult(entry) {
+  var id = entry.resultKey, r = RESULTS[id];
+  var entryId = entry.id, entryTs = entry.timestamp, elapsed = entry.elapsed;
+  var canon = entry.matchedWord && CANONICAL_DB[entry.matchedWord];
+  updateSideHistory();
+  document.getElementById('prog').style.width = '100%';
 
   if (!r) {
     document.getElementById('main-area').innerHTML =
@@ -2866,7 +2927,6 @@ function renderResult(id) {
 
   var dtStr = new Date(entryTs).toLocaleString([], {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
   var wordBadge = currentWord ? '<div style="font-size:.95rem;font-style:italic;color:var(--accent);margin-bottom:6px">'+currentWord+'</div>' : '';
-  var elapsed = Math.round((entryTs - startTime) / 1000);
   var timeStr = elapsed < 60 ? elapsed + L(' сек',' sec') : Math.floor(elapsed/60) + L(' мин ',' min ') + (elapsed%60) + L(' сек',' sec');
   var idBadge = wordBadge + '<div style="text-align:right;font-size:.65rem;color:#aaa;margin-bottom:4px;font-style:normal">#'+entryId+' · '+dtStr+' · ⏱ '+timeStr+'</div>';
   document.getElementById('main-area').innerHTML =
@@ -2881,8 +2941,12 @@ function renderResult(id) {
     +pairRows
     +'<div class="ref-chips" style="margin-top:9px">'+refs.map(function(s){return'<span class="ref-chip">'+s+'</span>'}).join('')+'</div>'
     +(function(){
+      if (entry.teacherRef) {
+        return '<div style="margin-top:12px">' + L('Эталон преподавателя: ', 'Teacher reference: ')
+          + RESULTS[entry.refKey].type() + (id === entry.refKey ? ' ✓' : ' ✗') + '</div>';
+      }
       if (!canon) {
-        if (!canonNotFound) return '';
+        if (!entry.canonNotFound) return '';
         // Word was typed but not found in canonical DB
         return '<div style="margin-top:10px;padding:7px 10px;border-radius:6px;font-size:.79rem;'
           + 'border:1.5px solid #d4c9a8;background:#f5f0e6;color:#7a5a00">'
@@ -2890,7 +2954,14 @@ function renderResult(id) {
                       'Word «⁠'+currentWord+'⁠» not in reference database — result unverified.')
           + '</div>';
       }
-      var correct = autoVerdict === 'correct';
+      if (entry.draft || entry.approximate) {
+        var reason = entry.draft ? L('Редакторский черновик', 'Editorial draft') : L('Похожее слово', 'Similar word');
+        return '<div style="margin-top:12px;padding:10px;border:1px solid #d4c9a8;border-radius:6px">'
+          + reason + ': <em>' + entry.matchedWord + '</em> · ' + RESULTS[canon.key].type()
+          + (canon.vigraha ? '<br>' + canon.vigraha : '') + '<br>'
+          + L('Автоматическая оценка не выставлена.', 'No automatic grade.') + '</div>';
+      }
+      var correct = id === canon.key;
       var borderColor = correct ? '#a8d5b8' : '#e0b898';
       var bgColor     = correct ? '#eaf4ee' : '#fdf0e8';
       var icon        = correct ? '✓' : '✗';
@@ -2904,32 +2975,21 @@ function renderResult(id) {
         ? '<br><span style="color:#888;font-size:.75rem">' + L('Прим.','Note') + ': ' + canon.note + '</span>' : '';
       var wrongStepHtml = '';
       if (!correct) {
-        var lastEntry = wordLog.length ? wordLog[wordLog.length-1] : null;
-        var stepsToCheck = lastEntry ? lastEntry.steps : stepHistory;
-        var ws = findWrongStep(id, canon.key, stepsToCheck);
-        if (ws) {
+        var ws = findWrongStep(id, canon.key, entry.steps, entry.word);
+        if (!ws && entry.steps.some(function(s) { return s.jump; })) {
+          wrongStepHtml = '<div style="margin-top:6px">'
+            + L('Прямой переход пропустил нужную ветвь. ', 'The shortcut skipped the required branch. ')
+            + '<button class="btn-back" onclick="restart(true)">' + L('Разобрать с начала','Try from the start') + '</button></div>';
+        } else if (ws) {
           var qText = ws.questionText ? '<div style="color:#888;font-size:.72rem;margin-bottom:2px">' + ws.questionText + '</div>' : '';
-          // Diagnostic contrast: explain WHY the diverged step matters
-          var STEP_CONTRASTS = {
-            ask_dvandva: function() { return L('Dvandva перечисляет равноправные члены («X и Y»), а не подчиняет один другому.', 'Dvandva coordinates equal members ("X and Y"), rather than subordinating one to the other.'); },
-            ask_bv_role: function() { return L('Bahuvrīhi — экзоцентрическое определение внешнего предмета («имеющий X»), а не сам X.', 'Bahuvrīhi is an exocentric modifier of an external referent ("having X"), not X itself.'); },
-            ask_same_case: function() { return L('В karmadhāraya оба члена согласованы в одном падеже; в tatpuruṣa первый зависит от второго.', 'In karmadhāraya both members share the same case; in tatpuruṣa the first depends on the second.'); },
-            ask_tp_aluk: function() { return L('В aluk-tatpuruṣa падежное окончание первого члена не усекается.', 'In aluk-tatpuruṣa the case ending of the first member is preserved rather than dropped.'); }
-          };
-          var extraExplain = '';
-          if (canon && (canon.key === 'r_km_rupaka') && ws.stepNum === 2) {
-            extraExplain = '<div style="margin-top:4px;font-size:.74rem;color:#555;font-style:italic">'
-              + L('Пояснение: vidyā и dhana действительно разные понятия. Но вопрос шага 2 спрашивает не о различии, а о <strong>типе отношения</strong>: dvandva = X и Y <em>перечисляются</em> рядом; rūpaka = X <strong>отождествляется</strong> с Y через eva (X есть Y). В rūpaka нет координации — есть идентификация.',
-                'Explanation: vidyā and dhana are indeed different concepts. But step 2 asks not about difference, but about the <strong>type of relation</strong>: dvandva = X and Y are <em>enumerated</em> as co-equals; rūpaka = X is <strong>identified</strong> with Y via eva (X is Y). No coordination — only identification.')
-              + '</div>';
-          } else if (ws.nodeId && STEP_CONTRASTS[ws.nodeId]) {
-            extraExplain = '<div style="margin-top:4px;font-size:.74rem;color:#555;font-style:italic">' + STEP_CONTRASTS[ws.nodeId]() + '</div>';
-          }
+          var contrast = contrastFor(ws.nodeId, entry.matchedWord);
+          var extraExplain = contrast
+            ? '<div style="margin-top:4px;font-size:.79rem;color:#555">' + contrast + '</div>' : '';
           wrongStepHtml = '<div style="margin-top:6px;padding:6px 9px;background:rgba(0,0,0,.06);border-radius:4px;font-size:.76rem;line-height:1.55">'
             + qText
             + L('↳ Ошибка на шаге','↳ Error at step') + ' <strong>' + ws.stepNum + '</strong>: '
             + L('вы ответили','you chose') + ' <span style="color:#8b2020;font-weight:500">' + ws.userLabel + '</span>'
-            + ' — ' + L('нужно было','should have been') + ' <span style="color:#1a6b3a;font-weight:500;cursor:pointer;text-decoration:underline" onclick="bcJump('+(ws.stepNum-1)+')" title="'+L('Вернуться на этот шаг','Go back to this step')+'">' + ws.correctLabel + '</span>'
+            + ' — ' + L('нужно было','should have been') + ' <button type="button" style="background:none;border:0;color:#1a6b3a;font:inherit;font-weight:500;cursor:pointer;text-decoration:underline" onclick="bcJump('+ws.stepIndex+')" title="'+L('Вернуться на этот шаг','Go back to this step')+'">' + ws.correctLabel + '</button>'
             + extraExplain
             + '</div>';
         }
@@ -2958,8 +3018,6 @@ function restart(keepWord) {
   current = 'start';
   isResultState = false;
   document.getElementById('prog').style.width = '0%';
-  var notice = document.getElementById('auto-restart-notice');
-  if (notice) notice.remove();
   renderWordInput();
   render();
   updateSideHistory();
@@ -3010,7 +3068,7 @@ function getLBEntries(period) {
     var cutoff = 0;
     if (period === 'week') cutoff = now - 7 * 86400000;
     else if (period === 'month') cutoff = now - 30 * 86400000;
-    return entries.filter(function(e) { return e.ts >= cutoff; });
+    return entries.filter(function(e) { return e.ts >= cutoff && typeof e.correct === 'boolean'; });
   } catch(e) { return []; }
 }
 
@@ -3060,7 +3118,7 @@ function buildErrorWords(period) {
     byWord[e.word].total++;
     if (e.correct === false) {
       byWord[e.word].wrong++;
-      if (e.wrongStep) byWord[e.word].wrongStep = e.wrongStep;
+      byWord[e.word].wrongStep = e.wrongStep || '';
     }
   });
   var rows = Object.keys(byWord).map(function(w) {
@@ -3177,6 +3235,8 @@ document.addEventListener('keydown', function(e) {
   // Don't fire when typing in any input field
   if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA')) return;
 
+  if (e.key === 'Enter' && document.activeElement && /^(BUTTON|A)$/.test(document.activeElement.tagName)) return;
+
   // B = Back (works in any state, including results)
   if (e.key === 'b' || e.key === 'B') {
     if (nodeHistory.length) { e.preventDefault(); goBack(); }
@@ -3189,7 +3249,7 @@ document.addEventListener('keydown', function(e) {
   if (!node) return;
 
   if (node.options) {
-    // Digit keys 1-7 select options
+    // Digit keys select options (including option 8 for dvigu).
     var num = parseInt(e.key);
     if (num >= 1 && num <= node.options.length) {
       var opt = node.options[num-1];

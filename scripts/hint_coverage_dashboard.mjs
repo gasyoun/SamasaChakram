@@ -64,7 +64,8 @@ for (const word of Object.keys(ctx.CANONICAL_DB).sort()) {
     } else if (sug.suggest === 'ambiguous' || sug.suggest === 'check') {
       row.ambiguous++;
     } else if (step.kind === 'option') {
-      row.agree++;
+      if (sug.option === step.next) row.agree++;
+      else row.other++;
     } else if (sug.suggest === step.kind) {
       row.agree++;
     } else {

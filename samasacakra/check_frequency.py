@@ -180,8 +180,8 @@ def run_checks(page, deep=True):
 
     check("page: exists and is a full document",
           page.startswith("<!doctype html>") and "</html>" in page)
-    check("page: four named sections",
-          all(section(page, s) for s in ("measured", "estimates", "sources", "unknown")))
+    check("page: five named sections",
+          all(section(page, s) for s in ("measured", "corpus-population", "estimates", "sources", "unknown")))
 
     # ---- the five measured numbers, all re-derived from pilot_data.json
     check("shares: exactly five measured entries", len(shares) == 5, str(len(shares)))
@@ -340,6 +340,52 @@ def run_checks(page, deep=True):
     check("unknown: explicit block with every configured gap",
           all(t in unknown for t in CFG["unknown"]), f"{len(CFG['unknown'])} gaps")
 
+    # ---- SC-H5 corpus population (unit A3): the section re-parses to corpus_population.json
+    def _int_or_none(text):
+        try:
+            return parse_count(text)
+        except ValueError:
+            return None
+
+    csec = section(page, "corpus-population")
+    check("corpus: population section present", bool(csec))
+    cnum = {}
+    for rr in (cells(x) for x in body_rows(csec) if cells(x)):
+        if len(rr) == 2:
+            cnum[rr[0]] = rr[1]
+    cp = build_frequency.CORPUS["population"]
+    check("corpus: n_distinct re-parses to corpus_population.json",
+          _int_or_none(cnum.get("Различных форм (строк файла)", "")) == cp["n_distinct"],
+          f"page={cnum.get('Различных форм (строк файла)')} json={cp['n_distinct']}")
+    check("corpus: total occurrences re-parses to corpus_population.json",
+          _int_or_none(cnum.get("Суммарная корпусная встречаемость", "")) == cp["total_occurrences"],
+          f"page={cnum.get('Суммарная корпусная встречаемость')} json={cp['total_occurrences']}")
+    g = re.search(r"G = ([0-9.]+)", html.unescape(csec or ""))
+    check("corpus: form gini re-parses to corpus_population.json",
+          bool(g) and abs(float(g.group(1)) - cp["form_gini"]) < 5e-5,
+          f"page={g.group(1) if g else None} json={cp['form_gini']}")
+    check("corpus: scope note carried verbatim",
+          html.unescape(build_frequency.CORPUS["scope_note"]) in html.unescape(csec or ""))
+
+    # ---- SC-H5 corpus population (unit A3): the section re-parses to corpus_population.json
+    csec = section(page, "corpus-population")
+    check("corpus: population section present", bool(csec))
+    cnum = {}
+    for rr in (cells(x) for x in body_rows(csec) if cells(x)):
+        if len(rr) == 2:
+            cnum[rr[0]] = rr[1]
+    cp = build_frequency.CORPUS["population"]
+    check("corpus: n_distinct re-parses to corpus_population.json",
+          parse_count(cnum.get("Различных форм (строк файла)", "")) == cp["n_distinct"],
+          f"page={cnum.get('Различных форм (строк файла)')} json={cp['n_distinct']}")
+    check("corpus: total occurrences re-parses to corpus_population.json",
+          parse_count(cnum.get("Суммарная корпусная встречаемость", "")) == cp["total_occurrences"])
+    g = re.search(r"G = ([0-9.]+)", html.unescape(csec or ""))
+    check("corpus: form gini re-parses to corpus_population.json",
+          bool(g) and abs(float(g.group(1)) - cp["form_gini"]) < 5e-5)
+    check("corpus: scope note carried verbatim",
+          html.unescape(build_frequency.CORPUS["scope_note"]) in html.unescape(csec or ""))
+
     # ---- page and wheel must not diverge
     wheel = read(WHEEL)
     segs = re.findall(r'<path d="[^"]*" class="seg c-[\w-]+ ring3" '
@@ -354,6 +400,19 @@ def run_checks(page, deep=True):
           ", ".join(f'{e["tag"]}:{bands.get(e["target"])}!={e["band"]}' for e in shares))
     check("wheel ↔ page: banded leaves are exactly the five share targets",
           set(banded_leaves) == {e["target"] for e in shares})
+
+    # ---- SC-H5 corpus population (unit A3): the section re-parses to corpus_population.json
+    cpop = build_frequency.CORPUS["population"]
+    csec = section(page, "corpus-population")
+    check("corpus: population section present", bool(csec))
+    m_n = re.search(r"Различных форм \(строк файла\)</td><td class=\"num\">([^<]+)</td>", csec or "")
+    m_occ = re.search(r"Суммарная корпусная встречаемость</td><td class=\"num\">([^<]+)</td>", csec or "")
+    check("corpus: population N re-parses to corpus_population.json",
+          bool(m_n) and parse_count(m_n.group(1)) == cpop["n_distinct"],
+          f"page={m_n.group(1) if m_n else None} json={cpop['n_distinct']}")
+    check("corpus: total occurrences re-parse to corpus_population.json",
+          bool(m_occ) and parse_count(m_occ.group(1)) == cpop["total_occurrences"],
+          f"page={m_occ.group(1) if m_occ else None} json={cpop['total_occurrences']}")
 
     # ---- links resolve on the Pages path
     for rel in ("adr/0002-corpus-frequency-and-wheel-labels.md",
@@ -443,6 +502,15 @@ def selftest():
     def wrong_denominator(p):
         return p.replace("64 тыс.", "46 тыс.", 1)
 
+    def wrong_corpus_n(p):
+        shown = build_frequency.fmt_count(build_frequency.CORPUS["population"]["n_distinct"])
+        return p.replace(f'<td class="num">{shown}</td>', '<td class="num">160 000</td>', 1)
+
+    def wrong_corpus_n(p):
+        import build_frequency
+        shown = build_frequency.fmt_count(build_frequency.CORPUS["population"]["n_distinct"])
+        return p.replace(f'<td class="num">{shown}</td>', '<td class="num">160 000</td>', 1)
+
     mutations = [
         ("wrong share (40,56% -> 40,65%)", wrong_share(page),
          "numeric: every displayed share re-parses"),
@@ -454,6 +522,8 @@ def selftest():
          "estimates: no row carries a band label"),
         ("wrong denominator (64 тыс. -> 46 тыс.)", wrong_denominator(page),
          "denominator: the page's measured sample size re-parses"),
+        ("wrong corpus N (N -> 160 000)", wrong_corpus_n(page),
+         "corpus: population N re-parses"),
     ]
 
     ok_all = ok_base

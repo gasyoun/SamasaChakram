@@ -37,6 +37,7 @@ TAX = json.load(open(os.path.join(HERE, "samasacakra-taxonomy.json"), encoding="
 FREQ = PILOT["frequency"]
 CFG = FREQ["page"]
 ENTRIES = FREQ["entries"]
+CORPUS = json.load(open(os.path.join(HERE, "corpus_population.json"), encoding="utf-8"))
 LEAF_IDS = {f'{c["id"]}--{f["id"]}--{l["id"]}'
             for c in TAX["classes"] for f in c["families"] for l in f["leaves"]}
 
@@ -180,6 +181,22 @@ def render_page():
     dis = hub_bullet(hub_text.splitlines(), CFG["dissertation"]["hub_needle"])
     unknown = "\n".join(f'<li>{esc(t)}</li>' for t in CFG["unknown"])
 
+    cp = CORPUS["population"]
+    hist = cp["member_count_histogram"]
+    hist_rows = "\n".join(
+        f'<tr><td>{esc(label)}</td><td class="num">{fmt_count(hist[key])}</td>'
+        f'<td class="num">{fmt_pct(hist[key] / cp["n_distinct"] * 100.0)}%</td></tr>'
+        for key, label in (("1", "1 член"), ("2", "2 члена"), ("3", "3 члена"), ("4_plus", "4+ членов")))
+    corpus_rows = "\n".join([
+        f'<tr><td>Различных форм (строк файла)</td><td class="num">{fmt_count(cp["n_distinct"])}</td></tr>',
+        f'<tr><td>Различных форм после дедупликации поверхности</td><td class="num">{fmt_count(cp["distinct_forms_deduped"])}</td></tr>',
+        f'<tr><td>Суммарная корпусная встречаемость</td><td class="num">{fmt_count(cp["total_occurrences"])}</td></tr>',
+        f'<tr><td>Джини по формам (Лоренц популяции)</td><td class="num">{fmt_pct(cp["form_gini"] * 100.0)}% <span class="src">(G = {cp["form_gini"]})</span></td></tr>',
+        f'<tr><td>Доля топ-дециля форм по встречаемости</td><td class="num">{fmt_pct(cp["top_decile_share_pct"])}%</td></tr>',
+        f'<tr><td>Гапаксы (форма встречается 1 раз)</td><td class="num">{fmt_count(cp["forms_with_single_occurrence"])} <span class="src">({fmt_pct(cp["forms_with_single_occurrence"] / cp["n_distinct"] * 100.0)}%)</span></td></tr>',
+        f'<tr><td>Самая частотная форма</td><td class="num">{fmt_count(cp["top_form"]["count"])}</td></tr>',
+    ])
+
     return f"""<!doctype html>
 <html lang="ru">
 <head>
@@ -222,6 +239,33 @@ def render_page():
 <a href="../adr/0003-corpus-share-band-scale.md">ADR 0003</a>.
 Колесо и эта страница сверяются одним чеком
 (<code>samasacakra/check_frequency.py</code>).</p>
+</section>
+
+<section id="corpus-population">
+<h2>Корпусная популяция компаундов — Лоренц/Парето (SC-H5, юнит A3)</h2>
+<p class="lede">{esc(CORPUS["source"]["dataset"])} — источник из реестра kosha
+(<code>{esc(CORPUS["source"]["kosha_id"])}</code>, {esc(CORPUS["source"]["license"])}).
+Это популяция компаундов-имён собственных: общая таблица встречаемости компаундов
+отсутствует вверх по потоку (cmps.csv даёт 401 478 разборов без частот), а
+полепестковое отображение всех 58 листьев держит фенс классификации
+(0/1000 zero-shot) — обе границы записаны явно, нулями они не заполняются.</p>
+<table>
+<caption>Агрегаты пересчитываются скриптом <code>scripts/build_corpus_population.py</code> из
+gitignored-зеркала; sha256 источника: <code>{esc(CORPUS["source"]["sha256"][:16])}…</code></caption>
+<thead><tr><th>Показатель</th><th>Значение</th></tr></thead>
+<tbody>
+{corpus_rows}
+</tbody>
+</table>
+<table>
+<caption>Гистограмма по числу членов (рядов файла; строка может дублировать поверхность —
+дедупликация выше).</caption>
+<thead><tr><th>Членов</th><th>Рядов</th><th>Доля рядов</th></tr></thead>
+<tbody>
+{hist_rows}
+</tbody>
+</table>
+<p class="src">{esc(CORPUS["scope_note"])}</p>
 </section>
 
 <section id="estimates">

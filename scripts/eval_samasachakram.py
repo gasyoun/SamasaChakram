@@ -36,6 +36,7 @@ ALL_PROBE_PATHS: tuple[Path, ...] = (
 )
 TAXONOMY_PATH = REPO_ROOT / "samasacakra" / "samasacakra-taxonomy.json"
 PILOT_DATA_PATH = REPO_ROOT / "samasacakra" / "pilot_data.json"
+CORPUS_POPULATION_PATH = REPO_ROOT / "samasacakra" / "corpus_population.json"
 MACRO_CLASSES: tuple[str, ...] = ("avyayibhava", "tatpurusa", "bahuvrihi", "dvandva")
 
 
@@ -312,6 +313,25 @@ def evaluate_bracket_spans(manifest_path: Path = MANIFEST_PATH) -> dict:
     return {"n_approved": len(items), "baselines": baselines}
 
 
+def evaluate_corpus_population(json_path: Path = CORPUS_POPULATION_PATH) -> dict:
+    """Read the committed corpus compound-population aggregates (SC-H5 corpus lens).
+
+    The aggregates are computed once by `scripts/build_corpus_population.py`
+    from the Kompozity names.csv mirror (proper-name compounds; gitignored
+    cache) and committed as `samasacakra/corpus_population.json` — the eval
+    reads the committed store, so this stays offline/CI-safe.
+    """
+    data = json.loads(json_path.read_text(encoding="utf-8"))
+    return {
+        "source_dataset": data["source"]["dataset"],
+        "kosha_id": data["source"]["kosha_id"],
+        "license": data["source"]["license"],
+        "source_sha256_head": data["source"]["sha256"][:16],
+        "population": data["population"],
+        "scope_note": data["scope_note"],
+    }
+
+
 def evaluate_wheel_coverage(
     taxonomy_path: Path = TAXONOMY_PATH,
     manifest_path: Path = MANIFEST_PATH,
@@ -367,20 +387,34 @@ def evaluate_corpus_gini(
     pilot_path: Path = PILOT_DATA_PATH,
     total_leaves: int = 58,
 ) -> dict:
-    """Compute SC-H5 Gini coefficient and cumulative coverage over the 58-leaf wheel."""
+    """Compute SC-H5 Gini over the CERTIFIED corpus-share leaves (no zero-padding artifact).
+
+    Pre-A3 the 10 certified paper-table shares were padded with 48 zeros as if
+    the unmapped leaves measured zero — the Gini then measured the padding, not
+    the corpus.  The certified/uncertified split is now explicit: the Gini runs
+    over the certified shares only, and the uncertified leaf count is reported
+    instead of being folded in as zeros.
+    """
     data = json.loads(pilot_path.read_text(encoding="utf-8"))
-    entries = data.get("frequency", {}).get("entries", [])
+    entries = [e for e in data.get("frequency", {}).get("entries", []) if e.get("kind") == "share"]
     counts = sorted([float(e.get("count", 0)) for e in entries], reverse=True)
-    padded = counts + [0.0] * max(0, total_leaves - len(counts))
+    certified = len(counts)
+    uncertified = max(0, total_leaves - certified)
     total_count = sum(counts)
     top5_pct = (sum(counts[:5]) / total_count * 100.0) if total_count else 0.0
     top10_pct = (sum(counts[:10]) / total_count * 100.0) if total_count else 0.0
     top15_pct = (sum(counts[:15]) / total_count * 100.0) if total_count else 0.0
     return {
-        "n_mapped_entries": len(entries),
+        "n_mapped_entries": certified,
+        "uncertified_leaves": uncertified,
+        "gini_scope_note": (
+            f"Gini over the {certified} certified paper-table shares only; {uncertified} leaves "
+            "have no certified corpus share (ADR 0002 exact-match discipline) and are NOT "
+            "folded in as zeros (pre-A3 padding artifact removed)."
+        ),
         "total_leaves": total_leaves,
         "total_count": int(total_count),
-        "gini_58_leaves": round(_gini(padded), 4),
+        "gini_certified_shares": round(_gini(counts), 4),
         "top5_pct": round(top5_pct, 2),
         "top10_pct": round(top10_pct, 2),
         "top15_pct": round(top15_pct, 2),
@@ -477,6 +511,7 @@ def main() -> None:
         "bracket_spans": evaluate_bracket_spans(),
         "wheel_coverage": wc,
         "corpus_gini": evaluate_corpus_gini(total_leaves=wc["total_leaves"]),
+        "corpus_population": evaluate_corpus_population(),
     }
     if args.all_probes:
         result = {"probes": [evaluate(probe_path=p) for p in ALL_PROBE_PATHS], **shared}

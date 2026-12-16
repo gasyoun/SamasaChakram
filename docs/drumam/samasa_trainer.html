@@ -376,11 +376,6 @@ const TYPE_QUESTIONS = [
     type:'ṣaṣṭhī-tatpuruṣa', label:'ṣaṣṭhī-tatpuruṣa',
     hint:'Виграха: agneḥ śikhā — язык пламени (gen.).', para:'§4.1.6', group:'tp',
     opts:['ṣaṣṭhī-tatpuruṣa','karmadhāraya','bahuvrīhi','dvandva'] },
-  { compound:'atharvāṅgirasaḥ', devan:'अथर्वाङ्गिरसः',
-    comp:'atharvan (Атхарван) + aṅgiras (Ангирас)',
-    type:'ṣaṣṭhī-tatpuruṣa', label:'ṣaṣṭhī-tatpuruṣa',
-    hint:'Из MWderivations + top1000_typed: atharvan + aṅgiras.', para:'§4.1.6', group:'tp',
-    opts:['ṣaṣṭhī-tatpuruṣa','dvandva','karmadhāraya','bahuvrīhi'] },
   // ── Sanskrit: karmadhāraya ────────────────────────────────────────────────
   { compound:'meghaśyāmaḥ', devan:'मेघश्यामः',
     comp:'megha (туча/облако) + śyāma (тёмносиний)',
@@ -474,6 +469,11 @@ const TYPE_QUESTIONS = [
     type:'dvandva-samāhāra', label:'samāhāra-dvandva',
     hint:'sg.nt. — совокупность небесных тел. Зализняк §192. Yogabhāṣya к YS 1.7.', para:'Зал.§192', group:'dv',
     opts:['samāhāra-dvandva','itaretara-dvandva','bahuvrīhi','tatpuruṣa'] },
+  { compound:'atharvāṅgirasaḥ', devan:'अथर्वाङ्गिरसः',
+    comp:'atharvan (Атхарван) + aṅgiras (Ангирас) — два семейства риши',
+    type:'dvandva-itaretara', label:'itaretara-dvandva',
+    hint:'Виграха: atharvāṇaś ca aṅgirasaś ca — «Атхарваны и Ангирасы» (pl.). Источник: MWderivations. Пара имён, а не отношение «чей» — не tatpuruṣa.', para:'§6.1.1', group:'dv',
+    opts:['itaretara-dvandva','samāhāra-dvandva','ṣaṣṭhī-tatpuruṣa','bahuvrīhi'] },
   // ── Sanskrit: avyayībhāva ─────────────────────────────────────────────────
   { compound:'upagaṅgam', devan:'उपगङ्गम्',
     comp:'upa- (рядом/близ) + gaṅgā (река Ганга)',

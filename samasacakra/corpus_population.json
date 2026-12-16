@@ -1,0 +1,32 @@
+{
+  "generated": "2026-12-16",
+  "source": {
+    "dataset": "VisualDCS Kompozity names.csv — DCS proper-name compound splits with frequency vectors",
+    "kosha_id": "dcs-compound-dictionary",
+    "kosha_tier": "public",
+    "license": "CC BY-SA 4.0",
+    "url": "https://raw.githubusercontent.com/gasyoun/VisualDCS/backup%2Fpre-filter-repo-H5884-2026-10-04/derived-data/Kompozity/names.csv",
+    "ref": "backup/pre-filter-repo-H5884-2026-10-04 (pre-H5884 filter-repo backup branch)",
+    "cache_path": ".cache/kompozity/names.csv (gitignored)",
+    "sha256": "334ff6844436c9cdfad91b4923f55963faf915b79caa23e60e87dee8ef6efd9c",
+    "bytes": 90495149
+  },
+  "population": {
+    "n_distinct": 168880,
+    "distinct_forms_deduped": 168481,
+    "total_occurrences": 285526,
+    "member_count_histogram": {
+      "1": 2,
+      "2": 118212,
+      "3": 34663,
+      "4_plus": 16003
+    },
+    "form_gini": 0.3794,
+    "top_decile_share_pct": 41.67,
+    "top_form": {
+      "count": 863
+    },
+    "forms_with_single_occurrence": 137432
+  },
+  "scope_note": "proper-name compounds (Kompozity names.csv) — NOT the general compound population: cmps.csv (401,478 splits, tracked on the default branch) carries no frequency vector. Per-leaf corpus occurrence mapping for all 58 wheel leaves remains blocked: the general frequency table is absent upstream and leaf typing is fence-bound (top1000 legacy gate, 0/1000 zero-shot deterministic coverage)."
+}

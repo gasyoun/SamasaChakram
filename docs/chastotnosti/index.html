@@ -129,6 +129,42 @@ code{font-family:'Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace;font-size
 (<code>samasacakra/check_frequency.py</code>).</p>
 </section>
 
+<section id="corpus-population">
+<h2>Корпусная популяция компаундов — Лоренц/Парето (SC-H5, юнит A3)</h2>
+<p class="lede">VisualDCS Kompozity names.csv — DCS proper-name compound splits with frequency vectors — источник из реестра kosha
+(<code>dcs-compound-dictionary</code>, CC BY-SA 4.0).
+Это популяция компаундов-имён собственных: общая таблица встречаемости компаундов
+отсутствует вверх по потоку (cmps.csv даёт 401 478 разборов без частот), а
+полепестковое отображение всех 58 листьев держит фенс классификации
+(0/1000 zero-shot) — обе границы записаны явно, нулями они не заполняются.</p>
+<table>
+<caption>Агрегаты пересчитываются скриптом <code>scripts/build_corpus_population.py</code> из
+gitignored-зеркала; sha256 источника: <code>334ff6844436c9cd…</code></caption>
+<thead><tr><th>Показатель</th><th>Значение</th></tr></thead>
+<tbody>
+<tr><td>Различных форм (строк файла)</td><td class="num">168 880</td></tr>
+<tr><td>Различных форм после дедупликации поверхности</td><td class="num">168 481</td></tr>
+<tr><td>Суммарная корпусная встречаемость</td><td class="num">285 526</td></tr>
+<tr><td>Джини по формам (Лоренц популяции)</td><td class="num">37,94% <span class="src">(G = 0.3794)</span></td></tr>
+<tr><td>Доля топ-дециля форм по встречаемости</td><td class="num">41,67%</td></tr>
+<tr><td>Гапаксы (форма встречается 1 раз)</td><td class="num">137 432 <span class="src">(81,38%)</span></td></tr>
+<tr><td>Самая частотная форма</td><td class="num">863</td></tr>
+</tbody>
+</table>
+<table>
+<caption>Гистограмма по числу членов (рядов файла; строка может дублировать поверхность —
+дедупликация выше).</caption>
+<thead><tr><th>Членов</th><th>Рядов</th><th>Доля рядов</th></tr></thead>
+<tbody>
+<tr><td>1 член</td><td class="num">2</td><td class="num">0%</td></tr>
+<tr><td>2 члена</td><td class="num">118 212</td><td class="num">70%</td></tr>
+<tr><td>3 члена</td><td class="num">34 663</td><td class="num">20,53%</td></tr>
+<tr><td>4+ членов</td><td class="num">16 003</td><td class="num">9,48%</td></tr>
+</tbody>
+</table>
+<p class="src">proper-name compounds (Kompozity names.csv) — NOT the general compound population: cmps.csv (401,478 splits, tracked on the default branch) carries no frequency vector. Per-leaf corpus occurrence mapping for all 58 wheel leaves remains blocked: the general frequency table is absent upstream and leaf typing is fence-bound (top1000 legacy gate, 0/1000 zero-shot deterministic coverage).</p>
+</section>
+
 <section id="estimates">
 <h2>Оценки конспекта § 14 — отдельно и без полосы</h2>
 <p class="lede">Оценки конспекта § 14 (колонка «% корпуса») приводятся ТОЛЬКО отдельной пометкой в карточке: это не измеренная доля, она не окрашивается и не участвует в частотном слое. Оценки конспекта § 14 («низкая», ~1%, ~1,6%, ~3%, &lt;1%, ~2,0% группы) приводятся отдельной строкой в карточке как оценка источника: они не являются долей, не получают диапазона и не отображаются в частотном слое колеса.</p>

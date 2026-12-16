@@ -1,0 +1,33 @@
+<svg viewBox="0 0 333 290" xmlns="http://www.w3.org/2000/svg" role="img" font-family="'Klammer Serif', 'Charis SIL', Charis, 'Gentium Plus', Georgia, serif">
+<title>Klammerdiagramm — caurabhayam</title>
+<desc>Exact-word Klammerdiagramm for caurabhayam (caurād bhayam, 'страх перед вором') — pancami (SC-H3, unit A4). Analysis source: the leaf's conspekt vigraha (samasacakra-taxonomy.json), same word as the wheel card.</desc>
+<defs>
+<pattern id="hatch" width="5.5" height="5.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5.5" stroke="currentColor" stroke-width="0.8"/></pattern>
+</defs>
+<path d="M86 52 C 120 54 140 70 146 96" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2.5 4.5"/>
+<path d="M206 52 C 172 54 152 70 146 96" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2.5 4.5"/>
+<text x="65" y="59" font-size="21" text-anchor="middle" fill="currentColor">I часть</text>
+<text x="244" y="59" font-size="21" text-anchor="middle" fill="currentColor">II часть</text>
+<text y="126" font-size="39" fill="currentColor">
+<tspan x="44.0">caura-</tspan>
+<tspan x="151.8">bhayam</tspan>
+</text>
+<rect x="48" y="162" width="87" height="84" fill="url(#hatch)"/>
+<rect x="135" y="198" width="29" height="48" fill="url(#hatch)"/>
+<path d="M48 146 L44 157 L52 157 Z" fill="currentColor"/>
+<path d="M135 146 L131 157 L140 157 Z" fill="currentColor"/>
+<line x1="48" y1="155" x2="48" y2="246" stroke="currentColor" stroke-width="1.3"/>
+<line x1="135" y1="155" x2="135" y2="198" stroke="currentColor" stroke-width="1.3"/>
+<line x1="135" y1="198" x2="164" y2="198" stroke="currentColor" stroke-width="1.3"/>
+<line x1="48" y1="246" x2="164" y2="246" stroke="currentColor" stroke-width="1.3"/>
+<line x1="164" y1="198" x2="164" y2="246" stroke="currentColor" stroke-width="1.3"/>
+<rect x="175" y="162" width="92" height="36" fill="url(#hatch)"/>
+<rect x="198" y="198" width="69" height="48" fill="url(#hatch)"/>
+<path d="M175 146 L170 157 L179 157 Z" fill="currentColor"/>
+<path d="M267 146 L262 157 L271 157 Z" fill="currentColor"/>
+<line x1="175" y1="155" x2="175" y2="198" stroke="currentColor" stroke-width="1.3"/>
+<line x1="267" y1="155" x2="267" y2="246" stroke="currentColor" stroke-width="1.3"/>
+<line x1="198" y1="198" x2="198" y2="246" stroke="currentColor" stroke-width="1.3"/>
+<line x1="198" y1="246" x2="267" y2="246" stroke="currentColor" stroke-width="1.3"/>
+<text x="181" y="231" font-size="26" text-anchor="middle" fill="currentColor">A</text>
+</svg>

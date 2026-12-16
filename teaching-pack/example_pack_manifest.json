@@ -19,20 +19,20 @@
     "withheld"
   ],
   "scope": {
-    "includes": "All 20 committed klammerdiagramm render configs (config + SVG + HTML + PNG) as the rendered reading subset, cross-linked to their samasacakra-taxonomy.json leaves where the leaf example matches the rendered compound.",
+    "includes": "All 38 registered klammerdiagramm render configs (config + SVG + HTML, plus PNG where rendered) as the rendered reading subset, cross-linked to their samasacakra-taxonomy.json leaves where the leaf example matches the rendered compound.",
     "coverage": {
-      "rendered_examples": 29,
+      "rendered_examples": 38,
       "taxonomy_leaves": 58,
       "taxonomy_leaves_with_diagram_link": 26,
       "family_illustration_links": 0,
       "correction_canaries": 3
     },
     "exclusions": [
-      "41 taxonomy leaves without a rendered diagram — wheel examples only, not yet drawn; not part of the rendered reading subset.",
+      "32 taxonomy leaves without a rendered diagram — wheel examples only, not yet drawn; not part of the rendered reading subset.",
       "klammerdiagramm-uddama-plate-historical — superseded reading (MG vote D5, 16-07-2026); retained as geometry-calibration reference, withheld from the lesson subset.",
-      "Taxonomy diagram links whose linked render does not contain the leaf's example word (family/type illustrations) — recorded as audit findings under `taxonomy_link_audit`, not treated as example provenance."
+      "Taxonomy diagram links whose linked render does not contain the leaf's example word (family/type illustrations) — audited under `taxonomy_link_audit`, not treated as example provenance (0 remaining after Q1 resolution)."
     ],
-    "no_quota": "No example count, lesson count or effectiveness threshold is invented here; coverage is exactly what the repository already renders (20) and what the wheel already carries (58 leaves)."
+    "no_quota": "No example count, lesson count or effectiveness threshold is invented here; coverage is exactly what the repository renders (38) and what the wheel carries (58 leaves)."
   },
   "examples": [
     {
@@ -827,6 +827,231 @@
       "review_status": "withheld",
       "withheld_reason": "unit A4 batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha, already shipped via the W1.1 wave; MG decides approve/withhold per entry, cf. A6 review-sheet)",
       "reviewer_provenance": "pending MG pack review (unit A4, 16-12-2026)"
+    },
+    {
+      "id": "purvakaya-pr95",
+      "source_text": "pūrva-kāyaḥ",
+      "source_anchor": "samasacakra-taxonomy.json leaf `prathama` — conspekt vigraha; Leitan § 4.1.1 (wheel leaf ex; PR #95 exact-word plate)",
+      "constituent_groups": [
+        "A = pūrva-kāyaḥ (two-member prathama pair, right-branching)"
+      ],
+      "category": "prathama — two-member exact-word plate",
+      "analytical_expansion": "pūrva-kāyaḥ = «передняя [часть] тела» (pūrvaṃ kāyasya)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "передняя [часть] тела",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-purvakaya.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-purvakaya-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-purvakaya-example.html"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "PR #95 exact-word leaf batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha; MG decides approve/withhold per entry)",
+      "reviewer_provenance": "pending MG pack review (PR #95 plate registered in unit A4 closeout, 16-12-2026)"
+    },
+    {
+      "id": "rajaputra-pr95",
+      "source_text": "rāja-putraḥ",
+      "source_anchor": "samasacakra-taxonomy.json leaf `sasthi` — conspekt vigraha; Leitan § 4.1.6 (wheel leaf ex; PR #95 exact-word plate)",
+      "constituent_groups": [
+        "A = rāja-putraḥ (two-member sasthi pair, right-branching)"
+      ],
+      "category": "sasthi — two-member exact-word plate",
+      "analytical_expansion": "rāja-putraḥ = «сын царя» (rājñaḥ putraḥ)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "сын царя",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-rajaputra.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-rajaputra-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-rajaputra-example.html"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "PR #95 exact-word leaf batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha; MG decides approve/withhold per entry)",
+      "reviewer_provenance": "pending MG pack review (PR #95 plate registered in unit A4 closeout, 16-12-2026)"
+    },
+    {
+      "id": "kumbhakara-pr95",
+      "source_text": "kumbha-kāraḥ",
+      "source_anchor": "samasacakra-taxonomy.json leaf `upapada` — conspekt vigraha; upapada-tatpuruṣa (wheel leaf ex; PR #95 exact-word plate)",
+      "constituent_groups": [
+        "A = kumbha-kāraḥ (two-member upapada pair, right-branching)"
+      ],
+      "category": "upapada — two-member exact-word plate",
+      "analytical_expansion": "kumbha-kāraḥ = «горшечник» (kumbhaṃ karoti iti)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "горшечник",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-kumbhakara.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-kumbhakara-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-kumbhakara-example.html"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "PR #95 exact-word leaf batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha; MG decides approve/withhold per entry)",
+      "reviewer_provenance": "pending MG pack review (PR #95 plate registered in unit A4 closeout, 16-12-2026)"
+    },
+    {
+      "id": "purusavyaghra-pr95",
+      "source_text": "puruṣa-vyāghraḥ",
+      "source_anchor": "samasacakra-taxonomy.json leaf `upamita` — conspekt vigraha; upamita-karmadhāraya (wheel leaf ex; PR #95 exact-word plate)",
+      "constituent_groups": [
+        "A = puruṣa-vyāghraḥ (two-member upamita pair, right-branching)"
+      ],
+      "category": "upamita — two-member exact-word plate",
+      "analytical_expansion": "puruṣa-vyāghraḥ = «человек-тигр» (puruṣo vyāghra iva)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "человек-тигр",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-purusavyaghra.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-purusavyaghra-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-purusavyaghra-example.html"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "PR #95 exact-word leaf batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha; MG decides approve/withhold per entry)",
+      "reviewer_provenance": "pending MG pack review (PR #95 plate registered in unit A4 closeout, 16-12-2026)"
+    },
+    {
+      "id": "samsararnava-pr95",
+      "source_text": "saṃsāra-arṇavaḥ",
+      "source_anchor": "samasacakra-taxonomy.json leaf `rupaka` — conspekt vigraha; rūpaka-karmadhāraya (wheel leaf ex; PR #95 exact-word plate)",
+      "constituent_groups": [
+        "A = saṃsāra-arṇavaḥ (two-member rupaka pair, right-branching)"
+      ],
+      "category": "rupaka — two-member exact-word plate",
+      "analytical_expansion": "saṃsāra-arṇavaḥ = «океан — круговерть бытия» (saṃsāra eva arṇavaḥ)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "океан — круговерть бытия",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-samsararnava.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-samsararnava-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-samsararnava-example.html"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "PR #95 exact-word leaf batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha; MG decides approve/withhold per entry)",
+      "reviewer_provenance": "pending MG pack review (PR #95 plate registered in unit A4 closeout, 16-12-2026)"
+    },
+    {
+      "id": "pitambara-pr95",
+      "source_text": "pīta-ambaraḥ",
+      "source_anchor": "samasacakra-taxonomy.json leaf `sasthyartha` — conspekt vigraha; ṣaṣṭhyartha-bahuvrīhi (wheel leaf ex; PR #95 exact-word plate)",
+      "constituent_groups": [
+        "A = pīta-ambaraḥ (two-member sasthyartha pair, right-branching)"
+      ],
+      "category": "sasthyartha — two-member exact-word plate",
+      "analytical_expansion": "pīta-ambaraḥ = «жёлтоодеждный (Хари)» (pītam ambaraṃ yasya)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "жёлтоодеждный (Хари)",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-pitambara.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-pitambara-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-pitambara-example.html"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "PR #95 exact-word leaf batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha; MG decides approve/withhold per entry)",
+      "reviewer_provenance": "pending MG pack review (PR #95 plate registered in unit A4 closeout, 16-12-2026)"
+    },
+    {
+      "id": "cakrapani-pr95",
+      "source_text": "cakra-pāṇiḥ",
+      "source_anchor": "samasacakra-taxonomy.json leaf `loc-bv` — conspekt vigraha; vyadhikaraṇa-bahuvrīhi (wheel leaf ex; PR #95 exact-word plate)",
+      "constituent_groups": [
+        "A = cakra-pāṇiḥ (two-member loc-bv pair, right-branching)"
+      ],
+      "category": "loc-bv — two-member exact-word plate",
+      "analytical_expansion": "cakra-pāṇiḥ = «с диском в руке (Вишну)» (cakraṃ pāṇau yasya)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "с диском в руке (Вишну)",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-cakrapani.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-cakrapani-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-cakrapani-example.html"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "PR #95 exact-word leaf batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha; MG decides approve/withhold per entry)",
+      "reviewer_provenance": "pending MG pack review (PR #95 plate registered in unit A4 closeout, 16-12-2026)"
+    },
+    {
+      "id": "ragadayah-pr95",
+      "source_text": "rāga-ādayaḥ",
+      "source_anchor": "samasacakra-taxonomy.json leaf `adi` — conspekt vigraha; ādi-bahuvrīhi (wheel leaf ex; PR #95 exact-word plate)",
+      "constituent_groups": [
+        "A = rāga-ādayaḥ (two-member adi pair, right-branching)"
+      ],
+      "category": "adi — two-member exact-word plate",
+      "analytical_expansion": "rāga-ādayaḥ = «страсть и так далее» (rāga ādir yeṣām)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "страсть и так далее",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-ragadayah.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-ragadayah-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-ragadayah-example.html"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "PR #95 exact-word leaf batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha; MG decides approve/withhold per entry)",
+      "reviewer_provenance": "pending MG pack review (PR #95 plate registered in unit A4 closeout, 16-12-2026)"
+    },
+    {
+      "id": "ramakrsnau-pr95",
+      "source_text": "rāma-kṛṣṇau",
+      "source_anchor": "samasacakra-taxonomy.json leaf `itaretara` — conspekt vigraha; itaretara-dvandva (wheel leaf ex; PR #95 exact-word plate)",
+      "constituent_groups": [
+        "A = rāma-kṛṣṇau (two-member itaretara pair, right-branching)"
+      ],
+      "category": "itaretara — two-member exact-word plate",
+      "analytical_expansion": "rāma-kṛṣṇau = «Рама и Кришна» (rāmaś ca kṛṣṇaś ca)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "Рама и Кришна",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-ramakrsnau.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-ramakrsnau-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-ramakrsnau-example.html"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "PR #95 exact-word leaf batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha; MG decides approve/withhold per entry)",
+      "reviewer_provenance": "pending MG pack review (PR #95 plate registered in unit A4 closeout, 16-12-2026)"
     }
   ],
   "correction_canaries": [
@@ -862,55 +1087,9 @@
     }
   ],
   "taxonomy_link_audit": {
-    "method": "For each of the 17 samasacakra-taxonomy.json leaves carrying a `diagram` link: file must exist (hard check); the linked render must contain the leaf's example word (soft check — a miss means the link is a family/type illustration, not this example's own render).",
-    "family_illustration_links": [
-      {
-        "leaf": "prathama",
-        "ex": "pūrvakāyaḥ",
-        "render": "klammerdiagramm-rajadanta-example.svg"
-      },
-      {
-        "leaf": "sasthi",
-        "ex": "rājaputraḥ",
-        "render": "klammerdiagramm-sankhabherinadahastyasvaghosapurnanagaram-example.svg"
-      },
-      {
-        "leaf": "upapada",
-        "ex": "kumbhakāraḥ",
-        "render": "klammerdiagramm-sitosnasukhaduhkhadah-example.svg"
-      },
-      {
-        "leaf": "madhyamapadalopin",
-        "ex": "śāka-[priya]-pārthivaḥ",
-        "render": "klammerdiagramm-abhijnanasakuntalam-example.svg"
-      },
-      {
-        "leaf": "upamita",
-        "ex": "puruṣavyāghraḥ",
-        "render": "klammerdiagramm-sankhacakragadapanicaranakamalaseva-example.svg"
-      },
-      {
-        "leaf": "rupaka",
-        "ex": "saṃsārārṇavaḥ",
-        "render": "klammerdiagramm-yathavidhigandhapuspanilakanthapadapadmapujaphalam-example.svg"
-      },
-      {
-        "leaf": "sasthyartha",
-        "ex": "pītāmbaraḥ",
-        "render": "klammerdiagramm-uddama-example.svg"
-      },
-      {
-        "leaf": "adi",
-        "ex": "rāgādayaḥ",
-        "render": "klammerdiagramm-janmarogamaranadi-example.svg"
-      },
-      {
-        "leaf": "itaretara",
-        "ex": "rāmakṛṣṇau",
-        "render": "klammerdiagramm-hastyasvarathaghosah-example.svg"
-      }
-    ],
-    "verdict": "Recorded, not corrected — whether these links are deliberate family illustrations or stale pointers is an editorial question for MG (see unresolved Q1)."
+    "method": "For each of the 26 samasacakra-taxonomy.json leaves carrying a `diagram` link: file must exist (hard check); every linked leaf must carry an exact-word render matching its conspekt example (PR #95 replaced the 9 original family-illustration pointers; madhyamapadalopin retains abhijnanasakuntalam as a secondary gallery plate alongside its primary exact-word sakapriyaparthivah plate).",
+    "family_illustration_links": [],
+    "verdict": "Resolved (SC-H3 / unit A4, 16-12-2026): all 9 previously flagged family-illustration links (prathama, sasthi, upapada, madhyamapadalopin, upamita, rupaka, sasthyartha, adi, itaretara) now carry exact-word plates in samasacakra-taxonomy.json; 0 family-illustration proxies remain."
   },
   "corrections_applied": [
     {
@@ -930,8 +1109,8 @@
     {
       "id": "Q1",
       "question": "Are the 9 taxonomy `diagram` links whose render does not contain the leaf's own example word deliberate family/type illustrations, or stale pointers? (taxonomy_link_audit.family_illustration_links)",
-      "status": "open — recorded, not resolved by guess (H8028 stop-budget)",
-      "route": "editorial decision (@DECIDE class) before any taxonomy edit"
+      "status": "resolved (PR #95 + unit A4, 16-12-2026) — all 9 flagged leaves now carry exact-word plates in samasacakra-taxonomy.json (family_illustration_links = 0)",
+      "route": "closed in SC-H3 / unit A4 closeout; MG pack-review status tracked per withheld entry"
     },
     {
       "id": "Q2",

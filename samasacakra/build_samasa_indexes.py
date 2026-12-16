@@ -87,11 +87,10 @@ CLASS_LEVEL_MATERIALS = [
 # (пластина per leaf from the taxonomy JSON diagram field), so it must NOT
 # emit class-level "covers the whole class" edges.
 GALLERY_MATERIAL = ("gallery", "Галерея Klammerdiagramm — скобочные схемы", GALLERY,
-                    "20 пластин: скобочная схема разобранного композита с "
-                    "виграхой; пластина лепестка доказывает пример именно "
-                    "этого подтипа",
+                    "26 листьев со скобочными схемами (38 пластин в пакете): "
+                    "пластина лепестка доказывает пример именно этого подтипа",
                     "klammerdiagramm-worked-examples.md; поле diagram лепестков "
-                    "в samasacakra-taxonomy.json")
+                    "в samasacakra-taxonomy.json; teaching-pack/example_pack_manifest.json")
 
 ALL_MATERIALS = CLASS_LEVEL_MATERIALS + [GALLERY_MATERIAL]
 
@@ -177,6 +176,14 @@ def build_edges(tax, pilot):
 def build_model():
     tax = load_json("samasacakra-taxonomy.json")
     pilot = load_json("pilot_data.json")
+    with open(os.path.join(ROOT, "teaching-pack", "example_pack_manifest.json"), encoding="utf-8") as fh:
+        manifest = json.load(fh)
+    cov = manifest.get("scope", {}).get("coverage", {})
+    audit_links = manifest.get("taxonomy_link_audit", {}).get("family_illustration_links")
+    n_proxies = max(
+        len(audit_links) if isinstance(audit_links, list) else 0,
+        int(cov.get("family_illustration_links", 0) or 0),
+    )
     edges = build_edges(tax, pilot)
     leaves = []
     for c in tax["classes"]:
@@ -185,6 +192,8 @@ def build_model():
                 leaves.append({
                     "id": c["id"] + "--" + f["id"] + "--" + leaf["id"],
                     "leaf": leaf, "class": c, "family": f})
+    n_plated = sum(1 for l in leaves if l["leaf"].get("diagram"))
+    n_exact = max(0, n_plated - n_proxies)
     return {
         "tax": tax,
         "pilot": pilot,
@@ -192,7 +201,9 @@ def build_model():
         "n_classes": len(tax["classes"]),
         "n_families": sum(len(c["families"]) for c in tax["classes"]),
         "n_leaves": len(leaves),
-        "n_plated": sum(1 for l in leaves if l["leaf"].get("diagram")),
+        "n_plated": n_plated,
+        "n_proxies": n_proxies,
+        "n_exact": n_exact,
         "leaves": leaves,
         "materials": ALL_MATERIALS,
         "relation_d1": RELATION_D1,
@@ -375,9 +386,18 @@ def render(model):
     w('<body>')
     w('<header>')
     w('<h1>samāsa — указатели: классификация и материалы</h1>')
-    w('<p class="sub">Покрытие пластинами (SC-H3, юнит A4): <b>{n_plated}</b> из <b>{n_leaves}</b> '
-      'листьев колеса несут точную пластину своего примера — воронка '
-      '<b>{n_leaves} → {n_plated}</b>; остальные листья ждут своих слов, нули не подставляются.</p>'.format(n_plated=model["n_plated"], n_leaves=model["n_leaves"]))
+    n_leaves = model["n_leaves"]
+    n_plated = model["n_plated"]
+    n_exact = model["n_exact"]
+    n_proxies = model["n_proxies"]
+    prec = (n_exact / n_plated) if n_plated else 0.0
+    rec = (n_exact / n_leaves) if n_leaves else 0.0
+    w(f'<p class="sub">Покрытие пластинами (SC-H3, юнит A4): воронка '
+      f'<b>{n_leaves}</b> листьев → <b>{n_plated}</b> со ссылкой → '
+      f'<b>{n_exact}</b> с точной пластиной своего слова '
+      f'(семейных заглушек: <b>{n_proxies}</b>, точность <b>{prec:.2f}</b>, '
+      f'полнота <b>{rec:.4f}</b>); остальные {n_leaves - n_plated} ждут своих '
+      f'слов, нули не подставляются.</p>')
     w('<p class="sub">Два равноправных указателя по сложным словам санскрита: '
       'каноническая таксономия колеса и всё опубликованное вокруг неё, '
       'связанные двусторонними ссылками. Маркер чипа различает связи: '

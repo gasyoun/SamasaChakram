@@ -350,7 +350,8 @@ def check_taxonomy(m: dict) -> None:
     if bad:
         fail(f"taxonomy: audit entries with missing fields/render: {bad}")
     if not missing and not bad and (want is None or len(recorded) == want):
-        ok(f"taxonomy: authored audit intact ({len(recorded)} family-illustration links, Q1 open)")
+        q1_note = "Q1 open" if recorded else "Q1 resolved"
+        ok(f"taxonomy: authored audit intact ({len(recorded)} family-illustration links, {q1_note})")
 
 
 def check_source_tokens(m: dict) -> None:

@@ -345,7 +345,9 @@ def evaluate_wheel_coverage(
 
     def _walk(node: object) -> None:
         if isinstance(node, dict):
-            if "id" in node and "children" not in node and "subtypes" not in node:
+            if "id" in node and not any(
+                k in node for k in ("classes", "families", "leaves", "children", "subtypes")
+            ):
                 leaves.append(node)
             for v in node.values():
                 _walk(v)
@@ -356,7 +358,10 @@ def evaluate_wheel_coverage(
     _walk(tax)
     total_leaves = cov.get("taxonomy_leaves", len(leaves))
     linked = sum(1 for l in leaves if l.get("diagram"))
-    family_links = cov.get("family_illustration_links", 0)
+    audit_links = manifest.get("taxonomy_link_audit", {}).get("family_illustration_links")
+    audit_count = len(audit_links) if isinstance(audit_links, list) else 0
+    cov_count = int(cov.get("family_illustration_links", 0) or 0)
+    family_links = max(audit_count, cov_count)
     exact_word = max(0, linked - family_links)
 
     precision = exact_word / linked if linked else 0.0
@@ -479,8 +484,9 @@ def _print_shared_sections(shared: dict) -> None:
     print("\n## SC-H5 Corpus Frequency vs. 58-Leaf Wheel")
     cg = shared["corpus_gini"]
     print(
-        f"Mapped entries: {cg['n_mapped_entries']} / {cg['total_leaves']} leaves | "
-        f"Total count: {cg['total_count']} | Gini (58 leaves): {cg['gini_58_leaves']:.4f}"
+        f"Certified shares: {cg['n_mapped_entries']} / {cg['total_leaves']} leaves "
+        f"(uncertified: {cg['uncertified_leaves']}) | "
+        f"Total count: {cg['total_count']} | Gini (certified): {cg['gini_certified_shares']:.4f}"
     )
     print(
         f"Cumulative share: Top 5 = {cg['top5_pct']:.2f}% | "

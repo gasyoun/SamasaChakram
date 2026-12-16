@@ -54,24 +54,16 @@ render today, pending MG's verdict:
 (All three already click through 3/3 per the hint-coverage gate; the verdict is
 editorial, not technical.)
 
-## 3. @DECIDE-D — the 9 withheld A4 pack entries (PR #185)
+## 3. @DECIDE-D — the 18 withheld exact-word leaf pack entries (PR #95 + PR #185)
 
-`grāmagataḥ, vākkalahaḥ, yūpadāruḥ, caurabhayam, vanavāsaḥ, abrāhmaṇaḥ,
-yudhiṣṭhiraḥ, meghaśyāmaḥ, pañcakapālaḥ` — exact-word plates on the leaves' own
-conspekt vigrahas, registered **withheld** (awaiting MG pack review). MG
-approves/withholds per entry; approval flips the manifest rows to `approved`
-and completes the pack-review loop.
+- **PR #185 (9 entries):** `grāmagataḥ, vākkalahaḥ, yūpadāruḥ, caurabhayam, vanavāsaḥ, abrāhmaṇaḥ, yudhiṣṭhiraḥ, meghaśyāmaḥ, pañcakapālaḥ`
+- **PR #95 (9 entries, registered in A4 closeout):** `pūrvakāyaḥ, rājaputraḥ, kumbhakāraḥ, puruṣavyāghraḥ, saṃsārārṇavaḥ, pītāmbaraḥ, cakrapāṇiḥ, rāgādayaḥ, rāmakṛṣṇau`
 
-## 4. @DECIDE-E — Q1, family-illustration links (escalated from A4)
+All 18 are exact-word plates on the leaves' own conspekt vigrahas, registered **withheld** (awaiting MG pack review). MG approves/withholds per entry; approval flips the manifest rows to `approved` and completes the pack-review loop.
 
-`check_example_pack.py` fails on pristine `main` (pre-existing):
-`taxonomy_link_audit` records **9 family-illustration links** while
-`scope.coverage.family_illustration_links` = 0. Options: (i) re-point the 9
-stale links to their ex-word renders (several renders already exist, e.g.
-prathama → purvakaya-example.svg), counter stays 0, wheel precision stays
-1.0; (ii) accept them as deliberate family illustrations, counter → 9, wheel
-precision recomputes (26−9)/26 = 0.654; (iii) keep recorded-not-corrected and
-downgrade the hard check to a finding. MG rules; A6 executes.
+## 4. @DECIDE-E — Q1, family-illustration links (resolved in A4 closeout)
+
+Resolved: all 9 leaves previously listed under `taxonomy_link_audit.family_illustration_links` already carry exact-word SVGs in `samasacakra-taxonomy.json` since PR #95 (`madhyamapadalopin` retains `abhijnanasakuntalam` as a secondary gallery link alongside its primary `sakapriyaparthivah` plate). `taxonomy_link_audit.family_illustration_links` has been reconciled to `[]`, `Q1` is closed, `scope.coverage.family_illustration_links = 0` (`precision = 1.0000`, `recall = 26/58 = 0.4483`), and `scripts/check_example_pack.py` is green (`0` failures, `0` findings). No MG action needed unless MG prefers removing the secondary `abhijnanasakuntalam` cross-link on `madhyamapadalopin`.
 
 ## Standing Track-B items (unchanged, listed for completeness)
 

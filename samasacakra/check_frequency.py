@@ -29,6 +29,7 @@ import shutil
 import sys
 import tempfile
 from decimal import Decimal
+from urllib.parse import unquote, urlsplit
 
 sys.stdout.reconfigure(encoding="utf-8")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -420,15 +421,14 @@ def run_checks(page, deep=True):
         check(f'link: {rel} exists', os.path.isfile(os.path.join(DOCS, rel)))
     bad = []
     for href in re.findall(r'href="([^"]+)"', page):
-        if href.startswith(("http", "#", "mailto:")) or href.startswith("https:"):
+        target = urlsplit(href)
+        if target.scheme or target.netloc or not target.path:
             continue
-        target = href.split("#")[0]
-        if not target:
-            continue
-        resolved = os.path.normpath(os.path.join(DOCS, "chastotnosti", target))
-        if not os.path.exists(resolved):
+        resolved = os.path.normpath(os.path.join(DOCS, "chastotnosti", unquote(target.path)))
+        # A file can exist in the checkout but be outside the published /docs tree.
+        if os.path.commonpath([DOCS, resolved]) != DOCS or not os.path.exists(resolved):
             bad.append(href)
-    check("links: every relative href resolves", not bad, "; ".join(bad[:5]))
+    check("links: every relative href resolves under the Pages root", not bad, "; ".join(bad[:5]))
 
     # ---- canary: an in-memory rerun and two on-disk reruns must be byte identical
     check("canary: generator rerun is byte identical", build_frequency.render_page() == page)
@@ -524,6 +524,10 @@ def selftest():
          "denominator: the page's measured sample size re-parses"),
         ("wrong corpus N (N -> 160 000)", wrong_corpus_n(page),
          "corpus: population N re-parses"),
+        ("source link escapes the Pages root",
+         page.replace(f'href="{build_frequency.PILOT_SOURCE}"',
+                      'href="../../samasacakra/pilot_data.json"', 1),
+         "links: every relative href resolves under the Pages root"),
     ]
 
     ok_all = ok_base

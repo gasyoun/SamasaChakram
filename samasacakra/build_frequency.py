@@ -29,6 +29,7 @@ PAGE = os.path.join(DOCS, "chastotnosti", "index.html")
 HUB = os.path.join(DOCS, "SAMASA_KNOWLEDGE_HUB.md")
 ADR2 = "adr/0002-corpus-frequency-and-wheel-labels.md"
 ADR3 = "adr/0003-corpus-share-band-scale.md"
+PILOT_SOURCE = "https://github.com/gasyoun/SamasaChakram/blob/main/samasacakra/pilot_data.json"
 
 from build_pilot import CSS, PAGES, esc
 
@@ -212,7 +213,7 @@ def render_page():
 <h1>{esc(CFG["title"])}</h1>
 <p class="sub">Всё, что в поместье измерено по частотности самас, и явная граница измеренного.
 Числа не набраны рукой: доли, счётчики и оценки читаются из
-<a href="../../samasacakra/pilot_data.json">pilot_data.json</a>, другие источники — из
+<a href="{PILOT_SOURCE}">pilot_data.json</a>, другие источники — из
 <a href="../SAMASA_KNOWLEDGE_HUB.md">хаба знаний</a>.</p>
 
 <section id="measured">

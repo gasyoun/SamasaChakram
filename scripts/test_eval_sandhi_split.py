@@ -1,4 +1,4 @@
-"""Unit tests for scripts/eval_sandhi_split.py."""
+"""Unit tests for scripts/eval_sandhi_split.py (SC-H7)."""
 
 from __future__ import annotations
 
@@ -7,26 +7,34 @@ from pathlib import Path
 from scripts.eval_sandhi_split import (
     _gold_boundaries,
     _load_dcs_conllu,
-    _naive_uniform_boundaries,
-    evaluate_items,
+    evaluate_bench,
+    evaluate_sandhied_items,
+    member_boundaries,
+    parse_dharmamitra_raw,
 )
 
 SAMPLE_CONLLU = """\
-# text = tapaḥsvādhyāyanirataṃ tapasvī
+# text = tapaḥsvādhyāyanirataṃ tapasvī caiśvaryavibhraṣṭāḥ
 1-3\ttapaḥsvādhyāyanirataṃ\t_\t_\t_\t_\t_\t_\t_\t_
 1\ttapas\ttapas\tNOUN\t_\tCase=Cpd\t_\t_\t_\t_
 2\tsvādhyāya\tsvādhyāya\tNOUN\t_\tCase=Cpd\t_\t_\t_\t_
 3\tniratam\tniram\tVERB\t_\tCase=Acc\t_\t_\t_\t_
 4\ttapasvī\ttapasvin\tNOUN\t_\tCase=Nom\t_\t_\t_\t_
+5-7\tcaiśvaryavibhraṣṭāḥ\t_\t_\t_\t_\t_\t_\t_\t_
+5\tca\tca\tCONJ\t_\t_\t_\t_\t_\t_
+6\taiśvarya\taiśvarya\tNOUN\t_\tCase=Cpd\t_\t_\t_\t_
+7\tvibhraṣṭāḥ\tvibhraṃś\tVERB\t_\tCase=Nom\t_\t_\t_\t_
 """
 
 
-def test_load_dcs_conllu_extracts_cpd_span(tmp_path: Path) -> None:
+def test_load_dcs_conllu_extracts_cpd_span_and_excludes_clitics(tmp_path: Path) -> None:
     conllu = tmp_path / "sample.conllu"
     conllu.write_text(SAMPLE_CONLLU, encoding="utf-8")
 
     items = _load_dcs_conllu(conllu, limit=10)
     assert len(items) == 1
+    assert items[0]["surface"] == "tapaḥsvādhyāyanirataṃ"
+    assert items[0]["gold_members"] == ["tapas", "svādhyāya", "niratam"]
     assert items[0]["source_text"] == "tapas-svādhyāya-niratam"
 
     n_members, offsets = _gold_boundaries(items[0]["source_text"])
@@ -34,37 +42,44 @@ def test_load_dcs_conllu_extracts_cpd_span(tmp_path: Path) -> None:
     assert offsets == {5, 14}
 
 
-def test_naive_uniform_controller_is_deterministic_and_hyphen_blind() -> None:
-    # 4-char core -> midpoint offset 2 lands exactly on the gold boundary.
-    assert _naive_uniform_boundaries("ab-cd") == (2, {2})
-    # Gold hyphens are ignored: prediction is the midpoint of the stripped text.
-    assert _naive_uniform_boundaries("ab-cd-ef-gh") == (2, {5})
-    # Parenthetical glosses strip like the gold encoder does.
-    assert _naive_uniform_boundaries("ab (x) -cd") == (2, {2})
-    # Even a hyphen-less string gets the midpoint split: the controller never
-    # reads gold hyphens at all, it always assumes the modal 2-member split.
-    assert _naive_uniform_boundaries("abcd") == (2, {2})
+def test_parse_dharmamitra_raw_rejects_junk_and_truncations() -> None:
+    assert parse_dharmamitra_raw("____________") == ([], False)
+    assert parse_dharmamitra_raw("R_") == ([], False)
+    assert parse_dharmamitra_raw("9 satya_śīlān_") == ([], False)
+    assert parse_dharmamitra_raw("R deva_mahā_ṛṣi_juṣṭe_") == ([], False)
+    assert parse_dharmamitra_raw("rāja_putraḥ_") == (["rāja", "putraḥ"], True)
+    assert parse_dharmamitra_raw("a_brāhmaṇaḥ_") == (["a", "brāhmaṇaḥ"], True)
 
 
-def test_evaluate_items_uniform2_baseline_exact_numbers() -> None:
+def test_evaluate_sandhied_items_stratifies_and_tracks_harm() -> None:
     items = [
-        {"id": "a", "source_text": "ab-cd"},
-        {"id": "b", "source_text": "ab-cd-ef-gh"},
+        {"id": "1", "m_count": 2, "surface": "rājaputraḥ", "gold_members": ["rāja", "putraḥ"]},
+        {"id": "2", "m_count": 4, "surface": "śakrapratima...", "gold_members": ["śakra", "pratima", "bala", "ānvitāḥ"]},
     ]
-    res = evaluate_items(items, baseline="uniform2")
-    # "a": pred {2} == gold {2} -> perfect; "b": pred {5} vs gold {2,4,6} -> 0 tp.
-    assert res["all"]["n"] == 2
-    assert res["all"]["p"] == 0.5 and res["all"]["r"] == 0.25
-    assert round(res["all"]["f05"], 4) == 0.4167
-    assert res["m_eq_2"] == {"n": 1, "p": 1.0, "r": 1.0, "f05": 1.0}
-    assert res["m_ge_4"] == {"n": 1, "p": 0.0, "r": 0.0, "f05": 0.0}
+    preds = {
+        "1": ["rāja", "putra"],  # boundary + EM match (final ḥ folded)
+        "2": ["śakra", "prati", "mabala", "ānvitāḥ"],  # boundaries {5, 10, 16} vs gold {5, 12, 16} -> tp=2, fp=1, fn=1
+    }
+    assert member_boundaries(["rāja", "putraḥ"]) == {4}
+    res = evaluate_sandhied_items(items, preds)
+    assert res["m_eq_2"]["f05"] == 1.0
+    assert res["m_eq_2"]["em"] == 1.0
+    assert res["m_eq_2"]["harm_rate"] == 0.0
+    assert res["m_ge_4"]["tp"] == 2
+    assert res["m_ge_4"]["fp"] == 1
+    assert res["m_ge_4"]["fn"] == 1
+    assert res["m_ge_4"]["harm_rate"] == 1.0
 
 
-def test_evaluate_items_oracle_sanity_and_explicit_preds() -> None:
-    items = [{"id": "a", "source_text": "ab-cd"}]
-    # No preds, no baseline -> historical gold-oracle sanity check.
-    res = evaluate_items(items)
-    assert res["all"]["f05"] == 1.0
-    # Explicit empty predictions -> zero floor.
-    res = evaluate_items(items, preds_map={"a": []})
-    assert res["all"]["p"] == 0.0 and res["all"]["r"] == 0.0
+def test_evaluate_bench_offline_smoke() -> None:
+    report = evaluate_bench()
+    assert report["n_total"] == 200
+    assert set(report["models"]) == {
+        "uniform2",
+        "drumam_once",
+        "drumam_rec",
+        "dharmamitra_e2e",
+        "dharmamitra_valid",
+    }
+    assert report["models"]["drumam_once"]["m_eq_2"]["f05"] > report["models"]["uniform2"]["m_eq_2"]["f05"]
+    assert report["models"]["dharmamitra_valid"]["all"]["n"] > 100

@@ -1,0 +1,18 @@
+{
+  "tokens": [
+    "grāma",
+    "gataḥ"
+  ],
+  "II_START": 1,
+  "trailing_hyphen": false,
+  "nodes": [
+    [
+      "A",
+      0,
+      1,
+      175
+    ]
+  ],
+  "title": "Klammerdiagramm — grāmagataḥ",
+  "desc": "Exact-word Klammerdiagramm for grāmagataḥ (grāmaṃ gataḥ, 'пошедший в деревню') — dvitiya (SC-H3, unit A4). Analysis source: the leaf's conspekt vigraha (samasacakra-taxonomy.json), same word as the wheel card."
+}

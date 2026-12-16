@@ -7,6 +7,7 @@ Run after build_samasacakra.py:
 import json
 import re
 import sys
+from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -23,6 +24,50 @@ MARKERS = (
     'id="qreveal"',
     'href="#k=',
 )
+
+
+class PanelLayout(HTMLParser):
+    """Record the ancestor IDs of elements inside the wheel's sidebar."""
+
+    def __init__(self):
+        super().__init__()
+        self.parents = {}
+        self._divs = None
+
+    def handle_starttag(self, tag, attrs):
+        element_id = dict(attrs).get("id")
+        if tag == "aside" and element_id == "panel":
+            self.parents[element_id] = ()
+            self._divs = [element_id]
+        elif self._divs is not None:
+            if element_id:
+                self.parents[element_id] = tuple(self._divs)
+            if tag == "div":
+                self._divs.append(element_id)
+
+    def handle_endtag(self, tag):
+        if tag == "aside":
+            self._divs = None
+        elif tag == "div" and self._divs is not None:
+            self._divs.pop()
+
+
+def panel_control_errors(html):
+    layout = PanelLayout()
+    layout.feed(html)
+    target = re.search(r"(?m)^const panel = document\.getElementById\('([^']+)'\);$", html)
+    if not target or target[1] not in layout.parents:
+        return ["missing card update target in the sidebar"]
+    # openCard replaces the contents of this target. Controls must be siblings
+    # of the detail area, not descendants that are destroyed on the first card.
+    errors = []
+    for control in ("quizbtn", "btn-iast", "btn-deva", "indexchip", "kevalachip"):
+        parents = layout.parents.get(control)
+        if parents is None:
+            errors.append(f"missing sidebar control #{control}")
+        elif target[1] in parents:
+            errors.append(f"opening a card removes #{control}")
+    return errors
 
 
 def extract_meta(html: str) -> dict:
@@ -43,6 +88,7 @@ def main() -> int:
         for marker in MARKERS:
             if marker not in html:
                 errors.append(f"{path.name}: missing quiz marker {marker!r}")
+        errors.extend(f"{path.name}: {error}" for error in panel_control_errors(html))
         meta = extract_meta(html)
         leaves = [(lid, m) for lid, m in meta.items() if m.get("kind") == "leaf"]
         playable = [(lid, m) for lid, m in leaves if m.get("ex") and m.get("vigraha") and m.get("ru")]

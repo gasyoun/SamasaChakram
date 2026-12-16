@@ -30,6 +30,7 @@
 //
 // Run: node drumam/tests/clickthrough.test.mjs
 
+import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -301,10 +302,12 @@ function hintSafety() {
       if (!sug) { stats.none++; continue; }
       if (sug.suggest === 'ambiguous' || sug.suggest === 'check') { stats.ambiguous++; continue; }
       if (step.kind === 'option') {
+        assert.ok(sug.option, word + ' @' + step.from + ': actionable hint must name its option');
         if (step.from === 'ask_tp_case') {
           const cases = ctx.suggestCaseByUttarapada(word) || [];
           if (!cases.length) continue;
           const key = cases[0].info.key;
+          assert.equal(sug.option, key, word + ': display and suggested case must agree');
           if (key === target) stats.caseAgree++;
           else { stats.caseMismatch++; harmful.push(`${word} @${step.from}: case hint ${key}, target ${target} (misleading, option still visible)`); }
           continue;
@@ -347,7 +350,8 @@ function allStatesHintHarm() {
         stats.live++;
         const sug = ctx.getAutoSuggestion(n, word);
         if (node.options) {
-          if (sug && sug.option) {
+          if (sug && sug.suggest !== 'ambiguous' && sug.suggest !== 'check') {
+            assert.ok(transitions(n, word).some(t => t.next === sug.option), word + ' @' + n + ': suggestion must point to an enabled option');
             stats.optionHinted++;
             if (!reachableFrom(sug.option, target, word)) {
               stats.optionHarmful++;
@@ -371,6 +375,132 @@ function allStatesHintHarm() {
     }
   }
   return { stats, harmful };
+}
+
+// Independent oracle: enumerate every legal click sequence. A wrong answer
+// first blocks the reference where no successful sequence shares its prefix.
+// No use of the page's reachability functions to compute expected answers.
+function feedbackChecks() {
+  function paths(word, node = 'start', path = []) {
+    if (node.startsWith('r_')) return [path];
+    return transitions(node, word).flatMap(t =>
+      paths(word, t.next, path.concat([{ nodeId: node, nextId: t.next, label: t.label, yes: t.kind === 'yes' }])));
+  }
+  const main = { right: 0, wrong: 0 }, drafts = { right: 0, wrong: 0 };
+  for (const [word, canon] of Object.entries(ctx.CANONICAL_DB)) {
+    ctx.currentWord = word;
+    const counts = ctx.CANONICAL_DB_EDITORIAL[word] === canon ? drafts : main;
+    const routes = paths(word);
+    const goals = routes.filter(p => p.at(-1).nextId === canon.key);
+    for (const route of routes) {
+      const result = route.at(-1).nextId;
+      const got = ctx.findWrongStep(result, canon.key, route, word);
+      if (result === canon.key) {
+        assert.equal(got, null, word + ': accepts every valid route');
+        counts.right++;
+        continue;
+      }
+      const idx = route.findIndex((_, i) =>
+        !goals.some(p => route.slice(0, i + 1).every((s, j) => s.nextId === p[j]?.nextId)));
+      const why = word + ': ' + route.map(s => s.nextId).join(' → ');
+      assert.equal(got?.stepNum, idx + 1, why);
+      assert.equal(got.nodeId, route[idx].nodeId, why);
+      assert.equal(got.stepIndex, idx, why);
+      assert.ok(goals.some(p => p[idx]?.nextId === got.correctNext &&
+        route.slice(0, idx).every((s, j) => s.nextId === p[j].nextId)), why);
+      counts.wrong++;
+    }
+  }
+  console.log('feedback paths: ' + main.right + ' valid, ' + main.wrong + ' wrong; separately '
+    + drafts.right + ' valid, ' + drafts.wrong + ' wrong on draft references');
+
+  for (const node of Object.keys(ctx.NODES)) {
+    assert.ok(ctx.contrastFor(node, ''), node + ': missing diagnostic explanation');
+    const lengths = paths('', node).map(p => p.length);
+    assert.equal(ctx.REMAINING[node].min, Math.min(...lengths), node);
+    assert.equal(ctx.REMAINING[node].max, Math.max(...lengths), node);
+  }
+}
+
+function sessionChecks() {
+  const main = () => getEl('main-area').innerHTML;
+  const answer = yes => ctx.goNode(yes ? ctx.NODES[ctx.current].yes : ctx.NODES[ctx.current].no,
+    yes ? ctx.L('Да →','Yes →') : ctx.L('Нет →','No →'), yes);
+  const choose = id => ctx.goResult(id, ctx.NODES[ctx.current].options.find(o => o.next === id).label());
+  ctx.saveLBNick('test');
+  ctx.loadExample('trilokaḥ');
+  assert.ok(ctx.JUMP_TARGETS.some(t => t.id === 'ask_tp_numeral'));
+  answer(false);
+  ctx.setLang('en');
+  answer(false);
+  answer(false);
+  answer(false);  // different case, still a valid path to dvigu
+  assert.equal(ctx.current, 'ask_tp_numeral');
+  assert.match(main(), /Step 5/);
+  vm.runInContext('Date.now = () => 100000', ctx);
+  ctx.startTime = 86300;
+  answer(false);  // first answer to rule out dvigu
+  answer(true);
+  const entry = ctx.wordLog.at(-1);
+  assert.equal(entry.wrongNode, 'ask_tp_numeral');
+  assert.equal(entry.wrongStep, 5);
+  assert.equal(entry.elapsed, 14);
+  assert.match(main(), /Error at step <strong>5/);
+  assert.match(main(), /A numeral alone/);
+  const logLen = ctx.wordLog.length;
+  ctx.setLang('ru');
+  assert.equal(ctx.isResultState, true);
+  assert.equal(ctx.wordLog.length, logLen);
+  assert.match(main(), /Ошибка на шаге <strong>5/);
+  assert.match(main(), /Одного числительного/);
+  assert.doesNotMatch(ctx.bcHtml(), /No →|Yes →/);
+  assert.equal(ctx.answerCountLabel(1), '1 шаг');
+  assert.equal(ctx.answerCountLabel(3), '3 шага');
+  assert.equal(ctx.answerCountLabel(11), '11 шагов');
+  const lb = ctx.getLBEntries('week');
+  assert.equal(lb.length, 1);
+  assert.equal(lb[0].wrongStep, 5);
+  assert.equal(lb[0].elapsed, entry.elapsed);
+  ctx.bcJump(4);
+  assert.equal(ctx.current, 'ask_tp_numeral');
+  answer(true);
+  assert.equal(ctx.wordLog.at(-1).verdict, 'correct');
+  ctx.onWordInput('vidyādhanam');
+  assert.equal(ctx.currentWord, 'vidyādhanam');
+  assert.equal(ctx.current, 'start');
+  assert.equal(ctx.stepHistory.length, 0);
+  ctx.jumpTo('ask_km_type');
+  assert.match(main(), /1–8/);
+  choose('r_km_adj');
+  assert.equal(ctx.wordLog.at(-1).wrongStep, 1);
+  assert.match(main(), /onclick="bcJump\(1\)" title="Вернуться/);
+  assert.match(main(), /Метафора \(eva\)/);
+  ctx.bcJump(1);
+  assert.equal(ctx.current, 'ask_km_type');
+  choose('r_km_rupaka');
+  assert.equal(ctx.wordLog.at(-1).verdict, 'correct');
+  ctx.loadExample('rāmaputraḥ');
+  ctx.jumpTo('ask_km_type');
+  choose('r_km_adj');
+  assert.equal(ctx.wordLog.at(-1).wrongStep, null);
+  assert.match(main(), /Прямой переход/);
+  ctx.loadExample('rāmaputraḥ'.normalize('NFD'));
+  ctx.jumpTo('ask_tp_case');
+  choose('r_tp_acc');
+  assert.equal(ctx.wordLog.at(-1).wrongStep, 1);
+  assert.match(main(), /ṣaṣṭhī-tp/);
+  assert.equal(ctx.getLBEntries('week').at(-1).wrongStep, 1);
+  const before = ctx.getLBEntries('week').length;
+  for (const word of ['karmaśūraḥ', 'rāmaputram', 'xyzunknown']) {
+    ctx.loadExample(word);
+    answer(true);
+    answer(true);
+    assert.equal(ctx.wordLog.at(-1).verdict, null, word);
+    assert.equal(ctx.wordLog.at(-1).wrongStep, null, word);
+    assert.doesNotMatch(main(), /Ошибка на шаге/);
+  }
+  assert.equal(ctx.getLBEntries('week').length, before);
+  console.log('feedback: bilingual replay, jump/back, timing and ungraded attempts OK');
 }
 
 // ── Main ────────────────────────────────────────────────────────────────────
@@ -490,3 +620,6 @@ if (allStates.stats.optionHarmful > OPTION_HINT_HARM_BASELINE) {
 }
 
 if (failedWords || failedChecks) process.exit(1);
+boot();
+feedbackChecks();
+sessionChecks();

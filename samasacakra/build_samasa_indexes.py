@@ -192,6 +192,7 @@ def build_model():
         "n_classes": len(tax["classes"]),
         "n_families": sum(len(c["families"]) for c in tax["classes"]),
         "n_leaves": len(leaves),
+        "n_plated": sum(1 for l in leaves if l["leaf"].get("diagram")),
         "leaves": leaves,
         "materials": ALL_MATERIALS,
         "relation_d1": RELATION_D1,
@@ -374,6 +375,9 @@ def render(model):
     w('<body>')
     w('<header>')
     w('<h1>samāsa — указатели: классификация и материалы</h1>')
+    w('<p class="sub">Покрытие пластинами (SC-H3, юнит A4): <b>{n_plated}</b> из <b>{n_leaves}</b> '
+      'листьев колеса несут точную пластину своего примера — воронка '
+      '<b>{n_leaves} → {n_plated}</b>; остальные листья ждут своих слов, нули не подставляются.</p>'.format(n_plated=model["n_plated"], n_leaves=model["n_leaves"]))
     w('<p class="sub">Два равноправных указателя по сложным словам санскрита: '
       'каноническая таксономия колеса и всё опубликованное вокруг неё, '
       'связанные двусторонними ссылками. Маркер чипа различает связи: '

@@ -14,13 +14,16 @@
     "review_status",
     "reviewer_provenance"
   ],
-  "review_status_vocabulary": ["approved", "withheld"],
+  "review_status_vocabulary": [
+    "approved",
+    "withheld"
+  ],
   "scope": {
     "includes": "All 20 committed klammerdiagramm render configs (config + SVG + HTML + PNG) as the rendered reading subset, cross-linked to their samasacakra-taxonomy.json leaves where the leaf example matches the rendered compound.",
     "coverage": {
-      "rendered_examples": 20,
+      "rendered_examples": 29,
       "taxonomy_leaves": 58,
-      "taxonomy_leaves_with_diagram_link": 17,
+      "taxonomy_leaves_with_diagram_link": 26,
       "family_illustration_links": 0,
       "correction_canaries": 3
     },
@@ -590,40 +593,322 @@
       },
       "review_status": "approved",
       "reviewer_provenance": "MG vote D4, 16-07-2026 (H997, corrected same day); gallery §11"
+    },
+    {
+      "id": "gramagata-a4",
+      "source_text": "grāma-gataḥ",
+      "source_anchor": "samasacakra-taxonomy.json leaf `dvitiya` — conspekt vigraha; Leitan § 4.1.2 (wheel leaf ex; trainer card, W1.1 wave)",
+      "constituent_groups": [
+        "A = grāma-gataḥ (two-member dvitiya pair, right-branching)"
+      ],
+      "category": "dvitiya — two-member exact-word plate",
+      "analytical_expansion": "grāma-gataḥ = «пошедший в деревню» (grāmaṃ gataḥ)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "пошедший в деревню",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-gramagata.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-gramagata-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-gramagata-example.html",
+          "png": "klammerdiagramm/klammerdiagramm-gramagata-example.png"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "unit A4 batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha, already shipped via the W1.1 wave; MG decides approve/withhold per entry, cf. A6 review-sheet)",
+      "reviewer_provenance": "pending MG pack review (unit A4, 16-12-2026)"
+    },
+    {
+      "id": "vakkalaha-a4",
+      "source_text": "vāk-kalahaḥ",
+      "source_anchor": "samasacakra-taxonomy.json leaf `trtiya` — conspekt vigraha; Leitan § 4.1.3 (wheel leaf ex; trainer card, W1.1 wave)",
+      "constituent_groups": [
+        "A = vāk-kalahaḥ (two-member trtiya pair, right-branching)"
+      ],
+      "category": "trtiya — two-member exact-word plate",
+      "analytical_expansion": "vāk-kalahaḥ = «словесный спор» (vāgbhiḥ kalahaḥ)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "словесный спор",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-vakkalaha.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-vakkalaha-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-vakkalaha-example.html",
+          "png": "klammerdiagramm/klammerdiagramm-vakkalaha-example.png"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "unit A4 batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha, already shipped via the W1.1 wave; MG decides approve/withhold per entry, cf. A6 review-sheet)",
+      "reviewer_provenance": "pending MG pack review (unit A4, 16-12-2026)"
+    },
+    {
+      "id": "yupadaru-a4",
+      "source_text": "yūpa-dāruḥ",
+      "source_anchor": "samasacakra-taxonomy.json leaf `caturthi` — conspekt vigraha; Leitan § 4.1.4 (wheel leaf ex; trainer card, W1.1 wave)",
+      "constituent_groups": [
+        "A = yūpa-dāruḥ (two-member caturthi pair, right-branching)"
+      ],
+      "category": "caturthi — two-member exact-word plate",
+      "analytical_expansion": "yūpa-dāruḥ = «древесина для жертвенного столба» (yūpāya dāruḥ)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "древесина для жертвенного столба",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-yupadaru.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-yupadaru-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-yupadaru-example.html",
+          "png": "klammerdiagramm/klammerdiagramm-yupadaru-example.png"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "unit A4 batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha, already shipped via the W1.1 wave; MG decides approve/withhold per entry, cf. A6 review-sheet)",
+      "reviewer_provenance": "pending MG pack review (unit A4, 16-12-2026)"
+    },
+    {
+      "id": "caurabhaya-a4",
+      "source_text": "caura-bhayam",
+      "source_anchor": "samasacakra-taxonomy.json leaf `pancami` — conspekt vigraha; Leitan § 4.1.5 (wheel leaf ex; trainer card, W1.1 wave)",
+      "constituent_groups": [
+        "A = caura-bhayam (two-member pancami pair, right-branching)"
+      ],
+      "category": "pancami — two-member exact-word plate",
+      "analytical_expansion": "caura-bhayam = «страх перед вором» (caurād bhayam)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "страх перед вором",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-caurabhaya.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-caurabhaya-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-caurabhaya-example.html",
+          "png": "klammerdiagramm/klammerdiagramm-caurabhaya-example.png"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "unit A4 batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha, already shipped via the W1.1 wave; MG decides approve/withhold per entry, cf. A6 review-sheet)",
+      "reviewer_provenance": "pending MG pack review (unit A4, 16-12-2026)"
+    },
+    {
+      "id": "vanavasa-a4",
+      "source_text": "vana-vāsaḥ",
+      "source_anchor": "samasacakra-taxonomy.json leaf `saptami` — conspekt vigraha; Leitan § 4.1.7 (wheel leaf ex; trainer card, W1.1 wave)",
+      "constituent_groups": [
+        "A = vana-vāsaḥ (two-member saptami pair, right-branching)"
+      ],
+      "category": "saptami — two-member exact-word plate",
+      "analytical_expansion": "vana-vāsaḥ = «проживание в лесу» (vane vāsaḥ)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "проживание в лесу",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-vanavasa.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-vanavasa-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-vanavasa-example.html",
+          "png": "klammerdiagramm/klammerdiagramm-vanavasa-example.png"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "unit A4 batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha, already shipped via the W1.1 wave; MG decides approve/withhold per entry, cf. A6 review-sheet)",
+      "reviewer_provenance": "pending MG pack review (unit A4, 16-12-2026)"
+    },
+    {
+      "id": "nanabrahmana-a4",
+      "source_text": "a-brāhmaṇaḥ",
+      "source_anchor": "samasacakra-taxonomy.json leaf `nan-tp` — conspekt vigraha; Leitan § 4.1.8 (wheel leaf ex; trainer card, W1.1 wave)",
+      "constituent_groups": [
+        "A = a-brāhmaṇaḥ (two-member nan-tp pair, right-branching)"
+      ],
+      "category": "nan-tp — two-member exact-word plate",
+      "analytical_expansion": "a-brāhmaṇaḥ = «не-брахман» (na brāhmaṇaḥ)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "не-брахман",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-nanabrahmana.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-nanabrahmana-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-nanabrahmana-example.html",
+          "png": "klammerdiagramm/klammerdiagramm-nanabrahmana-example.png"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "unit A4 batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha, already shipped via the W1.1 wave; MG decides approve/withhold per entry, cf. A6 review-sheet)",
+      "reviewer_provenance": "pending MG pack review (unit A4, 16-12-2026)"
+    },
+    {
+      "id": "yudhisthira-a4",
+      "source_text": "yudhi-ṣṭhiraḥ",
+      "source_anchor": "samasacakra-taxonomy.json leaf `aluk` — conspekt vigraha; aluk-coṭu (wheel leaf ex; W1.1 rescue -asmai/aluk wave)",
+      "constituent_groups": [
+        "A = yudhi-ṣṭhiraḥ (two-member aluk pair, right-branching)"
+      ],
+      "category": "aluk — two-member exact-word plate",
+      "analytical_expansion": "yudhi-ṣṭhiraḥ = «стойкий в битве» (yudhi sthiraḥ)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "стойкий в битве",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-yudhisthira.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-yudhisthira-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-yudhisthira-example.html",
+          "png": "klammerdiagramm/klammerdiagramm-yudhisthira-example.png"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "unit A4 batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha, already shipped via the W1.1 wave; MG decides approve/withhold per entry, cf. A6 review-sheet)",
+      "reviewer_provenance": "pending MG pack review (unit A4, 16-12-2026)"
+    },
+    {
+      "id": "meghasyama-a4",
+      "source_text": "megha-śyāmaḥ",
+      "source_anchor": "samasacakra-taxonomy.json leaf `upamanapurvapada` — conspekt vigraha; upamāna-pūrvapada karmadhāraya (wheel leaf ex; trainer card, W1.1 wave)",
+      "constituent_groups": [
+        "A = megha-śyāmaḥ (two-member upamanapurvapada pair, right-branching)"
+      ],
+      "category": "upamanapurvapada — two-member exact-word plate",
+      "analytical_expansion": "megha-śyāmaḥ = «тёмный, как туча» (megha iva śyāmaḥ)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "тёмный, как туча",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-meghasyama.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-meghasyama-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-meghasyama-example.html",
+          "png": "klammerdiagramm/klammerdiagramm-meghasyama-example.png"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "unit A4 batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha, already shipped via the W1.1 wave; MG decides approve/withhold per entry, cf. A6 review-sheet)",
+      "reviewer_provenance": "pending MG pack review (unit A4, 16-12-2026)"
+    },
+    {
+      "id": "pancakapala-a4",
+      "source_text": "pañca-kapālaḥ",
+      "source_anchor": "samasacakra-taxonomy.json leaf `taddhitarthe` — conspekt vigraha; taddhitārthe (wheel leaf ex)",
+      "constituent_groups": [
+        "A = pañca-kapālaḥ (two-member taddhitarthe pair, right-branching)"
+      ],
+      "category": "taddhitarthe — two-member exact-word plate",
+      "analytical_expansion": "pañca-kapālaḥ = «пятигоршечное [приношение]» (pañcasu kapāleṣu saṃskṛtaḥ)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "пятигоршечное [приношение]",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-pancakapala.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-pancakapala-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-pancakapala-example.html",
+          "png": "klammerdiagramm/klammerdiagramm-pancakapala-example.png"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "unit A4 batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha, already shipped via the W1.1 wave; MG decides approve/withhold per entry, cf. A6 review-sheet)",
+      "reviewer_provenance": "pending MG pack review (unit A4, 16-12-2026)"
     }
   ],
   "correction_canaries": [
     {
       "id": "C-D4-ghost",
       "assertion": "The supplied [priya] of D4 is visibly editorial: rendered in square brackets in the word line, measured into the run, with no bar, no arrows and no node index — not an ordinary constituent, not footnote-only.",
-      "targets": ["klammerdiagramm/klammerdiagramm-sakapriyaparthivah.json", "klammerdiagramm/klammerdiagramm-sakapriyaparthivah-example.svg", "klammerdiagramm/klammerdiagramm-sakapriyaparthivah-example.html"],
+      "targets": [
+        "klammerdiagramm/klammerdiagramm-sakapriyaparthivah.json",
+        "klammerdiagramm/klammerdiagramm-sakapriyaparthivah-example.svg",
+        "klammerdiagramm/klammerdiagramm-sakapriyaparthivah-example.html"
+      ],
       "ruling": "D4 (MG 16-07-2026, H997)"
     },
     {
       "id": "C-D5-uddama",
       "assertion": "The canonical uddama grouping is Leitan's {uddāma-ajñāna-rūpa} block + tail with the ‖-mark/II-часть before svabhāvā; the signed-off plate reading stays reproducible as klammerdiagramm-uddama-plate-historical.",
-      "targets": ["klammerdiagramm/klammerdiagramm-uddama-leitan.json", "klammerdiagramm/klammerdiagramm-uddama-example.svg", "klammerdiagramm/klammerdiagramm-uddama-plate-historical.json", "klammerdiagramm/klammerdiagramm-uddama-plate-historical.svg"],
+      "targets": [
+        "klammerdiagramm/klammerdiagramm-uddama-leitan.json",
+        "klammerdiagramm/klammerdiagramm-uddama-example.svg",
+        "klammerdiagramm/klammerdiagramm-uddama-plate-historical.json",
+        "klammerdiagramm/klammerdiagramm-uddama-plate-historical.svg"
+      ],
       "ruling": "D5 (MG 16-07-2026, H997)"
     },
     {
       "id": "C-ACCDUAL",
       "assertion": "The -e dual of the worked sentence (abhijñānaśākuntale) is labelled Acc. dual (Nom./Acc.), never locative — the documented correction in sanskrit-right-to-left-reading.md §Discipline — and the label survives browser and print rendering of the canary.",
-      "targets": ["sanskrit-right-to-left-reading.md", "teaching-pack/canaries/acc-dual-canary.html"],
+      "targets": [
+        "sanskrit-right-to-left-reading.md",
+        "teaching-pack/canaries/acc-dual-canary.html"
+      ],
       "ruling": "documented correction, sanskrit-right-to-left-reading.md §Discipline (updated 05-09-2026)"
     }
   ],
   "taxonomy_link_audit": {
     "method": "For each of the 17 samasacakra-taxonomy.json leaves carrying a `diagram` link: file must exist (hard check); the linked render must contain the leaf's example word (soft check — a miss means the link is a family/type illustration, not this example's own render).",
     "family_illustration_links": [
-      {"leaf": "prathama", "ex": "pūrvakāyaḥ", "render": "klammerdiagramm-rajadanta-example.svg"},
-      {"leaf": "sasthi", "ex": "rājaputraḥ", "render": "klammerdiagramm-sankhabherinadahastyasvaghosapurnanagaram-example.svg"},
-      {"leaf": "upapada", "ex": "kumbhakāraḥ", "render": "klammerdiagramm-sitosnasukhaduhkhadah-example.svg"},
-      {"leaf": "madhyamapadalopin", "ex": "śāka-[priya]-pārthivaḥ", "render": "klammerdiagramm-abhijnanasakuntalam-example.svg"},
-      {"leaf": "upamita", "ex": "puruṣavyāghraḥ", "render": "klammerdiagramm-sankhacakragadapanicaranakamalaseva-example.svg"},
-      {"leaf": "rupaka", "ex": "saṃsārārṇavaḥ", "render": "klammerdiagramm-yathavidhigandhapuspanilakanthapadapadmapujaphalam-example.svg"},
-      {"leaf": "sasthyartha", "ex": "pītāmbaraḥ", "render": "klammerdiagramm-uddama-example.svg"},
-      {"leaf": "adi", "ex": "rāgādayaḥ", "render": "klammerdiagramm-janmarogamaranadi-example.svg"},
-      {"leaf": "itaretara", "ex": "rāmakṛṣṇau", "render": "klammerdiagramm-hastyasvarathaghosah-example.svg"}
+      {
+        "leaf": "prathama",
+        "ex": "pūrvakāyaḥ",
+        "render": "klammerdiagramm-rajadanta-example.svg"
+      },
+      {
+        "leaf": "sasthi",
+        "ex": "rājaputraḥ",
+        "render": "klammerdiagramm-sankhabherinadahastyasvaghosapurnanagaram-example.svg"
+      },
+      {
+        "leaf": "upapada",
+        "ex": "kumbhakāraḥ",
+        "render": "klammerdiagramm-sitosnasukhaduhkhadah-example.svg"
+      },
+      {
+        "leaf": "madhyamapadalopin",
+        "ex": "śāka-[priya]-pārthivaḥ",
+        "render": "klammerdiagramm-abhijnanasakuntalam-example.svg"
+      },
+      {
+        "leaf": "upamita",
+        "ex": "puruṣavyāghraḥ",
+        "render": "klammerdiagramm-sankhacakragadapanicaranakamalaseva-example.svg"
+      },
+      {
+        "leaf": "rupaka",
+        "ex": "saṃsārārṇavaḥ",
+        "render": "klammerdiagramm-yathavidhigandhapuspanilakanthapadapadmapujaphalam-example.svg"
+      },
+      {
+        "leaf": "sasthyartha",
+        "ex": "pītāmbaraḥ",
+        "render": "klammerdiagramm-uddama-example.svg"
+      },
+      {
+        "leaf": "adi",
+        "ex": "rāgādayaḥ",
+        "render": "klammerdiagramm-janmarogamaranadi-example.svg"
+      },
+      {
+        "leaf": "itaretara",
+        "ex": "rāmakṛṣṇau",
+        "render": "klammerdiagramm-hastyasvarathaghosah-example.svg"
+      }
     ],
     "verdict": "Recorded, not corrected — whether these links are deliberate family illustrations or stale pointers is an editorial question for MG (see unresolved Q1)."
   },

@@ -12,6 +12,7 @@ from scripts.eval_samasachakram import (
     evaluate_bracket_spans,
     evaluate_corpus_gini,
     evaluate_corpus_population,
+    evaluate_wheel_coverage,
     extract_bracket_spans,
     left_branch_spans,
     right_branch_spans,
@@ -147,3 +148,48 @@ def test_corpus_population_reader_reads_committed_store() -> None:
     assert res["population"]["total_occurrences"] > 0
     assert 0.0 <= res["population"]["form_gini"] < 1.0
     assert CORPUS_POPULATION_PATH.is_file()
+
+
+def test_wheel_coverage_reads_taxonomy_link_audit(tmp_path) -> None:
+    tax = tmp_path / "tax.json"
+    tax.write_text(json.dumps({
+        "classes": [{
+            "id": "tp",
+            "families": [{
+                "id": "vibhakti",
+                "leaves": [
+                    {"id": "l1", "diagram": "a.svg"},
+                    {"id": "l2", "diagram": "b.svg"},
+                    {"id": "l3", "diagram": "c.svg"},
+                    {"id": "l4"},
+                ],
+            }],
+        }],
+    }), encoding="utf-8")
+    man = tmp_path / "manifest.json"
+    # Regression guard: even if scope.coverage says 0, taxonomy_link_audit's proxy list wins.
+    man.write_text(json.dumps({
+        "scope": {"coverage": {"family_illustration_links": 0}},
+        "taxonomy_link_audit": {"family_illustration_links": [
+            {"leaf": "l2", "ex": "x", "render": "b.svg"},
+        ]},
+    }), encoding="utf-8")
+
+    res = evaluate_wheel_coverage(taxonomy_path=tax, manifest_path=man)
+    assert res["total_leaves"] == 4
+    assert res["linked_leaves"] == 3
+    assert res["family_illustration_links"] == 1
+    assert res["exact_word_links"] == 2
+    assert res["precision"] == round(2 / 3, 4)
+    assert res["recall"] == 0.5
+
+
+def test_committed_wheel_coverage_meets_a4_acceptance() -> None:
+    res = evaluate_wheel_coverage()
+    assert res["total_leaves"] == 58
+    assert res["linked_leaves"] >= 25
+    assert res["family_illustration_links"] == 0
+    assert res["exact_word_links"] == res["linked_leaves"]
+    assert res["precision"] == 1.0
+    assert res["recall"] >= 25 / 58
+

@@ -2,9 +2,9 @@
 
 _Generated: 15-12-2026 from `docs/drumam/index.html` and `docs/paragrafy/index.html`_
 
-- **`CANONICAL_DB` total:** 192 entries
-- **Leitan-anchored entries:** 156 across **47** / **67** `Leitan §` sections
-- **Uncovered `Leitan §` sections:** 28
+- **`CANONICAL_DB` total:** 204 entries
+- **Leitan-anchored entries:** 168 across **59** / **67** `Leitan §` sections
+- **Uncovered `Leitan §` sections:** 16
 - **Non-Leitan / other-source entries:** 36
 - **`CANONICAL_DB_EDITORIAL` (drafts):** 3 entries
 
@@ -26,6 +26,8 @@ _Generated: 15-12-2026 from `docs/drumam/index.html` and `docs/paragrafy/index.h
 | §4.1.9 | 6 | `pravātaḥ`, `prācāryaḥ`, `samadhvaḥ`, `prapitāmahaḥ`, `anumānam`, … |
 | §4.1.10 | 1 | `vijñānam` |
 | §4.1.11 | 4 | `kumbhakāraḥ`, `manujaḥ`, `nagaragāmī`, `hṛdayagrāhī` |
+| §4.1.12 | 1 | `parasmaipadam` |
+| §4.1.13 | 1 | `chāyātaruḥ` |
 | §4.2.1 | 6 | `mahārājaḥ`, `kṛṣṇasarpaḥ`, `priyadattaḥ`, `sundarakanyā`, `tuṅgavṛkṣaḥ`, … |
 | §4.2.2 | 4 | `rājarṣiḥ`, `rājalakṣmīḥ`, `brahmarṣiḥ`, `ghanaśyāmaḥ` |
 | §4.2.3 | 1 | `puruṣavyāghraḥ` |
@@ -34,6 +36,7 @@ _Generated: 15-12-2026 from `docs/drumam/index.html` and `docs/paragrafy/index.h
 | §4.2.6 | 1 | `śākapārthivaḥ` |
 | §4.2.7 | 3 | `vidyādhanam`, `saṃsārārṇavaḥ`, `śītoṣṇaḥ` |
 | §4.2.8 | 1 | `pañcagavam` |
+| §4.3 | 1 | `trilokī` |
 | §5 | 2 | `caturānanaḥ`, `puraḥphalaḥ` |
 | §5.1.1 | 1 | `pītāmbaraḥ` |
 | §5.1.2 | 2 | `cakrapāṇiḥ`, `nirjitakāmaḥ` |
@@ -43,8 +46,13 @@ _Generated: 15-12-2026 from `docs/drumam/index.html` and `docs/paragrafy/index.h
 | §5.1.6 | 1 | `aputraḥ` |
 | §5.1.7 | 2 | `abhāryaḥ`, `putrādiḥ` |
 | §5.1.8 | 1 | `saputraḥ` |
+| §5.1.9 | 1 | `sabhāryaḥ` |
 | §5.2.1 | 1 | `vyāghrapādaḥ` |
 | §5.2.2 | 1 | `praparṇaḥ` |
+| §5.4 | 1 | `indrādiḥ` |
+| §5.5 | 1 | `dhyānaparaḥ` |
+| §5.6 | 1 | `jalamātram` |
+| §5.7 | 1 | `kiṃrūpaḥ` |
 | §6.1.1 | 2 | `rāmakṛṣṇau`, `śītoṣṇam` |
 | §6.1.3 | 1 | `pāṇipādam` |
 | §6.1.4 | 2 | `dharmārthakāmamokṣāḥ`, `sukhaduḥkham` |
@@ -54,31 +62,23 @@ _Generated: 15-12-2026 from `docs/drumam/index.html` and `docs/paragrafy/index.h
 | §7.2 | 2 | `upagaṅgam`, `nirmakṣikam` |
 | §7.3 | 2 | `yathāśakti`, `pratiagniṣṭomam` |
 | §7.4 | 1 | `pratidinam` |
+| §7.5 | 1 | `nirvighnam` |
+| §7.6 | 1 | `atihimam` |
 | §7.7 | 1 | `pratyakṣam` |
 | §7.8 | 1 | `anurūpam` |
 | §7.9 | 1 | `anugaṅgam` |
+| §7.10 | 1 | `yathāmati` |
+| §7.11 | 1 | `prativarṣam` |
 | §8 | 1 | `daṇḍādaṇḍi` |
 | §9 | 1 | `lokanāthaḥ` |
 
 ## Uncovered Leitan §§
 
-- §4.1.12
-- §4.1.13
-- §4.3
 - §5.1
-- §5.1.9
 - §5.2
 - §5.3
-- §5.4
-- §5.5
-- §5.6
-- §5.7
 - §6.1
 - §6.2
-- §7.5
-- §7.6
-- §7.10
-- §7.11
 - §10
 - §10.1
 - §10.2

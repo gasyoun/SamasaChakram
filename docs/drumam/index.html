@@ -950,6 +950,18 @@ var CANONICAL_DB = {
   'putrādiḥ':         {key:'r_bahuvrishi', src:'Leitan §5.1.7: putra ādiḥ yeṣāṃ te', trans:'putra ādiḥ yeṣāṃ te — сыновья и прочие'},
   'vyāghrapādaḥ':     {key:'r_bahuvrishi', src:'Leitan §5.2.1: vyāghrasya pādau iva pādau yasya saḥ', trans:'vyāghrasya pādau iva — с тигриными лапами'},
   'devāsurāḥ':        {key:'r_dv_itaretara', src:'Leitan §6.2.2: devāś ca asurāś ca', trans:'devāś ca asurāś ca — боги и асуры'},
+  'parasmaipadam':    {key:'r_tp_aluk',      src:'Leitan §4.1.12: parasmai padam', trans:'parasmai padam — слово для другого (активный залог)'},
+  'chāyātaruḥ':       {key:'r_km_madhyama',  src:'Leitan §4.1.13: chāyāpradhānas taruḥ', trans:'chāyāpradhānas taruḥ — тенистое дерево'},
+  'trilokī':          {key:'r_km_dvigu',     src:'Leitan §4.3: trayāṇāṃ lokānāṃ samāhāraḥ', trans:'trayāṇāṃ lokānāṃ samāhāraḥ — три мира'},
+  'sabhāryaḥ':        {key:'r_bahuvrishi',   src:'Leitan §5.1.9: bhāryayā saha', trans:'bhāryayā saha — с женой'},
+  'indrādiḥ':         {key:'r_bahuvrishi',   src:'Leitan §5.4: indra ādiḥ yeṣāṃ te', trans:'indra ādiḥ yeṣāṃ te — Индра и прочие'},
+  'dhyānaparaḥ':      {key:'r_bahuvrishi',   src:'Leitan §5.5: dhyānaṃ paro yasya saḥ', trans:'dhyānaṃ paro yasya saḥ — погружённый в созерцание'},
+  'jalamātram':       {key:'r_bahuvrishi',   src:'Leitan §5.6: jalam eva mātraṃ yasya tat', trans:'jalam eva mātram — всего лишь вода'},
+  'kiṃrūpaḥ':         {key:'r_bahuvrishi',   src:'Leitan §5.7: kiṃ rūpaṃ yasya saḥ', trans:'kiṃ rūpaṃ yasya saḥ — какого вида?'},
+  'nirvighnam':       {key:'r_avyayibhava',  src:'Leitan §7.5: vighnānām abhāvaḥ', trans:'vighnānām abhāvaḥ — без препятствий'},
+  'atihimam':         {key:'r_avyayibhava',  src:'Leitan §7.6: himasya atyayaḥ', trans:'himasya atyayaḥ — по прошествии зимы'},
+  'yathāmati':        {key:'r_avyayibhava',  src:'Leitan §7.10: matim anatikramya', trans:'matim anatikramya — по мере разумения'},
+  'prativarṣam':      {key:'r_avyayibhava',  src:'Leitan §7.11: varṣaṃ varṣaṃ prati', trans:'varṣaṃ varṣaṃ prati — ежегодно'},
 };
 
 // ── CANONICAL DB · editorial sublist (draft references) ──────────────────────
@@ -2254,6 +2266,7 @@ function detectAlukEnding(word) {
     {re:/^(.{2,})(eṣu)(.{2,})/, ending:'eṣu', vibh:'loc.pl.'},
     {re:/^(.{2,})(ebhyaḥ)(.{2,})/, ending:'ebhyaḥ', vibh:'dat/abl.pl.'},
     {re:/^(.{2,})(āya)(.{2,})/, ending:'āya', vibh:'dat.sg.'},
+    {re:/^(.{2,})(asmai)(.{2,})/, ending:'asmai', vibh:'dat.sg.'},
     {re:/^(.{2,})(asya)(.{2,})/, ending:'asya', vibh:'gen.sg.'},
     {re:/^(.{2,})(ena)(.{2,})/, ending:'ena', vibh:'inst.sg.'},
     {re:/^(.{2,})(āt)(.{2,})/, ending:'āt', vibh:'abl.sg.'},

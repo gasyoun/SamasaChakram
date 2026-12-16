@@ -20,6 +20,7 @@ _Created: 15-12-2026 via `/acl-uplift samasachakra` (Shape 4: Datasheet + Eval C
 | Typed Corpus Sample | `samasacakra/top1000/data/top1000_typed.tsv` | `N=1,000` DCS compounds (`348` measured surface freq., `652` member proxies) | Classifier outputs (`mode=live`), NOT human corpus gold annotations; DCS CC BY 4.0. |
 | Base Productivity | `samasacakra/top1000/data/base_productivity.tsv` | `48,791` rows across `99` bases from `58` canonical examples | Derived from DCS `cmps.csv` (CC BY 4.0) and `MWderivations/compounds/compounds.txt` (public domain); `count` = distinct compound count, NOT token frequency. |
 | Scharf Fragment Gold & Receipt | `samasacakra/top1000/data/scharf_gold.tsv` · `scharf_rights_receipt.md` | `N=32` cleared compound rows (`permission verdict: granted`) | Cleared 15-12-2026 (W3.3 / Z67, MG ruling) for excerpt `scharf-ramopakhyana-2003-compounds` (printed pp. 38–59); guarded by `check_scharf_receipt.py`, `0` PDFs/chapters committed. |
+| SC-H2 Frozen Cross-Genre Gold | `samasacakra/top1000/data/sc_h2_frozen_gold.tsv` | `N=100` binary (`TP/KD=53`, `BV=47`) stratified compounds | Seeded (`20261215`) across `gita` (`50`), `sangram_p4` (`26`), `scharf` (`14`), and `sangram_bv` (`10`), `0` overlaps; standalone 5-fold CV & OOD prior ablation (`DEFER`, `SC_H2_MULTISOURCE_PRIOR_ABLATION_2026-12-16.md`). |
 
 - **Fonts & Licensing:** Repository code and docs are Apache 2.0 (`LICENSE`). Embedded Devanāgarī subset (`samasacakra/noto-deva-klammer-subset.woff2`) is licensed under `samasacakra/OFL-NotoSerifDevanagari.txt` (SIL OFL 1.1).
 
@@ -108,4 +109,5 @@ Shipping/publishing gates and research metrics serve distinct roles and are neve
   python samasacakra/check_assessment.py
   python scripts/eval_samasachakram.py --json
   python scripts/eval_cross_family_kappa.py --other samasacakra/sc_h6_deepseek_flash_results.json --other samasacakra/sc_h6_qwen4_35b_results.json --other samasacakra/sc_h6_nemotron_3_5_results.json
+  python scripts/eval_prior_ablation.py --gold samasacakra/top1000/data/sc_h2_frozen_gold.tsv
   ```

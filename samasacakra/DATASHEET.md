@@ -73,6 +73,9 @@ Shipping/publishing gates and research metrics serve distinct roles and are neve
 5. **Pilot Composition Metrics (`python samasacakra/check_pilot.py --metrics`):**
    - Taxonomy: `N=58` leaves, `9` families, `2` legacy aliases.
    - Frequency coverage: `10/58` (`17.2%`) — breakdown (`N=10`): `measured_leaf_share=5`, `leaf_estimate=4`, `group_estimate=1`.
+6. **DepNeCTI-Aligned Bracket-Span Baselines & 4-Class Macro Rollup (`python scripts/eval_samasachakram.py --all-probes`, `16-12-2026`, `reports/SC_H1_DEPTH_AND_SPAN_EVAL_2026-12-16.md`):**
+   - Across `N=19` approved *Klammerdiagramm* ASTs (`66` total spans, `47` internal spans on `n >= 3`): pure `right_branching` scores `0.3382` all-spans USS / `0.0816` internal USS (`4/47` spans, `0/13` EM on `n >= 3`), `left_branching` scores `0.6912` all-spans USS / `0.5714` internal USS (`28/47`), and **both** monotonic baselines score `0.0000` EM (`0/10`) on `n >= 4`.
+   - Across all `4` committed probes (`N=18`, `human×model`), Spearman `rho` (depth vs. error) is positive (`0.3401–0.5289`, confirming `SC-H1`), and 4-class macro accuracy spans `0.6667` (`jev-1.13.0`, `qwen4-35b`) to `0.8889` (`nemotron-3.5`).
 
 ## 6. Annotator Validity & Agreement Status (Shape 3)
 
@@ -107,7 +110,8 @@ Shipping/publishing gates and research metrics serve distinct roles and are neve
   ```bash
   python samasacakra/check_pilot.py --metrics
   python samasacakra/check_assessment.py
-  python scripts/eval_samasachakram.py --json
+  python scripts/eval_samasachakram.py --all-probes
+  python -m pytest scripts/test_eval_samasachakram.py -q
   python scripts/eval_cross_family_kappa.py --other samasacakra/sc_h6_deepseek_flash_results.json --other samasacakra/sc_h6_qwen4_35b_results.json --other samasacakra/sc_h6_nemotron_3_5_results.json
   python scripts/eval_prior_ablation.py --gold samasacakra/top1000/data/sc_h2_frozen_gold.tsv
   python scripts/eval_top1000_drumam_audit.py

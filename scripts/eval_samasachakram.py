@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Depth-stratified evaluation and F0.5/F1 reporting for SamasaChakram (SC-H1).
+"""Depth-stratified, confusion-matrix, and DepNeCTI span evaluation for SamasaChakram (SC-H1).
 
 Reads:
-  - teaching-pack/example_pack_manifest.json (approved compounds + constituent_groups)
-  - samasacakra/jev-subtype-choice-results.json (H5278 probe predictions)
+  - teaching-pack/example_pack_manifest.json (19 approved compounds + klammerdiagramm ASTs)
+  - samasacakra/jev-subtype-choice-results.json (H5278 probe predictions, or --probe / --all-probes)
+  - samasacakra/samasacakra-taxonomy.json (58-leaf -> 4-class macro mapping)
 
-Computes exact-leaf accuracy, macro-F1, F0.5, and Spearman rho between
-constituent-group depth and error rate.
+Computes exact-leaf accuracy, macro-F1, F0.5, Spearman rho between constituent-group
+depth and error rate, 4x4 macro-class confusion matrices, and DepNeCTI-aligned
+Unlabeled Span Score (USS F1/F0.5) & Exact Match (EM) for branching baselines.
 """
 
 from __future__ import annotations
@@ -15,13 +17,26 @@ import argparse
 import json
 import math
 from collections import defaultdict
+from collections.abc import Callable
 from pathlib import Path
+
+try:
+    from scripts.eval_cross_family_kappa import load_class_map, normalize_label
+except ModuleNotFoundError:  # pragma: no cover - direct script invocation
+    from eval_cross_family_kappa import load_class_map, normalize_label
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = REPO_ROOT / "teaching-pack" / "example_pack_manifest.json"
 PROBE_PATH = REPO_ROOT / "samasacakra" / "jev-subtype-choice-results.json"
+ALL_PROBE_PATHS: tuple[Path, ...] = (
+    PROBE_PATH,
+    REPO_ROOT / "samasacakra" / "sc_h6_deepseek_flash_results.json",
+    REPO_ROOT / "samasacakra" / "sc_h6_qwen4_35b_results.json",
+    REPO_ROOT / "samasacakra" / "sc_h6_nemotron_3_5_results.json",
+)
 TAXONOMY_PATH = REPO_ROOT / "samasacakra" / "samasacakra-taxonomy.json"
 PILOT_DATA_PATH = REPO_ROOT / "samasacakra" / "pilot_data.json"
+MACRO_CLASSES: tuple[str, ...] = ("avyayibhava", "tatpurusa", "bahuvrihi", "dvandva")
 
 
 def _f_beta(precision: float, recall: float, beta: float) -> float:
@@ -94,27 +109,42 @@ def _load_manifest_depths(manifest_path: Path) -> dict[str, int]:
     return depths
 
 
-def evaluate(manifest_path: Path = MANIFEST_PATH, probe_path: Path = PROBE_PATH) -> dict:
+def evaluate(
+    manifest_path: Path = MANIFEST_PATH,
+    probe_path: Path = PROBE_PATH,
+    taxonomy_path: Path = TAXONOMY_PATH,
+) -> dict:
     depths_by_stem = _load_manifest_depths(manifest_path)
+    class_map = load_class_map(taxonomy_path)
     probe = json.loads(probe_path.read_text(encoding="utf-8"))
     items = probe.get("items", [])
 
     enriched: list[dict] = []
     unmatched: list[str] = []
+    macro_confusion: dict[str, dict[str, int]] = {
+        g: {p: 0 for p in MACRO_CLASSES} for g in MACRO_CLASSES
+    }
+    macro_items: list[dict] = []
     for item in items:
         stem = item["stem"]
         depth = depths_by_stem.get(stem)
         if depth is None:
             unmatched.append(stem)
             continue
-        gold = "prathama" if item["gold"] == "ekadesin" else item["gold"]
-        pred = "prathama" if item["predicted"] == "ekadesin" else item["predicted"]
+        gold = normalize_label(item["gold"])
+        pred = normalize_label(item["predicted"])
+        gold_cls = class_map[gold]
+        pred_cls = class_map[pred]
+        macro_confusion[gold_cls][pred_cls] += 1
+        macro_items.append({"gold": gold_cls, "predicted": pred_cls})
         hit = gold == pred
         enriched.append({
             "stem": stem,
             "depth": depth,
             "gold": gold,
             "predicted": pred,
+            "gold_class": gold_cls,
+            "pred_class": pred_cls,
             "confidence": float(item.get("confidence", 0.0)),
             "hit": hit,
             "error": 0.0 if hit else 1.0,
@@ -144,6 +174,7 @@ def evaluate(manifest_path: Path = MANIFEST_PATH, probe_path: Path = PROBE_PATH)
 
     strata = {
         "all": _summarize(enriched),
+        "d_eq_1": _summarize([x for x in enriched if x["depth"] == 1]),
         "d_eq_2": _summarize([x for x in enriched if x["depth"] == 2]),
         "d_ge_3": _summarize([x for x in enriched if x["depth"] >= 3]),
     }
@@ -157,16 +188,128 @@ def evaluate(manifest_path: Path = MANIFEST_PATH, probe_path: Path = PROBE_PATH)
         [float(x["depth"]) for x in enriched],
         [x["error"] for x in enriched],
     )
+    macro_hits = sum(macro_confusion[c][c] for c in MACRO_CLASSES)
+    n_matched = len(enriched)
 
     return {
         "probe": probe.get("probe", "unknown"),
         "model": probe.get("model", "unknown"),
-        "n_matched": len(enriched),
+        "n_matched": n_matched,
         "unmatched_stems": unmatched,
         "spearman_rho_depth_vs_error": round(rho, 4) if rho is not None else None,
         "strata": strata,
         "by_exact_depth": exact_depths,
+        "macro_4class": {
+            "n": n_matched,
+            "hits": macro_hits,
+            "accuracy": round(macro_hits / n_matched, 4) if n_matched else 0.0,
+            "macro_f1": round(_macro_f1(macro_items), 4),
+            "confusion_matrix": macro_confusion,
+        },
     }
+
+
+def extract_bracket_spans(cfg: dict) -> set[tuple[int, int]]:
+    """Extract constituent token-index spans (lo, hi) from a klammerdiagramm JSON AST."""
+    spans_by_label: dict[str, tuple[int, int]] = {}
+    all_spans: set[tuple[int, int]] = set()
+    for node in cfg.get("nodes", []):
+        lbl, left, right = node[0], node[1], node[2]
+        children: list[int | str] = []
+        if isinstance(left, list):
+            children.extend(left)
+            if right is not None:
+                children.append(right)
+        else:
+            if left is not None:
+                children.append(left)
+            if right is not None:
+                children.append(right)
+        resolved = [
+            (c, c) if isinstance(c, int) else spans_by_label[c] for c in children
+        ]
+        span = (min(s[0] for s in resolved), max(s[1] for s in resolved))
+        spans_by_label[lbl] = span
+        all_spans.add(span)
+    return all_spans
+
+
+def right_branch_spans(n_tokens: int) -> set[tuple[int, int]]:
+    """Deterministic right-branching constituency spans for n_tokens >= 2."""
+    return {(i, n_tokens - 1) for i in range(n_tokens - 2, -1, -1)} if n_tokens >= 2 else set()
+
+
+def left_branch_spans(n_tokens: int) -> set[tuple[int, int]]:
+    """Deterministic left-branching constituency spans for n_tokens >= 2."""
+    return {(0, i) for i in range(1, n_tokens)} if n_tokens >= 2 else set()
+
+
+def _score_span_set(
+    items: list[dict],
+    pred_fn: Callable[[int], set[tuple[int, int]]],
+    internal_only: bool = False,
+) -> dict:
+    tp = fp = fn = exact_matches = 0
+    for item in items:
+        n_tok = item["n_tokens"]
+        root = (0, n_tok - 1)
+        gold = {s for s in item["gold_spans"] if not internal_only or s != root}
+        pred = {s for s in pred_fn(n_tok) if not internal_only or s != root}
+        tp += len(gold & pred)
+        fp += len(pred - gold)
+        fn += len(gold - pred)
+        if gold == pred:
+            exact_matches += 1
+    p = tp / (tp + fp) if (tp + fp) else 0.0
+    r = tp / (tp + fn) if (tp + fn) else 0.0
+    n_items = len(items)
+    return {
+        "n_compounds": n_items,
+        "gold_spans": tp + fn,
+        "pred_spans": tp + fp,
+        "tp": tp,
+        "precision": round(p, 4),
+        "recall": round(r, 4),
+        "f05": round(_f_beta(p, r, 0.5), 4),
+        "uss_f1": round(_f_beta(p, r, 1.0), 4),
+        "em": round(exact_matches / n_items, 4) if n_items else 0.0,
+    }
+
+
+def evaluate_bracket_spans(manifest_path: Path = MANIFEST_PATH) -> dict:
+    """Evaluate DepNeCTI-style bracket spans over approved teaching-pack compounds."""
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    root_dir = manifest_path.resolve().parent.parent
+    items: list[dict] = []
+    for ex in manifest.get("examples", []):
+        if ex.get("review_status") != "approved":
+            continue
+        cfg_rel = ex.get("provenance", {}).get("config", "")
+        if not cfg_rel:
+            continue
+        cfg = json.loads((root_dir / cfg_rel).read_text(encoding="utf-8"))
+        items.append({
+            "id": ex["id"],
+            "n_tokens": len(cfg.get("tokens", [])),
+            "gold_spans": extract_bracket_spans(cfg),
+        })
+
+    strata_defs = {
+        "all": items,
+        "n_eq_2": [x for x in items if x["n_tokens"] == 2],
+        "n_ge_3": [x for x in items if x["n_tokens"] >= 3],
+        "n_ge_4": [x for x in items if x["n_tokens"] >= 4],
+    }
+    baselines: dict[str, dict] = {}
+    for bname, bfn in (("right_branching", right_branch_spans), ("left_branching", left_branch_spans)):
+        baselines[bname] = {
+            sname: {
+                "all_spans": _score_span_set(sub, bfn, internal_only=False),
+                "internal_spans": _score_span_set(sub, bfn, internal_only=True),
+            }
+            for sname, sub in strata_defs.items()
+        }
+    return {"n_approved": len(items), "baselines": baselines}
 
 
 def evaluate_wheel_coverage(
@@ -244,7 +387,7 @@ def evaluate_corpus_gini(
     }
 
 
-def _print_report(result: dict) -> None:
+def _print_probe_section(result: dict) -> None:
     print(f"# SamasaChakram SC-H1 Depth-Stratified Eval ({result['model']})")
     print(f"Matched items: {result['n_matched']} | Unmatched: {len(result['unmatched_stems'])}")
     print(f"Spearman rho (depth vs. error): {result['spearman_rho_depth_vs_error']}\n")
@@ -265,9 +408,32 @@ def _print_report(result: dict) -> None:
             f"{s['accuracy']:.4f} | {s['f05']:.4f} | {s['macro_f1']:.4f} | {s['mean_conf']:.4f} |"
         )
 
+    mc = result["macro_4class"]
+    print(f"\n## 4-Class Macro Confusion Matrix (Acc={mc['accuracy']:.4f}, Macro-F1={mc['macro_f1']:.4f}, N={mc['n']})")
+    print("| Gold \\ Pred | avyayibhava | tatpurusa | bahuvrihi | dvandva |")
+    print("|---|---:|---:|---:|---:|")
+    for g in MACRO_CLASSES:
+        row = mc["confusion_matrix"][g]
+        print(f"| {g} | {row['avyayibhava']} | {row['tatpurusa']} | {row['bahuvrihi']} | {row['dvandva']} |")
+
+
+def _print_shared_sections(shared: dict) -> None:
+    bs = shared["bracket_spans"]
+    print(f"\n## DepNeCTI-Aligned Bracket-Span Baselines (approved N={bs['n_approved']})")
+    print("| Baseline | Stratum | Scope | N | Spans (TP/Gold) | P | R | F0.5 | USS (F1) | EM |")
+    print("|---|---|---|---:|---:|---:|---:|---:|---:|---:|")
+    for bname, strata in bs["baselines"].items():
+        for sname, scopes in strata.items():
+            for scope_name in ("all_spans", "internal_spans"):
+                sc = scopes[scope_name]
+                print(
+                    f"| {bname} | {sname} | {scope_name} | {sc['n_compounds']} | "
+                    f"{sc['tp']}/{sc['gold_spans']} | {sc['precision']:.4f} | {sc['recall']:.4f} | "
+                    f"{sc['f05']:.4f} | {sc['uss_f1']:.4f} | {sc['em']:.4f} |"
+                )
 
     print("\n## SC-H3 Wheel Coverage Funnel")
-    wc = result["wheel_coverage"]
+    wc = shared["wheel_coverage"]
     print(
         f"Leaves: {wc['total_leaves']} | Linked: {wc['linked_leaves']} | "
         f"Exact-Word: {wc['exact_word_links']} (Family-Illustration: {wc['family_illustration_links']})"
@@ -277,7 +443,7 @@ def _print_report(result: dict) -> None:
         f"F0.5: {wc['f05']:.4f} | F1: {wc['f1']:.4f}"
     )
     print("\n## SC-H5 Corpus Frequency vs. 58-Leaf Wheel")
-    cg = result["corpus_gini"]
+    cg = shared["corpus_gini"]
     print(
         f"Mapped entries: {cg['n_mapped_entries']} / {cg['total_leaves']} leaves | "
         f"Total count: {cg['total_count']} | Gini (58 leaves): {cg['gini_58_leaves']:.4f}"
@@ -288,16 +454,34 @@ def _print_report(result: dict) -> None:
     )
 
 
+def _print_report(result: dict) -> None:
+    if "probes" in result:
+        for idx, probe_res in enumerate(result["probes"]):
+            if idx:
+                print()
+            _print_probe_section(probe_res)
+        _print_shared_sections(result)
+    else:
+        _print_probe_section(result)
+        _print_shared_sections(result)
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="SC-H1, SC-H3 & SC-H5 evaluation.")
+    parser = argparse.ArgumentParser(description="SC-H1, DepNeCTI span, SC-H3 & SC-H5 evaluation.")
     parser.add_argument("--probe", type=Path, default=PROBE_PATH, help="Probe results JSON path.")
+    parser.add_argument("--all-probes", action="store_true", help="Evaluate all 4 committed cross-family probes.")
     parser.add_argument("--json", action="store_true", help="Emit JSON instead of Markdown.")
     args = parser.parse_args()
-    result = evaluate(probe_path=args.probe)
-    result["wheel_coverage"] = evaluate_wheel_coverage()
-    result["corpus_gini"] = evaluate_corpus_gini(
-        total_leaves=result["wheel_coverage"]["total_leaves"]
-    )
+    wc = evaluate_wheel_coverage()
+    shared = {
+        "bracket_spans": evaluate_bracket_spans(),
+        "wheel_coverage": wc,
+        "corpus_gini": evaluate_corpus_gini(total_leaves=wc["total_leaves"]),
+    }
+    if args.all_probes:
+        result = {"probes": [evaluate(probe_path=p) for p in ALL_PROBE_PATHS], **shared}
+    else:
+        result = {**evaluate(probe_path=args.probe), **shared}
     if args.json:
         print(json.dumps(result, indent=2))
     else:

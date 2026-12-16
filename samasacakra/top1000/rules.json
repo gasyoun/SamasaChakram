@@ -2,7 +2,7 @@
   "nodes": {
     "start": {
       "id": "start",
-      "question": "Первый компонент (pūrvapada) — неизменяемое слово (<em>avyaya</em>)?",
+      "question": "Первый компонент (<em>pūrvapada</em>) — неизменяемое слово (<em>avyaya</em>)?",
       "yes": "check_avyayi",
       "no": "ask_dvandva",
       "options": [],
@@ -67,10 +67,19 @@
       "id": "ask_same_case",
       "question": "При виграхе обе части — в одном падеже (номинатив)?",
       "yes": "ask_km_type",
-      "no": "ask_tp_special",
+      "no": "ask_tp_numeral",
       "options": [],
       "step": 0,
       "kind": "semantic"
+    },
+    "ask_tp_numeral": {
+      "id": "ask_tp_numeral",
+      "question": "Первая часть — числительное, а слово целиком обозначает совокупность или цену (dvigu)?",
+      "yes": "r_km_dvigu",
+      "no": "ask_tp_special",
+      "options": [],
+      "step": 0,
+      "kind": "form"
     },
     "ask_km_type": {
       "id": "ask_km_type",
@@ -105,6 +114,10 @@
         {
           "label": "С выпавшим средним элементом — madhyamapadalopi",
           "next": "r_km_madhyama"
+        },
+        {
+          "label": "Числительное в первой части (совокупность/цена) — dvigu",
+          "next": "r_km_dvigu"
         }
       ],
       "step": 0,
@@ -114,19 +127,10 @@
       "id": "ask_tp_special",
       "question": "Правая часть — первичное отглагольное образование (kṛdanta: √gam→gāmin, √kṛ→kāra, √jan→ja…), смысл которого раскрывается только вместе с левой частью?",
       "yes": "r_tp_upapada",
-      "no": "ask_tp_numeral",
-      "options": [],
-      "step": 0,
-      "kind": "semantic"
-    },
-    "ask_tp_numeral": {
-      "id": "ask_tp_numeral",
-      "question": "Первая часть — числительное (eka-, dvi-, tri-, catur-, pañca-, ṣaṣ-, sapta-…)?",
-      "yes": "r_km_dvigu",
       "no": "ask_tp_prefix",
       "options": [],
       "step": 0,
-      "kind": "form"
+      "kind": "semantic"
     },
     "ask_tp_prefix": {
       "id": "ask_tp_prefix",
@@ -139,7 +143,7 @@
     },
     "ask_tp_aluk": {
       "id": "ask_tp_aluk",
-      "question": "Первая часть сохраняет падежное окончание внутри композита (aluk-samāsa)?",
+      "question": "Первая часть сохраняет падежное окончание внутри композита (<em>aluk-samāsa</em>)?",
       "yes": "r_tp_aluk",
       "no": "ask_tp_case",
       "options": [],
@@ -175,31 +179,31 @@
       "no": "",
       "options": [
         {
-          "label": "Генетив (-asya/-āṇām) ★ 40.56%",
+          "label": "ṣaṣṭhī-tp · Генетив (-sya / -ā-nām) ★ 40.56%",
           "next": "r_tp_gen"
         },
         {
-          "label": "Аккузатив (-am) — ktānta (p.p.p.) справа",
+          "label": "dvitīyā-tp · Аккузатив (-m) ktānta (p.p.p.) справа",
           "next": "r_tp_acc"
         },
         {
-          "label": "Инструменталис (-ena/-bhiḥ)",
+          "label": "tṛtīyā-tp · Инструменталис (-ena)",
           "next": "r_tp_inst"
         },
         {
-          "label": "Датив (-āya) — artha/hita/bali ★ F=87%",
+          "label": "caturthī-tp · Датив (-āya) artha/hita/bali ★ F=87%",
           "next": "r_tp_dat"
         },
         {
-          "label": "Аблатив (-āt) — bhaya/mukta",
+          "label": "pañcamī-tp · Аблатив (-āt) bhaya/mukta",
           "next": "r_tp_abl"
         },
         {
-          "label": "Локатив (-e/-ṣu) — kuśala/nipuṇa",
+          "label": "saptamī-tp · Локатив (-e / -eṣu) kuśala/nipuṇa",
           "next": "r_tp_loc"
         },
         {
-          "label": "Отрицание a-/an- (nañ) ★★ F=99%",
+          "label": "nañ-tp · Отрицание a-/an- ★★ F=99%",
           "next": "r_tp_nan"
         }
       ],
@@ -465,96 +469,73 @@
   ],
   "preverbs": [
     "abhi",
-    "abhi-",
     "adhi",
-    "adhi-",
-    "an",
-    "an-",
     "antar",
-    "antar-",
     "anu",
-    "anu-",
     "anuṣ",
-    "anuṣ-",
     "apa",
-    "apa-",
     "apari",
-    "apari-",
     "ati",
-    "ati-",
-    "avyaya",
     "dur",
-    "dur-",
-    "dur-/duṣ-",
     "duḥ",
-    "duḥ-",
     "duṣ",
-    "nan",
-    "nañ before vowel",
     "ni",
-    "ni-",
     "nir",
-    "nir-",
-    "nis-/nir-",
     "niḥ",
-    "niḥ-",
     "niṣ",
     "para",
     "pari",
-    "pari-",
     "pary",
     "parā",
-    "parā-",
     "pra",
-    "pra-",
     "prati",
-    "prati-",
     "sam",
-    "sam-/saṃ-",
-    "sandhi",
-    "sandhi niḥ+k/p/t→niṣ",
-    "sandhi su+a→sva",
-    "sandhi su+o",
-    "sandhi su+u→sū",
-    "sandhi su+ā→svā",
-    "sandhi: pari+a→parya",
-    "sandhi: ā+g",
     "saṃ",
-    "saṃ-",
     "so",
     "su",
-    "su-",
-    "su_dur",
     "suṣ",
     "sva",
     "svā",
     "sū",
     "sūṣ",
     "ud",
-    "ud-",
     "upa",
-    "upa-",
-    "upari-",
     "upary",
     "upāṅg",
     "ut",
-    "ut-/ud-",
     "vi",
-    "vi-",
     "yatha",
     "yathā",
-    "yathā-",
-    "ā-",
     "āc",
     "āṅg"
   ],
   "numerals": [
-    "eka",
-    "dvi",
-    "tri",
+    "aśīti",
+    "aṣṭa",
+    "aṣṭā",
+    "cataṣ",
     "catur",
+    "catvāriṃśat",
+    "daś",
+    "daśa",
+    "dvi",
+    "dvā",
+    "dvādaśa",
+    "eka",
+    "ekādaśa",
+    "nava",
+    "navati",
     "pañca",
+    "pañcāśat",
+    "sahasra",
+    "sapta",
+    "saptati",
+    "tri",
+    "triṃśat",
+    "viṃśati",
+    "śata",
+    "ṣaḍ",
     "ṣaṣ",
-    "sapta"
+    "ṣaṣṭi"
   ]
 }

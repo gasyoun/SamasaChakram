@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-SRC = Path(__file__).resolve().parents[3] / "drumam" / "archive" / "samasa_decision_tree.html"
+SRC = Path(__file__).resolve().parents[3] / "docs" / "drumam" / "index.html"
 RULES = Path(__file__).resolve().parents[1] / "rules.json"
 
 
@@ -23,6 +23,6 @@ def test_tree_shape():
 
 def test_option_nodes_are_snapshotted():
     r = json.loads(RULES.read_text(encoding="utf-8"))
-    assert len(r["nodes"]["ask_km_type"]["options"]) == 7
+    assert len(r["nodes"]["ask_km_type"]["options"]) == 8
     assert len(r["nodes"]["ask_bv_sub"]["options"]) == 3
     assert r["nodes"]["ask_bv_sub"]["options"][0]["next"] == "r_bv_saha"

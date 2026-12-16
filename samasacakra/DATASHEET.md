@@ -67,9 +67,9 @@ Shipping/publishing gates and research metrics serve distinct roles and are neve
    - Exact-word precision `1.0000` (`17/17`), recall `0.2931` (`17/58`), F0.5 `0.6746`, F1 `0.4533`.
 3. **Corpus Frequency Skew (`python scripts/eval_samasachakram.py --json`, `N=10` mapped entries, total count `44,702`):**
    - Gini across `58` leaves = `0.9529`. **Caveat:** `48/58` leaves have zero mapped counts in `pilot_data.json` (`5` measured Table-5 shares + `5` § 14 estimates), so Gini reflects documented coverage sparsity rather than full corpus incidence.
-4. **Top-1000 Classifier Validation (`samasacakra/top1000/data/top1000_manifest.json`, `N=60` holdout):**
+4. **Top-1000 Classifier Validation (`samasacakra/top1000/data/top1000_manifest.json`, `N=60` holdout) & W3.1/W3.2 Offline Rebaseline (`16-12-2026`):**
    - Coverage `1.0000` (`60/60`), coarse accuracy `0.7333` (`44/60`), unknown rate `0.0000`, shipping gate (`>=0.70`, coverage `>=0.80`) `PASS`.
-   - **Unvalidated-Instrument / Skew Caveat:** The `60`-item holdout and few-shot prompts come from Sangram P4 (`H989`), a *tatpuruṣa*-only pilot; `0.7333` is NOT a class-balanced estimate across *bahuvrīhi*, *dvandva*, and *avyayībhāva* (`samasacakra/top1000/data/TOP1000_TYPED_REPORT.md`).
+   - **Unvalidated-Instrument / Skew Caveat & W3.1/W3.2 Audit:** `44/60 = 0.7333` equals the H989 *tatpuruṣa* majority baseline (`60`-item holdout and few-shot prompts came from Sangram P4). Under the W3.1/W3.2 offline audit (`reports/W3_1_2_TOP1000_DRUMAM_AUDIT_2026-12-16.md`), `rules.json`/`check_rules.py` now track live `docs/drumam/index.html`, pure zero-shot offline `classify()` covers `0/1000` (`ask_dvandva`/`check_avyayi` semantic gates), and legacy `top1000_typed.tsv` (`972 tatpurusa / 18 dvigu / 10 unknown / 0 BV / 0 DV / 0 AV`) scores `2/5 = 0.4000` (`macro_f1 = 0.2857`) on `CANONICAL_DB` overlaps and `macro_f1 = 0.2933` (`0.7857 == majority`) on `N=14` unique external gold overlaps.
 5. **Pilot Composition Metrics (`python samasacakra/check_pilot.py --metrics`):**
    - Taxonomy: `N=58` leaves, `9` families, `2` legacy aliases.
    - Frequency coverage: `10/58` (`17.2%`) — breakdown (`N=10`): `measured_leaf_share=5`, `leaf_estimate=4`, `group_estimate=1`.
@@ -110,4 +110,5 @@ Shipping/publishing gates and research metrics serve distinct roles and are neve
   python scripts/eval_samasachakram.py --json
   python scripts/eval_cross_family_kappa.py --other samasacakra/sc_h6_deepseek_flash_results.json --other samasacakra/sc_h6_qwen4_35b_results.json --other samasacakra/sc_h6_nemotron_3_5_results.json
   python scripts/eval_prior_ablation.py --gold samasacakra/top1000/data/sc_h2_frozen_gold.tsv
+  python scripts/eval_top1000_drumam_audit.py
   ```

@@ -1,6 +1,6 @@
 # Хаб знаний по samaсам — указатель активов поместья
 
-_Создан: 25-11-2026 · Last updated: 15-12-2026 · Статус: указатель, не копия данных_
+_Создан: 25-11-2026 · Last updated: 16-12-2026 · Статус: указатель, не копия данных_
 
 _к.ф.н. М.Ю. Гасунс_
 
@@ -24,7 +24,7 @@ _к.ф.н. М.Ю. Гасунс_
 | Пять уроков, указатель 67 §§ | [/uroki/](uroki/index.html), [/paragrafy/](paragrafy/index.html) |
 | Частотная страница — **сгенерированное представление** (хаб держит source-context, страница — показ): 5 измеренных долей, полосы, оценки § 14 и лакуны | [/chastotnosti/](chastotnosti/index.html) ← [`samasacakra/build_frequency.py`](../samasacakra/build_frequency.py), гейт [`check_frequency.py`](../samasacakra/check_frequency.py) (H8606) |
 | Конспект Лейтана и приложения | [`leitan/`](../leitan), [`docs/SAMASA_Leitan_COMPLETE.docx`](SAMASA_Leitan_COMPLETE.docx), [`docs/samasa_additions.docx`](samasa_additions.docx), [`docs/samasa_checklists.docx`](samasa_checklists.docx), [`docs/samasa_formal_features.docx`](samasa_formal_features.docx) |
-| Приёмка и datasheet | [`check_pilot.py`](../samasacakra/check_pilot.py) (`--metrics`), [`check_quiz.py`](../samasacakra/check_quiz.py), [`check_example_pack.py`](../scripts/check_example_pack.py), [`DATASHEET.md`](../samasacakra/DATASHEET.md), [`SC_H6_CROSS_FAMILY_AGREEMENT_2026-12-15.md`](../reports/SC_H6_CROSS_FAMILY_AGREEMENT_2026-12-15.md), [`SC_H2_MULTISOURCE_PRIOR_ABLATION_2026-12-16.md`](../reports/SC_H2_MULTISOURCE_PRIOR_ABLATION_2026-12-16.md) |
+| Приёмка и datasheet | [`check_pilot.py`](../samasacakra/check_pilot.py) (`--metrics`), [`check_quiz.py`](../samasacakra/check_quiz.py), [`check_example_pack.py`](../scripts/check_example_pack.py), [`DATASHEET.md`](../samasacakra/DATASHEET.md), [`SC_H6_CROSS_FAMILY_AGREEMENT_2026-12-15.md`](../reports/SC_H6_CROSS_FAMILY_AGREEMENT_2026-12-15.md), [`SC_H2_MULTISOURCE_PRIOR_ABLATION_2026-12-16.md`](../reports/SC_H2_MULTISOURCE_PRIOR_ABLATION_2026-12-16.md), [`W3_1_2_TOP1000_DRUMAM_AUDIT_2026-12-16.md`](../reports/W3_1_2_TOP1000_DRUMAM_AUDIT_2026-12-16.md) |
 | Продуктивность основ: какие ещё композиты образуют основы 58 примеров | [`samasacakra/top1000/data/base_productivity.tsv`](../samasacakra/top1000/data/base_productivity.tsv), сборщик [`build_base_productivity.py`](../samasacakra/top1000/build_base_productivity.py), пересчёт [`check_base_productivity.py`](../scripts/check_base_productivity.py), отчёт [`BASE_PRODUCTIVITY_26-11-2026.md`](../reports/BASE_PRODUCTIVITY_26-11-2026.md) |
 | Глоссарий | [`CONTEXT.md`](../CONTEXT.md) |
 
@@ -170,7 +170,7 @@ kosha-759 = все однозначные композиты, внутри ко�
    ADR 0002 запрещает приписывать долю по неточному совпадению метки.
 3. 58 канонических примеров колеса — педагогический артефакт, не корпусная выборка;
    частотный слой по ним был бы нечестным (FINDINGS §449).
-4. В [топ-1000](../samasacakra/top1000/) метки получены по правилам классификации.
+4. В [топ-1000](../samasacakra/top1000/) метки получены по правилам классификации и замороженному JEV-прогону (`972` tatpuruṣa / `18` dvigu / `10` unknown; на перекрытиях `CANONICAL_DB` даёт `2/5`, на внешнем золоте `macro_f1 = 0,2933` — подробнее в [`W3_1_2_TOP1000_DRUMAM_AUDIT_2026-12-16.md`](../reports/W3_1_2_TOP1000_DRUMAM_AUDIT_2026-12-16.md)).
    Полного корпусного распределения по всем подтипам и сопоставимого знаменателя для
    дополнительных лепестков пока нет. Строки по Яндекс.Диску опираются на landed H8603
    с page-ref; нечитаемое (скан `samasa_chakram.pdf`) отмечено placeholder'ом.

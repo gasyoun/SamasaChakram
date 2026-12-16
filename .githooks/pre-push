@@ -17,3 +17,35 @@ else
   exit 1
 fi
 # <<< secret-gate <<<
+
+# Retro 16-12-2026 stale/dirty guard (repo block, after the managed
+# secret-gate above; stdin was restored to the refs file by that block):
+# refuse a push from a dirty worktree, or of a branch whose tip does not
+# contain origin/main. On 15-12 the shared tree stranded one real fragment
+# amid already-merged duplicates, indistinguishable without origin-diff
+# archaeology; a stale-base regenerated page would have reverted merged
+# features while passing every content check.
+if [ -n "$(git status --porcelain)" ]; then
+  echo "pre-push: worktree is dirty - commit or stash before pushing (retro 16-12-2026):" >&2
+  git status --short >&2
+  exit 1
+fi
+if git rev-parse --verify --quiet refs/remotes/origin/main >/dev/null; then
+  _rp_shas="$(mktemp "${TMPDIR:-/tmp}/repo-prepush-refs.XXXXXX")" || exit 2
+  cat > "$_rp_shas" || exit 2
+  while read -r _local_sha _local_ref _remote_sha _remote_ref; do
+    case "$_local_ref" in
+      refs/heads/*)
+        if [ "$_local_sha" != "0000000000000000000000000000000000000000" ]; then
+          if ! git merge-base --is-ancestor refs/remotes/origin/main "$_local_sha" 2>/dev/null; then
+            echo "pre-push: $_local_ref is behind origin/main - fetch and rebase first (retro 16-12-2026)" >&2
+            rm -f "$_rp_shas"
+            exit 1
+          fi
+        fi
+        ;;
+    esac
+  done < "$_rp_shas"
+  rm -f "$_rp_shas"
+fi
+exit 0

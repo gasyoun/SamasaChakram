@@ -39,16 +39,68 @@ import hashlib
 import json
 import random
 import re
+import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
+def _resolve_sibling(*parts: str) -> Path:
+    for base in (REPO_ROOT.parent, Path.home() / "Documents" / "GitHub"):
+        cand = base.joinpath(*parts)
+        if cand.exists():
+            return cand
+    return REPO_ROOT.parent.joinpath(*parts)
+
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 PRIOR_TSV = REPO_ROOT / "samasacakra" / "top1000" / "data" / "base_productivity.tsv"
-DEFAULT_GITA = REPO_ROOT.parent / "kosha" / "data" / "gita" / "gita_morphology_gold.tsv"
+FROZEN_GOLD_PATH = REPO_ROOT / "samasacakra" / "top1000" / "data" / "sc_h2_frozen_gold.tsv"
+SCHARF_GOLD_PATH = REPO_ROOT / "samasacakra" / "top1000" / "data" / "scharf_gold.tsv"
+DEFAULT_GITA = _resolve_sibling("kosha", "data", "gita", "gita_morphology_gold.tsv")
+DEFAULT_SANGRAM_TP_DIR = _resolve_sibling("SanskritGrammar", "sangram", "articles", "tatpurusha", "data")
+DEFAULT_SANGRAM_BV_PATH = _resolve_sibling("SanskritGrammar", "sangram", "articles", "bahuvrihi", "data", "bahuvrihi_exemplars.tsv")
 DRUMAM_JS = REPO_ROOT / "drumam" / "src" / "drumam.js"
 ATTESTED_JS = REPO_ROOT / "drumam" / "src" / "attested_splits.js"
 SEED = 20261215
 BINARY = ("tatpurusa", "bahuvrihi")
+
+STEM_NORM_MAP: dict[str, str] = {
+    "a": "a_neg", "an": "a_neg",
+    "mahā": "mahat", "maha": "mahat", "mahat": "mahat",
+    "dur": "dus", "duḥ": "dus", "duṣ": "dus", "duś": "dus", "dus": "dus",
+    "nir": "nis", "niḥ": "nis", "niṣ": "nis", "niś": "nis", "nis": "nis",
+    "sat": "sat", "sad": "sat", "san": "sat",
+    "catuḥ": "catur", "catur": "catur", "catvāraḥ": "catur", "catuṣ": "catur",
+    "sa": "sa_with", "saha": "sa_with",
+}
+
+SCHARF_UNHYPHENATED_SPLITS: dict[str, tuple[str, str]] = {
+    "maharṣi": ("mahā", "ṛṣi"),
+    "brahmarṣi": ("brahman", "ṛṣi"),
+    "trikūṭa": ("tri", "kūṭa"),
+    "dharmajña": ("dharma", "jña"),
+    "anṛta": ("an", "ṛta"),
+    "purohita": ("puras", "hita"),
+    "prapitāmaha": ("pra", "pitāmaha"),
+    "mūḍhabuddhi": ("mūḍha", "buddhi"),
+    "sumadhyamā": ("su", "madhyamā"),
+    "rāmādi": ("rāma", "ādi"),
+    "dūṣaṇānuja": ("dūṣaṇa", "anuja"),
+    "dūṣaṇāvaraja": ("dūṣaṇa", "avaraja"),
+    "rāvaṇānuga": ("rāvaṇa", "anuga"),
+    "amitrakarṣaṇa": ("amitra", "karṣaṇa"),
+    "śatasahasra": ("śata", "sahasra"),
+    "koṭiśatasahasra": ("koṭi", "sahasra"),
+    "caturdaśasahasrāṇi": ("caturdaśa", "sahasra"),
+    "tridaśa": ("tri", "daśan"),
+}
+
+
+def normalize_stem(stem: str) -> str:
+    """Normalize sandhi/allomorph variants (a/an, mahā/mahat, dus/dur, nis/nir) cleanly."""
+    s = unicodedata.normalize("NFC", stem.strip().lower())
+    if len(s) > 2 and s.endswith(("ḥ", "ṃ", "m")) and not s.endswith(("niḥ", "duḥ", "catuḥ")):
+        s = s[:-1]
+    return STEM_NORM_MAP.get(s, s)
 
 
 def load_priors(path: Path = PRIOR_TSV) -> dict[tuple[str, str], int]:
@@ -199,12 +251,12 @@ def canonical_words() -> list[dict]:
         e = js.find("\n};", s) if s >= 0 else -1
         return js[s:e] if s >= 0 else ""
 
-    stems: dict[str, str] = {}
-    for word, first, _second in re_finditer_pairs(block("var KNOWN_SPLITS = {")):
-        stems[word] = first
+    stems: dict[str, tuple[str, str]] = {}
+    for word, first, second in re_finditer_pairs(block("var KNOWN_SPLITS = {")):
+        stems[word] = (first, second)
     if ATTESTED_JS.exists():
-        for word, first, _second in re_finditer_pairs(ATTESTED_JS.read_text(encoding="utf-8")):
-            stems.setdefault(word, first)
+        for word, first, second in re_finditer_pairs(ATTESTED_JS.read_text(encoding="utf-8")):
+            stems.setdefault(word, (first, second))
 
     out = []
     for word, key in re.findall(r"'([^']+)'\s*:\s*\{key:\s*'([^']+)'", block("var CANONICAL_DB = {")):
@@ -214,9 +266,20 @@ def canonical_words() -> list[dict]:
             gold = "tatpurusa"  # TP/KD side answers No at ask_bv_role
         else:
             continue
-        stem1 = stems.get(word)
-        if stem1:
-            out.append({"lemma": word, "stem1": stem1.strip().lower(), "gold": gold})
+        pair = stems.get(word)
+        if pair:
+            s1 = pair[0].strip().lower()
+            s2 = pair[1].strip().lower()
+            out.append({
+                "id": f"canon#{word}",
+                "source": "drumam_canon",
+                "lemma": word,
+                "stem1": s1,
+                "stem2": s2,
+                "stem1_norm": normalize_stem(s1),
+                "stem2_norm": normalize_stem(s2),
+                "gold": gold,
+            })
     return out
 
 
@@ -284,14 +347,526 @@ def probe_gita(path: Path, out_json: Path | None) -> dict:
     return result
 
 
+# ── Multi-source gold assembly, normalization, and F0.5 / gate evaluation ──
+
+FROZEN_GOLD_COLUMNS = [
+    "id", "source", "compound", "stem1", "stem2",
+    "stem1_norm", "stem2_norm", "gold_class", "coarse_orig", "provenance",
+]
+
+
+def _make_record(
+    *,
+    rec_id: str,
+    source: str,
+    compound: str,
+    stem1: str,
+    stem2: str,
+    gold: str,
+    coarse_orig: str,
+    provenance: str,
+) -> dict[str, str]:
+    s1 = stem1.strip().lower()
+    s2 = stem2.strip().lower()
+    return {
+        "id": rec_id,
+        "source": source,
+        "compound": compound.strip().lower(),
+        "lemma": compound.strip().lower(),
+        "stem1": s1,
+        "stem2": s2,
+        "stem1_norm": normalize_stem(s1),
+        "stem2_norm": normalize_stem(s2),
+        "gold": gold,
+        "gold_class": gold,
+        "coarse_orig": coarse_orig,
+        "provenance": provenance,
+    }
+
+
+def load_multisource_pool(
+    *,
+    gita_path: Path = DEFAULT_GITA,
+    scharf_path: Path = SCHARF_GOLD_PATH,
+    sangram_tp_dir: Path = DEFAULT_SANGRAM_TP_DIR,
+    sangram_bv_path: Path = DEFAULT_SANGRAM_BV_PATH,
+) -> tuple[list[dict[str, str]], dict]:
+    """Load deduplicated binary (TP/KD vs BV) records from all 4 available sources."""
+    pool: list[dict[str, str]] = []
+    source_counts: Counter[str] = Counter()
+    scharf_skipped_verbs = 0
+
+    # 1. Gita (kosha)
+    by_lem: dict[str, Counter[str]] = defaultdict(Counter)
+    with gita_path.open(encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f, delimiter="\t"):
+            cls = (r.get("compound") or "").strip().lower()
+            lem = (r.get("lemma") or "").strip()
+            if cls in ("tatpurusa", "karmadharaya", "bahuvrihi") and "-" in lem:
+                by_lem[lem]["bahuvrihi" if cls == "bahuvrihi" else "tatpurusa"] += 1
+    for lem, cnt in sorted(by_lem.items()):
+        if len(cnt) != 1:
+            continue
+        parts = [p.strip().lower() for p in lem.split("-") if p.strip()]
+        if len(parts) < 2:
+            continue
+        gold = next(iter(cnt))
+        pool.append(_make_record(
+            rec_id=f"gita#{lem}", source="gita", compound=lem,
+            stem1=parts[0], stem2=parts[-1], gold=gold,
+            coarse_orig=gold, provenance="kosha gita_morphology_gold.tsv",
+        ))
+        source_counts["gita"] += 1
+
+    # 2. Sangram P4 (SanskritGrammar)
+    ann_path = sangram_tp_dir / "annotations_full.tsv"
+    vs_path = sangram_tp_dir / "validation_sample.tsv"
+    vs = {
+        r["cpd_token_id"]: r
+        for r in csv.DictReader(vs_path.open(encoding="utf-8", newline=""), delimiter="\t")
+    }
+    by_id: dict[str, Counter[str]] = defaultdict(Counter)
+    orig_coarse: dict[str, str] = {}
+    for r in csv.DictReader(ann_path.open(encoding="utf-8", newline=""), delimiter="\t"):
+        c = (r.get("coarse") or "").strip().lower()
+        if c in ("tatpurusa", "karmadharaya", "bahuvrihi"):
+            cid = r["cpd_token_id"]
+            by_id[cid]["bahuvrihi" if c == "bahuvrihi" else "tatpurusa"] += 1
+            orig_coarse.setdefault(cid, c)
+    for cid, cnt in sorted(by_id.items()):
+        if len(cnt) != 1 or cid not in vs:
+            continue
+        r = vs[cid]
+        gold = next(iter(cnt))
+        s1 = r.get("member1_lemma") or r.get("member1_unsandhied") or ""
+        s2 = r.get("head_lemma") or r.get("head_unsandhied") or ""
+        pool.append(_make_record(
+            rec_id=f"sangram_p4#{cid}", source="sangram_p4",
+            compound=r["compound_reconstructed"], stem1=s1, stem2=s2,
+            gold=gold, coarse_orig=orig_coarse[cid],
+            provenance=f"Sangram P4 cpd_token_id={cid} ({r['locus']})",
+        ))
+        source_counts["sangram_p4"] += 1
+
+    # 3. Sangram Bahuvrihi exemplars
+    for r in csv.DictReader(sangram_bv_path.open(encoding="utf-8", newline=""), delimiter="\t"):
+        m1 = r["first_member_form"].strip().lower()
+        toks = re.split(r"[\s\-]+", r["vigraha"].strip())
+        s2 = toks[1].lower() if len(toks) >= 2 else ""
+        if not s2:
+            continue
+        cid = r["cpd_token_id"]
+        pool.append(_make_record(
+            rec_id=f"sangram_bv#{cid}", source="sangram_bv",
+            compound=f"{m1}-{s2}", stem1=m1, stem2=s2,
+            gold="bahuvrihi", coarse_orig="bahuvrihi",
+            provenance=f"Sangram BV cpd_token_id={cid} ({r['ref']})",
+        ))
+        source_counts["sangram_bv"] += 1
+
+    # 4. Scharf Rāmopākhyāna cleared gold (samasacakra/top1000/data/scharf_gold.tsv)
+    for r in csv.DictReader(scharf_path.open(encoding="utf-8", newline=""), delimiter="\t"):
+        c = (r.get("coarse") or "").strip().lower()
+        if c not in ("tatpurusa", "karmadharaya", "bahuvrihi"):
+            continue
+        form = r["form"].strip().lower()
+        gold = "bahuvrihi" if c == "bahuvrihi" else "tatpurusa"
+        if "-" in form:
+            parts = [p.strip() for p in form.split("-") if p.strip()]
+            s1, s2 = parts[0], parts[-1]
+        elif form in SCHARF_UNHYPHENATED_SPLITS:
+            s1, s2 = SCHARF_UNHYPHENATED_SPLITS[form]
+        else:
+            scharf_skipped_verbs += 1
+            continue
+        pool.append(_make_record(
+            rec_id=r["id"], source="scharf", compound=form,
+            stem1=s1, stem2=s2, gold=gold, coarse_orig=c,
+            provenance=r["provenance"],
+        ))
+        source_counts["scharf"] += 1
+
+    meta = {
+        "pool_total": len(pool),
+        "source_counts": dict(source_counts),
+        "class_counts": dict(Counter(r["gold"] for r in pool)),
+        "scharf_skipped_non_nominal": scharf_skipped_verbs,
+    }
+    return pool, meta
+
+
+def build_frozen_gold(
+    pool: list[dict[str, str]],
+    out_path: Path = FROZEN_GOLD_PATH,
+    seed: int = SEED,
+) -> list[dict[str, str]]:
+    """Create deterministic 100-item stratified cross-genre TSV and write it cleanly."""
+    targets = {
+        ("gita", "tatpurusa"): 25,
+        ("gita", "bahuvrihi"): 25,
+        ("sangram_p4", "tatpurusa"): 18,
+        ("sangram_p4", "bahuvrihi"): 8,
+        ("scharf", "tatpurusa"): 10,
+        ("scharf", "bahuvrihi"): 4,
+        ("sangram_bv", "bahuvrihi"): 10,
+    }
+    rng = random.Random(seed)
+    frozen: list[dict[str, str]] = []
+    for (src, cls), k in targets.items():
+        bucket = sorted(
+            [r for r in pool if r["source"] == src and r["gold"] == cls],
+            key=lambda x: x["id"],
+        )
+        if len(bucket) < k:
+            raise ValueError(f"insufficient rows for {(src, cls)}: need {k}, have {len(bucket)}")
+        rng.shuffle(bucket)
+        frozen.extend(bucket[:k])
+    frozen.sort(key=lambda x: (x["source"], x["gold"], x["id"]))
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with out_path.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=FROZEN_GOLD_COLUMNS, delimiter="\t", lineterminator="\n")
+        w.writeheader()
+        for r in frozen:
+            w.writerow({col: r[col] for col in FROZEN_GOLD_COLUMNS})
+    return frozen
+
+
+def load_frozen_gold(path: Path = FROZEN_GOLD_PATH) -> list[dict[str, str]]:
+    """Read frozen SC-H2 TSV into uniform record dicts."""
+    rows: list[dict[str, str]] = []
+    with path.open(encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f, delimiter="\t"):
+            rows.append({
+                "id": r["id"],
+                "source": r["source"],
+                "compound": r["compound"],
+                "lemma": r["compound"],
+                "stem1": r["stem1"],
+                "stem2": r["stem2"],
+                "stem1_norm": r["stem1_norm"],
+                "stem2_norm": r["stem2_norm"],
+                "gold": r["gold_class"],
+                "gold_class": r["gold_class"],
+                "coarse_orig": r.get("coarse_orig", ""),
+                "provenance": r.get("provenance", ""),
+            })
+    return rows
+
+
+def macro_f05(y_true: list[str], y_pred: list[str]) -> float:
+    """Macro-averaged F0.5 over BINARY classes."""
+    scores: list[float] = []
+    b2 = 0.25
+    for cls in BINARY:
+        tp = sum(1 for t, p in zip(y_true, y_pred) if t == cls and p == cls)
+        fp = sum(1 for t, p in zip(y_true, y_pred) if t != cls and p == cls)
+        fn = sum(1 for t, p in zip(y_true, y_pred) if t == cls and p != cls)
+        prec = tp / (tp + fp) if (tp + fp) else 0.0
+        rec = tp / (tp + fn) if (tp + fn) else 0.0
+        denom = b2 * prec + rec
+        scores.append(((1.0 + b2) * prec * rec / denom) if denom else 0.0)
+    return sum(scores) / len(scores)
+
+
+def _qualified_vote(counter: Counter[str] | None, support_min: int, majority_min: float) -> str | None:
+    if not counter:
+        return None
+    support = sum(counter.values())
+    top_cls, top_n = counter.most_common(1)[0]
+    if support < support_min or (top_n / support) < majority_min:
+        return None
+    return top_cls
+
+
+def _fit_stem_tables(train: list[dict[str, str]]) -> tuple[dict[str, Counter[str]], dict[str, Counter[str]], dict[str, Counter[str]]]:
+    c1_raw: dict[str, Counter[str]] = defaultdict(Counter)
+    c1_norm: dict[str, Counter[str]] = defaultdict(Counter)
+    c2_norm: dict[str, Counter[str]] = defaultdict(Counter)
+    for r in train:
+        c1_raw[r["stem1"]][r["gold"]] += 1
+        c1_norm[r["stem1_norm"]][r["gold"]] += 1
+        c2_norm[r["stem2_norm"]][r["gold"]] += 1
+    return c1_raw, c1_norm, c2_norm
+
+
+def _predict_row(
+    row: dict[str, str],
+    tables: tuple[dict[str, Counter[str]], dict[str, Counter[str]], dict[str, Counter[str]]],
+    feature_mode: str,
+    support_min: int,
+    majority_min: float,
+) -> str | None:
+    c1_raw, c1_norm, c2_norm = tables
+    if feature_mode == "raw_s1":
+        return _qualified_vote(c1_raw.get(row["stem1"]), support_min, majority_min)
+    if feature_mode == "norm_s1":
+        return _qualified_vote(c1_norm.get(row["stem1_norm"]), support_min, majority_min)
+    if feature_mode == "norm_s1_s2":
+        v1 = _qualified_vote(c1_norm.get(row["stem1_norm"]), support_min, majority_min)
+        v2 = _qualified_vote(c2_norm.get(row["stem2_norm"]), support_min, majority_min)
+        return None if (v1 and v2 and v1 != v2) else (v1 or v2)
+    raise ValueError(f"unknown feature_mode: {feature_mode!r}")
+
+
+def _finalize_ablation_metrics(
+    *,
+    feature_mode: str,
+    support_min: int,
+    majority_min: float,
+    y_true: list[str],
+    y_sys: list[str],
+    answered: int,
+    correct: int,
+    gains: int,
+    harms: int,
+) -> dict:
+    n = len(y_true)
+    base_f05 = macro_f05(y_true, ["tatpurusa"] * n)
+    sys_f05 = macro_f05(y_true, y_sys)
+    cov = answered / n if n else 0.0
+    acc_ans = correct / answered if answered else 0.0
+    sys_acc = sum(1 for t, p in zip(y_true, y_sys) if t == p) / n if n else 0.0
+    return {
+        "feature_mode": feature_mode,
+        "support_min": support_min,
+        "majority_min": majority_min,
+        "answered": answered,
+        "n_test": n,
+        "coverage": round(cov, 4),
+        "accuracy_answered": round(acc_ans, 4),
+        "system_accuracy": round(sys_acc, 4),
+        "baseline_macro_f05": round(base_f05, 4),
+        "system_macro_f05": round(sys_f05, 4),
+        "f05_delta": round(sys_f05 - base_f05, 4),
+        "gains": gains,
+        "harms": harms,
+        "mcnemar_chi2": round(mcnemar_chi2(harms, gains), 4),
+        "passes_bar": (
+            support_min >= 3
+            and majority_min >= 0.7
+            and cov >= 0.30
+            and acc_ans >= 0.90
+            and gains > harms
+        ),
+    }
+
+
+def evaluate_regime(
+    train: list[dict[str, str]],
+    test: list[dict[str, str]],
+    feature_mode: str,
+    support_min: int,
+    majority_min: float,
+) -> dict:
+    """Evaluate `raw_s1`, `norm_s1`, or `norm_s1_s2` (conflict-abstaining backoff)."""
+    tables = _fit_stem_tables(train)
+    y_true = [r["gold"] for r in test]
+    y_sys: list[str] = []
+    answered = correct = gains = harms = 0
+
+    for r in test:
+        pred = _predict_row(r, tables, feature_mode, support_min, majority_min)
+        if pred is None:
+            y_sys.append("tatpurusa")
+            continue
+        y_sys.append(pred)
+        answered += 1
+        ok_prior = pred == r["gold"]
+        ok_base = r["gold"] == "tatpurusa"
+        correct += int(ok_prior)
+        gains += int(ok_prior and not ok_base)
+        harms += int(ok_base and not ok_prior)
+
+    return _finalize_ablation_metrics(
+        feature_mode=feature_mode,
+        support_min=support_min,
+        majority_min=majority_min,
+        y_true=y_true,
+        y_sys=y_sys,
+        answered=answered,
+        correct=correct,
+        gains=gains,
+        harms=harms,
+    )
+
+
+def evaluate_kfold_cv(
+    rows: list[dict[str, str]],
+    feature_mode: str,
+    support_min: int,
+    majority_min: float,
+    k: int = 5,
+    seed: int = SEED,
+) -> dict:
+    """Stratified k-fold CV collecting out-of-fold predictions cleanly."""
+    rng = random.Random(seed)
+    folds: list[list[dict[str, str]]] = [[] for _ in range(k)]
+    for cls in BINARY:
+        bucket = sorted([r for r in rows if r["gold"] == cls], key=lambda x: x["id"])
+        rng.shuffle(bucket)
+        for idx, item in enumerate(bucket):
+            folds[idx % k].append(item)
+
+    y_true_all: list[str] = []
+    y_sys_all: list[str] = []
+    answered = correct = gains = harms = 0
+    for f_idx in range(k):
+        test_fold = folds[f_idx]
+        train_fold = [r for i, fld in enumerate(folds) if i != f_idx for r in fld]
+        tables = _fit_stem_tables(train_fold)
+        for r in test_fold:
+            pred = _predict_row(r, tables, feature_mode, support_min, majority_min)
+            y_true_all.append(r["gold"])
+            if pred is None:
+                y_sys_all.append("tatpurusa")
+                continue
+            y_sys_all.append(pred)
+            answered += 1
+            ok_prior = pred == r["gold"]
+            ok_base = r["gold"] == "tatpurusa"
+            correct += int(ok_prior)
+            gains += int(ok_prior and not ok_base)
+            harms += int(ok_base and not ok_prior)
+
+    return _finalize_ablation_metrics(
+        feature_mode=feature_mode,
+        support_min=support_min,
+        majority_min=majority_min,
+        y_true=y_true_all,
+        y_sys=y_sys_all,
+        answered=answered,
+        correct=correct,
+        gains=gains,
+        harms=harms,
+    )
+
+
+def run_ablation_suite(train: list[dict[str, str]], test: list[dict[str, str]]) -> list[dict]:
+    out = []
+    for feature_mode in ("raw_s1", "norm_s1", "norm_s1_s2"):
+        for s_min, m_min in [(1, 0.0), (1, 0.7), (3, 0.7), (5, 0.7)]:
+            out.append(evaluate_regime(train, test, feature_mode, s_min, m_min))
+    return out
+
+
+def probe_frozen_gold(path: Path) -> dict:
+    """Standalone k-fold CV evaluation on sc_h2_frozen_gold.tsv (no sibling clones)."""
+    rows = load_frozen_gold(path)
+    results = []
+    for feature_mode in ("raw_s1", "norm_s1", "norm_s1_s2"):
+        for s_min, m_min in [(1, 0.0), (1, 0.7), (3, 0.7), (5, 0.7)]:
+            results.append(evaluate_kfold_cv(rows, feature_mode, s_min, m_min))
+    canon = canonical_words()
+    canon_res = [evaluate_regime(rows, canon, fm, 3, 0.7) for fm in ("raw_s1", "norm_s1", "norm_s1_s2")] if canon else []
+    print(f"# SC-H2 Standalone Frozen Gold 5-Fold CV (n={len(rows)}, sha={hashlib.sha256(path.read_bytes()).hexdigest()[:12]})")
+    for r in results:
+        if (r["support_min"], r["majority_min"]) in ((1, 0.0), (3, 0.7)):
+            print(
+                f"  {r['feature_mode']:10s} (s>={r['support_min']},m>={r['majority_min']}): "
+                f"cov={r['coverage']:.3f} ({r['answered']}/{r['n_test']}) acc={r['accuracy_answered']:.4f} "
+                f"sys_f05={r['system_macro_f05']:.4f} (delta={r['f05_delta']:+.4f}) "
+                f"g={r['gains']} h={r['harms']} bar={r['passes_bar']}"
+            )
+    return {"n": len(rows), "cv_results": results, "canonical_sim_3_07": canon_res}
+
+
+def probe_multisource(build_frozen: bool, out_json: Path | None) -> dict:
+    """Run full cross-genre, OOD (Gita -> Non-Gita), frozen CV, and canonical Drumam checks."""
+    pool, meta = load_multisource_pool()
+    if build_frozen or not FROZEN_GOLD_PATH.exists():
+        frozen = build_frozen_gold(pool, FROZEN_GOLD_PATH)
+    else:
+        frozen = load_frozen_gold(FROZEN_GOLD_PATH)
+
+    # 1. Cross-genre stratified 80/20 on full pool
+    rng = random.Random(SEED)
+    pool_tr, pool_te = [], []
+    for cls in BINARY:
+        bucket = sorted([r for r in pool if r["gold"] == cls], key=lambda x: (x["source"], x["id"]))
+        rng.shuffle(bucket)
+        k = max(1, round(len(bucket) * 0.2))
+        pool_te.extend(bucket[:k])
+        pool_tr.extend(bucket[k:])
+    cross_genre = run_ablation_suite(pool_tr, pool_te)
+
+    # 2. Out-of-domain: Gita -> Non-Gita
+    gita_rows = [r for r in pool if r["source"] == "gita"]
+    non_gita_rows = [r for r in pool if r["source"] != "gita"]
+    ood = run_ablation_suite(gita_rows, non_gita_rows)
+
+    # 3. Standalone 5-fold CV on frozen N=100 gold
+    frozen_cv = [
+        evaluate_kfold_cv(frozen, fm, s_min, m_min)
+        for fm in ("raw_s1", "norm_s1", "norm_s1_s2")
+        for s_min, m_min in [(1, 0.0), (1, 0.7), (3, 0.7), (5, 0.7)]
+    ]
+
+    # 4. Canonical Drumam simulation (full pool vs Gita-only)
+    canon = canonical_words()
+    canon_full = run_ablation_suite(pool, canon) if canon else []
+
+    ood_pass = [r for r in ood if r["passes_bar"]]
+    cross_pass = [r for r in cross_genre if r["passes_bar"]]
+    canon_zero_harm = [r for r in canon_full if r["passes_bar"] and r["harms"] == 0]
+    overall_verdict = "PASS" if (ood_pass and canon_zero_harm) else "DEFER"
+
+    payload = {
+        "meta": {
+            **meta,
+            "seed": SEED,
+            "frozen_n": len(frozen),
+            "frozen_sha256": hashlib.sha256(FROZEN_GOLD_PATH.read_bytes()).hexdigest(),
+            "canonical_n_stemmed": len(canon),
+        },
+        "cross_genre_80_20": cross_genre,
+        "ood_gita_to_non_gita": ood,
+        "frozen_100_cv": frozen_cv,
+        "canonical_sim_full_pool": canon_full,
+        "verdict": overall_verdict,
+        "cross_genre_passing": cross_pass,
+        "ood_passing": ood_pass,
+    }
+
+    print(f"# SC-H2 Multi-Source Prior Ablation (pool={len(pool)}, frozen={len(frozen)}, verdict={overall_verdict})")
+    for title, block in [
+        ("Cross-Genre 80/20", cross_genre),
+        ("OOD (Gita -> Non-Gita)", ood),
+        ("Frozen 100 (5-fold CV)", frozen_cv),
+        ("Canonical Drumam Sim", canon_full),
+    ]:
+        print(f"\n## {title}")
+        for r in block:
+            if (r["support_min"], r["majority_min"]) in ((1, 0.0), (3, 0.7)):
+                print(
+                    f"  {r['feature_mode']:10s} (s>={r['support_min']},m>={r['majority_min']}): "
+                    f"cov={r['coverage']:.3f} ({r['answered']:3d}/{r['n_test']}) acc={r['accuracy_answered']:.4f} "
+                    f"f05={r['system_macro_f05']:.4f} ({r['f05_delta']:+.4f}) "
+                    f"g={r['gains']:2d} h={r['harms']:2d} bar={r['passes_bar']}"
+                )
+
+    if out_json:
+        out_json.parent.mkdir(parents=True, exist_ok=True)
+        out_json.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+        print(f"\nwrote {out_json}")
+    return payload
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="SC-H2 type-order prior ablation.")
-    parser.add_argument("--gold", type=Path, default=None, help="Frozen 100-item gold TSV (legacy mode).")
+    parser.add_argument("--gold", type=Path, default=None, help="Frozen gold TSV (standalone 5-fold CV or legacy 3-col).")
+    parser.add_argument("--legacy-gold", action="store_true", help="Force legacy base_productivity scoring on --gold.")
     parser.add_argument("--probe-gita", type=Path, nargs="?", const=DEFAULT_GITA, default=None,
                         help="Run the gita-gold holdout probe (default path: ../kosha/data/gita/gita_morphology_gold.tsv).")
+    parser.add_argument("--probe-multisource", action="store_true",
+                        help="Run multi-source + OOD + frozen-100 + canonical Drumam suite.")
+    parser.add_argument("--build-frozen", action="store_true",
+                        help="Regenerate samasacakra/top1000/data/sc_h2_frozen_gold.tsv during --probe-multisource.")
     parser.add_argument("--out-json", type=Path, default=None, help="Write probe JSON sidecar to this path.")
     args = parser.parse_args()
 
+    if args.probe_multisource:
+        probe_multisource(args.build_frozen, args.out_json)
+        return
     if args.probe_gita is not None:
         if not args.probe_gita.exists():
             parser.error(f"gita gold not found: {args.probe_gita} (pass --probe-gita <path>)")
@@ -300,7 +875,15 @@ def main() -> None:
     if args.gold is None:
         legacy_summary()
         return
-    legacy_gold(args.gold)
+    if args.legacy_gold:
+        legacy_gold(args.gold)
+        return
+    with args.gold.open(encoding="utf-8", newline="") as f:
+        header = csv.DictReader(f, delimiter="\t").fieldnames or []
+    if "stem1_norm" in header and "gold_class" in header:
+        probe_frozen_gold(args.gold)
+    else:
+        legacy_gold(args.gold)
 
 
 if __name__ == "__main__":

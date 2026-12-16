@@ -81,6 +81,21 @@ would change the verdict is a *different feature*, not more stem1 counts:
 2. External-referent semantics (SG-WF-009's C6 gap) — a programme of its
    own, not a probe tweak.
 
+## Addendum (16-12-2026, merge of parallel PR #168)
+
+A parallel session landed #168 (`--probe-multisource`: pool N=725 incl.
+Scharf gold, stem1+stem2 backoff, OOD Gita→non-Gita regime, frozen-100 CV
+in-tree) while this probe ran — a dual execution of the same ZM7 question.
+Salvage merged both modes into one script (this `--probe-grown` + their
+`--probe-multisource`/`--gold` frozen modes, their test suite green).
+Verdicts concur: **DEFER**. Their richer evidence strengthens it —
+in-distribution stem1+stem2 passes the bar (93.22% @ 40.7%) but OOD fails
+(79.17%, gains 1 < harms 5) and the canonical sim fails for the backoff
+feature (gains 2 < harms 4); only sparse raw-stem1 (3, 0.7) is harm-free on
+canonical words (19/152, 100%). This report's unique contribution remains
+the source census (EM4/Kompozity/Concordance dead-ends) and the stem1-only
+normalisation measurement. Neither probe wires anything.
+
 Reproduce: `python scripts/eval_prior_ablation.py --probe-grown --out-json reports/type_prior_probe_v2_16-12-2026.json`
 (needs `../kosha/data/gita/gita_morphology_gold.tsv` and
 `../SanskritGrammar/sangram/articles/{tatpurusha,bahuvrihi}/data/*`;

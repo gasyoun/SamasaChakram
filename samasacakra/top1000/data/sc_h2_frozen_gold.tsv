@@ -1,0 +1,101 @@
+id	source	compound	stem1	stem2	stem1_norm	stem2_norm	gold_class	coarse_orig	provenance
+gita#a-kṛta-ātman	gita	a-kṛta-ātman	a	ātman	a_neg	ātman	bahuvrihi	bahuvrihi	kosha gita_morphology_gold.tsv
+gita#acintya-rūpa	gita	acintya-rūpa	acintya	rūpa	acintya	rūpa	bahuvrihi	bahuvrihi	kosha gita_morphology_gold.tsv
+gita#apahṛta-cetas	gita	apahṛta-cetas	apahṛta	cetas	apahṛta	cetas	bahuvrihi	bahuvrihi	kosha gita_morphology_gold.tsv
+gita#aśuci-vrata	gita	aśuci-vrata	aśuci	vrata	aśuci	vrata	bahuvrihi	bahuvrihi	kosha gita_morphology_gold.tsv
+gita#brahma-yoga-yuktātman	gita	brahma-yoga-yuktātman	brahma	yuktātman	brahma	yuktātman	bahuvrihi	bahuvrihi	kosha gita_morphology_gold.tsv
+gita#dharma-ātman	gita	dharma-ātman	dharma	ātman	dharma	ātman	bahuvrihi	bahuvrihi	kosha gita_morphology_gold.tsv
+gita#divya-gandha-anulepana	gita	divya-gandha-anulepana	divya	anulepana	divya	anulepana	bahuvrihi	bahuvrihi	kosha gita_morphology_gold.tsv
+gita#etad-yoni	gita	etad-yoni	etad	yoni	etad	yoni	bahuvrihi	bahuvrihi	kosha gita_morphology_gold.tsv
+gita#gata-saṁdeha	gita	gata-saṁdeha	gata	saṁdeha	gata	saṁdeha	bahuvrihi	bahuvrihi	kosha gita_morphology_gold.tsv
+gita#jita-ātman	gita	jita-ātman	jita	ātman	jita	ātman	bahuvrihi	bahuvrihi	kosha gita_morphology_gold.tsv
+gita#karma-samudbhava	gita	karma-samudbhava	karma	samudbhava	karma	samudbhava	bahuvrihi	bahuvrihi	kosha gita_morphology_gold.tsv
+gita#kriyā-viśeṣa-bahulā	gita	kriyā-viśeṣa-bahulā	kriyā	bahulā	kriyā	bahulā	bahuvrihi	bahuvrihi	kosha gita_morphology_gold.tsv
+gita#kṛta-añjali	gita	kṛta-añjali	kṛta	añjali	kṛta	añjali	bahuvrihi	bahuvrihi	kosha gita_morphology_gold.tsv
+gita#mahā-bāhu	gita	mahā-bāhu	mahā	bāhu	mahat	bāhu	bahuvrihi	bahuvrihi	kosha gita_morphology_gold.tsv
+gita#mogha-karman	gita	mogha-karman	mogha	karman	mogha	karman	bahuvrihi	bahuvrihi	kosha gita_morphology_gold.tsv
+gita#naṣṭa-ātman	gita	naṣṭa-ātman	naṣṭa	ātman	naṣṭa	ātman	bahuvrihi	bahuvrihi	kosha gita_morphology_gold.tsv
+gita#prakṛti-saṁbhava	gita	prakṛti-saṁbhava	prakṛti	saṁbhava	prakṛti	saṁbhava	bahuvrihi	bahuvrihi	kosha gita_morphology_gold.tsv
+gita#praty-akṣa-avagama	gita	praty-akṣa-avagama	praty	avagama	praty	avagama	bahuvrihi	bahuvrihi	kosha gita_morphology_gold.tsv
+gita#praśānta-manas	gita	praśānta-manas	praśānta	manas	praśānta	manas	bahuvrihi	bahuvrihi	kosha gita_morphology_gold.tsv
+gita#suvirūḍha-mūla	gita	suvirūḍha-mūla	suvirūḍha	mūla	suvirūḍha	mūla	bahuvrihi	bahuvrihi	kosha gita_morphology_gold.tsv
+gita#svarga-para	gita	svarga-para	svarga	para	svarga	para	bahuvrihi	bahuvrihi	kosha gita_morphology_gold.tsv
+gita#tad-buddhi	gita	tad-buddhi	tad	buddhi	tad	buddhi	bahuvrihi	bahuvrihi	kosha gita_morphology_gold.tsv
+gita#tad-ātman	gita	tad-ātman	tad	ātman	tad	ātman	bahuvrihi	bahuvrihi	kosha gita_morphology_gold.tsv
+gita#vyātta-ānana	gita	vyātta-ānana	vyātta	ānana	vyātta	ānana	bahuvrihi	bahuvrihi	kosha gita_morphology_gold.tsv
+gita#ūrdhva-mūla	gita	ūrdhva-mūla	ūrdhva	mūla	ūrdhva	mūla	bahuvrihi	bahuvrihi	kosha gita_morphology_gold.tsv
+gita#adhi-ātma-cetas	gita	adhi-ātma-cetas	adhi	cetas	adhi	cetas	tatpurusa	tatpurusa	kosha gita_morphology_gold.tsv
+gita#anta-kāla	gita	anta-kāla	anta	kāla	anta	kāla	tatpurusa	tatpurusa	kosha gita_morphology_gold.tsv
+gita#bhakti-yoga	gita	bhakti-yoga	bhakti	yoga	bhakti	yoga	tatpurusa	tatpurusa	kosha gita_morphology_gold.tsv
+gita#bhūta-maha-īśvara	gita	bhūta-maha-īśvara	bhūta	īśvara	bhūta	īśvara	tatpurusa	tatpurusa	kosha gita_morphology_gold.tsv
+gita#brahma-nirvāṇa	gita	brahma-nirvāṇa	brahma	nirvāṇa	brahma	nirvāṇa	tatpurusa	tatpurusa	kosha gita_morphology_gold.tsv
+gita#duḥkha-ālaya	gita	duḥkha-ālaya	duḥkha	ālaya	duḥkha	ālaya	tatpurusa	tatpurusa	kosha gita_morphology_gold.tsv
+gita#hṛd-deśa	gita	hṛd-deśa	hṛd	deśa	hṛd	deśa	tatpurusa	tatpurusa	kosha gita_morphology_gold.tsv
+gita#jīva-loka	gita	jīva-loka	jīva	loka	jīva	loka	tatpurusa	tatpurusa	kosha gita_morphology_gold.tsv
+gita#karma-phala-tyāga	gita	karma-phala-tyāga	karma	tyāga	karma	tyāga	tatpurusa	tatpurusa	kosha gita_morphology_gold.tsv
+gita#karma-saṅga	gita	karma-saṅga	karma	saṅga	karma	saṅga	tatpurusa	tatpurusa	kosha gita_morphology_gold.tsv
+gita#kuru-nandana	gita	kuru-nandana	kuru	nandana	kuru	nandana	tatpurusa	tatpurusa	kosha gita_morphology_gold.tsv
+gita#kusuma-ākara	gita	kusuma-ākara	kusuma	ākara	kusuma	ākara	tatpurusa	tatpurusa	kosha gita_morphology_gold.tsv
+gita#kāma-saṁkalpa-varjita	gita	kāma-saṁkalpa-varjita	kāma	varjita	kāma	varjita	tatpurusa	tatpurusa	kosha gita_morphology_gold.tsv
+gita#mahā-īśvara	gita	mahā-īśvara	mahā	īśvara	mahat	īśvara	tatpurusa	tatpurusa	kosha gita_morphology_gold.tsv
+gita#rātry-āgama	gita	rātry-āgama	rātry	āgama	rātry	āgama	tatpurusa	tatpurusa	kosha gita_morphology_gold.tsv
+gita#sarva-gata	gita	sarva-gata	sarva	gata	sarva	gata	tatpurusa	tatpurusa	kosha gita_morphology_gold.tsv
+gita#sarva-ārambha-parityāgin	gita	sarva-ārambha-parityāgin	sarva	parityāgin	sarva	parityāgin	tatpurusa	tatpurusa	kosha gita_morphology_gold.tsv
+gita#sura-indra-loka	gita	sura-indra-loka	sura	loka	sura	loka	tatpurusa	tatpurusa	kosha gita_morphology_gold.tsv
+gita#trayī-dharma	gita	trayī-dharma	trayī	dharma	trayī	dharma	tatpurusa	tatpurusa	kosha gita_morphology_gold.tsv
+gita#tyāga-phala	gita	tyāga-phala	tyāga	phala	tyāga	phala	tatpurusa	tatpurusa	kosha gita_morphology_gold.tsv
+gita#viṣaya-pravāla	gita	viṣaya-pravāla	viṣaya	pravāla	viṣaya	pravāla	tatpurusa	tatpurusa	kosha gita_morphology_gold.tsv
+gita#yodha-vīra	gita	yodha-vīra	yodha	vīra	yodha	vīra	tatpurusa	tatpurusa	kosha gita_morphology_gold.tsv
+gita#yoga-sevā	gita	yoga-sevā	yoga	sevā	yoga	sevā	tatpurusa	tatpurusa	kosha gita_morphology_gold.tsv
+gita#yoga-īśvara	gita	yoga-īśvara	yoga	īśvara	yoga	īśvara	tatpurusa	tatpurusa	kosha gita_morphology_gold.tsv
+gita#ātma-vinigraha	gita	ātma-vinigraha	ātma	vinigraha	ātma	vinigraha	tatpurusa	tatpurusa	kosha gita_morphology_gold.tsv
+sangram_bv#2694673	sangram_bv	ayas-haste	ayas	haste	ayas	haste	bahuvrihi	bahuvrihi	Sangram BV cpd_token_id=2694673 (MBh, 7, 97 (s39))
+sangram_bv#3450150	sangram_bv	aṣṭa-cakrāṇi	aṣṭa	cakrāṇi	aṣṭa	cakrāṇi	bahuvrihi	bahuvrihi	Sangram BV cpd_token_id=3450150 (MPur, 163 (s107))
+sangram_bv#4005952	sangram_bv	viṣaṇṇa-vadanaṃ	viṣaṇṇa	vadanaṃ	viṣaṇṇa	vadana	bahuvrihi	bahuvrihi	Sangram BV cpd_token_id=4005952 (Rām, Bā, 61 (s3))
+sangram_bv#4124260	sangram_bv	vara-ānanaṃ	vara	ānanaṃ	vara	ānana	bahuvrihi	bahuvrihi	Sangram BV cpd_token_id=4124260 (Rām, Su, 18 (s22))
+sangram_bv#4184387	sangram_bv	āgata-roṣo	āgata	roṣo	āgata	roṣo	bahuvrihi	bahuvrihi	Sangram BV cpd_token_id=4184387 (Rām, Yu, 64 (s24))
+sangram_bv#425799	sangram_bv	madirā-ādir	madirā	ādir	madirā	ādir	bahuvrihi	bahuvrihi	Sangram BV cpd_token_id=425799 (AHS, Utt., 39 (s115))
+sangram_bv#4295984	sangram_bv	priya-yaśo	priya	yaśo	priya	yaśo	bahuvrihi	bahuvrihi	Sangram BV cpd_token_id=4295984 (SaundĀ, 8 (s57))
+sangram_bv#4748445	sangram_bv	pañcaviṃśati-anto	pañcaviṃśati	anto	pañcaviṃśati	anto	bahuvrihi	bahuvrihi	Sangram BV cpd_token_id=4748445 (TĀ, 3 (s153))
+sangram_bv#557709	sangram_bv	ātta-cāpo	ātta	cāpo	ātta	cāpo	bahuvrihi	bahuvrihi	Sangram BV cpd_token_id=557709 (BhāgPur, 4, 16 (s20))
+sangram_bv#5577123	sangram_bv	kṣatra-śrīr	kṣatra	śrīr	kṣatra	śrīr	bahuvrihi	bahuvrihi	Sangram BV cpd_token_id=5577123 (ṚV, 6, 26 (s8))
+sangram_p4#230412	sangram_p4	huta-bhāgāḥ	hu	bhāga	hu	bhāga	bahuvrihi	bahuvrihi	Sangram P4 cpd_token_id=230412 (Atharvaveda (Śaunaka) AVŚ, 18, 4 s21)
+sangram_p4#4005952	sangram_p4	viṣaṇṇa-vadanaḥ	viṣad	vadana	viṣad	vadana	bahuvrihi	bahuvrihi	Sangram P4 cpd_token_id=4005952 (Rāmāyaṇa Rām, Bā, 61 s3)
+sangram_p4#4124260	sangram_p4	vara-ānane	vara	ānana	vara	ānana	bahuvrihi	bahuvrihi	Sangram P4 cpd_token_id=4124260 (Rāmāyaṇa Rām, Su, 18 s22)
+sangram_p4#4184387	sangram_p4	āgata-roṣayoḥ	āgam	roṣa	āga	roṣa	bahuvrihi	bahuvrihi	Sangram P4 cpd_token_id=4184387 (Rāmāyaṇa Rām, Yu, 64 s24)
+sangram_p4#4295984	sangram_p4	priya-yaśasaḥ	priya	yaśas	priya	yaśas	bahuvrihi	bahuvrihi	Sangram P4 cpd_token_id=4295984 (Saundarānanda SaundĀ, 8 s57)
+sangram_p4#4748445	sangram_p4	pañcaviṃśati-antam	pañcaviṃśati	anta	pañcaviṃśati	anta	bahuvrihi	bahuvrihi	Sangram P4 cpd_token_id=4748445 (Tantrāloka TĀ, 3 s153)
+sangram_p4#5573463	sangram_p4	puru-vājābhiḥ	puru	vāja	puru	vāja	bahuvrihi	bahuvrihi	Sangram P4 cpd_token_id=5573463 (Ṛgveda ṚV, 6, 10 s5)
+sangram_p4#5577123	sangram_p4	kṣatra-śrīḥ	kṣatra	śrī	kṣatra	śrī	bahuvrihi	bahuvrihi	Sangram P4 cpd_token_id=5577123 (Ṛgveda ṚV, 6, 26 s8)
+sangram_p4#1038197	sangram_p4	nandana-vana	nandana	vana	nandana	vana	tatpurusa	tatpurusa	Sangram P4 cpd_token_id=1038197 (Divyāvadāna Divyāv, 14 s5)
+sangram_p4#1101766	sangram_p4	nṛpa-tvam	nṛpa	tva	nṛpa	tva	tatpurusa	tatpurusa	Sangram P4 cpd_token_id=1101766 (Garuḍapurāṇa GarPur, 1, 65 s27)
+sangram_p4#1297016	sangram_p4	tāla-vanam	tāla	vana	tāla	vana	tatpurusa	tatpurusa	Sangram P4 cpd_token_id=1297016 (Harivaṃśa HV, 57 s23)
+sangram_p4#1709274	sangram_p4	viṣaya-antarāṇi	viṣaya	antara	viṣaya	antara	tatpurusa	tatpurusa	Sangram P4 cpd_token_id=1709274 (Kumārasaṃbhava KumSaṃ, 7 s64)
+sangram_p4#1725575	sangram_p4	adhikṣepa-vacanam	adhikṣepa	vacana	adhikṣepa	vacana	tatpurusa	tatpurusa	Sangram P4 cpd_token_id=1725575 (Kāmasūtra KāSū, 4, 1 s20)
+sangram_p4#2526598	sangram_p4	candra-śubhrāṇām	candra	śubhra	candra	śubhra	tatpurusa	tatpurusa	Sangram P4 cpd_token_id=2526598 (Mahābhārata MBh, 5, 114 s5)
+sangram_p4#267757	sangram_p4	kula-putrayoḥ	kula	putra	kula	putra	tatpurusa	tatpurusa	Sangram P4 cpd_token_id=267757 (Aṣṭasāhasrikā ASāh, 3 s11)
+sangram_p4#2826845	sangram_p4	gaja-anīkam	gaja	anīka	gaja	anīka	tatpurusa	tatpurusa	Sangram P4 cpd_token_id=2826845 (Mahābhārata MBh, 9, 24 s52)
+sangram_p4#2860433	sangram_p4	kāla-sṛṣṭaḥ	kāla	sṛj	kāla	sṛj	tatpurusa	tatpurusa	Sangram P4 cpd_token_id=2860433 (Mahābhārata MBh, 10, 8 s39)
+sangram_p4#3033840	sangram_p4	vaśa-vartinaḥ	vaśa	vartin	vaśa	vartin	tatpurusa	tatpurusa	Sangram P4 cpd_token_id=3033840 (Mahābhārata MBh, 12, 297 s3)
+sangram_p4#3069815	sangram_p4	anyonya-prayojakāḥ	anyonya	prayojaka	anyonya	prayojaka	tatpurusa	tatpurusa	Sangram P4 cpd_token_id=3069815 (Mahābhārata MBh, 13, 1 s34)
+sangram_p4#4225338	sangram_p4	bala-uddhataḥ	bala	uddhan	bala	uddhan	tatpurusa	tatpurusa	Sangram P4 cpd_token_id=4225338 (Rāmāyaṇa Rām, Utt, 32 s25)
+sangram_p4#461473	sangram_p4	caru-kalpaḥ	caru	kalpa	caru	kalpa	tatpurusa	tatpurusa	Sangram P4 cpd_token_id=461473 (Baudhāyanagṛhyasūtra BaudhGS, 3, 7 s11)
+sangram_p4#5060688	sangram_p4	hīna-sakhyam	hīna	sakhya	hīna	sakhya	tatpurusa	tatpurusa	Sangram P4 cpd_token_id=5060688 (Yājñavalkyasmṛti YāSmṛ, 3 s241)
+sangram_p4#5256416	sangram_p4	sūrya-ātapaḥ	sūrya	ātapa	sūrya	ātapa	tatpurusa	tatpurusa	Sangram P4 cpd_token_id=5256416 (Śatakatraya ŚTr, 1 s11)
+sangram_p4#620746	sangram_p4	suta-vātsalyāt	suta	vātsalya	suta	vātsalya	tatpurusa	tatpurusa	Sangram P4 cpd_token_id=620746 (Bhāratamañjarī BhāMañj, 1 s134)
+sangram_p4#837727	sangram_p4	kaṇṭha-sthe	kaṇṭha	stha	kaṇṭha	stha	tatpurusa	tatpurusa	Sangram P4 cpd_token_id=837727 (Carakasaṃhitā Ca, Sū., 5 s47)
+sangram_p4#858576	sangram_p4	puṣkara-mūlam	puṣkara	mūla	puṣkara	mūla	tatpurusa	tatpurusa	Sangram P4 cpd_token_id=858576 (Carakasaṃhitā Ca, Sū., 25 s40)
+scharf-ramopakhyana-2003-compounds#p17.5	scharf	mūḍhabuddhi	mūḍha	buddhi	mūḍha	buddhi	bahuvrihi	bahuvrihi	Ramopakhyana 257.7 | Scharf 2003 excerpt p.53
+scharf-ramopakhyana-2003-compounds#p18.1	scharf	sumadhyamā	su	madhyamā	su	madhyamā	bahuvrihi	bahuvrihi	Ramopakhyana 259.5 | Scharf 2003 excerpt p.54
+scharf-ramopakhyana-2003-compounds#p18.2	scharf	rāmādi	rāma	ādi	rāma	ādi	bahuvrihi	bahuvrihi	Ramopakhyana 261.1 | Scharf 2003 excerpt p.54
+scharf-ramopakhyana-2003-compounds#p22.1	scharf	tridaśa	tri	daśan	tri	daśan	bahuvrihi	bahuvrihi	Ramopakhyana 273.31 (Pa. 2.2.25) | Scharf 2003 excerpt p.58
+scharf-ramopakhyana-2003-compounds#p13.2	scharf	maharṣi	mahā	ṛṣi	mahat	ṛṣi	tatpurusa	karmadharaya	Ramopakhyana 257.3 | Scharf 2003 excerpt p.49
+scharf-ramopakhyana-2003-compounds#p13.5	scharf	nara-vyāghra	nara	vyāghra	nara	vyāghra	tatpurusa	karmadharaya	Ramopakhyana 257.1 (Pa. 2.1.56) | Scharf 2003 excerpt p.49
+scharf-ramopakhyana-2003-compounds#p14.2	scharf	muni-gaṇa	muni	gaṇa	muni	gaṇa	tatpurusa	tatpurusa	Ramopakhyana 257.2 | Scharf 2003 excerpt p.50
+scharf-ramopakhyana-2003-compounds#p15.1	scharf	anṛta	an	ṛta	a_neg	ṛta	tatpurusa	tatpurusa	Ramopakhyana 257.5 (Pa. 2.2.6) | Scharf 2003 excerpt p.51
+scharf-ramopakhyana-2003-compounds#p17.1	scharf	purohita	puras	hita	puras	hita	tatpurusa	tatpurusa	Ramopakhyana 261.7 (puras+√dhā, Pa. 1.4.67) | Scharf 2003 excerpt p.53
+scharf-ramopakhyana-2003-compounds#p17.4	scharf	prapitāmaha	pra	pitāmaha	pra	pitāmaha	tatpurusa	tatpurusa	Ramopakhyana 259.28 | Scharf 2003 excerpt p.53
+scharf-ramopakhyana-2003-compounds#p19.1	scharf	dūṣaṇānuja	dūṣaṇa	anuja	dūṣaṇa	anuja	tatpurusa	tatpurusa	Ramopakhyana 270.29 (Pa. 3.2.100; alt. ṣaṣṭhī-tp noted) | Scharf 2003 excerpt p.55
+scharf-ramopakhyana-2003-compounds#p20.2	scharf	amitrakarṣaṇa	amitra	karṣaṇa	amitra	karṣaṇa	tatpurusa	tatpurusa	Ramopakhyana 259.31 (Pa. 2.2.8; alt. upapada noted) | Scharf 2003 excerpt p.56
+scharf-ramopakhyana-2003-compounds#p21.1	scharf	śatasahasra	śata	sahasra	śata	sahasra	tatpurusa	karmadharaya	Ramopakhyana 267.8 (in koṭiśatasahasra; Kaiyata ṣaṣṭhī-tp noted) | Scharf 2003 excerpt p.57
+scharf-ramopakhyana-2003-compounds#p21.2	scharf	koṭiśatasahasra	koṭi	sahasra	koṭi	sahasra	tatpurusa	tatpurusa	Ramopakhyana 267.8 (Kaiyata smaller-first principle) | Scharf 2003 excerpt p.57

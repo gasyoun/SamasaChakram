@@ -1,0 +1,147 @@
+{
+  "probe": "v2-grown (ZM7)",
+  "meta": {
+    "gold_rows_total": 9091,
+    "gold_compounds": 580,
+    "ambiguous_lemmas_dropped": 2,
+    "sangram_annotations_rows": 240,
+    "bahuvrihi_exemplar_rows": 17,
+    "sangram_compounds_loaded": 112,
+    "seed": 20261215,
+    "grown_compounds": 691,
+    "source_counts": {
+      "gita": 580,
+      "sangram-tp-pilot": 111
+    },
+    "class_counts": {
+      "bahuvrihi": 265,
+      "tatpurusa": 426
+    },
+    "merge_drops": {
+      "dup_same_gold": 1,
+      "conflict_dropped": 0
+    },
+    "input_sha256": {
+      "gita_gold": "6f6e78f50e4a757c36010a79a7bb837808d2c958ebe92e251653abe4596906b5",
+      "sangram_annotations_full": "da2481849eb73e607d80269cdc6593ce05cd82459d27b5e781b2b7e617e3af17",
+      "sangram_validation_sample": "948416b115281f1a5f6eca924f2912abd6aa0c8d3554b59fd01f236e28de5b67",
+      "sangram_bahuvrihi_exemplars": "a2f78b72db7dd7c37fe2f69e8dac626b190f8a91ae97757775ce3945c569e1a2"
+    },
+    "train_n": 553,
+    "test_n": 138,
+    "test_class_counts": {
+      "tatpurusa": 85,
+      "bahuvrihi": 53
+    },
+    "baseline_accuracy_test": 0.6159,
+    "canonical_n_stemmed": 152,
+    "norm_rules": "first hyphen segment; strip one trailing -ḥ/-ṃ (or ascii -m len>3); final ā/ī/ū -> a/i/u; an->a; applied to gold+canonical"
+  },
+  "ungated": {
+    "support_min": 1,
+    "majority_min": 0.0,
+    "answered": 91,
+    "coverage": 0.6594202898550725,
+    "accuracy_answered": 0.7912087912087912,
+    "gains": 20,
+    "harms": 9,
+    "mcnemar_chi2": 3.4483
+  },
+  "gates": [
+    {
+      "support_min": 1,
+      "majority_min": 0.6,
+      "answered": 87,
+      "coverage": 0.6304347826086957,
+      "accuracy_answered": 0.7931034482758621,
+      "gains": 19,
+      "harms": 9,
+      "mcnemar_chi2": 2.8929
+    },
+    {
+      "support_min": 1,
+      "majority_min": 0.7,
+      "answered": 78,
+      "coverage": 0.5652173913043478,
+      "accuracy_answered": 0.7692307692307693,
+      "gains": 19,
+      "harms": 9,
+      "mcnemar_chi2": 2.8929
+    },
+    {
+      "support_min": 3,
+      "majority_min": 0.6,
+      "answered": 59,
+      "coverage": 0.427536231884058,
+      "accuracy_answered": 0.8305084745762712,
+      "gains": 14,
+      "harms": 5,
+      "mcnemar_chi2": 3.3684
+    },
+    {
+      "support_min": 3,
+      "majority_min": 0.7,
+      "answered": 50,
+      "coverage": 0.36231884057971014,
+      "accuracy_answered": 0.8,
+      "gains": 14,
+      "harms": 5,
+      "mcnemar_chi2": 3.3684
+    },
+    {
+      "support_min": 3,
+      "majority_min": 0.8,
+      "answered": 31,
+      "coverage": 0.2246376811594203,
+      "accuracy_answered": 0.9032258064516129,
+      "gains": 7,
+      "harms": 0,
+      "mcnemar_chi2": 5.1429
+    },
+    {
+      "support_min": 5,
+      "majority_min": 0.7,
+      "answered": 34,
+      "coverage": 0.2463768115942029,
+      "accuracy_answered": 0.8235294117647058,
+      "gains": 5,
+      "harms": 3,
+      "mcnemar_chi2": 0.125
+    },
+    {
+      "support_min": 5,
+      "majority_min": 0.8,
+      "answered": 22,
+      "coverage": 0.15942028985507245,
+      "accuracy_answered": 0.8636363636363636,
+      "gains": 1,
+      "harms": 0,
+      "mcnemar_chi2": 0.0
+    }
+  ],
+  "pass_bar_met": false,
+  "passing_gates": [],
+  "canonical_sim_full_train": {
+    "ungated": {
+      "support_min": 1,
+      "majority_min": 0.0,
+      "answered": 47,
+      "coverage": 0.3092105263157895,
+      "accuracy_answered": 0.7659574468085106,
+      "gains": 4,
+      "harms": 11,
+      "mcnemar_chi2": 2.4
+    },
+    "support3_majority0.7": {
+      "support_min": 3,
+      "majority_min": 0.7,
+      "answered": 19,
+      "coverage": 0.125,
+      "accuracy_answered": 0.8947368421052632,
+      "gains": 4,
+      "harms": 2,
+      "mcnemar_chi2": 0.1667
+    }
+  },
+  "wiring_recommended": false
+}

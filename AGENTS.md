@@ -1,6 +1,6 @@
 # AGENTS.md — SamasaChakram
 
-_Created: 13-09-2026 · Last updated: 15-12-2026_
+_Created: 13-09-2026 · Last updated: 16-12-2026_
 
 ## Tool manifest
 
@@ -9,7 +9,7 @@ _Created: 13-09-2026 · Last updated: 15-12-2026_
 - Harnesses: Claude Code / Codex / OpenCode / Grok (this AGENTS.md) — org
   default all four.
 - CI: [pytest.yml](https://github.com/gasyoun/SamasaChakram/blob/main/.github/workflows/pytest.yml)
-  ("Run Python tests" — runs `scripts/run_all_checks.py`, the same 14 gates as
+  ("Run Python tests" — runs `scripts/run_all_checks.py`, the same 15 gates as
   local `just check`), [codeql.yml](https://github.com/gasyoun/SamasaChakram/blob/main/.github/workflows/codeql.yml),
   [secret-scan.yml](https://github.com/gasyoun/SamasaChakram/blob/main/.github/workflows/secret-scan.yml),
   [changelog-lint.yml](https://github.com/gasyoun/SamasaChakram/blob/main/.github/workflows/changelog-lint.yml),
@@ -19,6 +19,7 @@ _Created: 13-09-2026 · Last updated: 15-12-2026_
   (auto-merge of Dependabot PRs only).
 - Repo-level MCP: none carried (no `.mcp.json`).
 - Landing route: PR + auto-merge (gasyoun-owned, H4086 allowlist v2).
+- Ground truth is `origin/main` (retro 16-12-2026, candidate 5): the local `main` branch and any shared tree are archival. Start each session with `git fetch origin` and a claimed worktree off `origin/main`; a dirty shared tree or a stale-base regenerated page is refused by `.githooks/pre-commit` / `pre-push`.
 - Census: tracked by [module-spread census v2](https://github.com/gasyoun/Uprava/blob/main/data/module_spread_census_v2.json)
   (`mcp_config` marker, H4525).
 

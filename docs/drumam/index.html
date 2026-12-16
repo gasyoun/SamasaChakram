@@ -2653,6 +2653,21 @@ function getAutoSuggestion(nodeId, word) {
                'Detected case- or aluk-tatpuruṣa marker (different cases in vigraha) → likely <strong>No</strong>.')
       };
     }
+    // Rescued fragment (retro 16-12-2026): stranded unmerged in the 15-12
+    // shared tree; detectNumeral returns the SANSKRIT_NUMERALS entry (.pre),
+    // not a .num field - the stranded version would have thrown TypeError.
+    // Equality (not prefix) matters: daśaratha- starts with daśa- but is no
+    // numeral - the prefix form produced 1 harmful hint (clickthrough).
+    var numMatch = detectNumeral(word);
+    var fm = firstMemberOf(word);
+    var numFold = function (s) { return s.toLowerCase().replace(/[ḥṃ]$/, '').replace(/ā/g, 'a').replace(/ī/g, 'i').replace(/ū/g, 'u'); };
+    if (numMatch && fm && numMatch.pre && numFold(fm) === numFold(numMatch.pre)) {
+      return {
+        suggest: 'yes', certainty: 'likely',
+        msg: L('Первый член — числительное (dvigu ⊂ karmadhāraya) → вероятно <strong>Да</strong>.',
+               'First member is a numeral (dvigu ⊂ karmadhāraya) → likely <strong>Yes</strong>.')
+      };
+    }
   }
 
   if (nodeId === 'start') {

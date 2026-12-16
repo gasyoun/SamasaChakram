@@ -104,5 +104,19 @@ const lines = [
 ];
 
 const outPath = 'reports/DRUMAM_HINT_COVERAGE_15-12-2026.md';
-fs.writeFileSync(outPath, lines.join('\n'), 'utf8');
-console.log(`Wrote ${outPath} (${rows.length} nodes, ${totals.total} steps, ${pct(totals.total - totals.none, totals.total)} coverage)`);
+const content = lines.join('\n');
+// --check (retro 16-12-2026, candidate 3): parity gate wired into
+// scripts/run_all_checks.py; a report describing a different page than the
+// committed one fails instead of drifting silently.
+if (process.argv.includes('--check')) {
+  const existing = fs.existsSync(outPath) ? fs.readFileSync(outPath, 'utf8') : null;
+  if (existing !== content) {
+    console.error(`hint-coverage gate: ${outPath} is out of date - regenerate:`);
+    console.error('  node scripts/hint_coverage_dashboard.mjs');
+    process.exit(1);
+  }
+  console.log(`hint-coverage gate: ${outPath} byte-current (${rows.length} nodes, ${totals.total} steps, ${pct(totals.total - totals.none, totals.total)} coverage)`);
+} else {
+  fs.writeFileSync(outPath, content, 'utf8');
+  console.log(`Wrote ${outPath} (${rows.length} nodes, ${totals.total} steps, ${pct(totals.total - totals.none, totals.total)} coverage)`);
+}

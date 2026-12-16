@@ -31,6 +31,7 @@ list, same commands, same pass/fail per gate.
 from __future__ import annotations
 
 import argparse
+import re
 import subprocess
 import sys
 import time
@@ -50,6 +51,7 @@ GATES: list[list[str]] = [
     [PY, "samasacakra/top1000/check_rules.py"],
     [PY, "klammerdiagramm/check_historical_plate.py"],
     ["node", "scripts/build_drumam.mjs", "--check"],  # both pages (TARGETS: index + trainer); duplicate build_trainer.mjs retired (GTD ZLP, issue #165)
+    ["node", "scripts/hint_coverage_dashboard.mjs", "--check"],  # retro 16-12-2026 candidate 3: W1.4 report parity with the committed page
     ["node", "drumam/tests/clickthrough.test.mjs"],
     ["node", "drumam/tests/trainer.test.mjs"],
     ["node", "drumam/tests/attested_splits.test.mjs"],
@@ -75,6 +77,22 @@ def main(argv: list[str] | None = None) -> int:
     jobs = 1 if args.serial else args.jobs
     if jobs < 1:
         parser.error("--jobs must be >= 1")
+
+    # Retro 16-12-2026, candidate 4: AGENTS.md hand-states the gate count
+    # ("the same N gates as local `just check`") and it drifted 13 -> 14
+    # within hours of being written (#149/#151/#166). Fail here, in the
+    # runner CI executes, instead of trusting the prose.
+    agents_path = REPO_ROOT / "AGENTS.md"
+    agents_text = agents_path.read_text(encoding="utf-8") if agents_path.exists() else ""
+    count_match = re.search(r"same (\d+) gates", agents_text)
+    if count_match is None or int(count_match.group(1)) != len(GATES):
+        stated = count_match.group(1) if count_match else "absent"
+        print(
+            f"FAIL AGENTS.md gate count ({stated}) != len(GATES) ({len(GATES)}); "
+            "update the AGENTS.md CI line (retro 16-12-2026)",
+            file=sys.stderr,
+        )
+        return 2
 
     total = len(GATES)
     results: dict[int, tuple[list[str], int, float, str, str]] = {}

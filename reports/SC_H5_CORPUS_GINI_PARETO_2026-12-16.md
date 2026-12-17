@@ -66,6 +66,67 @@ sha256 in the committed JSON; gitignored `.cache/kompozity/names.csv`
    the 2 single-member rows and 399 duplicate surfaces are disclosed, not
    corrected.
 
+## SC-H5 validated corpus pool (unit A3, 17-12-2026)
+
+This unit replaces the 10-entry pilot_data.json placeholder with a validated
+4-source gold pool (N=725) and computes the corpus Gini over certified
+Table-5 shares only, per ADR 0002.
+
+| Metric | Value |
+|---|---:|
+| Пула компаундов (N) | 725 |
+| Источники | Gita (574), Sangram P4 (111), Sangram BV (17), Scharf (23) |
+| Сертифицированных листьев (Table-5 доли) | 5 |
+| Нектфицированных листьев | 53 |
+| Общий счётчик сертифицированных | 44 702 |
+| Джини (только сертифицированные доли) | 0,4540 (G = 0,4540) |
+| Топ‑5 доля | 100,00% |
+| Топ‑10 доля | 100,00% |
+| Топ‑15 доля | 100,00% |
+
+### Лоренц-кривая (58 листьев, сертифицированные доли)
+
+Шаг-функция Лоренц-кривой: после 5-го листа кумулятивная доля достигает 100%,
+оставшиеся 53 листа не вносят измеренной доли (ADR 0002).
+
+| Ранг листа | Кумулятивная доля |
+|---|---:|
+| 1 | 0,5838 |
+| 2 | 0,7607 |
+| 3 | 0,8527 |
+| 4 | 0,9378 |
+| 5 | 1,0000 |
+| 6–58 | 1,0000 |
+
+**Примечание:** 5 листьев имеют measured Table-5 corpus доли
+(ṣaṣṭhī-tatpuruṣa, viśeṣaṇapūrvapada-karmadhāraya, ṣaṣṭhyartha-bahuvrīhi,
+nañ-tatpuruṣa, upapada-tatpuruṣa). Оставшиеся 53 листа не имеют
+сертифицированной доли — они исключаются из расчёта Джини как нули не
+добавляются (ADR 0002 exact-match discipline).
+
+### Исходные данные и скрипты
+
+- `evaluate_corpus_gini()` now runs Gini over the 5 certified shares only
+  (no zero-padding artifact; `gini_scope_note` documents the split).
+- `lorenz_curve_58leaves()` computes the step-function Lorenz curve for 58 leaves.
+- `scripts/eval_samasachakram.py --json` emits `corpus_lorenz` in the JSON output.
+- Acceptance: `python scripts/check_example_pack.py`, `python samasacakra/check_quiz.py`,
+  `python scripts/run_all_checks.py` green.
+
+### Исходные ограничения (pre-registered)
+
+1. **Пула ограничена 4 валидированными источниками.** Gita (574 compound),
+   Sangram P4 (111 compound с binary классом), Sangram BV (17 exemplars),
+   Scharf (23 золотых комплекта). Остальные 53 листа 58-wheel не имеют измеренной доли.
+2. **Джини считается только над 5 сертифицированными долями.** Оставшиеся 53 листа
+   не участвуют в расчёте (не добавляются как нули, ADR 0002).
+3. **Лоренц-кривая шаг-функция.** После 5-го листа кумулятивная доля держится на 100%,
+   так как дополнительных измеренных долей нет.
+4. **Документированная sparsity.** Gini 0.4540 отражает sparsity 5 certified shares
+   над 58 листьями, а не полную occurrencе distribution.
+5. **Классификационный скептицизм.** top1000_typed.tsv не используется (инвалидирован
+   W3.1/W3.2: 816/1000 collapse into ṣaṣṭhī/dvitīyā, macro_f1 = 0.2857–0.2933).
+
 ## Verification evidence (run 2026-12-16)
 
 - `check_frequency.py`: **113/113 checks pass** (new: corpus section present,

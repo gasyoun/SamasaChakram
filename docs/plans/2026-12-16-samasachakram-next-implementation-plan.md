@@ -73,6 +73,8 @@ These items require human rulings, double-annotation, or external replies before
 2. **`W4.2`:** Full truth pass across `README.md`, `docs/SAMASA_KNOWLEDGE_HUB.md`, `samasacakra/DATASHEET.md`, and `reports/` (zero stale manual counts).
 3. **`W4.3`:** Year retro & 2028 roadmap fork list.
 
+> **1-Month Astra 6.3 Execution Program (17-12-2026):** All remaining Track A/B/C deliverables above are bundled into [`docs/plans/2026-12-17-astra-6-3-one-month-program.md`](2026-12-17-astra-6-3-one-month-program.md) across 4 weekly GitHub Issues ([#195](https://github.com/gasyoun/SamasaChakram/issues/195)–[#198](https://github.com/gasyoun/SamasaChakram/issues/198)).
+
 ---
 
 ## Execution Protocol (Per Unit)

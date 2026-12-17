@@ -46,11 +46,9 @@ _Revised: 16-12-2026 (critique pass + research-agenda re-baseline): A1/A2/A5 mar
 ### Unit A5 — `SC-H12` Lexicon-to-Corpus Density Crosswalk (Read-Only, Reuse-First) — **DONE (PR #181)**
 - Landed `scripts/eval_lexicon_density.py`, `scripts/test_eval_lexicon_density.py`, and `reports/SC_H12_LEXICON_DENSITY_2026-12-16.md` (`SUPPORTED`: `672/1000 = 0.6720` absent overall; `2`-member `0.5466`, `3`-member `0.9910`, `4+` `1.0000`; `dcs_cdsl_xref.tsv` secondary lens `71/1000` all `in_cdsl=1`).
 
-### Unit A6 — `W1.1` / `W1.2` / `W1.3` Drumam Audit & Policy Prep
-- **Goal:** Prepare MG-ready diffs/specs for the remaining `W1` wave items without crossing linguistic `@DECIDE` lines:
-  1. **`W1.1`:** Audit the `16` uncovered `§§` in `reports/LEITAN_COVERAGE_AUDIT_15-12-2026.md` (`§5.1–§5.3`, `§6.1–§6.2`, `§10–§14`) into (a) structural meta-headings with no standalone compound vs. (b) compound-bearing `§§` ready for `CANONICAL_DB` additions, plus prepare an MG review-sheet for the `3` `CANONICAL_DB_EDITORIAL` drafts (`karmaśūraḥ`, `satyadhṛtiḥ`, `yajñadīkṣitaḥ`) from the audit's `Editorial Drafts` section — accept-into-`CANONICAL_DB`/reject verdicts are MG's `@DECIDE` calls under D-5 (Leitan-only main DB); the agent prepares evidence, never self-adjudicates.
-  2. **`W1.2`:** Draft the written per-node semantic hint policy (`ask_bv_role`, `ask_dvandva_or_ubhaya`, `ask_same_case`, `check_avyayi`) grounded in `reports/DRUMAM_SEMANTIC_SIGNALS_15-12-2026.md` under Roadmap ruling `D-6` (`100%` on `CANONICAL_DB` + `0` harm across all states, otherwise `"неоднозначно"`).
-  3. **`W1.3`:** Verify remaining *dvigu* card/tree items (`D-2`–`D-4` in `ROADMAP_2026_2027.md`) against `docs/DRUMAM_DVIGU_LOGIC_08-12-2026.md` and `trainer.test.mjs`.
+### Unit A6 — `W1.1` / `W1.2` / `W1.3` Drumam Audit & Policy Prep — **PREP DONE (PR #187 + W1.2/W1.3 packet)**
+- **`W1.1` (`PR #187`):** Landed `reports/W1_1_A6_REVIEW_SHEET_2026-12-16.md` (`16` uncovered `§§` classified into `14` structural + `2` compound-bearing, `3` `CANONICAL_DB_EDITORIAL` drafts `@DECIDE-C`, `18` withheld A4/PR #95 pack entries `@DECIDE-D`, `Q1` resolved `@DECIDE-E`).
+- **`W1.2` + `W1.3` (17-12-2026):** Landed written per-node semantic hint policy [`docs/DRUMAM_SEMANTIC_HINT_POLICY_17-12-2026.md`](../DRUMAM_SEMANTIC_HINT_POLICY_17-12-2026.md) (live `204`-entry counts, `SC-H2` prior fence, `check_avyayi` BFS-vs-reachable caveat under `D-6`) and [`reports/W1_2_3_A6_DVIGU_AND_POLICY_REVIEW_2026-12-17.md`](../../reports/W1_2_3_A6_DVIGU_AND_POLICY_REVIEW_2026-12-17.md) (verified `ask_tp_numeral`/`r_km_dvigu`/`trainer.test.mjs` `0` *dvigu* items, reconciled `ROADMAP_2026_2027.md` `W0.1`/`W1.3`, packaged `@DECIDE-F`..`J`). Code changes remain gated on Track B #5 MG sign-off.
 
 ### Unit A7 (Follow-Up) — Re-scoped `SC-H7` Sandhi-Split Eval on Sandhied Surface Forms — **DONE**
 - Landed frozen `N=200` `dcs-conllu` sandhied bench (`samasacakra/top1000/data/sc_h7_dcs_sandhi_bench.tsv`), DharmaMitra `unsandhied` snapshot (`sc_h7_dharmamitra_snapshot.json`), extended `scripts/eval_sandhi_split.py --bench`, offline unit tests in `scripts/test_eval_sandhi_split.py`, and `reports/SC_H7_SANDHI_SPLIT_2026-12-16.md` (`MIXED`: `drumam_once` drops `0.8376 -> 0.5644` F0.5, while DharmaMitra valid-only holds `0.9170 -> 0.9152` F0.5 with doubled `m>=4` harm `4.6% -> 9.3%` and `16.0%` bare-token API errors).
@@ -65,7 +63,7 @@ These items require human rulings, double-annotation, or external replies before
 2. **Sitting A — Expert Double-Annotation (`DATASHEET.md §6` + `SC-H8` + `SC-H10`):** Second human annotator pass over a stratified `N >= 50` compound seed to compute `human×human` $\kappa/\alpha$, paired with `SC-H8` gloss-alignment ($N=20$) and `SC-H10` visual-annotation stability ($N=15$).
 3. **`W2.1` (Issue #37) & `W2.2`:** É. Leitan reply (`@WAITING` since `16-07-2026`) on the 12 editorial decisions in [`docs/LEITAN_EDITOR_README.md`](../LEITAN_EDITOR_README.md) and publication of the reference-methodological conspectus.
 4. **Sitting B — Learner Cohort Trials (`SC-H4` & `SC-H9`):** Learner cohort trials ($N \ge 20$, [`docs/LEITAN_66_1_LEARNER_TRIAL.md`](../LEITAN_66_1_LEARNER_TRIAL.md) and `docs/route/`).
-5. **`W1.2` / `W1.3` Sign-Off:** MG ruling on semantic-hint policy (`D-6`) and remaining *dvigu* branches (`D-2`–`D-4`).
+5. **`W1.1` / `W1.2` / `W1.3` Sign-Off:** MG ruling on [`W1_1_A6_REVIEW_SHEET_2026-12-16.md`](../../reports/W1_1_A6_REVIEW_SHEET_2026-12-16.md) (`@DECIDE-A`..`E`) and [`W1_2_3_A6_DVIGU_AND_POLICY_REVIEW_2026-12-17.md`](../../reports/W1_2_3_A6_DVIGU_AND_POLICY_REVIEW_2026-12-17.md) (`@DECIDE-F`..`J`: semantic-hint policy `D-6` and remaining *dvigu* branches `D-2`–`D-4`).
 
 ---
 

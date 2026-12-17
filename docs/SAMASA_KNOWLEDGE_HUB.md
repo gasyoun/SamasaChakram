@@ -1,6 +1,6 @@
 # Хаб знаний по samaсам — указатель активов поместья
 
-_Создан: 25-11-2026 · Last updated: 16-12-2026 · Статус: указатель, не копия данных_
+_Создан: 25-11-2026 · Last updated: 17-12-2026 · Статус: указатель, не копия данных_
 
 _к.ф.н. М.Ю. Гасунс_
 
@@ -20,7 +20,7 @@ _к.ф.н. М.Ю. Гасунс_
 | Метод чтения справа налево, все решения MG | [`sanskrit-right-to-left-reading.md`](../sanskrit-right-to-left-reading.md) |
 | Кроссуок с конспектом, голосования D1–D6 | [`KLAMMERDIAGRAMM_LEITAN_SAMASA_COMPARISON.md`](../KLAMMERDIAGRAMM_LEITAN_SAMASA_COMPARISON.md) |
 | Галерея Klammerdiagramm (26/58 листьев, 38 пластин в пакете) | [`klammerdiagramm-worked-examples.md`](../klammerdiagramm-worked-examples.md), [`klammerdiagramm/`](../klammerdiagramm), [`EXAMPLE_PACK.md`](../teaching-pack/EXAMPLE_PACK.md) |
-| Дерево решений Drumam + тренажёр | [`drumam/`](../drumam), [/drumam/](drumam/index.html), [тренажёр](drumam/samasa_trainer.html) |
+| Дерево решений Drumam + тренажёр | [`drumam/`](../drumam), [/drumam/](drumam/index.html), [тренажёр](drumam/samasa_trainer.html), [политика подсказок W1.2](DRUMAM_SEMANTIC_HINT_POLICY_17-12-2026.md), [пакет W1.2/W1.3](../reports/W1_2_3_A6_DVIGU_AND_POLICY_REVIEW_2026-12-17.md) |
 | Пять уроков, указатель 67 §§ | [/uroki/](uroki/index.html), [/paragrafy/](paragrafy/index.html) |
 | Частотная страница — **сгенерированное представление** (хаб держит source-context, страница — показ): 5 измеренных долей, полосы, оценки § 14 и лакуны | [/chastotnosti/](chastotnosti/index.html) ← [`samasacakra/build_frequency.py`](../samasacakra/build_frequency.py), гейт [`check_frequency.py`](../samasacakra/check_frequency.py) (H8606) |
 | Конспект Лейтана и приложения | [`leitan/`](../leitan), [`docs/SAMASA_Leitan_COMPLETE.docx`](SAMASA_Leitan_COMPLETE.docx), [`docs/samasa_additions.docx`](samasa_additions.docx), [`docs/samasa_checklists.docx`](samasa_checklists.docx), [`docs/samasa_formal_features.docx`](samasa_formal_features.docx) |

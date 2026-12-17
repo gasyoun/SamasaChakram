@@ -112,7 +112,7 @@ Seven registered empirical hypotheses (`SC-H1`, `SC-H6`, `SC-H11`, `SC-H2`, `SC-
 
 ## 7. Prioritised Build Backlog (Post-16-12-2026 Wave)
 
-> **Execution tracker:** Ordered Track A (`A1`–`A6`) and Track B (human-gated) specs live in [`docs/plans/2026-12-16-samasachakram-next-implementation-plan.md`](plans/2026-12-16-samasachakram-next-implementation-plan.md).
+> **Execution tracker:** Ordered Track A (`A1`–`A6`) and Track B (human-gated) specs live in [`docs/plans/2026-12-16-samasachakram-next-implementation-plan.md`](plans/2026-12-16-samasachakram-next-implementation-plan.md); the 1-month Astra 6.3 execution program across Issues `#195`–`#198` lives in [`docs/plans/2026-12-17-astra-6-3-one-month-program.md`](plans/2026-12-17-astra-6-3-one-month-program.md).
 
 | Rank | Item | Status | Leverage | Effort | Dependencies | Owning Repo | Tier |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |

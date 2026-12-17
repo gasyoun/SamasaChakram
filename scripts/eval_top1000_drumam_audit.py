@@ -646,6 +646,18 @@ def audit_corpus_signals(t1k_rows: list[dict[str, str]], vm_signals: list[dict[s
     }
 
 
+def render_uttarapada_summary(signals: dict[str, Any]) -> str:
+    """Render separately counted hint outcomes from the Axis 3 payload."""
+    return (
+        "- **Uttarapada case hints:** "
+        f"**{signals['uttarapada_single_count']}** single-case and "
+        f"**{signals['uttarapada_multi_count']}** multi-case "
+        "rows (multiple distinct suggestions, not necessarily incorrect); "
+        f"**{len(signals['uttarapada_single_disagreements'])}** single-case "
+        "disagreements with the frozen *tatpuruṣa* labels."
+    )
+
+
 def build_report(
     rules_diff: dict[str, Any],
     replay: dict[str, Any],
@@ -749,7 +761,8 @@ def build_report(
         "",
         f"- **Class distribution:** `tatpurusa` = **{axis3['coarse_counts'].get('tatpurusa', 0)}** (`ṣaṣṭhī` = {axis3['fine_counts'].get('TATPURUṢA — ṣaṣṭhī', 0)}, `dvitīyā` = {axis3['fine_counts'].get('TATPURUṢA — dvitīyā', 0)}, `caturthī` = {axis3['fine_counts'].get('TATPURUṢA — caturthī', 0)}, `nañ` = {axis3['fine_counts'].get('TATPURUṢA — nañ', 0)}, `tṛtīyā` = {axis3['fine_counts'].get('TATPURUṢA — tṛtīyā', 0)}, `prādi` = {axis3['fine_counts'].get('TATPURUṢA — prādi / gati', 0)}, `pañcamī` = {axis3['fine_counts'].get('TATPURUṢA — pañcamī', 0)}), `karmadharaya` = **{axis3['coarse_counts'].get('karmadharaya', 0)}** (all `dvigu`), `unknown` = **{axis3['coarse_counts'].get('unknown', 0)}**, `bahuvrihi` = **0**, `dvandva` = **0**, `avyayibhava` = **0**.",
         f"- **Structural pipeline defects inside `top1000_typed.tsv`:** `{sd['unknown_batch_rows']}` consecutive `unknown` rows (ranks `{sd['unknown_rank_span']}` — one failed 10-item JEV chunk); `{sd['duplicate_single_stem_members']}` single-stem duplicate non-compounds (`prātar prātar`, `dakṣiṇatas dakṣiṇatas`, `dvādaśan dvādaśan`, `mad mad` clitics); `{sd['long_sentence_chunks_5plus_members']}` multi-word clause fragments (>=5 members); `{sd['ukta_sentence_chunks_tagged_dvitiya']}` `*ukta*` sentence-sandhi strings tagged `TATPURUṢA — dvitīyā`; `{sd['mahat_rajan_inflection_cluster']}` unlemmatized inflections of `mahat rājan` (#552–560) all collapsed to `TATPURUṢA — ṣaṣṭhī`.",
-        f"- **Drumam JS signals on `top1000`:** `detectPrefix(avyaya)` fires on **{ds['detectPrefix_avyaya_count']}** rows (`{ds['detectPrefix_avyaya_tagged_avyayibhava']}` tagged *avyayībhāva*); `detectPrefix(nan)` fires on **{ds['detectPrefix_nan_count']}** rows (**{ds['detectPrefix_nan_not_tagged_nan']}** not tagged `nañ`, mostly non-*nañ* `a-` stems like `agni-`/`artha-`); `detectNumeral` (live 27-stem list) fires on **{ds['detectNumeral_live_27_count']}** rows, exposing **{len(ds['detectNumeral_missed_by_old_7_list'])}** `sahasra-*` compounds missed by the old 7-numeral list while the 18 forced `dvigu` rows over-tag exocentric *bahuvrīhi* (`caturbhuja`, `dvipada`, `tripadā`, `trinetrā`, `triśirā`); `suggestCaseByUttarapada` single-case hints disagree on **{len(ds['uttarapada_single_disagreements'])}** *tatpuruṣa* rows (including sentence-chunk `evamukta*` false positives).",
+        f"- **Drumam JS signals on `top1000`:** `detectPrefix(avyaya)` fires on **{ds['detectPrefix_avyaya_count']}** rows (`{ds['detectPrefix_avyaya_tagged_avyayibhava']}` tagged *avyayībhāva*); `detectPrefix(nan)` fires on **{ds['detectPrefix_nan_count']}** rows (**{ds['detectPrefix_nan_not_tagged_nan']}** not tagged `nañ`, mostly non-*nañ* `a-` stems like `agni-`/`artha-`); `detectNumeral` (live 27-stem list) fires on **{ds['detectNumeral_live_27_count']}** rows, exposing **{len(ds['detectNumeral_missed_by_old_7_list'])}** `sahasra-*` compounds missed by the old 7-numeral list while the 18 forced `dvigu` rows over-tag exocentric *bahuvrīhi* (`caturbhuja`, `dvipada`, `tripadā`, `trinetrā`, `triśirā`).",
+        render_uttarapada_summary(ds),
         "",
         "_Dr. Mārcis Gasūns_",
     ])

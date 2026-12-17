@@ -1,0 +1,798 @@
+{
+  "w3_1_rules_diff": {
+    "nodes_before": 15,
+    "nodes_after": 15,
+    "modified_nodes": [
+      "ask_km_type",
+      "ask_same_case",
+      "ask_tp_aluk",
+      "ask_tp_case",
+      "ask_tp_numeral",
+      "ask_tp_special",
+      "start"
+    ],
+    "results_before": 24,
+    "results_after": 24,
+    "ask_km_type_options_before": 7,
+    "ask_km_type_options_after": 8,
+    "ask_same_case_no_before": "ask_tp_special",
+    "ask_same_case_no_after": "ask_tp_numeral",
+    "ask_tp_numeral_no_before": "ask_tp_prefix",
+    "ask_tp_numeral_no_after": "ask_tp_special",
+    "ask_tp_special_no_before": "ask_tp_numeral",
+    "ask_tp_special_no_after": "ask_tp_prefix",
+    "avyaya_words_before": 156,
+    "avyaya_words_after": 156,
+    "numerals_before": 7,
+    "numerals_after": 27,
+    "preverbs_before_clean": 40,
+    "preverbs_after": 40
+  },
+  "w3_1_replay": {
+    "zero_shot_before_covered": 0,
+    "zero_shot_after_covered": 0,
+    "zero_shot_before_stops": {
+      "ask_dvandva": 812,
+      "check_avyayi": 188
+    },
+    "zero_shot_after_stops": {
+      "ask_dvandva": 812,
+      "check_avyayi": 188
+    },
+    "replay_before_coarse": {
+      "tatpurusa": 972,
+      "karmadharaya": 18,
+      "unknown": 10
+    },
+    "replay_after_coarse": {
+      "tatpurusa": 969,
+      "karmadharaya": 21,
+      "unknown": 10
+    },
+    "shifted_count": 3,
+    "shifted_rows": [
+      {
+        "rank": "316",
+        "compound": "sahasradhāra",
+        "members": "sahasra dhārā",
+        "stored_fine": "TATPURUṢA — ṣaṣṭhī",
+        "before_type": "tatpurusa",
+        "before_fine": "TATPURUṢA — ṣaṣṭhī",
+        "after_type": "karmadharaya",
+        "after_fine": "KARMADHĀRAYA — dvigu",
+        "after_unanswered": ""
+      },
+      {
+        "rank": "317",
+        "compound": "sahasrahasta",
+        "members": "sahasra hasta",
+        "stored_fine": "TATPURUṢA — ṣaṣṭhī",
+        "before_type": "tatpurusa",
+        "before_fine": "TATPURUṢA — ṣaṣṭhī",
+        "after_type": "karmadharaya",
+        "after_fine": "KARMADHĀRAYA — dvigu",
+        "after_unanswered": ""
+      },
+      {
+        "rank": "318",
+        "compound": "sahasraśīrṣā",
+        "members": "sahasra śīrṣa",
+        "stored_fine": "TATPURUṢA — ṣaṣṭhī",
+        "before_type": "tatpurusa",
+        "before_fine": "TATPURUṢA — ṣaṣṭhī",
+        "after_type": "karmadharaya",
+        "after_fine": "KARMADHĀRAYA — dvigu",
+        "after_unanswered": ""
+      }
+    ]
+  },
+  "w3_1_legacy_manifest_validation": {
+    "n": 60,
+    "coverage": 1.0,
+    "coarse_accuracy": 0.7333333333333333,
+    "unknown_rate": 0.0,
+    "correct": 44,
+    "scored": 60,
+    "publish": true,
+    "threshold": 0.7,
+    "measured": 0.7333333333333333
+  },
+  "w3_2_axis1_internal_anchors": {
+    "canonical_total": 204,
+    "canonical_matches": [
+      {
+        "source": "CANONICAL_DB",
+        "anchor": "kṛṣṇasarpaḥ",
+        "anchor_coarse": "karmadharaya",
+        "anchor_fine": "KARMADHĀRAYA — viśeṣaṇapūrvapada",
+        "top1000_rank": 46,
+        "top1000_compound": "kṛṣṇasarpa",
+        "top1000_members": "kṛṣṇa sarpa",
+        "top1000_coarse": "tatpurusa",
+        "top1000_fine": "TATPURUṢA — ṣaṣṭhī",
+        "coarse_agree": false,
+        "root_cause": "karmadharaya_modifier_collapsed_to_tp6"
+      },
+      {
+        "source": "CANONICAL_DB",
+        "anchor": "sureśaḥ",
+        "anchor_coarse": "tatpurusa",
+        "anchor_fine": "TATPURUṢA — ṣaṣṭhī",
+        "top1000_rank": 60,
+        "top1000_compound": "sureśa",
+        "top1000_members": "sura īśa",
+        "top1000_coarse": "tatpurusa",
+        "top1000_fine": "TATPURUṢA — ṣaṣṭhī",
+        "coarse_agree": true,
+        "root_cause": "agree_coarse"
+      },
+      {
+        "source": "CANONICAL_DB",
+        "anchor": "mahāvīraḥ",
+        "anchor_coarse": "karmadharaya",
+        "anchor_fine": "KARMADHĀRAYA — viśeṣaṇapūrvapada",
+        "top1000_rank": 69,
+        "top1000_compound": "mahāvīra",
+        "top1000_members": "mahat vīra",
+        "top1000_coarse": "tatpurusa",
+        "top1000_fine": "TATPURUṢA — ṣaṣṭhī",
+        "coarse_agree": false,
+        "root_cause": "karmadharaya_modifier_collapsed_to_tp6"
+      },
+      {
+        "source": "CANONICAL_DB",
+        "anchor": "rājaputraḥ",
+        "anchor_coarse": "tatpurusa",
+        "anchor_fine": "TATPURUṢA — ṣaṣṭhī",
+        "top1000_rank": 115,
+        "top1000_compound": "rājaputra",
+        "top1000_members": "rājan putra",
+        "top1000_coarse": "tatpurusa",
+        "top1000_fine": "TATPURUṢA — ṣaṣṭhī",
+        "coarse_agree": true,
+        "root_cause": "agree_coarse"
+      },
+      {
+        "source": "CANONICAL_DB",
+        "anchor": "mahārājaḥ",
+        "anchor_coarse": "karmadharaya",
+        "anchor_fine": "KARMADHĀRAYA — viśeṣaṇapūrvapada",
+        "top1000_rank": 558,
+        "top1000_compound": "mahārājā",
+        "top1000_members": "mahat rājan",
+        "top1000_coarse": "tatpurusa",
+        "top1000_fine": "TATPURUṢA — ṣaṣṭhī",
+        "coarse_agree": false,
+        "root_cause": "karmadharaya_modifier_collapsed_to_tp6"
+      }
+    ],
+    "canonical_eval": {
+      "n": 5,
+      "coverage": 1.0,
+      "coarse_accuracy": 0.4,
+      "overall_accuracy": 0.4,
+      "overall_accuracy_ci95": [
+        0.1176,
+        0.7693
+      ],
+      "macro_f1": 0.2857,
+      "scored_macro_f1": 0.2857,
+      "majority_baseline_accuracy": 0.6,
+      "unknown_rate": 0.0,
+      "correct": 2,
+      "scored": 5,
+      "per_class": {
+        "karmadharaya": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        },
+        "tatpurusa": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "f1": 0.5714,
+          "support": 2
+        }
+      },
+      "confusion_matrix": {
+        "karmadharaya": {
+          "tatpurusa": 3
+        },
+        "tatpurusa": {
+          "tatpurusa": 2
+        }
+      }
+    },
+    "trainer_total": 68,
+    "trainer_matches": [
+      {
+        "source": "trainer_data.TYPE_QUESTIONS",
+        "anchor": "agnivarṇaḥ",
+        "anchor_coarse": "tatpurusa",
+        "anchor_fine": "ṣaṣṭhī-tatpuruṣa",
+        "top1000_rank": 64,
+        "top1000_compound": "agnivarṇa",
+        "top1000_members": "agni varṇa",
+        "top1000_coarse": "tatpurusa",
+        "top1000_fine": "TATPURUṢA — ṣaṣṭhī",
+        "coarse_agree": true,
+        "root_cause": "agree_coarse"
+      },
+      {
+        "source": "trainer_data.TYPE_QUESTIONS",
+        "anchor": "mahāvīraḥ",
+        "anchor_coarse": "karmadharaya",
+        "anchor_fine": "viśeṣaṇapūrvapada-karmadhāraya",
+        "top1000_rank": 69,
+        "top1000_compound": "mahāvīra",
+        "top1000_members": "mahat vīra",
+        "top1000_coarse": "tatpurusa",
+        "top1000_fine": "TATPURUṢA — ṣaṣṭhī",
+        "coarse_agree": false,
+        "root_cause": "karmadharaya_modifier_collapsed_to_tp6"
+      },
+      {
+        "source": "trainer_data.TYPE_QUESTIONS",
+        "anchor": "agniśikhā",
+        "anchor_coarse": "tatpurusa",
+        "anchor_fine": "ṣaṣṭhī-tatpuruṣa",
+        "top1000_rank": 188,
+        "top1000_compound": "agniśikhā",
+        "top1000_members": "agni śikhā",
+        "top1000_coarse": "tatpurusa",
+        "top1000_fine": "TATPURUṢA — ṣaṣṭhī",
+        "coarse_agree": true,
+        "root_cause": "agree_coarse"
+      },
+      {
+        "source": "trainer_data.TYPE_QUESTIONS",
+        "anchor": "atharvāṅgirasaḥ",
+        "anchor_coarse": "dvandva",
+        "anchor_fine": "dvandva-itaretara",
+        "top1000_rank": 254,
+        "top1000_compound": "atharvāṅgirasa",
+        "top1000_members": "atharvan aṅgiras",
+        "top1000_coarse": "tatpurusa",
+        "top1000_fine": "TATPURUṢA — ṣaṣṭhī",
+        "coarse_agree": false,
+        "root_cause": "dvandva_coordination_collapsed_to_tp6"
+      },
+      {
+        "source": "trainer_data.TYPE_QUESTIONS",
+        "anchor": "mahārājaḥ",
+        "anchor_coarse": "karmadharaya",
+        "anchor_fine": "viśeṣaṇapūrvapada-karmadhāraya",
+        "top1000_rank": 558,
+        "top1000_compound": "mahārājā",
+        "top1000_members": "mahat rājan",
+        "top1000_coarse": "tatpurusa",
+        "top1000_fine": "TATPURUṢA — ṣaṣṭhī",
+        "coarse_agree": false,
+        "root_cause": "karmadharaya_modifier_collapsed_to_tp6"
+      }
+    ],
+    "trainer_circular_imports": [],
+    "taxonomy_total": 58,
+    "taxonomy_matches": [
+      {
+        "source": "samasacakra-taxonomy.json",
+        "anchor": "kṛṣṇasarpaḥ",
+        "anchor_coarse": "karmadharaya",
+        "anchor_fine": "visesanapurvapada",
+        "top1000_rank": 46,
+        "top1000_compound": "kṛṣṇasarpa",
+        "top1000_members": "kṛṣṇa sarpa",
+        "top1000_coarse": "tatpurusa",
+        "top1000_fine": "TATPURUṢA — ṣaṣṭhī",
+        "coarse_agree": false,
+        "root_cause": "karmadharaya_modifier_collapsed_to_tp6"
+      },
+      {
+        "source": "samasacakra-taxonomy.json",
+        "anchor": "rājaputraḥ",
+        "anchor_coarse": "tatpurusa",
+        "anchor_fine": "sasthi",
+        "top1000_rank": 115,
+        "top1000_compound": "rājaputra",
+        "top1000_members": "rājan putra",
+        "top1000_coarse": "tatpurusa",
+        "top1000_fine": "TATPURUṢA — ṣaṣṭhī",
+        "coarse_agree": true,
+        "root_cause": "agree_coarse"
+      }
+    ]
+  },
+  "w3_2_axis2_external_gold": {
+    "per_source": {
+      "scharf_gold": {
+        "available": true,
+        "n_gold": 32,
+        "overlap_n": 1,
+        "coarse_agree_n": 0,
+        "eval": {
+          "n": 1,
+          "coverage": 1.0,
+          "coarse_accuracy": 0.0,
+          "overall_accuracy": 0.0,
+          "overall_accuracy_ci95": [
+            0.0,
+            0.7935
+          ],
+          "macro_f1": 0.0,
+          "scored_macro_f1": 0.0,
+          "majority_baseline_accuracy": 1.0,
+          "unknown_rate": 0.0,
+          "correct": 0,
+          "scored": 1,
+          "per_class": {
+            "dvandva": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1
+            }
+          },
+          "confusion_matrix": {
+            "dvandva": {
+              "tatpurusa": 1
+            }
+          }
+        },
+        "gate": {
+          "publish": false,
+          "threshold": 0.7,
+          "min_coverage": 0.8,
+          "measured": 0.0,
+          "measured_coverage": 1.0
+        }
+      },
+      "sc_h2_frozen_gold": {
+        "available": true,
+        "n_gold": 100,
+        "overlap_n": 0,
+        "coarse_agree_n": 0,
+        "eval": {},
+        "gate": null
+      },
+      "gita_gold": {
+        "available": true,
+        "n_gold": 759,
+        "overlap_n": 14,
+        "coarse_agree_n": 12,
+        "eval": {
+          "n": 14,
+          "coverage": 1.0,
+          "coarse_accuracy": 0.8571428571428571,
+          "overall_accuracy": 0.8571428571428571,
+          "overall_accuracy_ci95": [
+            0.6006,
+            0.9599
+          ],
+          "macro_f1": 0.4615,
+          "scored_macro_f1": 0.4615,
+          "majority_baseline_accuracy": 0.8571,
+          "unknown_rate": 0.0,
+          "correct": 12,
+          "scored": 14,
+          "per_class": {
+            "bahuvrihi": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 2
+            },
+            "tatpurusa": {
+              "precision": 0.8571,
+              "recall": 1.0,
+              "f1": 0.9231,
+              "support": 12
+            }
+          },
+          "confusion_matrix": {
+            "bahuvrihi": {
+              "tatpurusa": 2
+            },
+            "tatpurusa": {
+              "tatpurusa": 12
+            }
+          }
+        },
+        "gate": {
+          "publish": true,
+          "threshold": 0.7,
+          "min_coverage": 0.8,
+          "measured": 0.8571428571428571,
+          "measured_coverage": 1.0
+        }
+      },
+      "h989_sangram_tp": {
+        "available": true,
+        "n_gold": 120,
+        "overlap_n": 1,
+        "coarse_agree_n": 1,
+        "eval": {
+          "n": 1,
+          "coverage": 1.0,
+          "coarse_accuracy": 1.0,
+          "overall_accuracy": 1.0,
+          "overall_accuracy_ci95": [
+            0.2065,
+            1.0
+          ],
+          "macro_f1": 1.0,
+          "scored_macro_f1": 1.0,
+          "majority_baseline_accuracy": 1.0,
+          "unknown_rate": 0.0,
+          "correct": 1,
+          "scored": 1,
+          "per_class": {
+            "tatpurusa": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1
+            }
+          },
+          "confusion_matrix": {
+            "tatpurusa": {
+              "tatpurusa": 1
+            }
+          }
+        },
+        "gate": {
+          "publish": true,
+          "threshold": 0.7,
+          "min_coverage": 0.8,
+          "measured": 1.0,
+          "measured_coverage": 1.0
+        }
+      },
+      "sangram_bv": {
+        "available": true,
+        "n_gold": 17,
+        "overlap_n": 0,
+        "coarse_agree_n": 0,
+        "eval": {},
+        "gate": null
+      }
+    },
+    "pooled_unique_compounds": 14,
+    "pooled_eval": {
+      "n": 14,
+      "coverage": 1.0,
+      "coarse_accuracy": 0.7857142857142857,
+      "overall_accuracy": 0.7857142857142857,
+      "overall_accuracy_ci95": [
+        0.5241,
+        0.9243
+      ],
+      "macro_f1": 0.2933,
+      "scored_macro_f1": 0.2933,
+      "majority_baseline_accuracy": 0.7857,
+      "unknown_rate": 0.0,
+      "correct": 11,
+      "scored": 14,
+      "per_class": {
+        "bahuvrihi": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "dvandva": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "tatpurusa": {
+          "precision": 0.7857,
+          "recall": 1.0,
+          "f1": 0.88,
+          "support": 11
+        }
+      },
+      "confusion_matrix": {
+        "bahuvrihi": {
+          "tatpurusa": 2
+        },
+        "dvandva": {
+          "tatpurusa": 1
+        },
+        "tatpurusa": {
+          "tatpurusa": 11
+        }
+      }
+    },
+    "pooled_gate": {
+      "publish": true,
+      "threshold": 0.7,
+      "min_coverage": 0.8,
+      "measured": 0.7857142857142857,
+      "measured_coverage": 1.0
+    },
+    "overlaps": [
+      {
+        "source": "gita_gold",
+        "gold_surface": "deva-deva",
+        "gold_coarse": "tatpurusa",
+        "gold_fine": "",
+        "top1000_rank": 11,
+        "top1000_compound": "devadeva",
+        "top1000_coarse": "tatpurusa",
+        "top1000_fine": "TATPURUṢA — ṣaṣṭhī",
+        "coarse_agree": true,
+        "root_cause": "agree_coarse"
+      },
+      {
+        "source": "gita_gold",
+        "gold_surface": "deveśa",
+        "gold_coarse": "tatpurusa",
+        "gold_fine": "",
+        "top1000_rank": 13,
+        "top1000_compound": "deveśa",
+        "top1000_coarse": "tatpurusa",
+        "top1000_fine": "TATPURUṢA — ṣaṣṭhī",
+        "coarse_agree": true,
+        "root_cause": "agree_coarse"
+      },
+      {
+        "source": "gita_gold",
+        "gold_surface": "dvijottama",
+        "gold_coarse": "tatpurusa",
+        "gold_fine": "",
+        "top1000_rank": 14,
+        "top1000_compound": "dvijottama",
+        "top1000_coarse": "tatpurusa",
+        "top1000_fine": "TATPURUṢA — ṣaṣṭhī",
+        "coarse_agree": true,
+        "root_cause": "agree_coarse"
+      },
+      {
+        "source": "gita_gold",
+        "gold_surface": "narādhipam",
+        "gold_coarse": "tatpurusa",
+        "gold_fine": "",
+        "top1000_rank": 27,
+        "top1000_compound": "narādhipa",
+        "top1000_coarse": "tatpurusa",
+        "top1000_fine": "TATPURUṢA — ṣaṣṭhī",
+        "coarse_agree": true,
+        "root_cause": "agree_coarse"
+      },
+      {
+        "source": "gita_gold",
+        "gold_surface": "bhūtādim",
+        "gold_coarse": "bahuvrihi",
+        "gold_fine": "",
+        "top1000_rank": 33,
+        "top1000_compound": "bhūtādi",
+        "top1000_coarse": "tatpurusa",
+        "top1000_fine": "TATPURUṢA — ṣaṣṭhī",
+        "coarse_agree": false,
+        "root_cause": "bahuvrihi_exocentric_collapsed_to_tp6"
+      },
+      {
+        "source": "gita_gold",
+        "gold_surface": "kāma-rūpam",
+        "gold_coarse": "bahuvrihi",
+        "gold_fine": "",
+        "top1000_rank": 52,
+        "top1000_compound": "kāmarūpa",
+        "top1000_coarse": "tatpurusa",
+        "top1000_fine": "TATPURUṢA — ṣaṣṭhī",
+        "coarse_agree": false,
+        "root_cause": "bahuvrihi_exocentric_collapsed_to_tp6"
+      },
+      {
+        "source": "gita_gold",
+        "gold_surface": "yogeśvara",
+        "gold_coarse": "tatpurusa",
+        "gold_fine": "",
+        "top1000_rank": 63,
+        "top1000_compound": "yogeśvara",
+        "top1000_coarse": "tatpurusa",
+        "top1000_fine": "TATPURUṢA — ṣaṣṭhī",
+        "coarse_agree": true,
+        "root_cause": "agree_coarse"
+      },
+      {
+        "source": "gita_gold",
+        "gold_surface": "yogeśvaraḥ",
+        "gold_coarse": "tatpurusa",
+        "gold_fine": "",
+        "top1000_rank": 63,
+        "top1000_compound": "yogeśvara",
+        "top1000_coarse": "tatpurusa",
+        "top1000_fine": "TATPURUṢA — ṣaṣṭhī",
+        "coarse_agree": true,
+        "root_cause": "agree_coarse"
+      },
+      {
+        "source": "gita_gold",
+        "gold_surface": "kāśi-rājaḥ",
+        "gold_coarse": "tatpurusa",
+        "gold_fine": "",
+        "top1000_rank": 96,
+        "top1000_compound": "kāśirāja",
+        "top1000_coarse": "tatpurusa",
+        "top1000_fine": "TATPURUṢA — ṣaṣṭhī",
+        "coarse_agree": true,
+        "root_cause": "agree_coarse"
+      },
+      {
+        "source": "gita_gold",
+        "gold_surface": "svarga-lokam",
+        "gold_coarse": "tatpurusa",
+        "gold_fine": "",
+        "top1000_rank": 135,
+        "top1000_compound": "svargaloka",
+        "top1000_coarse": "tatpurusa",
+        "top1000_fine": "TATPURUṢA — ṣaṣṭhī",
+        "coarse_agree": true,
+        "root_cause": "agree_coarse"
+      },
+      {
+        "source": "gita_gold",
+        "gold_surface": "karma-yogam",
+        "gold_coarse": "tatpurusa",
+        "gold_fine": "",
+        "top1000_rank": 152,
+        "top1000_compound": "karmayoga",
+        "top1000_coarse": "tatpurusa",
+        "top1000_fine": "TATPURUṢA — ṣaṣṭhī",
+        "coarse_agree": true,
+        "root_cause": "agree_coarse"
+      },
+      {
+        "source": "gita_gold",
+        "gold_surface": "karma-yogaḥ",
+        "gold_coarse": "tatpurusa",
+        "gold_fine": "",
+        "top1000_rank": 152,
+        "top1000_compound": "karmayoga",
+        "top1000_coarse": "tatpurusa",
+        "top1000_fine": "TATPURUṢA — ṣaṣṭhī",
+        "coarse_agree": true,
+        "root_cause": "agree_coarse"
+      },
+      {
+        "source": "gita_gold",
+        "gold_surface": "mad-arthe",
+        "gold_coarse": "tatpurusa",
+        "gold_fine": "",
+        "top1000_rank": 922,
+        "top1000_compound": "madarthe",
+        "top1000_coarse": "tatpurusa",
+        "top1000_fine": "TATPURUṢA — caturthī",
+        "coarse_agree": true,
+        "root_cause": "agree_coarse"
+      },
+      {
+        "source": "gita_gold",
+        "gold_surface": "dharma-saṁsthāpanārthāya",
+        "gold_coarse": "tatpurusa",
+        "gold_fine": "",
+        "top1000_rank": 990,
+        "top1000_compound": "dharmasaṁsthāpanārthāya",
+        "top1000_coarse": "tatpurusa",
+        "top1000_fine": "TATPURUṢA — caturthī",
+        "coarse_agree": true,
+        "root_cause": "agree_coarse"
+      },
+      {
+        "source": "h989_sangram_tp",
+        "gold_surface": "jvaranāśinī",
+        "gold_coarse": "tatpurusa",
+        "gold_fine": "upapada",
+        "top1000_rank": 208,
+        "top1000_compound": "jvaranāśinī",
+        "top1000_coarse": "tatpurusa",
+        "top1000_fine": "TATPURUṢA — ṣaṣṭhī",
+        "coarse_agree": true,
+        "root_cause": "agree_coarse"
+      },
+      {
+        "source": "scharf_gold",
+        "gold_surface": "dvādaśa",
+        "gold_coarse": "dvandva",
+        "gold_fine": "samāhāra-dvandva",
+        "top1000_rank": 4,
+        "top1000_compound": "dvādaśa",
+        "top1000_coarse": "tatpurusa",
+        "top1000_fine": "TATPURUṢA — ṣaṣṭhī",
+        "coarse_agree": false,
+        "root_cause": "dvandva_coordination_collapsed_to_tp6"
+      }
+    ]
+  },
+  "w3_2_axis3_corpus_signals": {
+    "total_rows": 1000,
+    "coarse_counts": {
+      "tatpurusa": 972,
+      "karmadharaya": 18,
+      "unknown": 10
+    },
+    "fine_counts": {
+      "TATPURUṢA — ṣaṣṭhī": 518,
+      "KARMADHĀRAYA — dvigu": 18,
+      "TATPURUṢA — nañ": 50,
+      "TATPURUṢA — tṛtīyā": 20,
+      "TATPURUṢA — dvitīyā": 298,
+      "": 10,
+      "TATPURUṢA — caturthī": 83,
+      "TATPURUṢA — pañcamī": 1,
+      "TATPURUṢA — prādi / gati": 2
+    },
+    "structural_defects": {
+      "unknown_batch_rows": 10,
+      "unknown_rank_span": "531–540",
+      "duplicate_single_stem_members": 37,
+      "long_sentence_chunks_5plus_members": 15,
+      "ukta_sentence_chunks_tagged_dvitiya": 42,
+      "mahat_rajan_inflection_cluster": 9
+    },
+    "drumam_signals": {
+      "detectPrefix_avyaya_count": 21,
+      "detectPrefix_avyaya_tagged_avyayibhava": 0,
+      "detectPrefix_su_dur_count": 9,
+      "detectPrefix_nan_count": 3,
+      "detectPrefix_nan_not_tagged_nan": 3,
+      "detectNumeral_live_27_count": 18,
+      "top1000_dvigu_count": 18,
+      "detectNumeral_missed_by_old_7_list": [
+        {
+          "rank": 316,
+          "compound": "sahasradhāra",
+          "numeral_pre": "sahasra",
+          "top1000_fine": "TATPURUṢA — ṣaṣṭhī"
+        },
+        {
+          "rank": 317,
+          "compound": "sahasrahasta",
+          "numeral_pre": "sahasra",
+          "top1000_fine": "TATPURUṢA — ṣaṣṭhī"
+        },
+        {
+          "rank": 318,
+          "compound": "sahasraśīrṣā",
+          "numeral_pre": "sahasra",
+          "top1000_fine": "TATPURUṢA — ṣaṣṭhī"
+        }
+      ],
+      "top1000_pradi_rows": [
+        {
+          "rank": 978,
+          "compound": "yathoktāṁśasya",
+          "members": "yathā aṁśa vac"
+        },
+        {
+          "rank": 979,
+          "compound": "yathāhamuktavānasyā",
+          "members": "yathā mad idam vac"
+        }
+      ],
+      "uttarapada_single_count": 2,
+      "uttarapada_multi_count": 8,
+      "uttarapada_single_disagreements": [
+        {
+          "rank": 6,
+          "compound": "mahābhūta",
+          "members": "mahat bhūta",
+          "drumam_marker": "bhūta",
+          "drumam_expected": "dvitīyā",
+          "top1000_fine": "TATPURUṢA — ṣaṣṭhī"
+        },
+        {
+          "rank": 302,
+          "compound": "parṇaśālā",
+          "members": "parṇa śālā",
+          "drumam_marker": "śālā",
+          "drumam_expected": "caturthī",
+          "top1000_fine": "TATPURUṢA — ṣaṣṭhī"
+        }
+      ]
+    }
+  }
+}

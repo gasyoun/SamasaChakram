@@ -1293,6 +1293,29 @@ function lookupCanonical(word) {
 // ── NODES ─────────────────────────────────────────────────────────────────────
 // Helper: get first member stem for dynamic case examples (a-stem assumed)
 
+// Lexical reality of a candidate split's second member (folded vowel length,
+// stem-final vowel drop) — splits are ranked by evidence on BOTH members, not
+// by first-member length alone.
+function secondMemberLexical(secondRaw) {
+  var s = foldStem((secondRaw || '').toLowerCase().replace(/[ḥṃ]$/, ''));
+  if (!s) return false;
+  var last = s.charAt(s.length - 1);
+  var tries = [s, last && 'aāiīūūḥṃ'.indexOf(last) >= 0 ? s.slice(0, -1) : s];
+  // The split's second member usually carries a case inflection (artham, balaṃ,
+  // balas): also try the form with the final m/ṃ/s/ḥ dropped, so inflected
+  // members still meet their stem (artha) in FIRST_MEMBERS.
+  if (/[ṃms]$/.test(s)) tries.push(s.slice(0, -1));
+  if (/s$/.test(s)) tries.push(s.slice(0, -1) + 'ḥ');
+  for (var i = 0; i < tries.length; i++) {
+    var r = tries[i];
+    if (FIRST_MEMBERS.has(r)) return true;
+    if (typeof ATTESTED_SPLITS !== 'undefined' && (ATTESTED_SPLITS[r] || ATTESTED_SPLITS[r + 'ḥ'])) return true;
+    if (typeof KNOWN_SPLITS !== 'undefined' && (KNOWN_SPLITS[r] || KNOWN_SPLITS[r + 'ḥ'])) return true;
+    if (CANONICAL_DB[r] || CANONICAL_DB[r + 'ḥ']) return true;
+  }
+  return false;
+}
+
 function suggestCaseByUttarapada(word) {
   if (!word) return null;
   var sp = typeof splitCompound === 'function' ? splitCompound(word) : null;
@@ -1306,17 +1329,26 @@ function suggestCaseByUttarapada(word) {
     pañcamī: {ru:'pañcamī (Abl.)', en:'pañcamī (Abl.)', key:'r_tp_abl'},
     saptamī: {ru:'saptamī (Loc.)', en:'saptamī (Loc.)', key:'r_tp_loc'},
   };
-  // Check ALL split candidates, not just first
+  // Marker hints derive from the BEST split only. "Best" = first candidate
+  // whose SECOND member has lexical evidence, tie-broken by longest first
+  // member (H9109, W3.2 Axis-3 audit): iterating ALL candidates fired markers
+  // off garbage splits (evamukta* via eva+mukta, svādurasā via svā+durasā),
+  // while blind longest-first hijacks madartham into mada+rtham and loses the
+  // genuine mad+artha split — both members must be lexically real.
+  var best = null;
   for (var si = 0; si < sp.length; si++) {
-    var second = sp[si].second.toLowerCase().replace(/[ḥṃ]$/, '');
-    for (var c in UTTARAPADA_MARKERS) {
-      if (!caseNames[c]) continue; // marker group without a display name — skip, never crash
-      var words = UTTARAPADA_MARKERS[c];
-      for (var i = 0; i < words.length; i++) {
-        if (second === words[i] || second.startsWith(words[i])) {
-          results.push({case_key: c, marker: words[i], info: caseNames[c], split: sp[si]});
-          break;
-        }
+    if (!secondMemberLexical(sp[si].second)) continue;
+    best = sp[si]; break;
+  }
+  if (!best) best = sp[0]; // no fully-lexical candidate — fall back to longest
+  var second = best.second.toLowerCase().replace(/[ḥṃ]$/, '');
+  for (var c in UTTARAPADA_MARKERS) {
+    if (!caseNames[c]) continue; // marker group without a display name — skip, never crash
+    var words = UTTARAPADA_MARKERS[c];
+    for (var i = 0; i < words.length; i++) {
+      if (second === words[i] || second.startsWith(words[i])) {
+        results.push({case_key: c, marker: words[i], info: caseNames[c], split: best});
+        break;
       }
     }
   }
@@ -2154,11 +2186,46 @@ function detectPrefix(word) {
       return p;
     }
   }
-  // nañ: a- before consonant (not before vowel — those are sandhi of other prefixes)
-  if (/^a[^aāiīuūṛeēo]/.test(w) && w.length > 2) {
+  // nañ: a- before consonant (not before vowel — those are sandhi of other prefixes).
+  // A bare surface match is not evidence (H9109, W3.2 Axis-3 audit): /^a[+cons]/
+  // fired on 49/52 audited corpus rows whose 'a' is the stem's own vowel
+  // (agnivarṇa, arthavāda, asmattaste…). Accept nañ only when the residue after
+  // the privative has lexical evidence of being a standalone base.
+  if (/^a[^aāiīuūṛeēo]/.test(w) && w.length > 2 && nanResidueIsBase(w.slice(1))) {
     return {pre:'a', type:'nan', label:'a-', note:L('nañ перед согласной','nañ before consonant')};
   }
   return null;
+}
+
+// Lexical-evidence guard for the privative a-: the residue must look like a
+// standalone nominal base — a known first member, or a split whose SECOND
+// member also has lexical evidence (H9109: FIRST_MEMBERS contains 3-letter
+// stems like dha-/sma-/tha- that split arbitrary garbage, so a bare
+// splitCompound(rest) hit is not evidence by itself; vowel-length folded,
+// stem-final vowel drop).
+function nanResidueIsBase(rest) {
+  if (!rest || rest.length < 3) return false;
+  var tries = [rest, foldStem(rest)];
+  var last = rest.charAt(rest.length - 1);
+  if ('aāiīūūḥṃ'.indexOf(last) >= 0) tries.push(foldStem(rest.slice(0, -1)));
+  function lexicallyKnown(r) {
+    if (FIRST_MEMBERS.has(r)) return true;
+    if (typeof ATTESTED_SPLITS !== 'undefined' && (ATTESTED_SPLITS[r] || ATTESTED_SPLITS[r + 'ḥ'])) return true;
+    if (typeof KNOWN_SPLITS !== 'undefined' && (KNOWN_SPLITS[r] || KNOWN_SPLITS[r + 'ḥ'])) return true;
+    if (CANONICAL_DB[r] || CANONICAL_DB[r + 'ḥ']) return true;
+    return false;
+  }
+  for (var i = 0; i < tries.length; i++) {
+    var r = tries[i];
+    if (lexicallyKnown(r)) return true;
+    var sp = splitCompound(r);
+    if (sp) {
+      for (var s = 0; s < sp.length; s++) {
+        if (secondMemberLexical(sp[s].second)) return true;
+      }
+    }
+  }
+  return false;
 }
 
 // The curated split beats the surface heuristic: KNOWN_SPLITS is the page's
@@ -2280,6 +2347,24 @@ function detectNumeral(word) {
     if (w.startsWith(n.pre) && w.length > n.pre.length + 1) return n;
   }
   return null;
+}
+
+// Exocentric-bahuvrīhi guard for numeral compounds: numeral + body-part second
+// member ("four-armed", "three-eyed") denotes a possessive external referent,
+// not a dvigu collection/price (W0.1 restriction; H9109 audit rows: caturbhuja,
+// dvipada, tripadā, trinetrā, triśirā, sahasradhāra, sahasrahasta, sahasraśīrṣā).
+var NUMERAL_BV_BODY_PARTS = ['bhuja','pada','padā','pād','netra','netrā','śiras','śirā',
+  'śīrṣa','śīrṣā','dhāra','hasta','karṇa','mukha','vaktra','locana','aṅgula',
+  'aṅgulī','aṅguli','oṣṭha','jihvā'];
+
+function numeralPointsBahuvrihi(word) {
+  var sp = typeof splitCompound === 'function' ? splitCompound(word) : null;
+  if (!sp || !sp.length) return false;
+  var second = sp[0].second.toLowerCase().replace(/[ḥṃ]$/, '');
+  for (var i = 0; i < NUMERAL_BV_BODY_PARTS.length; i++) {
+    if (second === NUMERAL_BV_BODY_PARTS[i] || second.indexOf(NUMERAL_BV_BODY_PARTS[i]) === 0) return true;
+  }
+  return false;
 }
 
 // ── CASE ENDING DETECTION (for aluk check) ───────────────────────────────────
@@ -2453,6 +2538,14 @@ function getAutoSuggestion(nodeId, word) {
     var tpNum = detectNumeral(word);
     var tpNumFirst = firstMemberOf(word);
     if (tpNum && (!tpNumFirst || foldStem(tpNumFirst) === foldStem(tpNum.pre))) {
+      // Numeral + body-part second member = exocentric bahuvrīhi, not dvigu.
+      if (numeralPointsBahuvrihi(word)) {
+        return {
+          suggest: 'no', certainty: 'likely',
+          msg: L('Числительное <strong>' + tpNum.label + '</strong> + часть тела → слово обозначает внешнего носителя признака (<strong>bahuvrīhi</strong>: «четырёхрукий»), а не совокупность/цену → вероятно <strong>Нет</strong>.',
+                 'Numeral <strong>' + tpNum.label + '</strong> + a body-part member → the compound denotes an external possessor of the trait (<strong>bahuvrīhi</strong>: "four-armed"), not a collection/price → likely <strong>No</strong>.')
+        };
+      }
       return {
         suggest: 'yes', certainty: 'likely',
         msg: L('Первая часть — числительное <strong>' + tpNum.label + '</strong> → вероятен <strong>dvigu</strong> (совокупность/цена).',
@@ -2470,7 +2563,7 @@ function getAutoSuggestion(nodeId, word) {
   if (nodeId === 'ask_km_type') {
     var kmNum = detectNumeral(word);
     var kmFirst = firstMemberOf(word);
-    if (kmNum && (!kmFirst || foldStem(kmFirst) === foldStem(kmNum.pre))) {
+    if (kmNum && (!kmFirst || foldStem(kmFirst) === foldStem(kmNum.pre)) && !numeralPointsBahuvrihi(word)) {
       return {
         suggest: 'yes', option: 'r_km_dvigu', certainty: 'likely',
         msg: L('Первая часть — числительное <strong>' + kmNum.label + '</strong> → вероятен <strong>dvigu</strong> (<a href="https://ashtadhyayi.com/sutraani/2/1/52" target="_blank" rel="noopener" onclick="window.open(this.href); return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Пан. 2.1.52</a>): вариант «Числительное в первой части (совокупность/цена)». Проверьте, что итог обозначает совокупность или цену, а не внешний предмет.',

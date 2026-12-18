@@ -63,16 +63,17 @@ Shipping/publishing gates and research metrics serve distinct roles and are neve
    - `d >= 3` (`N=11`): `5/11`, accuracy `0.4545`, macro-F1 `0.3333`, mean conf `0.5055`, gated (`conf >= 0.60`) coverage `0.4545`, gated precision `1.0000`.
    - Depth vs. error correlation: Spearman `rho = 0.5289` (`N=18`).
 2. **Wheel Diagram Coverage Funnel (`python scripts/eval_samasachakram.py --json`, `N=58` leaves):**
-   - Linked leaves: `17/58` (`0` family-illustration proxy links, `17` exact-word *Klammerdiagramm* links).
-   - Exact-word precision `1.0000` (`17/17`), recall `0.2931` (`17/58`), F0.5 `0.6746`, F1 `0.4533`.
-3. **Corpus Frequency Skew (`python scripts/eval_samasachakram.py --json`, `N=10` mapped entries, total count `44,702`):**
-   - Gini across `58` leaves = `0.9529`. **Caveat:** `48/58` leaves have zero mapped counts in `pilot_data.json` (`5` measured Table-5 shares + `5` § 14 estimates), so Gini reflects documented coverage sparsity rather than full corpus incidence.
+   - Linked leaves: `26/58` (`0` family-illustration proxy links, `26` exact-word *Klammerdiagramm* links).
+   - Exact-word precision `1.0000` (`26/26`), recall `0.4483` (`26/58`), F0.5 `0.8025`, F1 `0.6190`.
+3. **Corpus Frequency Skew (`python scripts/eval_samasachakram.py --json`, 5 measured leaves, subset `N=44,702` occurrences):**
+   - Gini across the five measured [Table 5](https://sanskrit.uohyd.ac.in/faculty/amba/PUBLICATIONS/papers/scti-5scls.pdf#page=14) counts: `0.4540`. This is not a 58-leaf Gini. The other 53 leaves lack comparable shares; they are not zero counts, and the five § 14 estimates are excluded.
+   - The five published percentages sum to 69.46% of the study's approximately 64,000 contextual two-member occurrences, subject to rounding. The CLI's top-five 100% is conditional on the measured subset, not a share of that whole study.
 4. **Top-1000 Classifier Validation (`samasacakra/top1000/data/top1000_manifest.json`, `N=60` holdout) & W3.1/W3.2 Offline Rebaseline (`16-12-2026`):**
    - Coverage `1.0000` (`60/60`), coarse accuracy `0.7333` (`44/60`), unknown rate `0.0000`, shipping gate (`>=0.70`, coverage `>=0.80`) `PASS`.
    - **Unvalidated-Instrument / Skew Caveat & W3.1/W3.2 Audit:** `44/60 = 0.7333` equals the H989 *tatpuruṣa* majority baseline (`60`-item holdout and few-shot prompts came from Sangram P4). Under the W3.1/W3.2 offline audit (`reports/W3_1_2_TOP1000_DRUMAM_AUDIT_2026-12-16.md`), `rules.json`/`check_rules.py` now track live `docs/drumam/index.html`, pure zero-shot offline `classify()` covers `0/1000` (`ask_dvandva`/`check_avyayi` semantic gates), and legacy `top1000_typed.tsv` (`972 tatpurusa / 18 dvigu / 10 unknown / 0 BV / 0 DV / 0 AV`) scores `2/5 = 0.4000` (`macro_f1 = 0.2857`) on `CANONICAL_DB` overlaps and `macro_f1 = 0.2933` (`0.7857 == majority`) on `N=14` unique external gold overlaps.
 5. **Pilot Composition Metrics (`python samasacakra/check_pilot.py --metrics`):**
    - Taxonomy: `N=58` leaves, `9` families, `2` legacy aliases.
-   - Frequency coverage: `10/58` (`17.2%`) — breakdown (`N=10`): `measured_leaf_share=5`, `leaf_estimate=4`, `group_estimate=1`.
+   - Comparable measured shares: `5/58` leaves (`8.6%`). The pilot has 10 frequency records: `measured_leaf_share=5`, `leaf_estimate=4`, `group_estimate=1`. The estimates do not add measured coverage.
 6. **DepNeCTI-Aligned Bracket-Span Baselines & 4-Class Macro Rollup (`python scripts/eval_samasachakram.py --all-probes`, `16-12-2026`, `reports/SC_H1_DEPTH_AND_SPAN_EVAL_2026-12-16.md`):**
    - Across `N=19` approved *Klammerdiagramm* ASTs (`66` total spans, `47` internal spans on `n >= 3`): pure `right_branching` scores `0.3382` all-spans USS / `0.0816` internal USS (`4/47` spans, `0/13` EM on `n >= 3`), `left_branching` scores `0.6912` all-spans USS / `0.5714` internal USS (`28/47`), and **both** monotonic baselines score `0.0000` EM (`0/10`) on `n >= 4`.
    - Across all `4` committed probes (`N=18`, `human×model`), Spearman `rho` (depth vs. error) is positive (`0.3401–0.5289`, confirming `SC-H1`), and 4-class macro accuracy spans `0.6667` (`jev-1.13.0`, `qwen4-35b`) to `0.8889` (`nemotron-3.5`).

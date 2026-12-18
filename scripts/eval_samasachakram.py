@@ -394,11 +394,10 @@ def evaluate_corpus_gini(
 ) -> dict:
     """Compute SC-H5 Gini over the CERTIFIED corpus-share leaves (no zero-padding artifact).
 
-    Pre-A3 the 10 certified paper-table shares were padded with 48 zeros as if
-    the unmapped leaves measured zero — the Gini then measured the padding, not
-    the corpus.  The certified/uncertified split is now explicit: the Gini runs
-    over the certified shares only, and the uncertified leaf count is reported
-    instead of being folded in as zeros.
+    The pilot contains both measured shares and editorial estimates. Include
+    only measured shares; an unmapped leaf has no comparable observation, not
+    zero frequency.  The total and top-N percentages refer only to the measured
+    subset, not the entire corpus behind the paper table.
     """
     data = json.loads(pilot_path.read_text(encoding="utf-8"))
     entries = [e for e in data.get("frequency", {}).get("entries", []) if e.get("kind") == "share"]
@@ -486,10 +485,12 @@ def _print_shared_sections(shared: dict) -> None:
     print(
         f"Certified shares: {cg['n_mapped_entries']} / {cg['total_leaves']} leaves "
         f"(uncertified: {cg['uncertified_leaves']}) | "
-        f"Total count: {cg['total_count']} | Gini (certified): {cg['gini_certified_shares']:.4f}"
+        f"Measured subset: N={cg['total_count']} occurrences | "
+        f"Gini (subset): {cg['gini_certified_shares']:.4f}"
     )
     print(
-        f"Cumulative share: Top 5 = {cg['top5_pct']:.2f}% | "
+        f"Cumulative share within the measured subset (not the full corpus): "
+        f"Top 5 = {cg['top5_pct']:.2f}% | "
         f"Top 10 = {cg['top10_pct']:.2f}% | Top 15 = {cg['top15_pct']:.2f}%"
     )
 

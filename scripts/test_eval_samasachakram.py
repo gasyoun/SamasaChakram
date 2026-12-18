@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
 
 from scripts.eval_samasachakram import (
     MACRO_CLASSES,
+    REPO_ROOT,
     _f_beta,
     _spearman_rho,
     evaluate,
@@ -193,3 +196,13 @@ def test_committed_wheel_coverage_meets_a4_acceptance() -> None:
     assert res["precision"] == 1.0
     assert res["recall"] >= 25 / 58
 
+
+
+def test_corpus_gini_cli_states_subset_denominator() -> None:
+    out = subprocess.run(
+        [sys.executable, "-B", "scripts/eval_samasachakram.py"],
+        cwd=REPO_ROOT, check=True, capture_output=True, encoding="utf-8", timeout=30,
+    ).stdout
+    n = evaluate_corpus_gini()["total_count"]
+    assert f"Measured subset: N={n} occurrences" in out
+    assert "Cumulative share within the measured subset (not the full corpus):" in out

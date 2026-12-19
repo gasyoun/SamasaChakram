@@ -18,6 +18,14 @@ def json_declaration(html, name):
     return json.JSONDecoder().raw_decode(html.split(marker, 1)[1])[0]
 
 
+def assert_leaf_key_set(expected, meta):
+    actual = {key for key, row in meta.items() if row["kind"] == "leaf"}
+    missing = sorted(expected - actual)
+    extra = sorted(actual - expected)
+    if missing or extra:
+        raise AssertionError(f"atlas leaf keys: missing={missing!r}; extra={extra!r}")
+
+
 class AtlasComparisonsTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -38,6 +46,25 @@ class AtlasComparisonsTest(unittest.TestCase):
             (ROOT / "docs" / "index.html").read_text(encoding="utf-8"),
         ]
         cls.meta = json_declaration(cls.pages[0], "META")
+        taxonomy = json.loads((WHEEL / "samasacakra-taxonomy.json").read_text(encoding="utf-8"))
+        cls.taxonomy_leaf_keys = {
+            "--".join((group["id"], family["id"], leaf["id"]))
+            for group in taxonomy["classes"]
+            for family in group["families"]
+            for leaf in family["leaves"]
+        }
+
+    def test_both_public_leaf_key_sets_match_taxonomy(self):
+        for page, html in zip(("wheel", "docs"), self.pages):
+            with self.subTest(page=page):
+                assert_leaf_key_set(self.taxonomy_leaf_keys, json_declaration(html, "META"))
+
+    def test_same_count_replacement_reports_missing_and_extra(self):
+        meta = {"leaf-a": {"kind": "leaf"}, "leaf-foreign": {"kind": "leaf"}}
+        with self.assertRaises(AssertionError) as caught:
+            assert_leaf_key_set({"leaf-a", "leaf-b"}, meta)
+        self.assertEqual(str(caught.exception),
+                         "atlas leaf keys: missing=['leaf-b']; extra=['leaf-foreign']")
 
     @staticmethod
     def read_diagram(name):

@@ -1,0 +1,45 @@
+{
+  "stage": "editorial-pilot",
+  "source_revision": "9d36fe9294594e006f832fb91c66c11dca80efa8",
+  "anchor": {
+    "id": "dvandva--dv--samahara-dv",
+    "record": "panipadamukha",
+    "diagram": "klammerdiagramm-panipadamukha-example.svg",
+    "source_line": 36,
+    "example": "pāṇipādamukham",
+    "vigraha": "pāṇī ca pādau ca mukhaṃ ca"
+  },
+  "choices": [
+    {
+      "id": "tatpurusa--dvigu--samahare-dvigu",
+      "record": "tribhuvana",
+      "diagram": "klammerdiagramm-tribhuvana-example.svg",
+      "source_line": 35,
+      "example": "tribhuvanam",
+      "vigraha": "trayāṇāṃ bhuvanānāṃ samāhāraḥ",
+      "similarity": "Оба слова называют совокупность.",
+      "difference": "В pāṇipādamukham части перечислены, а в tribhuvanam числительное tri- задаёт, сколько миров входит в целое."
+    },
+    {
+      "id": "tatpurusa--karmadharaya--ubhayapada",
+      "record": "sitosna",
+      "diagram": "klammerdiagramm-sitosna-example.svg",
+      "source_line": 39,
+      "example": "śītoṣṇam",
+      "vigraha": "śītaṃ ca tad uṣṇaṃ ca",
+      "similarity": "В обеих виграхах повторяется ca.",
+      "difference": "В pāṇipādamukham перечислены разные части тела, а в śītoṣṇam два признака относятся к одному предмету. Повтор ca сам по себе не делает слово двандвой."
+    },
+    {
+      "id": "tatpurusa--tp-special--madhyamapadalopin",
+      "record": "sakapriyaparthivah",
+      "diagram": "klammerdiagramm-sakapriyaparthivah-example.svg",
+      "source_line": 40,
+      "example": "śāka-[priya]-pārthivaḥ",
+      "vigraha": "śākapriyaḥ pārthivaḥ",
+      "similarity": "В обеих схемах видно, какие элементы связывает разбор.",
+      "difference": "В pāṇipādamukham все члены есть в самом слове. В śākapārthivaḥ средний член [priya] восстановлен только для разбора.",
+      "restored": "priya"
+    }
+  ]
+}

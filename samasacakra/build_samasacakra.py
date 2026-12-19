@@ -2,6 +2,7 @@ import base64
 import json
 import math
 import os
+import re
 import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -52,6 +53,80 @@ def load_diagram(fname):
     # theme ink; the page already embeds Klammer Serif, which they reference.
     with open(os.path.join(HERE, "..", "klammerdiagramm", fname), encoding="utf-8") as fh:
         return fh.read()
+
+
+def atlas_pilot_payload(config, pack, meta, diagram_for):
+    """Bind one pilot comparison to existing editorial records, never citations."""
+    revision = config["source_revision"]
+    choices = config["choices"]
+    rows = [config["anchor"], *choices]
+    if config["stage"] != "editorial-pilot" or not re.fullmatch(r"[0-9a-f]{40}", revision) or not revision.strip("0"):
+        raise ValueError("atlas: expected an editorial pilot and a pinned source revision")
+    if len(choices) != 3 or len({row["id"] for row in rows}) != 4:
+        raise ValueError("atlas: expected three different neighbours, excluding the anchor")
+
+    payload = []
+    for position, row in enumerate(rows):
+        lid, record_id = row["id"], row["record"]
+        if not re.fullmatch(r"[a-z0-9-]+", lid):
+            raise ValueError(f"atlas: invalid wheel leaf key {lid!r}")
+        card = meta.get(lid, {})
+        matches = [item for item in pack["examples"] if item["id"] == record_id]
+        if card.get("kind") != "leaf" or len(matches) != 1 or matches[0].get("review_status") != "approved":
+            raise ValueError(f"atlas: {lid} needs one approved teaching-pack record and a wheel leaf")
+        record = matches[0]
+        expansion = record["analytical_expansion"]
+        if (card["ex"] != row["example"] or card["vigraha"] != row["vigraha"]
+                or record["aligned_translation"]["text"] != card["ru"]
+                or not (expansion == card["vigraha"] or expansion.startswith(card["vigraha"] + " ("))):
+            raise ValueError(f"atlas: example, vigraha or translation changed for {lid}")
+
+        diagram = row["diagram"]
+        if not re.fullmatch(r"klammerdiagramm-[a-z0-9-]+-example\.svg", diagram):
+            raise ValueError(f"atlas: invalid example diagram name for {lid}")
+        if record["provenance"]["renders"]["svg"] != f"klammerdiagramm/{diagram}":
+            raise ValueError(f"atlas: diagram differs from the approved record for {lid}")
+        plate = diagram_for(diagram)
+        if f'<div class="dwrap">{plate}</div>' not in card["diagram"] or plate.count("<svg ") != 1:
+            raise ValueError(f"atlas: expected the leaf's own example diagram for {lid}")
+        # The base card and the comparison can both show this plate. Avoid
+        # duplicate SVG IDs (notably the hatch pattern) in the HTML document.
+        for sid in set(re.findall(r'\bid="([A-Za-z][\w-]*)"', plate)):
+            new_id = f"atlas-{position}-{sid}"
+            plate = plate.replace(f'id="{sid}"', f'id="{new_id}"').replace(f'url(#{sid})', f'url(#{new_id})')
+
+        surface, surface_deva = card["ex"], card["ex_d"]
+        restored, restored_deva = row.get("restored", ""), ""
+        if restored:
+            segment = f"-[{restored}]-"
+            parts = re.findall(r"-\[([^\]]+)\]-", surface_deva)
+            if surface.count(segment) != 1 or len(parts) != 1:
+                raise ValueError(f"atlas: unresolved editorial restoration for {lid}")
+            surface = surface.replace(segment, "")
+            if f"(surface: {surface})" not in record["source_text"]:
+                raise ValueError(f"atlas: surface form is not recorded for {lid}")
+            restored_deva = parts[0]
+            surface_deva = surface_deva.replace(f"-[{restored_deva}]-", "")
+        line = row["source_line"]
+        if type(line) is not int or line < 1:
+            raise ValueError(f"atlas: missing teaching-pack locator for {lid}")
+        comparison = {}
+        if position:
+            comparison = {field: row[field].strip() for field in ("similarity", "difference")}
+            if not all(comparison.values()):
+                raise ValueError(f"atlas: incomplete comparison for {lid}")
+
+        payload.append({
+            "id": lid, "name": card["name"], "class": card["class"],
+            "surface": surface, "surface_deva": surface_deva,
+            "vigraha": card["vigraha"], "vigraha_deva": card["vigraha_d"],
+            "translation": card["ru"], "diagram": plate,
+            "restored": restored, "restored_deva": restored_deva,
+            "source": f"https://github.com/gasyoun/SamasaChakram/blob/{revision}/teaching-pack/EXAMPLE_PACK.md#L{line}",
+            **comparison,
+        })
+    return {"stage": config["stage"], "anchor": payload[0], "choices": payload[1:]}
+
 
 CX = CY = 560
 R_HUB, R1a, R1b, R2a, R2b, R3a, R3b = 96, 102, 186, 192, 288, 294, 500
@@ -346,6 +421,15 @@ meta["kevala"] = {"kind": "kevala", "name": K["title"], "class": "", "family": "
                   "context": K["card"]["context"], "rule": K["card"]["rule"],
                   "second_ex": K["card"]["second_ex"], "diagram": ""}
 
+
+with open(os.path.join(HERE, "atlas_comparisons.json"), encoding="utf-8") as fh:
+    atlas_config = json.load(fh)
+with open(os.path.join(HERE, "..", "teaching-pack", "example_pack_manifest.json"), encoding="utf-8") as fh:
+    atlas_pack = json.load(fh)
+atlas = atlas_pilot_payload(atlas_config, atlas_pack, meta, load_diagram)
+# JSON is embedded in <script>; do not let a literal markup delimiter break out.
+atlas_json = json.dumps(atlas, ensure_ascii=False).replace("<", r"\u003c")
+
 STYLE_LIGHT = """
 .seg { stroke: var(--surface); stroke-width: 2; cursor: pointer; }
 .ring1 { fill-opacity: .50; } .ring2 { fill-opacity: .30; } .ring3 { fill-opacity: .16; }
@@ -521,6 +605,33 @@ body[data-freq=outline] #bandlegend i[data-band=none]   { border:1px dashed #2a7
 #legend span { display:inline-flex; align-items:center; gap:6px; }
 #legend i { width:12px; height:12px; border-radius:3px; display:inline-block; }
 .hint { color:var(--ink2); font-size:.8rem; width:100%; margin:2px 2px 0; }
+/* The pilot changes the layout only while the comparison anchor is open. */
+.atlas-active #panel { flex:1 1 450px; min-width:0; }
+.atlas { border-top:1px dashed var(--line); margin-top:14px; padding-top:12px; }
+.atlas h3,.atlas p { margin:0 0 .55em; }
+.atlas-status { font-size:.9rem; color:var(--ink2); }
+.atlas-options { display:grid; gap:.4em; margin:0 0 .8em; }
+.atlas-options button { font:inherit; text-align:start; padding:6px 9px; border:1px solid var(--line);
+  border-radius:6px; background:var(--surface); color:var(--ink); cursor:pointer; overflow-wrap:anywhere; }
+.atlas-options button[aria-pressed=true] { border-color:currentColor; font-weight:bold; }
+.atlas-options small { display:block; font-weight:normal; }
+.atlas-pair { width:100%; table-layout:fixed; border-collapse:collapse; margin:0 0 .65em; }
+.atlas-pair th,.atlas-pair td { text-align:start; vertical-align:top; padding:5px; border-bottom:1px solid var(--line); }
+.atlas-pair th { font-size:.92rem; }
+.atlas-pair svg { display:block; width:100%; height:auto; color:var(--ink); }
+.atlas-pair a { color:var(--ink); text-underline-offset:2px; }
+.atlas-deva { display:none; font-family:'Klammer Deva','Nirmala UI',serif; }
+body.deva .atlas-iast { display:none; }
+body.deva .atlas-deva { display:block; }
+@media (max-width:620px) {
+  .atlas-active #panel { flex-basis:100%; position:static; max-height:none; }
+  .atlas-active #wheelbox { min-width:0; }
+}
+@media print {
+  .atlas-active #panel { position:static; max-height:none; overflow:visible; }
+  .atlas-options,.atlas-announce,#atlas-entry { display:none; }
+  .atlas-pair { break-inside:avoid; }
+}
 /* --- embedded samāsa quiz: the wheel's own META is the question bank --- */
 #quizbtn { font:inherit; font-size:.85rem; padding:3px 12px; border:1px solid var(--c-tatpurusa);
   background:var(--c-tatpurusa); color:#fff; border-radius:4px; cursor:pointer; }
@@ -585,6 +696,10 @@ body[data-freq=outline] #bandlegend i[data-band=none]   { border:1px dashed #2a7
       <span><b>Указатели</b> — классификация (4/9/58) и материалы: перекрёстные ссылки</span>
       <span class="goto">открыть →</span>
     </a>
+    <a class="kevalachip" href="#k=__ATLAS_ANCHOR__" id="atlas-entry">
+      <span><b>Сравнительный атлас</b> · пробное сопоставление</span>
+      <span class="goto">открыть →</span>
+    </a>
     <div class="freqbar" role="group" aria-label="частотный слой">
       <span>Корпусная доля:</span>
       <button data-mode="none" class="on">без слоя</button>
@@ -619,6 +734,7 @@ body[data-freq=outline] #bandlegend i[data-band=none]   { border:1px dashed #2a7
 <script>
 const META = __META__;
 const GAL = '__GAL__';
+const STUDENT_ATLAS = __ATLAS__;
 const svg = document.getElementById('cakra');
 const wheel = document.getElementById('wheel');
 const panel = document.getElementById('panel-content');
@@ -698,8 +814,110 @@ function openCard(rawId, seg) {
   if (m.diagram) h += `<figure class="diagram">${m.diagram}<figcaption>Klammerdiagramm — скобочная схема (композит с этой конструкцией из галереи)</figcaption></figure>`;
   h += `<div class="meta">Ссылка на карточку: <code>#k=${rawId}</code>${rawId !== id ? ' → ' + id : ''}</div>`;
   panel.innerHTML = h;
+  mountAtlas(id);
   return true;
 }
+function atlasElement(tag, content, className) {
+  const el = document.createElement(tag);
+  if (content) el.textContent = content;
+  if (className) el.className = className;
+  return el;
+}
+function atlasScripts(iast, devanagari) {
+  const span = atlasElement('span');
+  const a = atlasElement('span', iast, 'atlas-iast'), b = atlasElement('span', devanagari, 'atlas-deva');
+  a.lang = 'sa-Latn'; b.lang = 'sa-Deva';
+  span.append(a, b);
+  return span;
+}
+function atlasPair(left, right) {
+  const table = atlasElement('table', '', 'atlas-pair');
+  table.append(atlasElement('caption', 'Два разбора'));
+  const head = atlasElement('thead'), cols = atlasElement('tr');
+  [left, right].forEach((card, i) => {
+    const th = atlasElement('th', (i + 1) + '. ' + card.name + ' · ' + card.class);
+    th.scope = 'col'; cols.append(th);
+  });
+  head.append(cols); table.append(head);
+  const body = atlasElement('tbody');
+  function row(make) {
+    const tr = atlasElement('tr');
+    [left, right].forEach(card => {
+      const td = atlasElement('td');
+      td.append(make(card)); tr.append(td);
+    });
+    body.append(tr);
+  }
+  row(card => {
+    const plate = atlasElement('div');
+    plate.innerHTML = card.diagram; // the exact local SVG, isolated IDs at build time
+    return plate;
+  });
+  row(card => atlasScripts(card.surface, card.surface_deva));
+  row(card => atlasScripts(card.vigraha, card.vigraha_deva));
+  row(card => atlasElement('span', card.translation));
+  if (left.restored || right.restored) {
+    row(card => {
+      const note = atlasElement('span', card.restored ? 'Восстановлено только для разбора: ' : '');
+      if (card.restored) note.append(atlasScripts('[' + card.restored + ']', '[' + card.restored_deva + ']'));
+      return note;
+    });
+  }
+  row(card => {
+    const source = atlasElement('a', 'Учебный пример: запись источника');
+    source.href = card.source;
+    return source;
+  });
+  table.append(body);
+  return table;
+}
+function mountAtlas(id) {
+  const active = id === STUDENT_ATLAS.anchor.id;
+  document.querySelector('main').classList.toggle('atlas-active', active);
+  if (!active) return;
+  const section = atlasElement('section', '', 'atlas');
+  section.setAttribute('aria-labelledby', 'atlas-heading');
+  const heading = atlasElement('h3', 'Сравнить подтипы');
+  heading.id = 'atlas-heading'; heading.tabIndex = -1;
+  section.append(heading, atlasElement('p', 'Пилот сравнения. Это учебные разборы, не корпусные цитаты.', 'atlas-status'));
+  const options = atlasElement('div', '', 'atlas-options');
+  options.setAttribute('role', 'group');
+  options.setAttribute('aria-label', 'Выберите второй подтип');
+  const status = atlasElement('p', '', 'atlas-status atlas-announce');
+  status.setAttribute('role', 'status');
+  const result = atlasElement('div');
+  result.id = 'atlas-result';
+  const buttons = [];
+  STUDENT_ATLAS.choices.forEach(card => {
+    const b = atlasElement('button', card.name + ' · ' + card.class);
+    b.type = 'button';
+    b.setAttribute('aria-controls', result.id);
+    b.setAttribute('aria-pressed', 'false');
+    b.append(atlasElement('small', card.similarity));
+    b.addEventListener('click', () => {
+      buttons.forEach(button => button.setAttribute('aria-pressed', String(button === b)));
+      result.replaceChildren(atlasPair(STUDENT_ATLAS.anchor, card), atlasElement('p', 'Решающее различие: ' + card.difference));
+      status.textContent = 'Показано сравнение: ' + card.name + '.';
+    });
+    buttons.push(b); options.append(b);
+  });
+  section.append(options, status, result);
+  panel.append(section);
+}
+let focusAtlasAfterRoute = false;
+function focusAtlasHeading() {
+  document.getElementById('atlas-heading')?.focus();
+}
+const atlasEntry = document.getElementById('atlas-entry');
+atlasEntry.addEventListener('click', ev => {
+  if (ev.button !== 0 || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+  if (location.hash === atlasEntry.hash) {
+    if (!document.getElementById('atlas-heading')) openCard(STUDENT_ATLAS.anchor.id, null);
+    focusAtlasHeading();
+  } else {
+    focusAtlasAfterRoute = true; // normal fragment navigation still creates a history entry
+  }
+});
 // --- corpus-share layer: one legend, three encodings (H8573) ---
 const MODES = ['none', 'light', 'hatch', 'outline'];
 function setMode(mode) {
@@ -715,7 +933,9 @@ function route() {
   let h = location.hash || '';
   try { h = decodeURIComponent(h); } catch (_) { /* malformed % in hash */ }
   const m = h.match(/^#k=(.+)$/);
-  if (m) openCard(m[1], null);
+  const opened = m && openCard(m[1], null);
+  if (opened && focusAtlasAfterRoute) focusAtlasHeading();
+  focusAtlasAfterRoute = false;
 }
 window.addEventListener('hashchange', route);
 setMode('none');
@@ -796,6 +1016,7 @@ BANDLEGEND = "".join(
     for b in FREQ["bands"])
 html = (html.replace("__B64__", b64).replace("__B64I__", b64i).replace("__B64D__", b64d)
         .replace("__GAL__", GALLERY_URL).replace("__META__", meta_json)
+        .replace("__ATLAS__", atlas_json).replace("__ATLAS_ANCHOR__", atlas["anchor"]["id"])
         .replace("__SVG__", svg_inline).replace("__ALIAS__", json.dumps(ALIAS, ensure_ascii=False))
         .replace("__BANDNOTE__", FREQ["band_note"]).replace("__BANDLEGEND__", BANDLEGEND))
 # The wheel in the repo keeps the canonical absolute Pages href; the Pages copy

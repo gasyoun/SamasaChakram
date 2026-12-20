@@ -157,6 +157,10 @@ body.deva .atlas-deva { display:block; }
   .atlas-active #panel { position:static; max-height:none; overflow:visible; }
   .atlas-options,.atlas-announce,#atlas-entry { display:none; }
   .atlas-pair { break-inside:avoid; }
+  .atlas-pair a[data-print-locator]::after {
+    content:" (" attr(data-print-locator) ")";
+    overflow-wrap:anywhere;
+  }
 }
 /* --- embedded samāsa quiz: the wheel's own META is the question bank --- */
 #quizbtn { font:inherit; font-size:.85rem; padding:3px 12px; border:1px solid var(--c-tatpurusa);
@@ -393,6 +397,10 @@ function atlasPair(left, right) {
   row(card => {
     const source = atlasElement('a', 'Учебный пример: запись источника');
     source.href = card.source;
+    const [rev, dir, locator] = card.source.split('/').slice(-3);
+    if (dir === 'teaching-pack' && /^[0-9a-f]{40}$/.test(rev) && /^EXAMPLE_PACK[.]md#L[0-9]+$/.test(locator)) {
+      source.dataset.printLocator = locator + ', рев. ' + rev;
+    }
     return source;
   });
   table.append(body);

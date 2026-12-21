@@ -2,6 +2,7 @@
 
 _Created: 16-12-2026 · Anchor: `main` (`4b6e310`, updated at `e3da191`) · Roadmap: [`docs/ROADMAP_2026_2027.md`](../ROADMAP_2026_2027.md) · Research Agenda: [`docs/SAMASACHAKRAM_RESEARCH_AGENDA.md`](../SAMASACHAKRAM_RESEARCH_AGENDA.md)_
 _Revised: 16-12-2026 (critique pass + research-agenda re-baseline): A1/A2/A5 marked DONE (`#179`, `#180`, `#181`); A3 re-targeted onto validated `N=725` gold + Kulkarni & Kumar 2013 Table 5 (no unvalidated `top1000_typed` labels); A4 updated to the true `9` `taxonomy_link_audit` proxy links (`8/17 = 0.4706` baseline) + `evaluate_wheel_coverage()` bug fix._
+_Revised: 21-12-2026 (truth pass): Track A is drained — A3 marked DONE (`#183` population lens + no-zero-padding Gini; `#208` restored its report section; `#209` implemented `lorenz_curve_58leaves()` / `corpus_lorenz`), A4 DONE (`#185`), A6 DONE (`#178`, `#194`, `#206`) with its `@DECIDE-A..E` items still awaiting MG. Track B is human-gated; nothing agent-executable remains in this plan._
 
 ## 0. Verified Baseline & Locked Fences
 
@@ -26,7 +27,7 @@ _Revised: 16-12-2026 (critique pass + research-agenda re-baseline): A1/A2/A5 mar
 ### Unit A2 — `W3.2` Trainer Circular-Contamination Cleanup — **DONE (PR #180)**
 - Landed `atharvāṅgirasaḥ` relabeled as `itaretara-dvandva` in `drumam/src/trainer_data.js` without circular `top1000_typed` attribution, and rebuilt `docs/drumam/samasa_trainer.html`.
 
-### Unit A3 — `SC-H5` Corpus Gini & Pareto Visualization
+### Unit A3 — `SC-H5` Corpus Gini & Pareto Visualization — **DONE (`#183`, `#208`, `#209`)**
 - **Goal:** Map validated subtype-annotated compound counts across all `58` taxonomy leaves (replacing the `10`-entry `pilot_data.json` placeholder in `evaluate_corpus_gini()`) and publish a Lorenz/Pareto visualization in `docs/chastotnosti/`.
 - **Valid corpus sources (16-12-2026 re-baseline):** Do **not** use unvalidated `top1000_typed.tsv` subtype labels (invalidated by `W3.1/W3.2`); map the validated `N=725` 4-source gold pool (`Gita`, `Sangram P4`, `Scharf`, `Sangram BV`) and Kulkarni & Kumar (2013) Table 5 (`~64k` contextual two-member compounds cited in `pilot_data.json`) / SaCTI/NeCTI gold distributions separately, each with explicit `N=` denominators per ADR 0002/0003.
 - **Files:**
@@ -46,7 +47,7 @@ _Revised: 16-12-2026 (critique pass + research-agenda re-baseline): A1/A2/A5 mar
 ### Unit A5 — `SC-H12` Lexicon-to-Corpus Density Crosswalk (Read-Only, Reuse-First) — **DONE (PR #181)**
 - Landed `scripts/eval_lexicon_density.py`, `scripts/test_eval_lexicon_density.py`, and `reports/SC_H12_LEXICON_DENSITY_2026-12-16.md` (`SUPPORTED`: `672/1000 = 0.6720` absent overall; `2`-member `0.5466`, `3`-member `0.9910`, `4+` `1.0000`; `dcs_cdsl_xref.tsv` secondary lens `71/1000` all `in_cdsl=1`).
 
-### Unit A6 — `W1.1` / `W1.2` / `W1.3` Drumam Audit & Policy Prep — **PREP DONE (PR #187 + W1.2/W1.3 packet)**
+### Unit A6 — `W1.1` / `W1.2` / `W1.3` Drumam Audit & Policy Prep — **DONE (`#178`, `#194`, `#206`); `@DECIDE-A..E` await MG** — **PREP DONE (PR #187 + W1.2/W1.3 packet)**
 - **`W1.1` (`PR #187`):** Landed `reports/W1_1_A6_REVIEW_SHEET_2026-12-16.md` (`16` uncovered `§§` classified into `14` structural + `2` compound-bearing, `3` `CANONICAL_DB_EDITORIAL` drafts `@DECIDE-C`, `18` withheld A4/PR #95 pack entries `@DECIDE-D`, `Q1` resolved `@DECIDE-E`).
 - **`W1.2` + `W1.3` (17-12-2026):** Landed written per-node semantic hint policy [`docs/DRUMAM_SEMANTIC_HINT_POLICY_17-12-2026.md`](../DRUMAM_SEMANTIC_HINT_POLICY_17-12-2026.md) (live `204`-entry counts, `SC-H2` prior fence, `check_avyayi` BFS-vs-reachable caveat under `D-6`) and [`reports/W1_2_3_A6_DVIGU_AND_POLICY_REVIEW_2026-12-17.md`](../../reports/W1_2_3_A6_DVIGU_AND_POLICY_REVIEW_2026-12-17.md) (verified `ask_tp_numeral`/`r_km_dvigu`/`trainer.test.mjs` `0` *dvigu* items, reconciled `ROADMAP_2026_2027.md` `W0.1`/`W1.3`, packaged `@DECIDE-F`..`J`). Code changes remain gated on Track B #5 MG sign-off.
 

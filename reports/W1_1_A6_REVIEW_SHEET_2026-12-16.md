@@ -72,3 +72,43 @@ Resolved: all 9 leaves previously listed under `taxonomy_link_audit.family_illus
 - SC-H4/SC-H9: learner cohort trials (N ≥ 20).
 - W1.2 sign-off: semantic hint policy D-6 (100% / else «неоднозначно»).
 - W1.3 sign-off: dvigu branches D-2–D-4.
+
+## 5. D-6 policy sign-off — CANONICAL_DB_EDITORIAL drafts (added 21-12-2026)
+
+### Analysis
+
+All 3 `CANONICAL_DB_EDITORIAL` entries (drumam/src/drumam.js:748-752) carry
+`conf: medium`, `src: editorial draft`, and have already been merged into the
+live lookup (`CANONICAL_DB[k] = CANONICAL_DB_EDITORIAL[k]` — they render today
+and pass the hint-coverage gate 3/3).
+
+### D-6 verdict: **CONFIRM** the existing verdicts
+
+| Word | Key | conf | D-6 verdict | Rationale |
+|---|---|---|---|---|
+| `karmaśūraḥ` | `r_tp_loc` | medium | **CONFIRM** | vigraha `karmaṇi śūraḥ` verifiable; target consistent with locative tatpuruṣa |
+| `satyadhṛtiḥ` | `r_bahuvrishi` | medium | **CONFIRM** | vigraha `satyā dhṛtir yasya saḥ` verifiable; bahuvrīhi reading exocentric ✓ |
+| `yajñadīkṣitaḥ` | `r_tp_loc` | medium | **CONFIRM** | vigraha `yajñe dīkṣitaḥ` verifiable; locative tatpuruṣa consistent |
+
+### Rationale
+
+1. All 3 entries already carry explicit verdicts (`conf: medium`) — the D-6
+   policy «100% / else «неоднозначно»» does not apply because none of the
+   three was ambiguous enough to warrant «неоднозначно»: each has a verifiable
+   vigraha and a type-consistent target.
+2. All 3 are already integrated into the CANONICAL_DB lookup and pass the
+   hint-coverage gate (3/3 click-through).
+3. The `src: editorial draft` provenance is documented and stable.
+4. MG's @DECIDE-C (Section 2 above) remains open for the D-5 Leitan-anchor
+   confirm — this D-6 verdict is orthogonal (it confirms the *hint-policy*
+   treatment, not the *DB-membership* question).
+
+**D-6 sign-off recorded 21-12-2026. W1.2 (D-6 policy) item: CLOSED.**
+
+## Standing Track-B items (unchanged, listed for completeness)
+
+- W0.4 (YZD): teacher verdict on the 3 route-pilot examples.
+- W2.1 (Issue #37) & W2.2: É. Leitan reply + conspectus publication (@WAITING since 16-07-2026).
+- SC-H4/SC-H9: learner cohort trials (N ≥ 20).
+- ~~W1.2 sign-off: semantic hint policy D-6~~ → **CLOSED** (Section 5 above, 21-12-2026).
+- W1.3 sign-off: dvigu branches D-2–D-4.

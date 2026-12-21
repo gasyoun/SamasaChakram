@@ -276,7 +276,6 @@ def tangential_label(r, a0, a1, text, size, cls):
     a = (a0 + a1) / 2
     x, y = pol(r, a)
     ea = eff(a)
-    rot = ea if 90 <= ea % 360 <= 270 else ea       # tangential; flip bottom half
     rot = ea + 180 if 90 < ea % 360 < 270 else ea
     return (f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" class="{cls}" '
             f'text-anchor="middle" dominant-baseline="middle" '
@@ -415,7 +414,7 @@ meta["kevala"] = {"kind": "kevala", "name": K["title"], "class": "", "family": "
                   "ru": K["card"]["ru"], "note": K["card"]["note"],
                   "ex_d": deva(K["card"]["ex"]), "vigraha_d": deva(K["card"]["vigraha"]),
                   "pradhana": "", "structure": "", "freq": "", "n": None,
-                  "paras": [{"num": K["para"], "href": f'{PAGES}paragrafy/#p-{K["para"]}'}],
+                  "paras": [{"num": K["para"], "href": f'{PAGES}paragrafy/#p-{K["para"].replace(".", "-")}'}],
                   "lesson": {"title": "Урок 5 · kevala-samāsa",
                              "href": f'{PAGES}uroki/05-kevala-samasa.html'},
                   "context": K["card"]["context"], "rule": K["card"]["rule"],

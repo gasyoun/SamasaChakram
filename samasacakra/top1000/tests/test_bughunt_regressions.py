@@ -97,3 +97,30 @@ def test_m4_chunk_is_idempotent_and_assemble_rejects_duplicates(tmp_path, monkey
 def test_l4_wheel_route_guards_malformed_hash():
     src = (ROOT / "samasacakra" / "build_samasacakra.py").read_text(encoding="utf-8")
     assert "try { h = decodeURIComponent(h); } catch" in src
+
+
+def test_l1_chunked_prepare_requires_flags_clear_error(capsys):
+    import chunked
+
+    # prepare without --gold-base/--lemma-freq: clean argparse error (exit 2), not raw TypeError.
+    with pytest.raises(SystemExit) as e1:
+        chunked.main(["prepare"])
+    assert e1.value.code == 2
+    assert "--gold-base" in capsys.readouterr().err
+
+    with pytest.raises(SystemExit) as e2:
+        chunked.main(["validate"])
+    assert e2.value.code == 2
+    assert "--gold-base" in capsys.readouterr().err
+
+
+def test_l2_tangential_label_single_rot_assignment():
+    src = (ROOT / "samasacakra" / "build_samasacakra.py").read_text(encoding="utf-8")
+    body = src.split("def tangential_label", 1)[1].split("\ndef ", 1)[0]
+    assert body.count("rot =") == 1, "dead first rot assignment must stay removed"
+
+
+def test_l3_kevala_para_anchor_normalized():
+    src = (ROOT / "samasacakra" / "build_samasacakra.py").read_text(encoding="utf-8")
+    assert '#p-{K["para"].replace(".", "-")}' in src
+    assert src.count('#p-{K["para"]}\'') == 0

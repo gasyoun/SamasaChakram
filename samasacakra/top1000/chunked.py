@@ -17,8 +17,8 @@ def load_rules():
 
 def prepare(args):
     rules = load_rules()
-    _, holdout = split_fewshot(load_h989(Path(args.gold_base)), n=60, seed=20260715)
-    fewshot, _ = split_fewshot(load_h989(Path(args.gold_base)), n=60, seed=20260715)
+    gold = load_h989(Path(args.gold_base))
+    fewshot, holdout = split_fewshot(gold, n=60, seed=20260715)
     measured = rank_from_wordfreq(Path(args.cmps), Path(args.freq), cap=1000,
                                   extra_stop=rules["avyaya_words"])
     proxy = rank_from_lemma_proxy(Path(args.cmps), Path(args.lemma_freq), cap=1000,
@@ -129,7 +129,10 @@ accuracy across classes. Do not read the column as a corpus type-frequency claim
     print("assembled", len(ranked), "rows")
 
 
-if __name__ == "__main__":
+REQUIRED_FLAGS = {"prepare": ("--gold-base", "--lemma-freq"), "validate": ("--gold-base",)}
+
+
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("action", choices=["prepare", "validate", "chunk", "assemble"])
     ap.add_argument("--chunk", type=int, default=0)
@@ -139,6 +142,14 @@ if __name__ == "__main__":
     ap.add_argument("--gold-base", required=False)
     ap.add_argument("--run", action="store_true")
     ap.add_argument("--max-cost", type=float, default=0.50)
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
+    missing = [f for f in REQUIRED_FLAGS.get(args.action, ())
+               if getattr(args, f.lstrip("-").replace("-", "_")) is None]
+    if missing:
+        ap.error(f"{args.action} requires {', '.join(missing)} (got None -> would crash)")
     D.mkdir(parents=True, exist_ok=True)
     {"prepare": prepare, "validate": validate, "chunk": chunk, "assemble": assemble}[args.action](args)
+
+
+if __name__ == "__main__":
+    main()

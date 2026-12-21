@@ -139,6 +139,39 @@ def test_corpus_gini_certified_vs_uncertified_split(tmp_path) -> None:
     assert "padding artifact removed" in res["gini_scope_note"]
 
 
+def test_lorenz_curve_step_function_and_tail(tmp_path) -> None:
+    from scripts.eval_samasachakram import lorenz_curve_58leaves
+
+    pilot = tmp_path / "pilot.json"
+    pilot.write_text(json.dumps({
+        "frequency": {"entries": [
+            {"kind": "share", "count": 100},
+            {"kind": "share", "count": 50},
+            {"kind": "estimate", "count": 999},  # estimates never enter the curve
+        ]}
+    }), encoding="utf-8")
+    res = lorenz_curve_58leaves(pilot_path=pilot, total_leaves=58)
+    assert res["certified_leaves"] == 2
+    assert res["uncertified_leaves"] == 56
+    # Descending order: the largest share is rank 1.
+    assert res["points"] == [
+        {"rank": 1, "cumulative_share": 0.6667},
+        {"rank": 2, "cumulative_share": 1.0},
+    ]
+    # The 56 uncertified leaves add no mass and hold the curve at 100%.
+    assert res["tail_cumulative_share"] == 1.0
+
+
+def test_lorenz_curve_committed_pilot_matches_sc_h5_report() -> None:
+    from scripts.eval_samasachakram import lorenz_curve_58leaves
+
+    res = lorenz_curve_58leaves()
+    assert res["total_leaves"] == 58
+    assert res["certified_leaves"] == 5
+    assert [p["cumulative_share"] for p in res["points"]] == [0.5838, 0.7607, 0.8527, 0.9378, 1.0]
+    assert res["tail_cumulative_share"] == 1.0
+
+
 def test_corpus_population_reader_reads_committed_store() -> None:
     from scripts.eval_samasachakram import evaluate_corpus_population, CORPUS_POPULATION_PATH
 

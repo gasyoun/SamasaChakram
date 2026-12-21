@@ -426,6 +426,41 @@ def evaluate_corpus_gini(
     }
 
 
+def lorenz_curve_58leaves(
+    pilot_path: Path = PILOT_DATA_PATH,
+    total_leaves: int = 58,
+) -> dict:
+    """Step-function Lorenz (concentration) curve over the 58-leaf wheel.
+
+    Shares are the certified Table-5 corpus shares (ADR 0002 exact-match
+    discipline).  Leaves without a certified share add no measured mass: the
+    curve holds at 100% after the last certified rank.  Points are cumulative
+    shares in descending order of share, as published in
+    reports/SC_H5_CORPUS_GINI_PARETO_2026-12-16.md.
+    """
+    data = json.loads(pilot_path.read_text(encoding="utf-8"))
+    entries = [e for e in data.get("frequency", {}).get("entries", []) if e.get("kind") == "share"]
+    counts = sorted([float(e.get("count", 0)) for e in entries], reverse=True)
+    total = sum(counts)
+    points = []
+    cumulative = 0.0
+    for rank, count in enumerate(counts, start=1):
+        cumulative += count
+        points.append({"rank": rank, "cumulative_share": round(cumulative / total, 4) if total else 0.0})
+    certified = len(counts)
+    return {
+        "total_leaves": total_leaves,
+        "certified_leaves": certified,
+        "uncertified_leaves": max(0, total_leaves - certified),
+        "points": points,
+        "tail_cumulative_share": 1.0 if total else 0.0,
+        "scope_note": (
+            "Descending cumulative share over the certified Table-5 leaves; the uncertified "
+            "leaves add no measured mass (ADR 0002) and hold the curve at 100%."
+        ),
+    }
+
+
 def _print_probe_section(result: dict) -> None:
     print(f"# SamasaChakram SC-H1 Depth-Stratified Eval ({result['model']})")
     print(f"Matched items: {result['n_matched']} | Unmatched: {len(result['unmatched_stems'])}")
@@ -492,6 +527,10 @@ def _print_shared_sections(shared: dict) -> None:
         f"Cumulative share: Top 5 = {cg['top5_pct']:.2f}% | "
         f"Top 10 = {cg['top10_pct']:.2f}% | Top 15 = {cg['top15_pct']:.2f}%"
     )
+    lz = shared["corpus_lorenz"]
+    pts = " · ".join(f"{p['rank']}: {p['cumulative_share']:.4f}" for p in lz["points"])
+    tail = f"{lz['certified_leaves'] + 1}–{lz['total_leaves']}: {lz['tail_cumulative_share']:.4f}"
+    print(f"Lorenz (descending cumulative, {lz['certified_leaves']} certified / {lz['total_leaves']} leaves): {pts} · {tail}")
 
 
 def _print_report(result: dict) -> None:
@@ -517,6 +556,7 @@ def main() -> None:
         "bracket_spans": evaluate_bracket_spans(),
         "wheel_coverage": wc,
         "corpus_gini": evaluate_corpus_gini(total_leaves=wc["total_leaves"]),
+        "corpus_lorenz": lorenz_curve_58leaves(total_leaves=wc["total_leaves"]),
         "corpus_population": evaluate_corpus_population(),
     }
     if args.all_probes:

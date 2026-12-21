@@ -76,6 +76,18 @@ const TYPE_QUESTIONS = [
     hint:'Виграха: agneḥ śikhā — язык пламени (gen.).', para:'§4.1.6', group:'tp',
     opts:['ṣaṣṭhī-tatpuruṣa','karmadhāraya','bahuvrīhi','dvandva'] },
   // ── Sanskrit: karmadhāraya ────────────────────────────────────────────────
+  // ── Sanskrit: dvigu (MG @DECIDE-J, 21-12-2026) ────────────────────────────
+  { compound:'trilokaḥ', devan:'त्रिलोकः',
+    comp:'tri (три) + loka (мир)',
+    type:'dvigu', label:'dvigu',
+    hint:'Виграха: trayāṇāṃ lokānām samāhāraḥ — совокупность трёх миров. Числительное в первой части — dvigu (Пан. 2.1.52).', para:'§I.3', group:'dv',
+    opts:['dvigu','ṣaṣṭhī-tatpuruṣa','bahuvrīhi','karmadhāraya'] },
+  { compound:'saptarṣayaḥ', devan:'सप्तर्षयः',
+    comp:'sapta (семь) + ṛṣi (риши)',
+    type:'dvigu', label:'dvigu',
+    hint:'Виграха: saptānāṃ ṛṣīnām samāhāraḥ — совокупность семи риши. Числительное в первой части — dvigu.', para:'§I.3', group:'dv',
+    opts:['dvigu','bahuvrīhi','ṣaṣṭhī-tatpuruṣa','karmadhāraya'] },
+  // ── Sanskrit: karmadhāraya ────────────────────────────────────────────────
   { compound:'meghaśyāmaḥ', devan:'मेघश्यामः',
     comp:'megha (туча/облако) + śyāma (тёмносиний)',
     type:'upamānapūrvapada-karmadhāraya', label:'upamānapūrvapada-karmadhāraya',

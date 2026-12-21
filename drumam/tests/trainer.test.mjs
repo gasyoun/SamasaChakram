@@ -143,6 +143,7 @@ const LABEL_TO_RESULT = {
   'avyayībhāva': 'r_avyayibhava',
   'bahuvrīhi': 'r_bahuvrishi',
   'dvandva': 'r_dv_itaretara',
+  'dvigu': 'r_km_dvigu',
 };
 let crossChecked = 0;
 for (const bank of [T.TYPE_QUESTIONS, T.VIGRAHA_QUESTIONS]) {

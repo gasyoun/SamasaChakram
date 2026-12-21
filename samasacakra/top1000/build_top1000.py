@@ -78,7 +78,8 @@ def rank_from_lemma_proxy(cmps, lemma_tsv, cap=1000, extra_stop=()):
 
     Unlike rank_from_wordfreq this is NOT an attested compound frequency —
     it is a member-frequency proxy used only to fill the ranked list to 1000
-    after the measured compound surfaces run out (351). The report says so.
+    after the measured compound surfaces run out (348, verified 21-12-2026
+    by scripts/verify_top1000_provenance.py). The report says so.
     """
     import sys
     _repo_root = str(Path(__file__).resolve().parents[2])

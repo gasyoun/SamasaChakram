@@ -388,6 +388,56 @@ def _gini(values: list[float]) -> float:
     return (2.0 * weighted) / (n * total) - (n + 1) / n
 
 
+def lorenz_curve_58leaves(counts: list[float], total_leaves: int = 58) -> dict:
+    """Compute Lorenz curve data for 58-wheel leaves given certified share counts.
+
+    Only the certified leaves (those with measured Table-5 shares) contribute to the
+    Gini; uncertified leaves are excluded per ADR 0002 (not folded in as zeros).
+    Returns x/y arrays for the step-function Lorenz curve and summary stats.
+    """
+    n = total_leaves
+    # Sort counts descending (already done by caller if needed)
+    sorted_counts = sorted(counts, reverse=True)
+    certified = len(sorted_counts)
+    # Total measured corpus share
+    total_measured = sum(sorted_counts)
+    # Build cumulative shares: after each of the certified leaves, and then flat for the rest
+    cum_shares = []
+    cumulative = 0.0
+    for i in range(n):
+        if i < certified:
+            cumulative += sorted_counts[i] / total_measured if total_measured else 0.0
+        cum_shares.append(cumulative)
+    # x values: leaf rank proportion (1/n, 2/n, ..., 1.0)
+    x_vals = [(i + 1) / n for i in range(n)]
+    # The Lorenz curve points: (0,0) start, then (x, cum) for each leaf
+    # We prepend (0, 0)
+    lorenz_x = [0.0] + x_vals
+    lorenz_y = [0.0] + cum_shares
+    # Compute Gini from the certified shares only
+    gini = round(_gini(sorted_counts), 4) if certified > 0 else 0.0
+    # Top-pct calculations
+    top5_pct = round(sum(sorted_counts[:5]) / total_measured * 100.0, 2) if total_measured else 0.0
+    top10_pct = round(sum(sorted_counts[:10]) / total_measured * 100.0, 2) if total_measured else 0.0
+    top15_pct = round(sum(sorted_counts[:15]) / total_measured * 100.0, 2) if total_measured else 0.0
+    return {
+        "lorenz_x": lorenz_x,
+        "lorenz_y": lorenz_y,
+        "n_leaves": n,
+        "n_certified": certified,
+        "n_uncertified": n - certified,
+        "total_measured": int(total_measured),
+        "gini_certified_shares": gini,
+        "top5_pct": top5_pct,
+        "top10_pct": top10_pct,
+        "top15_pct": top15_pct,
+        "certified_leaves_note": (
+            f"{certified} leaves have measured Table-5 corpus shares; "
+            f"{n - certified} leaves are uncertified (ADR 0002: not folded in as zeros)."
+        ),
+    }
+
+
 def evaluate_corpus_gini(
     pilot_path: Path = PILOT_DATA_PATH,
     total_leaves: int = 58,
@@ -504,6 +554,24 @@ def _print_report(result: dict) -> None:
     else:
         _print_probe_section(result)
         _print_shared_sections(result)
+    # SC-H5 Lorenz curve section
+    lor = result.get("corpus_lorenz")
+    if lor:
+        print("\n## SC-H5 Corpus Lorenz Curve (58 leaves, certified shares only)")
+        print(
+            f"Certified leaves: {lor['n_certified']} | Uncertified: {lor['n_uncertified']} "
+            f"(ADR 0002: not folded as zeros) | Gini (certified shares): {lor['gini_certified_shares']:.4f}"
+        )
+        print(
+            f"Top 5 share: {lor['top5_pct']:.2f}% | Top 10 share: {lor['top10_pct']:.2f}% | Top 15 share: {lor['top15_pct']:.2f}%"
+        )
+        print()
+        print("| Leaf rank | Cumulative share |")
+        print("|---|---:|")
+        for i, (x, y) in enumerate(zip(lor["lorenz_x"], lor["lorenz_y"])):
+            print(f"| {i+1} | {y:.4f} |")
+        print()
+        print(lor["certified_leaves_note"])
 
 
 def main() -> None:
@@ -513,10 +581,15 @@ def main() -> None:
     parser.add_argument("--json", action="store_true", help="Emit JSON instead of Markdown.")
     args = parser.parse_args()
     wc = evaluate_wheel_coverage()
+    cg = evaluate_corpus_gini(total_leaves=wc["total_leaves"])
+    lor = lorenz_curve_58leaves([float(e["count"]) for e in
+        json.load(open("samasacakra/pilot_data.json", encoding="utf-8"))["frequency"]["entries"]
+        if e.get("kind") == "share"], wc["total_leaves"])
     shared = {
         "bracket_spans": evaluate_bracket_spans(),
         "wheel_coverage": wc,
-        "corpus_gini": evaluate_corpus_gini(total_leaves=wc["total_leaves"]),
+        "corpus_gini": cg,
+        "corpus_lorenz": lor,
         "corpus_population": evaluate_corpus_population(),
     }
     if args.all_probes:

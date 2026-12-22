@@ -110,7 +110,7 @@ def _normalise(bullet):
 def git_show(repo_root, spec):
     """Content of `spec` (e.g. `HEAD:CHANGELOG.md`), or None if unavailable."""
     try:
-        res = subprocess.run(['git', 'show', spec], cwd=repo_root,
+        res = subprocess.run(['git', 'show', spec], cwd=repo_root,  # noqa: S603, S607 (fixed argv, no shell)
                              capture_output=True, text=True, encoding='utf-8',
                              errors='replace', timeout=30)
     except Exception:
@@ -120,7 +120,7 @@ def git_show(repo_root, spec):
 
 def repo_root_of(start):
     try:
-        res = subprocess.run(['git', 'rev-parse', '--show-toplevel'], cwd=start,
+        res = subprocess.run(['git', 'rev-parse', '--show-toplevel'], cwd=start,  # noqa: S603, S607 (fixed argv, no shell)
                              capture_output=True, text=True, encoding='utf-8',
                              errors='replace', timeout=30)
     except Exception:
@@ -218,20 +218,20 @@ def main():
     name = next((n for n in CHANGELOG_NAMES
                  if os.path.isfile(os.path.join(repo, n))), None)
     if name is None:
-        print(f'no changelog found in {repo} — nothing to check')
+        print('no changelog found in {0} — nothing to check'.format(repo))
         return 0
 
     if staged:
-        text = git_show(repo, f':{name}')
+        text = git_show(repo, ':{0}'.format(name))
         if text is None:
-            print(f'{name}: no index copy (untracked?) — nothing to check')
+            print('{0}: no index copy (untracked?) — nothing to check'.format(name))
             return 0
     elif ref is not None:
-        text = git_show(repo, f'{ref}:{name}')
+        text = git_show(repo, '{0}:{1}'.format(ref, name))
         if text is None:
             # Shallow clone or the changelog is new at this revision — nothing
             # to compare is not the same as a real duplicate.
-            print(f'{name}: no copy at {ref} — nothing to check')
+            print('{0}: no copy at {1} — nothing to check'.format(name, ref))
             return 0
     else:
         with open(os.path.join(repo, name), encoding='utf-8') as fh:
@@ -253,31 +253,32 @@ def main():
     note = ''
     if skipped:
         note = '  (not compared: {0})'.format(
-            ', '.join(f'{v} {k}' for k, v in sorted(skipped.items())))
+            ', '.join('{1} {0}'.format(k, v) for k, v in sorted(skipped.items())))
 
     if not dupes:
-        print(f'{name}: no duplicated entries{note}')
+        print('{0}: no duplicated entries{1}'.format(name, note))
         return 0
 
-    print(f'{name}: {len(dupes)} entr(y/ies) duplicated, {sum(len(h) for _, h in dupes)} copies total{note}\n')
+    print('{0}: {1} entr(y/ies) duplicated, {2} copies total{3}\n'.format(
+        name, len(dupes), sum(len(h) for _, h in dupes), note))
     for entry, hits in dupes:
         sections = sorted(set(s for s, _ in hits))
         head = entry.split('\n')[0]
         extra = entry.count('\n')
-        print(f'{len(hits)}x across {len(sections)} section(s):')
+        print('{0}x across {1} section(s):'.format(len(hits), len(sections)))
         print('  {0}{1}'.format(head[:120], '…' if len(head) > 120 else ''))
         if extra:
-            print(f'  (+{extra} continuation line(s), identical in every copy)')
+            print('  (+{0} continuation line(s), identical in every copy)'.format(extra))
         for section, lineno in hits:
-            print(f'    line {lineno:<6} {section}')
+            print('    line {0:<6} {1}'.format(lineno, section))
         print()
 
     print('Each entry belongs to exactly ONE section. To find which, take the')
     print('commit that introduced it and the earliest tag containing it:')
-    print(f'  git log -S"<distinctive words>" --oneline -- {name}')
+    print('  git log -S"<distinctive words>" --oneline -- {0}'.format(name))
     print('  git tag --contains <sha> --sort=creatordate | head -1')
     print('Keep the copy in that version\'s section; delete the others.')
-    print(f'If a line legitimately repeats, add a substring of it to {ALLOW_FILE}.')
+    print('If a line legitimately repeats, add a substring of it to {0}.'.format(ALLOW_FILE))
     return 1
 
 

@@ -1,10 +1,22 @@
 #!/usr/bin/env node
 /**
  * Generate per-node hint-coverage dashboard from docs/drumam/index.html (W1.4).
- * Writes reports/DRUMAM_HINT_COVERAGE_15-12-2026.md.
+ * Writes reports/DRUMAM_HINT_COVERAGE.md; pass --date=YYYY-MM-DD to record a new date.
  */
 import fs from 'node:fs';
 import vm from 'node:vm';
+
+const outPath = 'reports/DRUMAM_HINT_COVERAGE.md';
+const existing = fs.existsSync(outPath) ? fs.readFileSync(outPath, 'utf8') : null;
+const dateArgs = process.argv.slice(2).filter(arg => arg === '--date' || arg.startsWith('--date='));
+const stamp = dateArgs.length
+  ? dateArgs[0].slice('--date='.length)
+  : existing?.match(/^_Generated: ([0-9-]+) from /m)?.[1];
+const date = /^\d{4}-\d{2}-\d{2}$/.test(stamp ?? '') ? new Date(stamp) : null;
+if (dateArgs.length > 1 || !date || !Number.isFinite(date.valueOf()) || date.toISOString().slice(0, 10) !== stamp) {
+  console.error('Supply a valid report date using --date=YYYY-MM-DD.');
+  process.exit(2);
+}
 
 const html = fs.readFileSync('docs/drumam/index.html', 'utf8');
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n');
@@ -92,7 +104,7 @@ const pct = (n, d) => (d ? ((n / d) * 100).toFixed(1) + '%' : '0.0%');
 const lines = [
   '# Drumam Per-Node Hint Coverage Dashboard (W1.4)',
   '',
-  '_Generated: 15-12-2026 from `docs/drumam/index.html` (`CANONICAL_DB`)_',
+  `_Generated: ${stamp} from \`docs/drumam/index.html\` (\`CANONICAL_DB\`)_`,
   '',
   '| Node | Total | Hinted | Agree | Ambiguous | Other | No Suggestion | Coverage |',
   '|---|---:|---:|---:|---:|---:|---:|---:|',
@@ -104,13 +116,11 @@ const lines = [
   '',
 ];
 
-const outPath = 'reports/DRUMAM_HINT_COVERAGE_15-12-2026.md';
 const content = lines.join('\n');
 // --check (retro 16-12-2026, candidate 3): parity gate wired into
 // scripts/run_all_checks.py; a report describing a different page than the
 // committed one fails instead of drifting silently.
 if (process.argv.includes('--check')) {
-  const existing = fs.existsSync(outPath) ? fs.readFileSync(outPath, 'utf8') : null;
   if (existing !== content) {
     console.error(`hint-coverage gate: ${outPath} is out of date - regenerate:`);
     console.error('  node scripts/hint_coverage_dashboard.mjs');

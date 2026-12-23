@@ -1,0 +1,119 @@
+{
+  "source_gold": "samasacakra/top1000/data/sc_h2_frozen_gold.tsv",
+  "n_gold_total": 100,
+  "n_canon_overlap": 0,
+  "overlap_ids": [],
+  "n_ood": 100,
+  "n_ood_tp": 53,
+  "n_ood_bv": 47,
+  "canon_size": 204,
+  "w12_lexicon": {
+    "ind_entries": 13,
+    "pos_entries": 232,
+    "ood_ind_hits": 0,
+    "ood_known_splits_hits": 0,
+    "ood_stem1_hits": 26,
+    "ood_stem2_hits": 33,
+    "ood_both_stems_hits": 14
+  },
+  "by_node": {
+    "ask_bv_role": {
+      "n": 100,
+      "hinted": 2,
+      "cov": 0.02,
+      "cov_ci95": [
+        0.0055,
+        0.07
+      ],
+      "agree": 2,
+      "ambiguous": 0,
+      "harmful": 0,
+      "harm_rate": 0.0,
+      "harm_ci95": [
+        0.0,
+        0.037
+      ],
+      "harm_among_hinted": 0.0,
+      "other": 0,
+      "no_suggestion": 98
+    },
+    "check_avyayi": {
+      "n": 100,
+      "hinted": 0,
+      "cov": 0.0,
+      "cov_ci95": [
+        0.0,
+        0.037
+      ],
+      "agree": 0,
+      "ambiguous": 0,
+      "harmful": 0,
+      "harm_rate": 0.0,
+      "harm_ci95": [
+        0.0,
+        0.037
+      ],
+      "harm_among_hinted": 0.0,
+      "other": 0,
+      "no_suggestion": 100
+    },
+    "ask_dvandva": {
+      "n": 100,
+      "hinted": 100,
+      "cov": 1.0,
+      "cov_ci95": [
+        0.963,
+        1.0
+      ],
+      "agree": 89,
+      "ambiguous": 9,
+      "harmful": 2,
+      "harm_rate": 0.02,
+      "harm_ci95": [
+        0.0055,
+        0.07
+      ],
+      "harm_among_hinted": 0.02,
+      "other": 0,
+      "no_suggestion": 0
+    }
+  },
+  "total": {
+    "n_checks": 300,
+    "hinted": 102,
+    "cov": 0.34,
+    "cov_ci95": [
+      0.2887,
+      0.3953
+    ],
+    "agree": 91,
+    "ambiguous": 9,
+    "harmful": 2,
+    "harm_rate": 0.0067,
+    "harm_ci95": [
+      0.0018,
+      0.024
+    ],
+    "harm_among_hinted": 0.0196,
+    "other": 0,
+    "no_suggestion": 198
+  },
+  "harm_examples": [
+    {
+      "node": "ask_dvandva",
+      "id": "sangram_p4#230412",
+      "compound": "huta-bhāgāḥ",
+      "gold_class": "bahuvrihi",
+      "expected": "no",
+      "suggested": "yes"
+    },
+    {
+      "node": "ask_dvandva",
+      "id": "sangram_p4#3069815",
+      "compound": "anyonya-prayojakāḥ",
+      "gold_class": "tatpurusa",
+      "expected": "no",
+      "suggested": "yes"
+    }
+  ]
+}

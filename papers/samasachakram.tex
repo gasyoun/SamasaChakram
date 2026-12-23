@@ -1,6 +1,6 @@
 % ACL/EMNLP-style two-column system & evaluation manuscript for SamasaChakram.
 % Build with XeLaTeX + BibTeX (see papers/README.md).
-% Every quantitative claim matches a committed script/report on origin/main (11f32b5).
+% Every quantitative claim matches a committed script/report on origin/main (post-PR #229).
 \documentclass[11pt,letterpaper,twocolumn]{article}
 
 \usepackage[letterpaper,top=1in,bottom=1in,left=0.8in,right=0.8in,columnsep=0.25in]{geometry}
@@ -75,7 +75,7 @@
 \maketitle
 
 \begin{abstract}
-Sanskrit nominal compounds (\emph{sam\={a}sa}) combine recursive constituency, sandhi-fused boundaries, and exocentric semantics, challenging both neural parsers and learners. Existing computational benchmarks focus on coarse 4-class tagging or large-scale sequence labeling, while classroom charts frequently conflate corpus frequencies, unverified heuristics, and family-level proxy diagrams. We present \textbf{SamasaChakram}, an open, fail-closed pedagogical framework and reproducible evaluation suite built from a single taxonomy source (\textbf{4} classes, \textbf{9} families, $N{=}\mathbf{58}$ leaves), \textbf{43/58} exact-word \emph{Klammerdiagramm} bracket plates (\textbf{0} proxy links, precision $1.0000$, recall $0.7414$, $F_{0.5}{=}0.9348$), the interactive \emph{Drumam} decision tree ($204$ anchored entries, $71.0\%$ hint coverage over $1{,}354$ reachable steps, \textbf{0} harmful hints), and \textbf{21} unified offline CI gates. Evaluating registered hypotheses (\texttt{SC-H1}--\texttt{SC-H13}), we find that: (i)~across 4 model families ($N{=}18$ matched compounds, \texttt{human$\times$model}), fine-grained 58-way accuracy decays with constituent depth ($\rho{=}0.3401$--$0.5289$), and self-reported LLM confidences fail abstention gating at depth $d{\ge}3$ ($\text{ECE}{=}0.4927$--$0.7273$) whereas logprob-calibrated \texttt{jev-1.13.0} retains precision $1.0000$ ($5/5$); (ii)~monotonic branching baselines achieve $0/10$ Exact Match on $n{\ge}4$ approved ASTs ($N{=}19$); (iii)~all $6$ cross-family pairs remain below $\kappa{<}0.65$ on non-\emph{tatpuru\d{s}a} subtypes ($N{=}6$; 4-rater $\alpha{=}0.3664$); (iv)~on a frozen sandhied DCS benchmark ($N{=}200$, keyed by $(\text{id},\text{surface})$ after fixing $6$ duplicate-ID collisions), full-sentence context raises remote DharmaMitra ByT5 validity from $84.5\%$ to $97.0\%$, Exact Match from $0.6550$ to $0.8650$ ($+21.0$~pp), and cuts harm $7\times$ ($0.0350{\to}0.0050$); (v)~unigram stem priors fail OOD transfer ($N{=}725$ pool, \textsc{defer}); and (vi)~exact-form lexicon absence climbs from $0.5466$ ($2$-member) to $1.0000$ ($4{+}$ members, $N{=}1{,}000$). Human trials (\emph{Sitting A/B}) remain \pending{} and neural DepNeCTI evaluation is \blocked{} pending local PyTorch weights; no human results are fabricated.
+Sanskrit nominal compounds (\emph{sam\={a}sa}) combine recursive constituency, sandhi-fused boundaries, and exocentric semantics, challenging both neural parsers and learners. Existing computational benchmarks focus on coarse 4-class tagging or large-scale sequence labeling, while classroom charts frequently conflate corpus frequencies, unverified heuristics, and family-level proxy diagrams. We present \textbf{SamasaChakram}, an open, fail-closed pedagogical framework and reproducible evaluation suite built from a single taxonomy source (\textbf{4} classes, \textbf{9} families, $N{=}\mathbf{58}$ leaves), \textbf{43/58} exact-word \emph{Klammerdiagramm} bracket plates (\textbf{0} proxy links, precision $1.0000$, recall $0.7414$, $F_{0.5}{=}0.9348$), the interactive \emph{Drumam} decision tree ($204$ anchored entries, \textbf{71.0\%} in-sample hint coverage with \textbf{0} harmful hints vs.\ \textbf{34.0\%} [$0.289,0.395$] OOD coverage and $2/300$ harmful hints on $N{=}100$ unseen compounds), and \textbf{21} unified offline CI gates. Evaluating registered hypotheses (\texttt{SC-H1}--\texttt{SC-H13}) with stdlib Wilson 95\% CIs, bootstrap intervals, and exact/permutation tests, we find that: (i)~across 4 model families ($N{=}18$ matched compounds, \texttt{human$\times$model}), fine-grained 58-way accuracy correlates negatively with depth ($\rho{=}0.3401$--$0.5289$, permutation $p{=}0.0333$--$0.1665$), and self-reported LLM confidences fail abstention gating at depth $d{\ge}3$ ($\text{ECE}{=}0.4927$--$0.7273$) whereas logprob-calibrated \texttt{jev-1.13.0} retains precision $1.0000$ ($5/5$, 95\% CI [$0.566,1.000$]); (ii)~monotonic branching baselines achieve $0/10$ Exact Match on $n{\ge}4$ approved ASTs ($N{=}19$); (iii)~all $6$ cross-family pairs remain below $\kappa{<}0.65$ on non-\emph{tatpuru\d{s}a} subtypes ($N{=}6$, wide bootstrap CIs up to $1.000$; 4-rater $\alpha{=}0.3664$); (iv)~on a frozen sandhied DCS benchmark ($N{=}200$, keyed by $(\text{id},\text{surface})$ after fixing $6$ duplicate-ID collisions), full-sentence context raises remote DharmaMitra ByT5 validity from $84.5\%$ to $97.0\%$, Exact Match from $0.6550$ to $0.8650$ ($+21.0$~pp, exact McNemar $p{<}10^{-6}$), and cuts harm $7\times$ ($0.0350{\to}0.0050$, $p{=}0.03125$); (v)~unigram stem priors fail OOD transfer ($N{=}725$ pool, \textsc{defer}); and (vi)~exact-form lexicon absence climbs from $0.5466$ ($2$-member) to $1.0000$ ($4{+}$ members, $N{=}1{,}000$). Human trials (\emph{Sitting A/B}) remain \pending{} and neural DepNeCTI evaluation is \blocked{} pending local PyTorch weights; no human results are fabricated.
 \end{abstract}
 
 \section{Introduction}
@@ -137,7 +137,7 @@ The interactive wheel (\repofile{docs/index.html}, built by \repofile{build_sama
 \begin{itemize}
     \item \textbf{\emph{Klammerdiagramm} Teaching Pack:} $N{=}55$ rendered examples (\textbf{37} approved, \textbf{18} withheld: $17$ Month-2 batch-1 exact-word plates awaiting pack review + $1$ superseded historical calibration plate, \texttt{uddama-plate-historical}, vote D5). Directory \repofile{klammerdiagramm/} contains $58$ SVG plates and $59$ JSON configs.
     \item \textbf{Five-Lesson Pilot \& Assessed Rubric:} \repofile{pilot_data.json} drives $5$ static lessons (\repofile{docs/uroki/}) and $67$ section anchors (\repofile{docs/paragrafy/}). \repofile{assessment_data.json} defines $4$ items (\emph{simple}, \emph{nested}, \emph{context}, \emph{unseen}), $3$ readiness gates, and a two-skill rubric ($0$--$3$ each, $\text{total\_max}{=}6$; the classifier never assigns learner grades).
-    \item \textbf{\emph{Drumam} Decision Tree:} $15$ nodes and $24$ terminal results (\repofile{docs/drumam/index.html}), generated deterministically with its trainer (\repofile{docs/drumam/samasa_trainer.html}) by \repofile{scripts/build_drumam.mjs}. Under confirmed D-6 policy, strict offline MW lexicon hints (\repofile{w12_mw_lexicon.js}), attested splits (\repofile{attested_splits.js}), and MW slot-mates raise coverage to \textbf{71.0\%} ($961/1{,}354$ reachable steps: $865$ agree, $84$ ambiguous, $12$ other, $393$ no suggestion) with \textbf{0} harmful hints across all $204$ canonical entries (\repofile{reports/DRUMAM_HINT_COVERAGE_23-12-2026.md}).
+    \item \textbf{\emph{Drumam} Decision Tree \& Core-8 Socratic Prototype:} $15$ nodes and $24$ terminal results (\repofile{docs/drumam/index.html}, XSS-escaped with CSP and scanned by CodeQL JS), generated deterministically with its trainer (\repofile{docs/drumam/samasa_trainer.html}) by \repofile{scripts/build_drumam.mjs} (UTF-8 byte budget enforced; $1{,}228$ dead \texttt{VERB}-tagged entries stripped from \texttt{FIRST\_MEMBERS\_LIST}). Under confirmed D-6 policy (\repofile{docs/adr/0007-semantic-hint-zero-harm-policy.md}), \repofile{w12_mw_lexicon.js} ($13$ \texttt{ind}, $232$ \texttt{pos} entries scoped strictly to \texttt{CANONICAL\_DB}/\texttt{KNOWN\_SPLITS}), attested splits, and MW slot-mates yield \textbf{71.0\%} \emph{in-sample} coverage ($961/1{,}354$ steps, \textbf{0} harmful across $204$ canonical entries; \repofile{reports/DRUMAM_HINT_COVERAGE_23-12-2026.md}). On unseen compounds, coverage drops sharply (see \S\ref{sec:ood-hints}). A standalone Core-8 Socratic prototype (\repofile{docs/didactics-proto/index.html}, \texttt{PR \#228}) implements 4-mode \emph{pradh\={a}na} display (\emph{tatpuru\d{s}a} right, \emph{avyay\={i}bh\={a}va} left, \emph{bahuvr\={i}hi} external \emph{anyapad\={a}rtha}, \emph{dvandva} headless) without pre-reveal spoilers.
 \end{itemize}
 
 \subsection{Resource Composition and Frequency Discipline}
@@ -172,8 +172,8 @@ Subtype Probes & $N{=}18$ items & Apache~2.0 & $58$-way leak-free gloss + \emph{
 
 SamasaChakram enforces a hard boundary between \emph{shipping gates} and \emph{research metrics}:
 \begin{itemize}
-    \item \textbf{Shipping hard gates ($21$ unified CI checks):} \repofile{scripts/run_all_checks.py} runs the exact same gate list locally (\texttt{just check}) and in GitHub Actions, covering pytest unit suites, \repofile{eval_sandhi_split.py}, \repofile{check_quiz.py}, \repofile{check_frequency.py} + \texttt{--selftest} (parse-back + mutation refusal), \repofile{check_top1000.py}, \repofile{check_rules.py}, \repofile{check_historical_plate.py}, \repofile{build_drumam.mjs --check}, \repofile{hint_coverage_dashboard.mjs --check}, \repofile{clickthrough.test.mjs}, \repofile{trainer.test.mjs}, \repofile{attested_splits.test.mjs}, \repofile{check_route_pilot.py}, \repofile{check_scharf_receipt.py}, and \repofile{check_repo_truth.py} (checking $76$ local links and manual counts across $5$ core docs). Standalone \repofile{check_pilot.py} verifies $267/267$ invariants.
-    \item \textbf{Research metrics:} Reported unconditionally with explicit $N{=}$ denominators, Wilson 95\% CIs \citep{wilson-1927-probable}, macro-$F_1$, micro-$F_{0.5}$, ECE, Spearman $\rho$, Gini, Cohen's $\kappa$ \citep{cohen-1960-coefficient}, Krippendorff's $\alpha$ \citep{krippendorff-2011-computing}, and harm/abstention rates. External API results are frozen verbatim as JSON snapshots so CI stays 100\% offline-deterministic.
+    \item \textbf{Shipping hard gates ($21$ unified CI checks):} \repofile{scripts/run_all_checks.py} runs the exact same gate list locally (\texttt{just check}) and in GitHub Actions, covering pytest unit suites (including \repofile{test_stats.py} and \repofile{test_eval_drumam_ood_hints.py}), \repofile{eval_sandhi_split.py}, \repofile{check_quiz.py}, \repofile{check_frequency.py} + \texttt{--selftest} (parse-back + mutation refusal), \repofile{check_top1000.py}, \repofile{check_rules.py}, \repofile{check_historical_plate.py}, \repofile{build_drumam.mjs --check} (UTF-8 bytes), \repofile{hint_coverage_dashboard.mjs --check}, \repofile{clickthrough.test.mjs}, \repofile{trainer.test.mjs}, \repofile{attested_splits.test.mjs}, \repofile{check_route_pilot.py}, \repofile{check_scharf_receipt.py}, \repofile{check_example_pack.py}, \repofile{check_pilot.py} ($267/267$), \repofile{check_assessment.py} ($68/68$), \repofile{check_didactics_proto.mjs} ($128$ states), \repofile{security_and_bloat.test.mjs}, and \repofile{check_repo_truth.py} (fail-loud link, count, ADR, and \repofile{papers/} parity checks).
+    \item \textbf{Research metrics:} Computed via stdlib \repofile{scripts/_stats.py} with explicit $N{=}$ denominators, Wilson 95\% CIs \citep{wilson-1927-probable}, seeded percentile bootstrap CIs ($2{,}000$ resamples) for Cohen's $\kappa$ \citep{cohen-1960-coefficient} and Krippendorff's $\alpha$ \citep{krippendorff-2011-computing}, seeded permutation $p$-values ($20{,}000$ shuffles) for Spearman $\rho$, exact two-sided McNemar tests for paired binary outcomes, macro-$F_1$, micro-$F_{0.5}$, ECE, Gini, and harm/abstention rates. External API results are frozen verbatim as JSON snapshots so CI stays 100\% offline-deterministic.
 \end{itemize}
 
 \section{Hypothesis Ledger and Protocol}
@@ -214,19 +214,19 @@ All four model families answered the identical leak-free 58-way subtype prompt (
 
 \begin{table*}[t]
 \centering
-\footnotesize
-\setlength{\tabcolsep}{4pt}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
 \toprule
-\textbf{Model (\texttt{human$\times$model}, $N{=}18$)} & $\boldsymbol{\rho}$ & \textbf{All Acc} & \textbf{All mF1} & \textbf{$d{=}1$ ($5$)} & \textbf{$d{=}2$ ($2$)} & \textbf{$d{\ge}3$ ($11$)} & \textbf{$d{\ge}3$ ECE} & \textbf{Gate$\ge$0.6 C/P} \\
+\textbf{Model (\texttt{human$\times$model}, $N{=}18$)} & $\boldsymbol{\rho}$ ($p_{\text{perm}}$) & \textbf{All Acc [95\% CI]} & \textbf{mF1} & \textbf{$d{=}1$ ($5$)} & \textbf{$d{=}2$ ($2$)} & \textbf{$d{\ge}3$ ($11$)} & \textbf{$d{\ge}3$ ECE} & \textbf{Gate$\ge$0.6 C/P [95\% CI]} \\
 \midrule
-\texttt{jev-1.13.0} & $0.5289$ & $0.6111$ & $0.5263$ & $1.0000$ & $0.5000$ & $0.4545$ & $\mathbf{0.0509}$ & $0.6111\,/\,\mathbf{1.0000}$ \\
-\texttt{nemotron-3.5-lightning} & $0.5289$ & $0.6111$ & $0.5344$ & $1.0000$ & $0.5000$ & $0.4545$ & $0.4927$ & $1.0000\,/\,0.6111$ \\
-\texttt{deepseek-flash} & $0.3401$ & $0.5000$ & $0.4444$ & $0.8000$ & $0.5000$ & $0.3636$ & $0.5073$ & $1.0000\,/\,0.5000$ \\
-\texttt{qwen/qwen4-35b-a3b} & $0.4501$ & $0.3889$ & $0.3241$ & $0.8000$ & $0.5000$ & $0.1818$ & $0.7273$ & $1.0000\,/\,0.3889$ \\
+\texttt{jev-1.13.0} & $0.529$ ($0.033$) & $0.611$ [$0.39,0.80$] & $0.526$ & $1.000$ & $0.500$ & $0.455$ & $\mathbf{0.051}$ & $0.611\,/\,\mathbf{1.000}$ [$0.74,1.00$] \\
+\texttt{nemotron-3.5-lightning} & $0.529$ ($0.033$) & $0.611$ [$0.39,0.80$] & $0.534$ & $1.000$ & $0.500$ & $0.455$ & $0.493$ & $1.000\,/\,0.611$ [$0.39,0.80$] \\
+\texttt{deepseek-flash} & $0.340$ ($0.167$) & $0.500$ [$0.29,0.71$] & $0.444$ & $0.800$ & $0.500$ & $0.364$ & $0.507$ & $1.000\,/\,0.500$ [$0.29,0.71$] \\
+\texttt{qwen/qwen4-35b-a3b} & $0.450$ ($0.071$) & $0.389$ [$0.20,0.61$] & $0.324$ & $0.800$ & $0.500$ & $0.182$ & $0.727$ & $1.000\,/\,0.389$ [$0.20,0.61$] \\
 \bottomrule
 \end{tabular*}
-\caption{Depth-stratified 58-way subtype accuracy, macro-F1, $d{\ge}3$ Expected Calibration Error (ECE), and \texttt{conf\,$\ge$\,0.60} selective-gating coverage/precision (\repofile{reports/SC_H1_DEPTH_AND_SPAN_EVAL_2026-12-16.md}). Full model ID for Nemotron: \texttt{nvidia/nemotron-3.5-lightning-30b-a3b}. Overall ECE: \texttt{jev} $0.0106$, \texttt{nemotron} $0.3372$, \texttt{deepseek} $0.3789$, \texttt{qwen} $0.5406$.}
+\caption{Depth-stratified 58-way subtype accuracy (Wilson 95\% CIs), macro-F1, permutation $p$-values for Spearman $\rho$ ($20{,}000$ shuffles, \repofile{scripts/_stats.py}), $d{\ge}3$ Expected Calibration Error (ECE), and \texttt{conf\,$\ge$\,0.60} selective-gating coverage/precision (\repofile{reports/SC_H1_DEPTH_AND_SPAN_EVAL_2026-12-16.md}). Full model ID for Nemotron: \texttt{nvidia/nemotron-3.5-lightning-30b-a3b}. Overall ECE: \texttt{jev} $0.0106$, \texttt{nemotron} $0.3372$, \texttt{deepseek} $0.3789$, \texttt{qwen} $0.5406$.}
 \label{tab:sch1}
 \end{table*}
 
@@ -263,7 +263,7 @@ All four model families answered the identical leak-free 58-way subtype prompt (
 
 Three findings stand out:
 \begin{enumerate}
-    \item \textbf{Consistent depth decay (\texttt{SC-H1} \textsc{confirmed}):} Spearman $\rho$ (depth vs.\ error) is positive in every family ($0.3401$--$0.5289$), dropping from $0.80$--$1.00$ at $d{=}1$ to $0.1818$--$0.4545$ at $d{\ge}3$.
+    \item \textbf{Consistent directional depth decay (\texttt{SC-H1} \textsc{confirmed}, power-limited at $N{=}18$):} Spearman $\rho$ (depth vs.\ error) is positive in every family ($0.340$--$0.529$), significant at $\alpha{=}0.05$ for \texttt{jev-1.13.0} and \texttt{nemotron-3.5} ($p_{\text{perm}}{=}0.0333$), marginal for \texttt{qwen4-35b} ($p_{\text{perm}}{=}0.0709$), and underpowered for \texttt{deepseek-flash} ($p_{\text{perm}}{=}0.1665$). Wilson CIs overlap substantially across strata ($d{=}2$ has only $N{=}2$), underscoring the need for \emph{Sitting A} expansion.
     \item \textbf{Calibration split (\texttt{SC-H11} \textsc{partial}):} Only logprob-calibrated \texttt{jev-1.13.0} preserves $1.0000$ gated precision at $d{\ge}3$ ($5/5$) by abstaining on $6/11$ ($54.5\%$). Generative JSON-confidence models never abstain ($\text{cov}{=}1.0000$, mean conf $0.8789$--$0.9483$), driving $d{\ge}3$ ECE to $0.4927$--$0.7273$. Self-reported LLM confidences must \emph{never} gate learner hints without post-hoc calibration.
     \item \textbf{Coarse vs.\ fine separation and bias modes:} Rolling 58-way predictions onto the $4$ SaCTI macro-classes (\emph{avyay\={i}bh\={a}va}: $1$, \emph{tatpuru\d{s}a}: $12$, \emph{bahuvr\={i}hi}: $3$, \emph{dvandva}: $2$) shows \texttt{nemotron-3.5} reaching \textbf{0.8889} ($16/18$, macro-F1 $0.8474$, $\kappa{=}0.7551$), versus \texttt{deepseek-flash} $0.7222$ ($13/18$, mF1 $0.4917$), \texttt{jev-1.13.0} $0.6667$ ($12/18$, mF1 $0.6292$), and \texttt{qwen4-35b} $0.6667$ ($12/18$, mF1 $0.4048$). Error audits reveal two systematic biases: \emph{\d{s}a\d{s}\d{t}h\={i}-collapse} (\texttt{deepseek-flash}: $6/9$ misses; \texttt{qwen4-35b}: $11/18$ predictions on \emph{\d{s}a\d{s}\d{t}h\={i}}/\emph{\d{s}a\d{s}\d{t}hyartha}) and \emph{index-0 position bias} (\texttt{nemotron-3.5}: $5/7$ fine misses on \texttt{prathama}, option~0).
 \end{enumerate}
@@ -302,33 +302,33 @@ Crucially, right-to-left \emph{semantic reading} does \emph{not} imply right-bra
 
 \textbf{Bug fix:} Prior to 15~December~2026, \repofile{scripts/eval_cross_family_kappa.py} filtered non-\emph{tatpuru\d{s}a} items via a substring list (\texttt{NON\_TATPURUSA\_PREFIXES}) that erroneously matched \texttt{"dv"} inside \texttt{samahare-dvigu} (a \emph{tatpuru\d{s}a}) while missing \texttt{itaretara} (\emph{dvandva}) and \texttt{sasthyartha} (\emph{bahuvr\={i}hi}), yielding a spurious $N{=}5$, $\kappa{=}1.0000$. Taxonomy-grounded lookup corrects \texttt{jev-1.13.0} to $N{=}6$ ($4/6{=}66.7\%$, $\kappa{=}0.6250$, $\alpha{=}0.6452$).
 
-Table~\ref{tab:sch6} reports channel-separated agreement. All \textbf{6/6} pairwise \texttt{model$\times$model} comparisons stay below $\kappa{<}0.65$ on non-\emph{tatpuru\d{s}a} subtypes ($0.1176$--$0.6250$; 4-rater nominal $\alpha{=}0.3664$ non-TP, $0.4415$ overall, $0.3528$ coarse 4-class), confirming \texttt{SC-H6}.
+Table~\ref{tab:sch6} reports channel-separated agreement with 2,000-resample bootstrap 95\% CIs on non-\emph{tatpuru\d{s}a} $\kappa$. All \textbf{6/6} pairwise \texttt{model$\times$model} point estimates stay below $\kappa{<}0.65$ on non-\emph{tatpuru\d{s}a} subtypes ($0.118$--$0.625$; 4-rater nominal $\alpha{=}0.3664$ non-TP, $0.4415$ overall, $0.3528$ coarse 4-class), though wide intervals on $N{=}6$ (several upper bounds reaching $1.000$ and three pairs spanning $\le 0$) reinforce why $N{\ge}50$ \emph{Sitting A} is required.
 
 \begin{table}[t]
 \centering
 \scriptsize
-\setlength{\tabcolsep}{1.8pt}
+\setlength{\tabcolsep}{1.6pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
-\textbf{Comparison} & \textbf{All ($18$) $\kappa/\alpha$} & \textbf{Non-TP ($6$)} & \textbf{Crs.\ $\kappa$} \\
+\textbf{Comparison} & \textbf{All ($18$) $\kappa/\alpha$} & \textbf{Non-TP ($6$) $\kappa$ [CI]} & \textbf{Crs.\ $\kappa$} \\
 \midrule
 \multicolumn{4}{@{}l}{\emph{Channel: \texttt{human$\times$model}}} \\
-\texttt{jev-1.13.0} & $0.5896 / 0.5977$ & $0.6250 / 0.6452$ & $0.4732$ \\
-\texttt{nemotron-3.5} & $0.5882 / 0.5882$ & $0.6250 / 0.6393$ & $\mathbf{0.7551}$ \\
-\texttt{deepseek-flash} & $0.4706 / 0.4697$ & $0.4545 / 0.4500$ & $0.4194$ \\
-\texttt{qwen4-35b} & $0.3529 / 0.3430$ & $0.2500 / 0.2542$ & $0.3415$ \\
+\texttt{jev-1.13.0} & $0.590 / 0.598$ & $0.625$ [$0.250,1.000$] & $0.473$ \\
+\texttt{nemotron-3.5} & $0.588 / 0.588$ & $0.625$ [$0.250,1.000$] & $\mathbf{0.755}$ \\
+\texttt{deepseek-flash} & $0.471 / 0.470$ & $0.455$ [$0.143,0.778$] & $0.419$ \\
+\texttt{qwen4-35b} & $0.353 / 0.343$ & $0.250$ [$0.000,0.538$] & $0.342$ \\
 \midrule
 \multicolumn{4}{@{}l}{\emph{Channel: \texttt{model$\times$model} (all $6$ pairs)}} \\
-\texttt{jev$\times$deepseek} & $0.4194 / 0.4128$ & $0.4194 / 0.4310$ & $0.3668$ \\
-\texttt{jev$\times$qwen} & $0.4175 / 0.4037$ & $0.2500 / 0.2542$ & $0.3762$ \\
-\texttt{jev$\times$nemotron} & $0.5869 / 0.5861$ & $0.6250 / 0.6393$ & $0.4518$ \\
-\texttt{deepseek$\times$qwen} & $0.5955 / 0.6045$ & $0.5385 / 0.5600$ & $0.2895$ \\
-\texttt{deepseek$\times$nemotron} & $0.3714 / 0.3452$ & $0.2941 / 0.2667$ & $0.3284$ \\
-\texttt{qwen$\times$nemotron} & $0.3165 / 0.2771$ & $0.1176 / 0.0833$ & $0.2603$ \\
-\textbf{4-model nom.\ $\alpha$} & $\mathbf{0.4415}$ & $\mathbf{0.3664}$ & $\mathbf{0.3528}$ \\
+\texttt{jev$\times$deepseek} & $0.419 / 0.413$ & $0.419$ [$0.000,0.778$] & $0.367$ \\
+\texttt{jev$\times$qwen} & $0.418 / 0.404$ & $0.250$ [$0.000,0.571$] & $0.376$ \\
+\texttt{jev$\times$nemotron} & $0.587 / 0.586$ & $0.625$ [$0.250,1.000$] & $0.452$ \\
+\texttt{deepseek$\times$qwen} & $0.596 / 0.605$ & $0.539$ [$0.077,1.000$] & $0.290$ \\
+\texttt{deepseek$\times$nemotron} & $0.371 / 0.345$ & $0.294$ [$0.000,0.571$] & $0.328$ \\
+\texttt{qwen$\times$nemotron} & $0.317 / 0.277$ & $0.118$ [$0.000,0.333$] & $0.260$ \\
+\textbf{4-model nom.\ $\alpha$} & $\mathbf{0.442}$ & $\mathbf{0.366}$ & $\mathbf{0.353}$ \\
 \bottomrule
 \end{tabular*}
-\caption{Channel-separated Cohen's $\kappa$ and Krippendorff's $\alpha$ (\repofile{reports/SC_H6_CROSS_FAMILY_AGREEMENT_2026-12-15.md}). Non-TP = non-\emph{tatpuru\d{s}a} ($\kappa/\alpha$); Crs.\ = coarse 4-class ($N{=}18$).}
+\caption{Channel-separated Cohen's $\kappa$ and Krippendorff's $\alpha$ (\repofile{reports/SC_H6_CROSS_FAMILY_AGREEMENT_2026-12-15.md}; bootstrap 95\% CIs from \repofile{scripts/eval_cross_family_kappa.py}, $2{,}000$ resamples, seed \texttt{20261223}). Non-TP = non-\emph{tatpuru\d{s}a} ($N{=}6$); Crs.\ = coarse 4-class ($N{=}18$).}
 \label{tab:sch6}
 \end{table}
 
@@ -367,7 +367,7 @@ Because stripping hyphens from manifest examples yields hiatus rather than true 
 \label{tab:sch7}
 \end{table*}
 
-\texttt{SC-H7} yields a \textsc{mixed} (architecture-dependent) verdict: \texttt{drumam\_once} confirms decay ($0.8376{\to}0.5861$ $F_{0.5}$, EM $0.5750{\to}0.0000$), while naive recursion \texttt{drumam\_rec} severely over-splits ($47.0\%$ harm) and is banned from hints. On DharmaMitra, the controlled \textbf{paired lift} from bare-token to full-sentence context is striking: valid responses jump $169/200$ ($84.5\%$) $\to 194/200$ ($97.0\%$, $+12.5$~pp; $191/200$ non-oracle aligned), coverage $+0.165$, $F_{0.5}$ $+0.0614$, EM $131{\to}173/200$ ($+21.0$~pp), FirstAcc $+0.2000$, and harm drops $7\times$ ($7/200{\to}1/200$). Auditing all $17/191$ non-exact valid parses finds: \textbf{1} boundary-harm case (\emph{sa-v\d{r}\d{s}\d{n}i-...}, comitative \emph{sa-} granularity disagreement), \textbf{2} unsplit lexicalized epithets (\emph{da\d{n}\d{d}adh\={a}rasya}, \emph{aj\={a}ta\'{s}atrus}), and \textbf{14} boundary-exact normalization diffs ($8$ \emph{-as/-us} vs.\ \emph{-a\d{h}/-u\d{h}}, $4$ DCS gold/surface diffs, $2$ stem-vowel diffs). \textbf{Overlap caveat:} Because \texttt{sanskrit5-multitask} trains on DCS epics, absolute $F_{0.5}{=}0.9855$ is \emph{not} an OOD score; only the paired bare-vs-context delta is controlled. Also, $5/200$ full sentences still returned all-underscore blanks and $3/200$ truncated leading tokens on the remote endpoint.
+\texttt{SC-H7} yields a \textsc{mixed} (architecture-dependent) verdict: \texttt{drumam\_once} confirms decay ($0.8376{\to}0.5861$ $F_{0.5}$, EM $0.5750{\to}0.0000$, 95\% CI [$0.000,0.046$]), while naive recursion \texttt{drumam\_rec} severely over-splits ($47.0\%$ harm, 95\% CI [$0.402,0.539$]) and is banned from hints. On DharmaMitra, the controlled \textbf{paired lift} from bare-token to full-sentence context is statistically significant: valid responses jump $169/200$ ($84.5\%$) $\to 194/200$ ($97.0\%$, $+12.5$~pp; $191/200$ non-oracle aligned), coverage $+0.165$, $F_{0.5}$ $+0.0614$, EM $0.6550$ [$0.587,0.717$] $\to 0.8650$ [$0.811,0.906$] ($131{\to}173/200$, $+21.0$~pp, discordant $6$ bare-only vs.\ $48$ context-only, exact two-sided McNemar $p{<}10^{-6}$), FirstAcc $0.7100{\to}0.9100$, and harm drops $7\times$ ($0.0350$ [$0.017,0.071$] $\to 0.0050$ [$0.001,0.028$], discordant $6$ vs.\ $0$, exact McNemar $p{=}0.03125$). Auditing all $17/191$ non-exact valid parses finds: \textbf{1} boundary-harm case (\emph{sa-v\d{r}\d{s}\d{n}i-...}, comitative \emph{sa-} granularity disagreement), \textbf{2} unsplit lexicalized epithets (\emph{da\d{n}\d{d}adh\={a}rasya}, \emph{aj\={a}ta\'{s}atrus}), and \textbf{14} boundary-exact normalization diffs ($8$ \emph{-as/-us} vs.\ \emph{-a\d{h}/-u\d{h}}, $4$ DCS gold/surface diffs, $2$ stem-vowel diffs). \textbf{Overlap caveat:} Because \texttt{sanskrit5-multitask} trains on DCS epics, absolute $F_{0.5}{=}0.9855$ is \emph{not} an OOD score; only the paired bare-vs-context delta is controlled. Also, $5/200$ full sentences still returned all-underscore blanks and $3/200$ truncated leading tokens on the remote endpoint.
 
 \subsection{Multi-Source Prior Ablation (\texttt{SC-H2} \texorpdfstring{\textsc{defer}}{DEFER})}
 
@@ -460,6 +460,10 @@ $4{+}$ members & $58$ & $0$ & $0$ & $0$ & $58$ ($100.0\%$) \\
 
 \textbf{Legacy \repofile{top1000_typed.tsv} audit (W3.1/W3.2):} Re-syncing \repofile{rules.json} to live \emph{Drumam} (\repofile{reports/W3_1_2_TOP1000_DRUMAM_AUDIT_2026-12-16.md}) showed why \repofile{top1000_typed.tsv} is \emph{invalid} for subtype frequency claims: pure zero-shot offline \texttt{classify()} covers $0/1{,}000$; legacy rows collapse $816/1{,}000$ into \emph{\d{s}a\d{s}\d{t}h\={i}} ($518$) or \emph{dvit\={i}y\={a}} ($298$) with $0$ BV/DV/AV; its H989 holdout ($44/60{=}0.7333$) merely equals the \emph{tatpuru\d{s}a} majority baseline; on $N{=}5$ \texttt{CANONICAL\_DB} overlaps it scores $2/5{=}0.4000$ (mF1 $0.2857$); and on $N{=}14$ unique external gold overlaps it scores $0.7857$ (95\% Wilson CI $[0.5241,0.9243]$, equal to majority, mF1 $0.2933$). One circular import into \repofile{trainer_data.js} (\emph{atharv\={a}\.{n}girasa\d{h}}, mislabeled \emph{\d{s}a\d{s}\d{t}h\={i}} instead of \emph{dvandva}) was caught and remediated (\texttt{PR \#180}).
 
+\textbf{In-sample vs.\ OOD \emph{Drumam} hint evaluation:}
+\label{sec:ood-hints}
+Because \repofile{build_w12_mw_lexicon.py} caches MW tags solely for the $204$ \texttt{CANONICAL\_DB} words and $239$ \texttt{KNOWN\_SPLITS} stems, the headline $71.0\%$ / $0$-harm figure is strictly \emph{in-sample}. Running live \texttt{getAutoSuggestion()} on \repofile{sc_h2_frozen_gold.tsv} ($N{=}100$ unseen compounds, $0$ \texttt{CANONICAL\_DB} overlaps; $300$ binary checks across \texttt{ask\_bv\_role}, \texttt{check\_avyayi}, and \texttt{ask\_dvandva}; \repofile{reports/DRUMAM_OOD_HINT_EVAL_23-12-2026.md}) drops overall coverage to \textbf{34.0\%} [$0.289,0.395$] ($102/300$: \texttt{ask\_bv\_role} $2/100$, \texttt{check\_avyayi} $0/100$, \texttt{ask\_dvandva} $100/100$), yields $0/100$ \texttt{W12\_MW\_LEXICON.ind} hits and $14/100$ both-stem \texttt{pos} hits, and surfaces \textbf{2} OOD harmful hints on \texttt{ask\_dvandva} ($2.0\%$ [$0.005,0.070$]: \emph{huta-bh\={a}g\={a}\d{h}} [BV] and \emph{anyonya-prayojak\={a}\d{h}} [TP] suggested \texttt{yes}). Thus ADR~0007's zero-harm invariant currently certifies the $204$-word canonical bank, not arbitrary unseen Sanskrit compounds.
+
 \section{Pending Human Trials and Pruned Diagnostics}
 
 To prevent conflating pilot design with empirical evidence, we separate unexecuted human studies and retired metrics:
@@ -490,10 +494,10 @@ Repository code and docs are released under Apache~2.0; embedded font subsets (\
 
 \section{Reproducibility Command \& Artifact Map}
 
-All tables and checks execute 100\% offline on commit \texttt{11f32b5} (\repofile{origin/main}, 23~December~2026):
+All tables and checks execute 100\% offline on \repofile{origin/main} (23~December~2026; post-\texttt{PR \#228/\#229} statistical and security hardening):
 \begin{itemize}\small\raggedright
-    \item \textbf{All 21 CI gates:} \texttt{python} \repofile{scripts/run_all_checks.py}
-    \item \textbf{Pilot metrics:} \texttt{python} \repofile{samasacakra/check_pilot.py} \texttt{--metrics} ($267/267$)
+    \item \textbf{All 21 CI gates:} \texttt{python} \repofile{scripts/run_all_checks.py} (includes \repofile{check_example_pack.py}, \repofile{check_pilot.py}, \repofile{check_assessment.py}, \repofile{check_didactics_proto.mjs}, \repofile{security_and_bloat.test.mjs}, \repofile{test_stats.py}, and \repofile{test_eval_drumam_ood_hints.py})
+    \item \textbf{OOD Drumam hints:} \texttt{python} \repofile{scripts/eval_drumam_ood_hints.py} \texttt{--write}
     \item \textbf{Tables~\ref{tab:sch1}--\ref{tab:spans}, Figs.~\ref{fig:depth-cal}--\ref{fig:lorenz}:} \texttt{python} \repofile{scripts/eval_samasachakram.py} \texttt{--all-probes}
     \item \textbf{Table~\ref{tab:sch6}:} \texttt{python} \repofile{scripts/eval_cross_family_kappa.py} \texttt{--other ...} (3 \repofile{sc_h6_*.json} sidecars)
     \item \textbf{Table~\ref{tab:sch7}:} \texttt{python} \repofile{scripts/eval_sandhi_split.py} \texttt{--bench}
@@ -501,7 +505,7 @@ All tables and checks execute 100\% offline on commit \texttt{11f32b5} (\repofil
     \item \textbf{Table~\ref{tab:sch12}:} \texttt{python} \repofile{scripts/eval_lexicon_density.py} (graceful \texttt{SKIPPED} without local Cologne exports)
     \item \textbf{W3.1/W3.2 audit:} \texttt{python} \repofile{scripts/eval_top1000_drumam_audit.py}
     \item \textbf{Drumam parity:} \texttt{node} \repofile{scripts/build_drumam.mjs} \texttt{--check} \& \texttt{node} \repofile{scripts/hint_coverage_dashboard.mjs} \texttt{--check}
-    \item \textbf{Primary reports:} \repofile{reports/SC_H1_DEPTH_AND_SPAN_EVAL_2026-12-16.md}, \repofile{reports/SC_H1_DEPNECTI_BLOCKED_2026-12-23.md}, \repofile{reports/SC_H6_CROSS_FAMILY_AGREEMENT_2026-12-15.md}, \repofile{reports/SC_H2_MULTISOURCE_PRIOR_ABLATION_2026-12-16.md}, \repofile{reports/SC_H12_LEXICON_DENSITY_2026-12-16.md}, \repofile{reports/SC_H7_DHARMAMITRA_CONTEXT_2026-12-23.md}, \repofile{reports/SC_H3_WHEEL_COVERAGE_A4_2026-12-16.md}, \repofile{reports/SC_H5_CORPUS_GINI_PARETO_2026-12-16.md}, \repofile{reports/SC_H13_IISTART_REORDERING_2026-12-16.md}.
+    \item \textbf{Primary reports:} \repofile{reports/SC_H1_DEPTH_AND_SPAN_EVAL_2026-12-16.md}, \repofile{reports/SC_H1_DEPNECTI_BLOCKED_2026-12-23.md}, \repofile{reports/SC_H6_CROSS_FAMILY_AGREEMENT_2026-12-15.md}, \repofile{reports/SC_H2_MULTISOURCE_PRIOR_ABLATION_2026-12-16.md}, \repofile{reports/SC_H12_LEXICON_DENSITY_2026-12-16.md}, \repofile{reports/SC_H7_DHARMAMITRA_CONTEXT_2026-12-23.md}, \repofile{reports/SC_H3_WHEEL_COVERAGE_A4_2026-12-16.md}, \repofile{reports/SC_H5_CORPUS_GINI_PARETO_2026-12-16.md}, \repofile{reports/SC_H13_IISTART_REORDERING_2026-12-16.md}, \repofile{reports/DRUMAM_OOD_HINT_EVAL_23-12-2026.md}, \repofile{reports/AUDIT_2026-12-23_POST_PR227.md}.
 \end{itemize}
 
 \newpage

@@ -17,6 +17,11 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
+try:
+    from scripts._stats import bootstrap_ci, wilson_ci
+except ModuleNotFoundError:  # pragma: no cover
+    from _stats import bootstrap_ci, wilson_ci
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 PROBE_PATH = REPO_ROOT / "samasacakra" / "jev-subtype-choice-results.json"
 TAXONOMY_PATH = REPO_ROOT / "samasacakra" / "samasacakra-taxonomy.json"
@@ -100,12 +105,20 @@ def is_non_tatpurusa(label: str, class_map: dict[str, str]) -> bool:
 def _agreement_block(a: list[str], b: list[str]) -> dict[str, Any]:
     n = len(a)
     agree = sum(1 for x, y in zip(a, b) if x == y)
+    pairs = list(zip(a, b))
     return {
         "n": n,
         "agree": agree,
         "agreement_rate": round(agree / n, 4) if n else 0.0,
+        "agreement_ci95": list(wilson_ci(agree, n)),
         "kappa": round(cohens_kappa(a, b), 4),
+        "kappa_ci95": list(
+            bootstrap_ci(pairs, lambda ps: cohens_kappa([x for x, _ in ps], [y for _, y in ps]))
+        ) if n else [0.0, 0.0],
         "alpha": round(krippendorff_alpha_nominal(a, b), 4),
+        "alpha_ci95": list(
+            bootstrap_ci(pairs, lambda ps: krippendorff_alpha_nominal([x for x, _ in ps], [y for _, y in ps]))
+        ) if n else [0.0, 0.0],
     }
 
 
@@ -197,7 +210,9 @@ def compute_report(
 def _fmt_block(label: str, blk: dict[str, Any]) -> str:
     return (
         f"  {label:15s} (n={blk['n']:2d}): agree={blk['agree']}/{blk['n']} "
-        f"({blk['agreement_rate']:.1%}) | kappa={blk['kappa']:.4f} | alpha={blk['alpha']:.4f}"
+        f"({blk['agreement_rate']:.1%} [{blk['agreement_ci95'][0]:.3f},{blk['agreement_ci95'][1]:.3f}]) "
+        f"| kappa={blk['kappa']:.4f} [{blk['kappa_ci95'][0]:.3f},{blk['kappa_ci95'][1]:.3f}] "
+        f"| alpha={blk['alpha']:.4f} [{blk['alpha_ci95'][0]:.3f},{blk['alpha_ci95'][1]:.3f}]"
     )
 
 

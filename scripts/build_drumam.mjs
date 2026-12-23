@@ -60,19 +60,20 @@ for (const { templatePath, jsPath, outPath, marker, extras = [] } of TARGETS) {
     built = built.replace(extra.marker, () => fs.readFileSync(extra.path, 'utf8'));
   }
 
+  const byteLen = Buffer.byteLength(built, 'utf8');
   if (isCheck) {
     const current = fs.existsSync(outPath) ? fs.readFileSync(outPath, 'utf8') : '';
     if (current !== built) {
       console.error(`OUT OF DATE: ${outPath} does not match drumam/src/* (run: node scripts/build_drumam.mjs)`);
       process.exit(1);
     }
-    if (built.length > MAX_BYTES) {
-      console.error(`BLOAT: ${outPath} is ${built.length} bytes (limit ${MAX_BYTES})`);
+    if (byteLen > MAX_BYTES) {
+      console.error(`BLOAT: ${outPath} is ${byteLen} UTF-8 bytes (limit ${MAX_BYTES})`);
       process.exit(1);
     }
-    console.log(`OK: ${outPath} is up to date (${built.length} bytes, limit ${MAX_BYTES})`);
+    console.log(`OK: ${outPath} is up to date (${byteLen} UTF-8 bytes, limit ${MAX_BYTES})`);
   } else {
     fs.writeFileSync(outPath, built, 'utf8');
-    console.log(`Built ${outPath} (${built.length} bytes)`);
+    console.log(`Built ${outPath} (${byteLen} UTF-8 bytes)`);
   }
 }

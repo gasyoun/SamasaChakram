@@ -5,6 +5,7 @@
  * as TARGETS[1], same template/data/marker and byte-identical output):
  *   - docs/drumam/index.html          from index.template.html + drumam.js
  *                                     + attested_splits.js + mw_slot_mates.js
+ *                                     + w12_mw_lexicon.js
  *   - docs/drumam/samasa_trainer.html from samasa_trainer.template.html
  *                                     + trainer_data.js
  * Usage:
@@ -27,6 +28,7 @@ const TARGETS = [
     extras: [
       { marker: '// __ATTESTED_SPLITS__', path: path.join(root, 'drumam/src/attested_splits.js') },
       { marker: '// __MW_SLOT_MATES__', path: path.join(root, 'drumam/src/mw_slot_mates.js') },
+      { marker: '// __W12_MW_LEXICON__', path: path.join(root, 'drumam/src/w12_mw_lexicon.js') },
     ],
   },
   {

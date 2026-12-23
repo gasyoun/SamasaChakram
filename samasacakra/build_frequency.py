@@ -53,6 +53,9 @@ td.src,td.lim{color:var(--ink2);font-size:.86rem}
 .band{white-space:nowrap}
 .no-type{color:var(--ink2)}
 code{font-family:'Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace;font-size:.9em}
+.lorenz-fig{margin:18px 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg,#fff)}
+.lorenz-fig svg{display:block;width:100%;height:auto;max-width:680px;font-family:inherit}
+.lorenz-fig figcaption{margin-top:8px;color:var(--ink2);font-size:.86rem;line-height:1.45}
 """
 
 
@@ -144,6 +147,175 @@ def other_source_rows(hub_text):
             f'{("<br><span class=src>Ограничение: " + inline(limit) + "</span>") if limit else ""}</td>'
             f'<td>{tag}</td><td class="src">{inline(evidence) if evidence else "—"}</td></tr>')
     return "\n".join(out)
+
+
+def _gini_values(values):
+    """Exact Gini coefficient over positive values (matches eval_samasachakram._gini)."""
+    n = len(values)
+    total = sum(values)
+    if n == 0 or total == 0:
+        return 0.0
+    s = sorted(values)
+    weighted = sum((i + 1) * v for i, v in enumerate(s))
+    return (2.0 * weighted) / (n * total) - (n + 1) / n
+
+
+def render_lorenz_figure(shares):
+    """Render deterministic SC-H5 Pareto/Lorenz step-curve SVG over all 58 leaves.
+
+    Reads only certified Table-5 shares from `pilot_data.json` (never
+    `top1000_typed.tsv` subtype labels and never measured tag codes outside
+    the `#measured` table — keeping check_frequency.py's scope canary green).
+    The 53 uncertified leaves are shaded explicitly as unmeasured mass
+    (ADR 0002), NOT padded as zeros inside the Gini calculation.
+    """
+    total_leaves = len(LEAF_IDS)
+    ordered = sorted(shares, key=lambda e: (-e["count"], e["rank"]))
+    counts = [float(e["count"]) for e in ordered]
+    total_count = int(sum(counts))
+    certified = len(ordered)
+    uncertified = max(0, total_leaves - certified)
+    gini = _gini_values(counts)
+
+    # SVG plot geometry (viewBox 680x270)
+    w, h = 680, 270
+    ml, mr, mt, mb = 52, 20, 26, 46
+    pw = w - ml - mr
+    ph = h - mt - mb
+
+    def x_pos(rank):
+        return ml + (rank / total_leaves) * pw
+
+    def y_pos(frac):
+        return mt + (1.0 - frac) * ph
+
+    step_w = pw / total_leaves
+    parts = [
+        (
+            f'<svg viewBox="0 0 {w} {h}" role="img" '
+            f'aria-label="Кривая концентрации (Парето / Лоренц) по {total_leaves} листьям: '
+            f'{certified} сертифицированных долей таблицы 5 (N = {fmt_count(total_count)}), '
+            f'{uncertified} без сертифицированной доли">'
+        ),
+        # Shaded uncertified tail (ranks 6..58)
+        (
+            f'<rect x="{x_pos(certified):.1f}" y="{mt}" '
+            f'width="{pw - (x_pos(certified) - ml):.1f}" height="{ph}" '
+            'fill="var(--line)" fill-opacity="0.28"/>'
+        ),
+        # Horizontal gridlines at 0%, 25%, 50%, 75%, 100%
+    ]
+    for pct in (0, 25, 50, 75, 100):
+        yy = y_pos(pct / 100.0)
+        dash = ' stroke-dasharray="3 3"' if 0 < pct < 100 else ""
+        parts.append(
+            f'<line x1="{ml}" y1="{yy:.1f}" x2="{ml + pw}" y2="{yy:.1f}" '
+            f'stroke="var(--line)" stroke-width="1"{dash}/>'
+        )
+        parts.append(
+            f'<text x="{ml - 8}" y="{yy + 4:.1f}" text-anchor="end" '
+            f'font-size="11" fill="var(--ink2)">{pct}%</text>'
+        )
+
+    # Individual-share Pareto bars + cumulative step curve for certified leaves
+    cum = 0.0
+    curve_pts = [f"{ml:.1f},{y_pos(0.0):.1f}"]
+    dots = []
+    for i, e in enumerate(ordered, start=1):
+        frac = e["count"] / total_count
+        cum += frac
+        bx = x_pos(i - 1)
+        by = y_pos(frac)
+        bh = mt + ph - by
+        parts.append(
+            f'<rect x="{bx + 0.6:.1f}" y="{by:.1f}" width="{max(step_w - 1.2, 2.0):.1f}" '
+            f'height="{bh:.1f}" fill="var(--ink2)" fill-opacity="0.38">'
+            f'<title>Ранг {i}: {fmt_count(e["count"])} '
+            f'({fmt_pct(frac * 100)}% от сертифицированных; '
+            f'накоплено {fmt_pct(cum * 100)}%)</title></rect>'
+        )
+        cx_left = x_pos(i - 1)
+        cx_right = x_pos(i)
+        cy = y_pos(cum)
+        curve_pts.append(f"{cx_left:.1f},{cy:.1f}")
+        curve_pts.append(f"{cx_right:.1f},{cy:.1f}")
+        dots.append(
+            f'<circle cx="{cx_right:.1f}" cy="{cy:.1f}" r="3.2" fill="var(--ink)">'
+            f'<title>Ранг {i}: накоплено {fmt_pct(cum * 100)}%</title></circle>'
+        )
+
+    # Certified solid step-curve + uncertified dashed plateau at 100%
+    parts.append(
+        f'<polyline points="{" ".join(curve_pts)}" fill="none" '
+        'stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/>'
+    )
+    parts.append(
+        f'<line x1="{x_pos(certified):.1f}" y1="{y_pos(1.0):.1f}" '
+        f'x2="{x_pos(total_leaves):.1f}" y2="{y_pos(1.0):.1f}" '
+        'stroke="var(--ink2)" stroke-width="1.8" stroke-dasharray="6 4"/>'
+    )
+    parts.append(
+        f'<line x1="{x_pos(certified):.1f}" y1="{mt}" '
+        f'x2="{x_pos(certified):.1f}" y2="{mt + ph}" '
+        'stroke="var(--ink2)" stroke-width="1" stroke-dasharray="3 3"/>'
+    )
+    parts.extend(dots)
+
+    # X-axis ticks (1, 5, 10, 20, 30, 40, 50, 58)
+    for rk in (1, 5, 10, 20, 30, 40, 50, total_leaves):
+        xx = x_pos(rk)
+        parts.append(
+            f'<line x1="{xx:.1f}" y1="{mt + ph}" x2="{xx:.1f}" y2="{mt + ph + 5}" '
+            'stroke="var(--ink2)" stroke-width="1"/>'
+        )
+        parts.append(
+            f'<text x="{xx:.1f}" y="{mt + ph + 19}" text-anchor="middle" '
+            f'font-size="11" fill="var(--ink2)">{rk}</text>'
+        )
+
+    # Annotations (no measured tag codes — scope canary safe)
+    mid_tail = (x_pos(certified) + x_pos(total_leaves)) / 2.0
+    parts.append(
+        f'<text x="{mid_tail:.1f}" y="{mt + ph * 0.48:.1f}" text-anchor="middle" '
+        f'font-size="12" fill="var(--ink2)">{uncertified} листьев без сертифицированной доли</text>'
+    )
+    parts.append(
+        f'<text x="{mid_tail:.1f}" y="{mt + ph * 0.57:.1f}" text-anchor="middle" '
+        'font-size="11" fill="var(--ink2)">плато 100% (ADR 0002 — не нули в Gini)</text>'
+    )
+    parts.append(
+        f'<text x="{x_pos(certified) + 6:.1f}" y="{mt + 16}" text-anchor="start" '
+        f'font-size="11" fill="var(--ink)">ранги 1–{certified}: 100% '
+        f'(N = {fmt_count(total_count)})</text>'
+    )
+    parts.append(
+        f'<text x="{ml + pw / 2.0:.1f}" y="{h - 8}" text-anchor="middle" '
+        f'font-size="11" fill="var(--ink2)">Ранг листа колеса самас (1–{total_leaves})</text>'
+    )
+    parts.append(
+        f'<text x="{ml}" y="15" text-anchor="start" font-size="11" '
+        'fill="var(--ink2)">Столбцы: доля листа · линия: накопленная доля (Парето / Лоренц)</text>'
+    )
+    parts.append("</svg>")
+
+    gini_ru = f"{gini:.4f}".replace(".", ",")
+    report_url = (
+        "https://github.com/gasyoun/SamasaChakram/blob/main/"
+        "reports/SC_H5_CORPUS_GINI_PARETO_2026-12-16.md"
+    )
+    return (
+        '<figure id="lorenz-58" class="lorenz-fig">'
+        + "".join(parts)
+        + f'<figcaption><b>Кривая концентрации (Парето / Лоренц) по {total_leaves} листьям:</b> '
+        f'{certified}/{total_leaves} сертифицированных долей таблицы 5 '
+        f'(<code>N = {fmt_count(total_count)}</code>, '
+        f'<code>G = {gini_ru}</code> только над сертифицированными долями без zero-padding; '
+        f'{uncertified} листьев без измеренной доли удерживают плато 100% по '
+        f'<a href="../adr/0002-corpus-frequency-and-wheel-labels.md">ADR 0002</a>). '
+        f'Метки из <code>top1000_typed.tsv</code> не используются. '
+        f'Подробный отчёт: <a href="{report_url}">SC_H5_CORPUS_GINI_PARETO_2026-12-16.md</a>.'
+        '</figcaption></figure>'
+    )
 
 
 def render_page():
@@ -267,6 +439,7 @@ gitignored-зеркала; sha256 источника: <code>{esc(CORPUS["source"
 </tbody>
 </table>
 <p class="src">{esc(CORPUS["scope_note"])}</p>
+{render_lorenz_figure(shares)}
 </section>
 
 <section id="estimates">

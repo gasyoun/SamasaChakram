@@ -367,6 +367,19 @@ def run_checks(page, deep=True):
           f"page={g.group(1) if g else None} json={cp['form_gini']}")
     check("corpus: scope note carried verbatim",
           html.unescape(build_frequency.CORPUS["scope_note"]) in html.unescape(csec or ""))
+    lfig = re.search(r'<figure id="lorenz-58".*?</figure>', csec or "", re.DOTALL)
+    lfig_html = lfig.group(0) if lfig else ""
+    shares_sum = sum(e["count"] for e in shares)
+    gini_val = build_frequency._gini_values([float(e["count"]) for e in shares])
+    gini_ru = f"{gini_val:.4f}".replace(".", ",")
+    check("corpus: lorenz-58 SVG figure present",
+          bool(lfig) and "<svg " in lfig_html and "</svg>" in lfig_html)
+    check("corpus: lorenz-58 cites explicit N=total_count and certified Gini",
+          f"N = {fmt_count(shares_sum)}" in lfig_html and f"G = {gini_ru}" in lfig_html
+          and f"{len(shares)}/{len(build_frequency.LEAF_IDS)}" in lfig_html,
+          f"want N={fmt_count(shares_sum)}, G={gini_ru}, {len(shares)}/{len(build_frequency.LEAF_IDS)}")
+    check("corpus: lorenz-58 leaks no measured tag outside #measured",
+          not any(tag_re(e["tag"]).search(lfig_html) for e in shares))
 
     # ---- SC-H5 corpus population (unit A3): the section re-parses to corpus_population.json
     csec = section(page, "corpus-population")
@@ -528,6 +541,9 @@ def selftest():
          page.replace(f'href="{build_frequency.PILOT_SOURCE}"',
                       'href="../../samasacakra/pilot_data.json"', 1),
          "links: every relative href resolves under the Pages root"),
+        ("lorenz-58 SVG figure dropped",
+         re.sub(r'<figure id="lorenz-58".*?</figure>', "", page, count=1, flags=re.DOTALL),
+         "corpus: lorenz-58 SVG figure present"),
     ]
 
     ok_all = ok_base

@@ -1,6 +1,6 @@
 # Samasacakram (`samasacakra`) — Datasheet for Datasets & Eval Card
 
-_Created: 15-12-2026 via `/acl-uplift samasachakra` (Shape 4: Datasheet + Eval Card, with Shape 1 benchmark fit, Shape 2 field-standard metrics, and Shape 3 annotator-validity status)_
+_Created: 15-12-2026 · Last updated: 23-12-2026 via `/acl-uplift samasachakra` (W4.2 truth pass, #198)_
 
 ## 1. Motivation
 
@@ -15,7 +15,7 @@ _Created: 15-12-2026 via `/acl-uplift samasachakra` (Shape 4: Datasheet + Eval C
 | Taxonomy | `samasacakra/samasacakra-taxonomy.json` | `4` classes, `9` families, `N=58` leaves | *Tatpuruṣa* (`4` families, `25` leaves), *Bahuvrīhi* (`3` families, `20` leaves), *Dvandva* (`1` family, `2` leaves), *Avyayībhāva* (`1` family, `11` leaves); plus `1` off-wheel *kevala-samāsa* card in `pilot_data.json`. |
 | Pilot & Frequency Layer | `samasacakra/pilot_data.json` | `5` lessons, `2` legacy aliases, `10` frequency entries | Of `N=10` frequency entries: `5` measured Table-5 shares (`kind="share"`, `scope="leaf"`, Kulkarni & Kumar 2013 over `≈64,000` binary compounds), `4` § 14 leaf estimates (`kind="estimate"`, `scope="leaf"`), `1` § 14 group estimate (`kind="estimate"`, `scope="group"`). Separated per [ADR 0002](https://github.com/gasyoun/SamasaChakram/blob/main/docs/adr/0002-corpus-frequency-and-wheel-labels.md) and [ADR 0003](https://github.com/gasyoun/SamasaChakram/blob/main/docs/adr/0003-corpus-share-band-scale.md). |
 | Assessed Pilot | `samasacakra/assessment_data.json` | `4` items (`simple`, `nested`, `context`, `unseen`), `3` readiness gates | `2`-skill rubric (`total_max=6`, partial credit; classifier never assigns scores). |
-| Teaching Pack | `teaching-pack/example_pack_manifest.json` | `N=20` rendered *Klammerdiagramm* examples (`19` approved, `1` withheld) | `uddama-plate-historical` withheld as superseded reading (MG vote D5). |
+| Teaching Pack | `teaching-pack/example_pack_manifest.json` | `N=55` rendered *Klammerdiagramm* examples (`37` approved, `18` withheld) | `17` Month-2 batch-1 plates (`PR #219`) awaiting pack review + `uddama-plate-historical` superseded reading (MG vote D5). |
 | Subtype Choice Probe | `samasacakra/jev-subtype-choice-results.json` · `sc_h6_*_results.json` | `N=18` gold-gallery compounds (`58` options, `4` model families) | Leak-free lexical glosses + traditional *vigraha*; scored against curator-linked taxonomy leaves (`jev-1.13.0`, `deepseek-flash`, `qwen/qwen4-35b-a3b`, `nvidia/nemotron-3.5-lightning-30b-a3b`). |
 | Typed Corpus Sample | `samasacakra/top1000/data/top1000_typed.tsv` | `N=1,000` DCS compounds (`348` measured surface freq., `652` member proxies) | Classifier outputs (`mode=live`), NOT human corpus gold annotations; DCS CC BY 4.0. |
 | Base Productivity | `samasacakra/top1000/data/base_productivity.tsv` | `48,791` rows across `99` bases from `58` canonical examples | Derived from DCS `cmps.csv` (CC BY 4.0) and `MWderivations/compounds/compounds.txt` (public domain); `count` = distinct compound count, NOT token frequency. |
@@ -63,9 +63,9 @@ Shipping/publishing gates and research metrics serve distinct roles and are neve
    - `d >= 3` (`N=11`): `5/11`, accuracy `0.4545`, macro-F1 `0.3333`, mean conf `0.5055`, gated (`conf >= 0.60`) coverage `0.4545`, gated precision `1.0000`.
    - Depth vs. error correlation: Spearman `rho = 0.5289` (`N=18`).
 2. **Wheel Diagram Coverage Funnel (`python scripts/eval_samasachakram.py --json`, `N=58` leaves):**
-   - Linked leaves: `17/58` (`0` family-illustration proxy links, `17` exact-word *Klammerdiagramm* links).
-   - Exact-word precision `1.0000` (`17/17`), recall `0.2931` (`17/58`), F0.5 `0.6746`, F1 `0.4533`.
-3. **Corpus Frequency Skew (`python scripts/eval_samasachakram.py --json`, `N=10` mapped entries, total count `44,702`):**
+   - Linked leaves: `43/58` (`0` family-illustration proxy links, `43` exact-word *Klammerdiagramm* links).
+   - Exact-word precision `1.0000` (`43/43`), recall `0.7414` (`43/58`), F0.5 `0.9348`, F1 `0.8515`.
+3. **Corpus Frequency Skew (`python scripts/eval_samasachakram.py --json`, `N=5` certified Table-5 shares, total count `44,702`):**
    - Gini across `58` leaves = `0.4540`. **Caveat:** `53/58` leaves have no certified corpus share (ADR 0002 exact-match discipline) and are NOT folded in as zeros (pre-A3 padding artifact removed); Gini reflects documented coverage sparsity over the 5 certified Table-5 shares only.
 4. **Top-1000 Classifier Validation (`samasacakra/top1000/data/top1000_manifest.json`, `N=60` holdout) & W3.1/W3.2 Offline Rebaseline (`16-12-2026`):**
    - Coverage `1.0000` (`60/60`), coarse accuracy `0.7333` (`44/60`), unknown rate `0.0000`, shipping gate (`>=0.70`, coverage `>=0.80`) `PASS`.
@@ -102,7 +102,7 @@ Shipping/publishing gates and research metrics serve distinct roles and are neve
 ## 8. Distribution & Reproducibility
 
 - **Canonical Repository:** [`gasyoun/SamasaChakram`](https://github.com/gasyoun/SamasaChakram).
-- **Full Local & CI Verification (13 gates):**
+- **Full Local & CI Verification (16 gates):**
   ```bash
   python scripts/run_all_checks.py
   ```

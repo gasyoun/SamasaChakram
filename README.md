@@ -1,6 +1,6 @@
 # SamasaChakram — колесо санскритских композитов
 
-_Created: 11-07-2026 · Last updated: 24-11-2026_
+_Created: 11-07-2026 · Last updated: 23-12-2026_
 
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](https://github.com/gasyoun/SamasaChakram/blob/main/LICENSE)
 [![Pages: live](https://img.shields.io/badge/pages-live-2ea44f?style=flat-square)](https://gasyoun.github.io/SamasaChakram/)
@@ -29,8 +29,8 @@ _Created: 11-07-2026 · Last updated: 24-11-2026_
 одного файла таксономии, плюс система bracket-диаграмм Klammerdiagramm, метод чтения
 справа налево и научное сличение, на котором всё построено. Таксономия содержит
 **4 класса, 9 семейств и 58 подтипов**; канонический пример каждого подтипа взят из
-конспекта Лейтан. У **17 лепестков** есть собственная bracket-диаграмма (18 адресов SVG —
-у одного лепестка две), остальные связаны с галереей.
+конспекта Лейтан. У **43 лепестков** есть собственная exact-word bracket-диаграмма (44 адреса SVG —
+у одного лепестка две); подробный аудит — в [EXAMPLE_PACK.md](https://github.com/gasyoun/SamasaChakram/blob/main/teaching-pack/EXAMPLE_PACK.md).
 
 ## Что можно делать прямо сейчас
 
@@ -95,10 +95,12 @@ _Created: 11-07-2026 · Last updated: 24-11-2026_
   + [samasacakra/build_pilot.py](https://github.com/gasyoun/SamasaChakram/blob/main/samasacakra/build_pilot.py)
   → пять уроков и указатель параграфов; исходник — DOCX конспекта.
 - Приёмка fail-closed: [samasacakra/check_pilot.py](https://github.com/gasyoun/SamasaChakram/blob/main/samasacakra/check_pilot.py)
-  (260 проверок), [samasacakra/check_quiz.py](https://github.com/gasyoun/SamasaChakram/blob/main/samasacakra/check_quiz.py)
-  (7 маркеров в двух страницах, 58+ ответов) и
+  (267 проверок), [samasacakra/check_quiz.py](https://github.com/gasyoun/SamasaChakram/blob/main/samasacakra/check_quiz.py)
+  (7 маркеров в двух страницах, 58+ ответов),
   [scripts/check_example_pack.py](https://github.com/gasyoun/SamasaChakram/blob/main/scripts/check_example_pack.py)
-  (0 жёстких ошибок).
+  (55 примеров: 37 approved / 18 withheld, 0 жёстких ошибок) и
+  [scripts/check_repo_truth.py](https://github.com/gasyoun/SamasaChakram/blob/main/scripts/check_repo_truth.py)
+  (сверка ручных чисел и локальных ссылок).
 
 ### Быстрый старт для разработчика
 
@@ -108,9 +110,10 @@ _Created: 11-07-2026 · Last updated: 24-11-2026_
 ```bash
 python samasacakra/build_samasacakra.py   # колесо и страница Pages
 python samasacakra/build_pilot.py         # уроки и указатель (67 §§)
-python samasacakra/check_pilot.py         # 260/260 — exit 0
+python samasacakra/check_pilot.py         # 267/267 — exit 0
 python samasacakra/check_quiz.py          # QUIZ CHECK: PASS
 python scripts/check_example_pack.py      # PASS — 0 hard failures
+python scripts/check_repo_truth.py        # REPO TRUTH CHECK: PASS
 ```
 
 ## Карта репозитория
@@ -118,7 +121,7 @@ python scripts/check_example_pack.py      # PASS — 0 hard failures
 | Путь | Что там |
 |---|---|
 | [samasacakra/](https://github.com/gasyoun/SamasaChakram/tree/main/samasacakra) | таксономия, генератор, колесо (SVG/HTML/PNG), страницы Pages, подмножество Klammer Deva, [DATASHEET.md](https://github.com/gasyoun/SamasaChakram/blob/main/samasacakra/DATASHEET.md) |
-| [klammerdiagramm/](https://github.com/gasyoun/SamasaChakram/tree/main/klammerdiagramm) | [генератор](https://github.com/gasyoun/SamasaChakram/blob/main/klammerdiagramm/build_klammerdiagramm.py), 20 SVG-пластин, 21 конфигурация, подмножество Charis и его лицензия |
+| [klammerdiagramm/](https://github.com/gasyoun/SamasaChakram/tree/main/klammerdiagramm) | [генератор](https://github.com/gasyoun/SamasaChakram/blob/main/klammerdiagramm/build_klammerdiagramm.py), 58 SVG-пластин, 59 конфигураций JSON, подмножество Charis и его лицензия |
 | [klammerdiagramm-worked-examples.md](https://github.com/gasyoun/SamasaChakram/blob/main/klammerdiagramm-worked-examples.md) | галерея: 11 разобранных разделов, от пары лемм до итогового примера со всеми пятью видами |
 | [sanskrit-right-to-left-reading.md](https://github.com/gasyoun/SamasaChakram/blob/main/sanskrit-right-to-left-reading.md) | канонический метод чтения справа налево (head last) и все решения MG о направлении; общий источник для навыков `/sanskrit-parse`, `/klammeruebersetzung`, `/klammerdiagramm` |
 | [KLAMMERDIAGRAMM_LEITAN_SAMASA_COMPARISON.md](https://github.com/gasyoun/SamasaChakram/blob/main/KLAMMERDIAGRAMM_LEITAN_SAMASA_COMPARISON.md) | сличение системы рисунка с конспектом Лейтан, шесть голосований D1–D6 |
@@ -127,7 +130,7 @@ python scripts/check_example_pack.py      # PASS — 0 hard failures
 | [docs/adr/](https://github.com/gasyoun/SamasaChakram/tree/main/docs/adr) | [0001](https://github.com/gasyoun/SamasaChakram/blob/main/docs/adr/0001-leitan-source-and-editorial-differences.md) — конспект как главный источник; [0002](https://github.com/gasyoun/SamasaChakram/blob/main/docs/adr/0002-corpus-frequency-and-wheel-labels.md) — корпусная доля только по точной метке; [0003](https://github.com/gasyoun/SamasaChakram/blob/main/docs/adr/0003-corpus-share-band-scale.md) — новые полосы 20/10/5/1 % и цвет класса |
 | [drumam/](https://github.com/gasyoun/SamasaChakram/tree/main/drumam) и [docs/drumam/](https://github.com/gasyoun/SamasaChakram/tree/main/docs/drumam) | исходник дерева решений, данные, архив версий; [диаграммы](https://github.com/gasyoun/SamasaChakram/tree/main/docs/drumam/diagrams) |
 | [teaching-pack/](https://github.com/gasyoun/SamasaChakram/tree/main/teaching-pack) | [EXAMPLE_PACK.md](https://github.com/gasyoun/SamasaChakram/blob/main/teaching-pack/EXAMPLE_PACK.md), манифест, проверочные canary и печатные/браузерные доказательства |
-| [reports/](https://github.com/gasyoun/SamasaChakram/tree/main/reports) | [H8573_PILOT_DELIVERY.md](https://github.com/gasyoun/SamasaChakram/blob/main/reports/H8573_PILOT_DELIVERY.md) и [DRUMAM_IMPORT_DECISIONS_24-11-2026.md](https://github.com/gasyoun/SamasaChakram/blob/main/reports/DRUMAM_IMPORT_DECISIONS_24-11-2026.md) |
+| [reports/](https://github.com/gasyoun/SamasaChakram/tree/main/reports) | аудиты и отчёты, в т.ч. [LEITAN_COVERAGE_AUDIT_15-12-2026.md](https://github.com/gasyoun/SamasaChakram/blob/main/reports/LEITAN_COVERAGE_AUDIT_15-12-2026.md), [DRUMAM_HINT_COVERAGE_23-12-2026.md](https://github.com/gasyoun/SamasaChakram/blob/main/reports/DRUMAM_HINT_COVERAGE_23-12-2026.md), [SC_H7_DHARMAMITRA_CONTEXT_2026-12-23.md](https://github.com/gasyoun/SamasaChakram/blob/main/reports/SC_H7_DHARMAMITRA_CONTEXT_2026-12-23.md), [SC_H1_DEPNECTI_BLOCKED_2026-12-23.md](https://github.com/gasyoun/SamasaChakram/blob/main/reports/SC_H1_DEPNECTI_BLOCKED_2026-12-23.md) |
 | [CONTEXT.md](https://github.com/gasyoun/SamasaChakram/blob/main/CONTEXT.md) | глоссарий предметной области (samāsa, vigraha, pradhāna, класс/семейство/лепесток, измеренная доля/оценка) |
 | [CHANGELOG.md](https://github.com/gasyoun/SamasaChakram/blob/main/CHANGELOG.md), [changelog_queue/](https://github.com/gasyoun/SamasaChakram/tree/main/changelog_queue), [SECURITY.md](https://github.com/gasyoun/SamasaChakram/blob/main/SECURITY.md), [.ai_state.md](https://github.com/gasyoun/SamasaChakram/blob/main/.ai_state.md), [AGENTS.md](https://github.com/gasyoun/SamasaChakram/blob/main/AGENTS.md) | release-notes, очередь записей, политика безопасности, журнал сессий и инструкции для агентов |
 
@@ -150,9 +153,11 @@ python scripts/check_example_pack.py      # PASS — 0 hard failures
 
 ## Статус
 
-Жив с 16-07-2026: консолидация H1010 → колесо H1016 → деванагари H1017 → плашки в панели
-H1020/H1026 → постер H1021 → плашки D-голосований H1025 → полное покрытие галереи H1030 →
-Pages H1036 → пилот H8573 → встроенный квиз #40. Текущие релизы — в
+Жив с 16-07-2026: консолидация H1010 → колесо H1016 → деванагари H1017 → постер H1021 →
+Pages H1036 → пилот H8573 → встроенный квиз #40 → релиз **`v1.0.0`** (#207) →
+волны Astra 6.3 W1–W3 (`#218`–`#222`: 43/58 точных пластин, `SC-H5` Lorenz SVG, `SC-H7`
+контекстный DharmaMitra, сверка §§ Лейтана `51+16+8=75`, MW-лексикон W1.2 с `71.0%`
+покрытием и `0` вреда). Текущие релизы — в
 [CHANGELOG.md](https://github.com/gasyoun/SamasaChakram/blob/main/CHANGELOG.md) и на
 [странице релизов](https://github.com/gasyoun/SamasaChakram/releases).
 
@@ -166,8 +171,10 @@ Pages H1036 → пилот H8573 → встроенный квиз #40. Теку
 - `drumam/src/*` → `node scripts/build_drumam.mjs` → `docs/drumam/index.html` (не редактировать вручную).
 - `drumam/src/samasa_trainer.template.html` + `drumam/src/trainer_data.js` → `node scripts/build_drumam.mjs` (второй TARGET; отдельный `scripts/build_trainer.mjs` упразднён, GTD ZLP) → `docs/drumam/samasa_trainer.html` (не редактировать вручную).
 - `drumam/src/mw_slot_mates.js` (генерируется `scripts/leitan_mw_exchange.py` из `.cache/mwderivations.sqlite` + VisualDCS summary — не редактировать вручную) → встраивается `build_drumam.mjs` в `docs/drumam/index.html`.
+- `drumam/src/attested_splits.js` (генерируется `scripts/build_attested_splits.py`) и `drumam/src/w12_mw_lexicon.js` (генерируется `scripts/build_w12_mw_lexicon.py` из `csl-orig/v02/mw/mw.txt`) → встраиваются `build_drumam.mjs` в `docs/drumam/index.html`.
+- `samasacakra/build_frequency.py` → `docs/chastotnosti/index.html` (включая `#lorenz-58` SVG).
 - `samasacakra/build_samasa_indexes.py` → `docs/samasa-indexes.html` (не редактировать вручную).
-- Локальная проверка всех ворот CI: `just check` (`scripts/run_all_checks.py` — единый список ворот локально и в CI).
+- Локальная проверка всех 16 ворот CI: `just check` (`scripts/run_all_checks.py` — единый список ворот локально и в CI).
 
 ## Лицензия
 

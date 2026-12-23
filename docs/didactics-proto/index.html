@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; base-uri 'none'; form-action 'none';">
 <title>SamasaChakram — Core 8 Socratic &amp; Layered SVG Prototype</title>
 <style>
   :root {
@@ -109,6 +110,7 @@
   }
   .pill.deva .word { font-family: var(--font-deva); font-size: 1.02rem; }
   .pill[aria-current="true"] { border-width: 2px; border-color: var(--c, var(--accent)); background: var(--surface-2); }
+  .pill[data-cls="neutral"] { --c: var(--accent); }
   .pill[data-cls="tp"] { --c: var(--tp); }
   .pill[data-cls="bv"] { --c: var(--bv); }
   .pill[data-cls="dv"] { --c: var(--dv); }
@@ -267,7 +269,7 @@
 
   <nav class="pills" id="pillNav" aria-label="Выбор примера Core 8"></nav>
 
-  <main class="card" id="mainCard" data-cls="tp">
+  <main class="card" id="mainCard" data-cls="neutral">
     <div class="card-head">
       <div>
         <h2 class="compound-title" id="wordTitle"></h2>
@@ -277,9 +279,9 @@
     </div>
 
     <div class="svg-stage">
-      <svg id="kd" viewBox="0 0 760 270" role="img" aria-labelledby="kdTitle kdDesc">
+      <svg id="kd" viewBox="0 0 840 270" role="img" aria-labelledby="kdTitle kdDesc">
         <title id="kdTitle">Layered Klammerdiagramm</title>
-        <desc id="kdDesc">Схема границ композита: скобки сверху, пронумерованные слоты виграхи снизу.</desc>
+        <desc id="kdDesc">Схема границ композита: скобки сверху, пронумерованные слоты виграхи снизу (для bahuvrīhi главный член вынесен вправо за пределы слова).</desc>
       </svg>
     </div>
 
@@ -287,7 +289,7 @@
       <div class="step-btns" role="group" aria-label="Слои схемы">
         <button class="step-btn" data-step="0" type="button" aria-pressed="true">0. Слово</button>
         <button class="step-btn" data-step="1" type="button" aria-pressed="false">1. Границы</button>
-        <button class="step-btn" data-step="2" type="button" aria-pressed="false">2. Фокус (R→L)</button>
+        <button class="step-btn" data-step="2" type="button" aria-pressed="false">2. Главный член</button>
         <button class="step-btn" data-step="3" type="button" aria-pressed="false">3. Слоты виграхи</button>
       </div>
       <span class="rl-note" id="stepNote">← / → — переключение слоёв · R — открыть полный разбор</span>
@@ -314,7 +316,7 @@
   </main>
 
   <footer>
-    <span>Прототип использует реальные записи <code>samasacakra-taxonomy.json</code>, <code>klammerdiagramm/*.json</code> и <code>atlas_comparisons.json</code>.</span>
+    <span>Прототип использует записи <code>samasacakra-taxonomy.json</code>, <code>klammerdiagramm/*.json</code> и <code>atlas_comparisons.json</code>. Сейчас поддерживаются одноуровневые схемы (пара / плоский ряд); вложенные 3–4+ и штрихованные пластины в стиле <code>klammerdiagramm</code> — этап Month-2.</span>
     <span>Офлайн · без внешних CDN · цвет дублирован номерами ①②③ и пунктиром.</span>
   </footer>
 </div>
@@ -331,19 +333,21 @@
       idx: 1, id: "dvitiya", cls: "tp", clsMark: "T", clsName: "tatpuruṣa · dvitīyā",
       wordIast: "grāmagataḥ", wordDeva: "ग्रामगतः",
       tokensIast: ["grāma", "gataḥ"], tokensDeva: ["ग्राम", "गतः"],
-      headIdx: 1,
+      headMode: "right", headIdx: 1,
       vigrahaIast: "grāmaṃ gataḥ", vigrahaDeva: "ग्रामं गतः",
       slotsIast: ["grāmaṃ (acc. sg.)", "gataḥ (nom. sg.)"],
       slotsDeva: ["ग्रामं (вин. ед.)", "गतः (им. ед.)"],
       ru: "пошедший в деревню",
       shareBadge: "нет сопоставимой доли (ADR 0002)", shareCert: false,
       ambig: null,
+      note: null,
+      vigrahaOrderNote: null,
       flat: false,
       questions: [
         ["1. Границы", "Где проходит шов между основой цели и причастием?"],
-        ["2. Отношение (R→L)", "Какое слово главное по смыслу — и на какой вопрос к нему отвечает левая часть?"],
+        ["2. Отношение", "Какое слово главное по смыслу (или главный референт вне слова) — и на какой вопрос отвечает зависимая часть?"],
         ["3. Форма виграхи", "Какой падеж первого слова выражает цель движения при gataḥ?"],
-        ["4. Класс и подтип", "Остаётся ли референт внутри второго члена? Какой это падежный подтип?"]
+        ["4. Класс и подтип", "Остаётся ли референт внутри второго члена? Какой это класс и подтип?"]
       ],
       atlasSource: "atlas_comparisons.json (M2-B1)",
       contrast: {
@@ -358,19 +362,21 @@
       idx: 2, id: "sasthi", cls: "tp", clsMark: "T", clsName: "tatpuruṣa · ṣaṣṭhī",
       wordIast: "rājaputraḥ", wordDeva: "राजपुत्रः",
       tokensIast: ["rāja", "putraḥ"], tokensDeva: ["राज", "पुत्रः"],
-      headIdx: 1,
+      headMode: "right", headIdx: 1,
       vigrahaIast: "rājñaḥ putraḥ", vigrahaDeva: "राज्ञः पुत्रः",
       slotsIast: ["rājñaḥ (gen. sg.)", "putraḥ (nom. sg.)"],
       slotsDeva: ["राज्ञः (род. ед.)", "पुत्रः (им. ед.)"],
       ru: "сын царя",
       shareBadge: "T6: 40,56% (Kulkarni 2013, ≈64k)", shareCert: true,
       ambig: null,
+      note: null,
+      vigrahaOrderNote: null,
       flat: false,
       questions: [
         ["1. Границы", "Какие две леммы соединились и изменилась ли основа первой?"],
-        ["2. Отношение (R→L)", "Кого именно называет целое слово и как первый член уточняет второго?"],
+        ["2. Отношение", "Кого именно называет целое слово и как первый член уточняет второго?"],
         ["3. Форма виграхи", "Какой падежной формой основы rājan- вы ответите на вопрос «чей сын?»?"],
-        ["4. Класс и подтип", "Зависимый член стоит справа или слева? Какой это подтип татпуруши?"]
+        ["4. Класс и подтип", "Где находится главный член (pradhāna) — внутри слова или вне его? Какой это класс и подтип?"]
       ],
       atlasSource: "atlas_comparisons.json (M2-B1)",
       contrast: {
@@ -385,19 +391,21 @@
       idx: 3, id: "sasthyartha", cls: "bv", clsMark: "B", clsName: "bahuvrīhi · ṣaṣṭhyartha",
       wordIast: "pītāmbaraḥ", wordDeva: "पीताम्बरः",
       tokensIast: ["pīta", "ambaraḥ"], tokensDeva: ["पीत", "अम्बरः"],
-      headIdx: 1,
+      headMode: "external", headIdx: null,
       vigrahaIast: "pītam ambaraṃ yasya", vigrahaDeva: "पीतम् अम्बरं यस्य",
       slotsIast: ["pītam (nom./acc. n.)", "ambaraṃ (n.) + [yasya]"],
       slotsDeva: ["पीतम् (ср. р.)", "अम्बरं + [यस्य]"],
       ru: "жёлтоодеждный (Хари)",
       shareBadge: "Bs6: 6,39% (Kulkarni 2013, ≈64k)", shareCert: true,
       ambig: "Неоднозначность без контекста: pītam ambaram (karmadhāraya «жёлтая одежда», ср. р.) vs. pītāmbaraḥ (bahuvrīhi «чьё одеяние жёлтое», м. р.).",
+      note: null,
+      vigrahaOrderNote: null,
       flat: false,
       questions: [
         ["1. Границы", "Какое сандхи гласных слилось внутри слова и какие две основы получаются?"],
-        ["2. Отношение (R→L)", "В предложении это слово называет саму одежду или её носителя?"],
-        ["3. Форма виграхи", "Какое относительное местоимение нужно добавить, чтобы указать на внешнего референта?"],
-        ["4. Класс и подтип", "В виграхе pītam и ambaraṃ стоят в одном падеже или в разных?"]
+        ["2. Отношение", "В предложении это слово называет саму одежду или её носителя?"],
+        ["3. Форма виграхи", "Какое местоимение нужно или не нужно добавить, чтобы выразить отношение к референту?"],
+        ["4. Класс и подтип", "В виграхе оба члена стоят в одном падеже или в разных? Какой это класс и подтип?"]
       ],
       atlasSource: "atlas_comparisons.json (M2-B1)",
       contrast: {
@@ -412,19 +420,21 @@
       idx: 4, id: "loc-bv", cls: "bv", clsMark: "B", clsName: "bahuvrīhi · vyadhikaraṇa (lok.)",
       wordIast: "cakrapāṇiḥ", wordDeva: "चक्रपाणिः",
       tokensIast: ["cakra", "pāṇiḥ"], tokensDeva: ["चक्र", "पाणिः"],
-      headIdx: 1,
+      headMode: "external", headIdx: null,
       vigrahaIast: "cakraṃ pāṇau yasya", vigrahaDeva: "चक्रं पाणौ यस्य",
       slotsIast: ["cakraṃ (nom. sg.)", "pāṇau (loc. sg.) + [yasya]"],
       slotsDeva: ["चक्रं (им. ед.)", "पाणौ (мест. ед.) + [यस्य]"],
       ru: "с диском в руке (Вишну)",
       shareBadge: "нет сопоставимой доли (ADR 0002)", shareCert: false,
       ambig: null,
+      note: null,
+      vigrahaOrderNote: null,
       flat: false,
       questions: [
         ["1. Границы", "Какие две основы образуют композит (обратите внимание на род pāṇi-)?"],
-        ["2. Отношение (R→L)", "Где находится диск и кого обозначает всё слово целиком?"],
+        ["2. Отношение", "Где находится диск и кого обозначает всё слово целиком?"],
         ["3. Форма виграхи", "В какой падеж поставить pāṇi-, чтобы выразить «в руке»?"],
-        ["4. Класс и подтип", "Совпадают ли падежи cakraṃ и pāṇau в виграхе?"]
+        ["4. Класс и подтип", "Совпадают ли падежи двух членов в виграхе? Какой это класс и подтип?"]
       ],
       atlasSource: "atlas_comparisons.json (M2-B1)",
       contrast: {
@@ -439,17 +449,19 @@
       idx: 5, id: "itaretara", cls: "dv", clsMark: "D", clsName: "dvandva · itaretara",
       wordIast: "rāmakṛṣṇau", wordDeva: "रामकृष्णौ",
       tokensIast: ["rāma", "kṛṣṇau"], tokensDeva: ["राम", "कृष्णौ"],
-      headIdx: 1,
+      headMode: "none", headIdx: null,
       vigrahaIast: "rāmaś ca kṛṣṇaś ca", vigrahaDeva: "रामश् च कृष्णश् च",
       slotsIast: ["rāmaś ca", "kṛṣṇaś ca (dual -au)"],
       slotsDeva: ["रामश् च", "कृष्णश् च (дв. ч. -औ)"],
       ru: "Рама и Кришна",
       shareBadge: "нет сопоставимой доли (оценка §14 ~9%, без полосы)", shareCert: false,
       ambig: null,
+      note: null,
+      vigrahaOrderNote: null,
       flat: true,
       questions: [
         ["1. Границы", "Можно ли назвать один из компонентов подчинённым другому?"],
-        ["2. Отношение (плоское)", "Как окончание двойственного числа -au связывает обе части?"],
+        ["2. Отношение", "Как окончание двойственного числа -au связывает обе части?"],
         ["3. Форма виграхи", "Какая частица вводится после каждого члена при развёртывании?"],
         ["4. Класс и подтип", "Это перечень отдельных участников или единое собирательное понятие (ср. род ед. ч.)?"]
       ],
@@ -466,19 +478,21 @@
       idx: 6, id: "samahara-dv", cls: "dv", clsMark: "D", clsName: "dvandva · samāhāra",
       wordIast: "pāṇipādamukham", wordDeva: "पाणिपादमुखम्",
       tokensIast: ["pāṇi", "pāda", "mukham"], tokensDeva: ["पाणि", "पाद", "मुखम्"],
-      headIdx: 2,
+      headMode: "none", headIdx: null,
       vigrahaIast: "pāṇī ca pādau ca mukhaṃ ca", vigrahaDeva: "पाणी च पादौ च मुखं च",
       slotsIast: ["pāṇī ca (du.)", "pādau ca (du.)", "mukhaṃ ca (sg. n.)"],
       slotsDeva: ["पाणी च (дв.)", "पादौ च (дв.)", "मुखं च (ед. ср.)"],
       ru: "руки, ноги и лицо (вместе)",
       shareBadge: "нет сопоставимой доли (оценка §14 ~3%, без полосы)", shareCert: false,
-      ambig: "Плоское 3-членное сочинение (закон двандвы MG): не вводить искусственную бинарную скобку без контекста.",
+      ambig: null,
+      note: "Плоское 3-членное сочинение (закон двандвы MG): искусственную бинарную скобку без контекста не вводим.",
+      vigrahaOrderNote: null,
       flat: true,
       questions: [
-        ["1. Границы", "Сколько равноправных частей тела перечислено — и нужна ли между ними вложенная скобка?"],
-        ["2. Отношение (плоское)", "Почему целое слово стоит в среднем роде ед. числа (-am), хотя органов несколько?"],
+        ["1. Границы", "Сколько частей тела перечислено — и нужна ли между ними вложенная скобка?"],
+        ["2. Отношение", "Почему целое слово стоит в среднем роде ед. числа (-am), хотя органов несколько?"],
         ["3. Форма виграхи", "В каком числе стоят pāṇi- и pāda- (парные органы), а в каком mukha-?"],
-        ["4. Класс и подтип", "Чем это собирательное целое отличается от itaretara-dvandva и dvigu?"]
+        ["4. Класс и подтип", "Какой это класс и чем собирательное целое отличается от перечня отдельных участников или числительной совокупности?"]
       ],
       atlasSource: "atlas_comparisons.json (M2-B1)",
       contrast: {
@@ -493,17 +507,19 @@
       idx: 7, id: "yatha", cls: "av", clsMark: "A", clsName: "avyayībhāva · yathā",
       wordIast: "yathāśakti", wordDeva: "यथाशक्ति",
       tokensIast: ["yathā", "śakti"], tokensDeva: ["यथा", "शक्ति"],
-      headIdx: 0,
+      headMode: "left", headIdx: 0,
       vigrahaIast: "śaktim anatikramya", vigrahaDeva: "शक्तिम् अनतिक्रम्य",
       slotsIast: ["[anatikramya] (← yathā)", "śaktim (acc. sg.)"],
       slotsDeva: ["[अनतिक्रम्य] (← यथा)", "शक्तिम् (вин. ед.)"],
       ru: "по силам",
       shareBadge: "нет сопоставимой доли (группа A1 §14 ~2,0%)", shareCert: false,
-      ambig: "В таксономии пластина пока вложена в 9-членный пример yathāśaktidattānnapānadānapuṇyaphalabhāgī; отдельная пластина — цель Month-2.",
+      ambig: null,
+      note: "В таксономии пластина пока вложена в 9-членный пример yathāśaktidattānnapānadānapuṇyaphalabhāgī; отдельная пластина — цель Month-2.",
+      vigrahaOrderNote: "Порядок в виграхе обратный порядку основ: śaktim anatikramya (второй член вынесен вперёд).",
       flat: false,
       questions: [
         ["1. Границы", "Какая неизменяемая частица открывает слово и какой существительный член следует за ней?"],
-        ["2. Отношение (семант. vs. скобка)", "Как действует всё слово в предложении — как прилагательное, существительное или наречие?"],
+        ["2. Отношение", "Как действует всё слово в предложении — как прилагательное, существительное или наречие?"],
         ["3. Форма виграхи", "Какое деепричастие традиционно разворачивает yathā в значении «не превосходя / в меру»?"],
         ["4. Класс и подтип", "Изменяется ли слово по падежам и какое значение задаёт префикс yathā-?"]
       ],
@@ -520,19 +536,21 @@
       idx: 8, id: "vipsa", cls: "av", clsMark: "A", clsName: "avyayībhāva · vīpsā",
       wordIast: "pratigrāmam", wordDeva: "प्रतिग्रामम्",
       tokensIast: ["prati", "grāmam"], tokensDeva: ["प्रति", "ग्रामम्"],
-      headIdx: 0,
+      headMode: "left", headIdx: 0,
       vigrahaIast: "grāmaṃ grāmaṃ prati", vigrahaDeva: "ग्रामं ग्रामं प्रति",
       slotsIast: ["prati (avyaya)", "grāmaṃ grāmaṃ (удвоение)"],
       slotsDeva: ["प्रति (неизм.)", "ग्रामं ग्रामं (удвоение)"],
       ru: "в каждой деревне",
       shareBadge: "нет сопоставимой доли (группа A1 §14 ~2,0%)", shareCert: false,
       ambig: null,
+      note: null,
+      vigrahaOrderNote: "Порядок в виграхе обратный порядку основ: grāmaṃ grāmaṃ prati (послелог перенесён в конец).",
       flat: false,
       questions: [
         ["1. Границы", "Какой преверб/послелог стоит слева и как оформлен правый член?"],
-        ["2. Отношение (семант. vs. скобка)", "Меняет ли окончание -am форму слова в разных падежах предложения?"],
+        ["2. Отношение", "Меняет ли окончание -am форму слова в разных падежах предложения?"],
         ["3. Форма виграхи", "Каким приёмом виграха передаёт значение «каждый / поочерёдно»?"],
-        ["4. Класс и подтип", "К какому подтипу avyayībhāva относится распределительное повторение?"]
+        ["4. Класс и подтип", "К какому классу и подтипу относится распределительное повторение?"]
       ],
       atlasSource: "черновик прототипа (ждёт сверки M2)",
       contrast: {
@@ -557,17 +575,39 @@
     return n;
   }
 
+  function dom(tag, attrs = {}, children = []) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v === null || v === undefined || v === false) continue;
+      if (k === "className") n.className = v;
+      else if (k === "textContent") n.textContent = v;
+      else n.setAttribute(k, String(v));
+    }
+    for (const ch of children) {
+      if (ch === null || ch === undefined || ch === false) continue;
+      n.appendChild(typeof ch === "string" ? document.createTextNode(ch) : ch);
+    }
+    return n;
+  }
+
   function renderPills() {
     const nav = $("pillNav");
-    nav.innerHTML = "";
+    nav.replaceChildren();
     ITEMS.forEach((it, i) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "pill" + (state.deva ? " deva" : "");
-      b.dataset.cls = it.cls;
-      b.setAttribute("aria-current", i === state.idx ? "true" : "false");
-      b.innerHTML = `<span class="tag"><span class="dot">${it.clsMark}</span>#${it.idx} · ${it.id}</span>`
-                  + `<span class="word">${state.deva ? it.wordDeva : it.wordIast}</span>`;
+      const active = i === state.idx;
+      const showClass = state.revealed && active;
+      const b = dom("button", {
+        type: "button",
+        className: "pill" + (state.deva ? " deva" : ""),
+        "data-cls": showClass ? it.cls : "neutral",
+        "aria-current": active ? "true" : "false"
+      }, [
+        dom("span", { className: "tag" }, [
+          dom("span", { className: "dot", textContent: showClass ? it.clsMark : String(it.idx) }),
+          showClass ? `#${it.idx} · ${it.id}` : `Пример #${it.idx}`
+        ]),
+        dom("span", { className: "word", textContent: state.deva ? it.wordDeva : it.wordIast })
+      ]);
       b.addEventListener("click", () => selectItem(i));
       nav.appendChild(b);
     });
@@ -576,20 +616,20 @@
   function renderSVG(it) {
     const svg = $("kd");
     while (svg.children.length > 2) svg.removeChild(svg.lastChild);
-    const col = CLS_COLOR[it.cls];
+    const col = state.revealed ? CLS_COLOR[it.cls] : "var(--accent)";
     const tokens = state.deva ? it.tokensDeva : it.tokensIast;
     const slots = state.deva ? it.slotsDeva : it.slotsIast;
     const n = tokens.length;
-    const W = 760, tokY = 128;
-    const spanW = Math.min(540, n * 210);
-    const x0 = (W - spanW) / 2;
+    const W = 840, tokY = 128;
+    const spanW = Math.min(510, n * 195);
+    const x0 = state.revealed && it.headMode === "external" ? 76 : (W - spanW) / 2;
     const stepX = spanW / n;
     const centers = tokens.map((_, i) => x0 + stepX * i + stepX / 2);
     const fontFamily = state.deva ? "var(--font-deva)" : "var(--font-serif)";
 
     // Step 1+: Top brackets (above the word)
     if (state.step >= 1) {
-      const dash = (it.ambig || it.flat) ? "8 5" : "";
+      const dash = it.ambig ? "8 5" : "";
       const yTop = 58, yDrop = 86;
       const g = el("g", { id: "layer-brackets" });
       if (it.flat) {
@@ -599,29 +639,30 @@
           ...(dash ? { "stroke-dasharray": dash } : {})
         }));
       } else {
-        // Bracket above the pair with subtle drop ticks
         g.appendChild(el("path", {
           d: `M ${centers[0]} ${yDrop} L ${centers[0]} ${yTop} L ${centers[n - 1]} ${yTop} L ${centers[n - 1]} ${yDrop}`,
           fill: "none", stroke: col, "stroke-width": "2.6",
           ...(dash ? { "stroke-dasharray": dash } : {})
         }));
-        // Vertical constituent boundary divider
-        for (let i = 1; i < n; i++) {
-          const sx = x0 + stepX * i;
-          g.appendChild(el("line", {
-            x1: sx, y1: 92, x2: sx, y2: 150,
-            stroke: "var(--muted)", "stroke-width": "1.6", "stroke-dasharray": "4 4"
-          }));
-        }
       }
-      // Numbered monochrome-safe label badge above bracket
+      // Vertical constituent boundary divider
+      for (let i = 1; i < n; i++) {
+        const sx = x0 + stepX * i;
+        g.appendChild(el("line", {
+          x1: sx, y1: 92, x2: sx, y2: 150,
+          stroke: "var(--muted)", "stroke-width": "1.6", "stroke-dasharray": "4 4"
+        }));
+      }
+      // Neutral badge before reveal (no class-letter spoiler)
       const midX = (centers[0] + centers[n - 1]) / 2;
       g.appendChild(el("rect", {
-        x: midX - 46, y: yTop - 13, width: 92, height: 22, rx: 11,
+        x: midX - 54, y: yTop - 13, width: 108, height: 22, rx: 11,
         fill: "var(--surface)", stroke: col, "stroke-width": "1.8",
         ...(it.ambig ? { "stroke-dasharray": "4 3" } : {})
       }));
-      const lbl = it.flat ? "плоско · D" : (it.ambig ? "⚠ спорн." : `узел A`);
+      const lbl = state.revealed
+        ? (it.flat ? `плоско · ${it.clsMark}` : (it.ambig ? "⚠ неоднозн." : `узел A · ${it.clsMark}`))
+        : (it.flat ? "плоский ряд" : (it.ambig ? "⚠ неоднозн." : "группа (узел)"));
       g.appendChild(el("text", {
         x: midX, y: yTop + 3, "text-anchor": "middle",
         "font-size": "12", "font-weight": "700", fill: "var(--ink)"
@@ -629,22 +670,63 @@
       svg.appendChild(g);
     }
 
-    // Step 2+: R→L focus highlight
+    // Step 2+: Pradhāna / focus layer (spoiler-free until revealed; 4 accurate modes after reveal)
     if (state.step >= 2) {
-      const h = it.headIdx;
-      const hx = centers[h];
-      svg.appendChild(el("rect", {
-        x: hx - Math.min(stepX * 0.42, 92), y: 94,
-        width: Math.min(stepX * 0.84, 184), height: 54, rx: 10,
-        fill: "var(--accent-soft)", stroke: col, "stroke-width": "2"
-      }));
-      const focusNote = it.cls === "av"
-        ? "семант. фокус слева (avyaya), чтение правого → к нему"
-        : (it.flat ? "равноправные члены (без главного)" : "главный (pradhāna) — правый член (R→L)");
-      svg.appendChild(el("text", {
-        x: W / 2, y: 26, "text-anchor": "middle",
-        "font-size": "12", "font-weight": "600", fill: "var(--muted)"
-      }, focusNote));
+      if (!state.revealed) {
+        svg.appendChild(el("text", {
+          x: W / 2, y: 26, "text-anchor": "middle",
+          "font-size": "12", "font-weight": "600", fill: "var(--muted)"
+        }, "где главный член (pradhāna): правый, левый, вне слова или равноправные? (R — открыть)"));
+      } else {
+        let focusNote = "";
+        if (it.headMode === "right" && it.headIdx !== null) {
+          const hx = centers[it.headIdx];
+          svg.appendChild(el("rect", {
+            id: "pradhana-box",
+            x: hx - Math.min(stepX * 0.42, 92), y: 94,
+            width: Math.min(stepX * 0.84, 184), height: 54, rx: 10,
+            fill: "var(--accent-soft)", stroke: col, "stroke-width": "2"
+          }));
+          focusNote = "главный (pradhāna) — правый член (uttarapada, R→L)";
+        } else if (it.headMode === "left" && it.headIdx !== null) {
+          const hx = centers[it.headIdx];
+          svg.appendChild(el("rect", {
+            id: "pradhana-box",
+            x: hx - Math.min(stepX * 0.42, 92), y: 94,
+            width: Math.min(stepX * 0.84, 184), height: 54, rx: 10,
+            fill: "var(--accent-soft)", stroke: col, "stroke-width": "2"
+          }));
+          focusNote = "семант. фокус слева (pūrvapada / avyaya), чтение правого → к нему";
+        } else if (it.headMode === "external") {
+          const bx = x0 + spanW + 34;
+          const gExt = el("g", { id: "pradhana-external" });
+          gExt.appendChild(el("line", {
+            x1: x0 + spanW + 2, y1: 121, x2: bx - 4, y2: 121,
+            stroke: col, "stroke-width": "1.8", "stroke-dasharray": "5 4"
+          }));
+          gExt.appendChild(el("rect", {
+            x: bx, y: 94, width: 196, height: 54, rx: 10,
+            fill: "var(--surface-2)", stroke: col, "stroke-width": "2",
+            "stroke-dasharray": "6 4"
+          }));
+          gExt.appendChild(el("text", {
+            x: bx + 98, y: 117, "text-anchor": "middle",
+            "font-size": "12", "font-weight": "700", fill: "var(--ink)"
+          }, "anyapadārtha (yasya)"));
+          gExt.appendChild(el("text", {
+            x: bx + 98, y: 135, "text-anchor": "middle",
+            "font-size": "11", "font-weight": "600", fill: "var(--muted)"
+          }, "pradhāna вне слова"));
+          svg.appendChild(gExt);
+          focusNote = "главный (pradhāna) — вне слова (anyapadārthapradhāna)";
+        } else {
+          focusNote = "равноправные члены (ubhayapada — без главного)";
+        }
+        svg.appendChild(el("text", {
+          x: W / 2, y: 26, "text-anchor": "middle",
+          "font-size": "12", "font-weight": "600", fill: "var(--muted)"
+        }, focusNote));
+      }
     }
 
     // Base layer (always visible): tokens + numbered circles
@@ -693,6 +775,12 @@
           fill: "var(--ink)"
         }, state.revealed ? slotTxt : "??? (R — открыть)"));
       });
+      if (state.revealed && it.vigrahaOrderNote) {
+        svg.appendChild(el("text", {
+          x: (centers[0] + centers[n - 1]) / 2, y: 263, "text-anchor": "middle",
+          "font-size": "11", "font-weight": "600", fill: "var(--muted)"
+        }, `⇄ ${it.vigrahaOrderNote}`));
+      }
     }
   }
 
@@ -701,7 +789,7 @@
     document.documentElement.dataset.theme = state.dark ? "dark" : "light";
     $("btnScript").setAttribute("aria-pressed", state.deva ? "true" : "false");
     $("btnTheme").setAttribute("aria-pressed", state.dark ? "true" : "false");
-    $("mainCard").dataset.cls = it.cls;
+    $("mainCard").dataset.cls = state.revealed ? it.cls : "neutral";
 
     renderPills();
 
@@ -713,17 +801,24 @@
       + ` · #${it.idx} в Core 8`;
 
     const mb = $("metaBadges");
-    mb.innerHTML = "";
-    const sb = document.createElement("span");
-    sb.className = "badge" + (it.shareCert ? " cert" : "");
-    sb.textContent = it.shareBadge;
-    mb.appendChild(sb);
+    mb.replaceChildren();
+    if (state.revealed) {
+      mb.appendChild(dom("span", {
+        className: "badge" + (it.shareCert ? " cert" : ""),
+        textContent: it.shareBadge
+      }));
+    } else {
+      mb.appendChild(dom("span", {
+        className: "badge",
+        textContent: "доля корпуса: после разбора"
+      }));
+    }
     if (it.ambig) {
-      const ab = document.createElement("span");
-      ab.className = "badge ambig";
-      ab.textContent = "пунктир: неоднозначность";
-      ab.title = it.ambig;
-      mb.appendChild(ab);
+      mb.appendChild(dom("span", {
+        className: "badge ambig",
+        textContent: "пунктир: неоднозначность",
+        title: it.ambig
+      }));
     }
 
     document.querySelectorAll(".step-btn").forEach((b) => {
@@ -733,25 +828,22 @@
     renderSVG(it);
 
     const sl = $("socraticList");
-    sl.innerHTML = "";
+    sl.replaceChildren();
     it.questions.forEach(([label, q], qi) => {
-      const li = document.createElement("li");
-      li.className = "sq" + (qi > state.step && !state.revealed ? " locked" : "");
-      const lbl = document.createElement("div");
-      lbl.className = "sq-label";
-      lbl.textContent = label;
-      const qDiv = document.createElement("div");
-      qDiv.textContent = q;
-      const ta = document.createElement("textarea");
       const nk = `${it.id}:${qi}`;
-      ta.placeholder = "Ваш разбор (не оценивается автоматически)…";
-      ta.setAttribute("aria-label", label);
+      const ta = dom("textarea", {
+        placeholder: "Ваш разбор (не оценивается автоматически)…",
+        "aria-label": label
+      });
       ta.value = state.notes[nk] || "";
       ta.addEventListener("input", () => { state.notes[nk] = ta.value; });
-      li.appendChild(lbl);
-      li.appendChild(qDiv);
-      li.appendChild(ta);
-      sl.appendChild(li);
+      sl.appendChild(dom("li", {
+        className: "sq" + (qi > state.step && !state.revealed ? " locked" : "")
+      }, [
+        dom("div", { className: "sq-label", textContent: label }),
+        dom("div", { textContent: q }),
+        ta
+      ]));
     });
 
     const revBtn = $("btnReveal");
@@ -762,10 +854,24 @@
     sol.hidden = !state.revealed;
     sol.setAttribute("aria-hidden", state.revealed ? "false" : "true");
     sol.style.setProperty("--c", CLS_COLOR[it.cls]);
-    sol.innerHTML = `<div><strong>Класс / подтип:</strong> ${it.clsName}</div>`
-      + `<div class="vig${state.deva ? " deva" : ""}">${state.deva ? it.vigrahaDeva : it.vigrahaIast}</div>`
-      + `<div><strong>Значение:</strong> ${it.ru}</div>`
-      + (it.ambig ? `<div class="note-small" style="color:var(--warn)"><strong>Примечание:</strong> ${it.ambig}</div>` : "");
+    sol.replaceChildren(
+      dom("div", {}, [dom("strong", { textContent: "Класс / подтип: " }), it.clsName]),
+      dom("div", {
+        className: "vig" + (state.deva ? " deva" : ""),
+        textContent: state.deva ? it.vigrahaDeva : it.vigrahaIast
+      }),
+      dom("div", {}, [dom("strong", { textContent: "Значение: " }), it.ru]),
+      dom("div", { className: "note-small" }, [dom("strong", { textContent: "Корпусная доля: " }), it.shareBadge]),
+      it.vigrahaOrderNote
+        ? dom("div", { className: "note-small" }, [dom("strong", { textContent: "Порядок виграхи: " }), it.vigrahaOrderNote])
+        : null,
+      it.ambig
+        ? dom("div", { className: "note-small", style: "color:var(--warn)" }, [dom("strong", { textContent: "Неоднозначность: " }), it.ambig])
+        : null,
+      it.note
+        ? dom("div", { className: "note-small" }, [dom("strong", { textContent: "Примечание: " }), it.note])
+        : null
+    );
 
     $("atlasStatus").textContent = it.atlasSource;
     $("contrastGate").hidden = state.revealed;
@@ -773,12 +879,20 @@
     cbox.hidden = !state.revealed;
     cbox.setAttribute("aria-hidden", state.revealed ? "false" : "true");
     const c = it.contrast;
-    cbox.innerHTML = `<div class="contrast-pair">`
-      + `<div class="contrast-mini${state.deva ? " deva" : ""}"><strong>${state.deva ? it.wordDeva : it.wordIast}</strong><span>${state.deva ? it.vigrahaDeva : it.vigrahaIast}</span></div>`
-      + `<div class="contrast-mini${state.deva ? " deva" : ""}"><strong>${state.deva ? c.wordDeva : c.wordIast}</strong><span>${state.deva ? c.vigrahaDeva : c.vigrahaIast}</span></div>`
-      + `</div>`
-      + `<div><strong>Сходство:</strong> ${c.sim}</div>`
-      + `<div style="margin-top:4px"><strong>Решающее отличие:</strong> ${c.diff}</div>`;
+    cbox.replaceChildren(
+      dom("div", { className: "contrast-pair" }, [
+        dom("div", { className: "contrast-mini" + (state.deva ? " deva" : "") }, [
+          dom("strong", { textContent: state.deva ? it.wordDeva : it.wordIast }),
+          dom("span", { textContent: state.deva ? it.vigrahaDeva : it.vigrahaIast })
+        ]),
+        dom("div", { className: "contrast-mini" + (state.deva ? " deva" : "") }, [
+          dom("strong", { textContent: state.deva ? c.wordDeva : c.wordIast }),
+          dom("span", { textContent: state.deva ? c.vigrahaDeva : c.vigrahaIast })
+        ])
+      ]),
+      dom("div", {}, [dom("strong", { textContent: "Сходство: " }), c.sim]),
+      dom("div", { style: "margin-top:4px" }, [dom("strong", { textContent: "Решающее отличие: " }), c.diff])
+    );
 
     $("sourceLine").textContent = `Источник: ${it.source}`;
   }

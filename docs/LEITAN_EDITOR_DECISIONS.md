@@ -1,6 +1,6 @@
-# LEITAN Editorial Decisions — MG Rulings (12 decisions, 16-12-2026)
+# LEITAN Editorial Decisions — MG Internal Pilot Rulings (12 decisions, 16-12-2026)
 
-All rulings below are binding for the current pilot cycle. Post-pilot revisions require a new /DECIDE round.
+All rulings below are **internal MG decisions for the current pilot cycle** (binding internally unless revised by a new `/DECIDE` round). They are **distinct from E. Z. Leitan's pending external scholarly/rights review** (`W2.2` / `D-7` in [ROADMAP_2026_2027.md](ROADMAP_2026_2027.md); invitation in [LEITAN_EDITOR_README.md](LEITAN_EDITOR_README.md)).
 
 ---
 
@@ -14,7 +14,7 @@ All rulings below are binding for the current pilot cycle. Post-pilot revisions 
 
 ## Ruling 3 — Допустимые vigraha
 **STATUS:** APPROVE  
-**ACTION:** Adopt "адхитаḥ ведакаḥ yena saḥ" as the official vigraha formula. Record any alternative formulas in a supplemental "альтернативные формулы" field of the card.
+**ACTION:** Adopt "adhītaḥ vedakaḥ yena saḥ" as the official vigraha formula. Record any alternative formulas in a supplemental "альтернативные формулы" field of the card.
 
 ## Ruling 4 — Полный локус
 **STATUS:** APPROVE  
@@ -30,7 +30,7 @@ All rulings below are binding for the current pilot cycle. Post-pilot revisions 
 
 ## Ruling 7 — Открытые трактовки
 **STATUS:** APPROVE  
-**ACTION:** Allow both nañ-tatpuruṣa и nañ-bahuvrīhi без контекста. В обратной связи квиза указывать, какая трактовка была выбрачена и валидирована ли она.
+**ACTION:** Allow both nañ-tatpuruṣa и nañ-bahuvrīhi без контекста. В обратной связи квиза указывать, какая трактовка была выбрана и валидирована ли она.
 
 ## Ruling 8 — Черновые контексты для обеих трактовок
 **STATUS:** APPROVE  
@@ -38,7 +38,7 @@ All rulings below are binding for the current pilot cycle. Post-pilot revisions 
 
 ## Ruling 9 — Две vigraha
 **STATUS:** APPROVE  
-**ACTION:** Adopt the formula pair "na putraḥ" (для nañ-tatpuruṣa) и "avidyamānaḥ putro yasya saḥ" (для nañ-bahuvrīhi, Tüb-Büza §1.65.2) как официальную пару. В задаче просить ученика выбрать одну + обосновать выбор.
+**ACTION:** Adopt the formula pair "na putraḥ" (для nañ-tatpuruṣa) и "avidyamānaḥ putro yasya saḥ" (для nañ-bahuvrīhi, Tubb & Boose §1.65.2) как официальную пару. В задаче просить ученика выбрать одну + обосновать выбор.
 
 ## Ruling 10 — Буквальная вёрстка и скобочные границы
 **STATUS:** APPROVE  
@@ -46,7 +46,7 @@ All rulings below are binding for the current pilot cycle. Post-pilot revisions 
 
 ## Ruling 11 — Цвет и подписи без цвета
 **STATUS:** APPROVE  
-**ACTION:** Adopt the specified color codes and the convention "метки типа нет" для элементов без подписи. Добавить заметку об доступности для цветовых нарушений.
+**ACTION:** Adopt the specified color codes and the convention "метки типа нет" для элементов без подписи. Добавить заметку о доступности для людей с нарушениями цветового зрения.
 
 ## Ruling 12 — Комментаторский слой Маллинатхи
 **STATUS:** DEFER  

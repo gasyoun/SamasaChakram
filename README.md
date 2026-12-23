@@ -168,7 +168,7 @@ Pages H1036 → пилот H8573 → встроенный квиз #40 → ре�
 [CHANGELOG.md](https://github.com/gasyoun/SamasaChakram/blob/main/CHANGELOG.md) и на
 [странице релизов](https://github.com/gasyoun/SamasaChakram/releases).
 
-**@WAITING**: письмо Э. З. Лейтан отправлено 16-07-2026; его правки пойдут в
+**@WAITING**: письмо Э. З. Лейтан отправлено 16-07-2026 (внутренние пилотные решения МГ по 12 пунктам зафиксированы отдельно в [LEITAN_EDITOR_DECISIONS.md](https://github.com/gasyoun/SamasaChakram/blob/main/docs/LEITAN_EDITOR_DECISIONS.md)); его правки пойдут в
 [samasacakra/samasacakra-taxonomy.json](https://github.com/gasyoun/SamasaChakram/blob/main/samasacakra/samasacakra-taxonomy.json)
 (одна пересборка обновит колесо и сайт), а его слово о копии конспекта — окончательное.
 Журнал сессий: [.ai_state.md](https://github.com/gasyoun/SamasaChakram/blob/main/.ai_state.md).

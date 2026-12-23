@@ -20,6 +20,7 @@ Exit codes: 0 = chain verified, 2 = drift detected (report still written),
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -28,7 +29,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TOP = ROOT / "samasacakra" / "top1000"
-ESTATE_ROOTS = [ROOT.parent, Path("C:/Users/COMPUTER/Documents/GitHub")]
+ESTATE_ROOTS = [ROOT.parent] + ([Path(os.environ["ESTATE_ROOT"])] if os.environ.get("ESTATE_ROOT") else [])
 
 
 def _resolve(*candidates: Path) -> Path:

@@ -43,7 +43,7 @@ const UNCOVERED_CLASSIFICATION = {
 };
 
 const html = fs.readFileSync('docs/drumam/index.html', 'utf8');
-const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n');
+const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/gi)].map((m) => m[1]).join('\n');
 const noopEl = () => ({
   classList: { add: () => {}, remove: () => {} },
   style: {},

@@ -66,14 +66,14 @@
         1.0
       ],
       "agree": 89,
-      "ambiguous": 9,
-      "harmful": 2,
-      "harm_rate": 0.02,
+      "ambiguous": 11,
+      "harmful": 0,
+      "harm_rate": 0.0,
       "harm_ci95": [
-        0.0055,
-        0.07
+        0.0,
+        0.037
       ],
-      "harm_among_hinted": 0.02,
+      "harm_among_hinted": 0.0,
       "other": 0,
       "no_suggestion": 0
     }
@@ -87,33 +87,16 @@
       0.3953
     ],
     "agree": 91,
-    "ambiguous": 9,
-    "harmful": 2,
-    "harm_rate": 0.0067,
+    "ambiguous": 11,
+    "harmful": 0,
+    "harm_rate": 0.0,
     "harm_ci95": [
-      0.0018,
-      0.024
+      0.0,
+      0.0126
     ],
-    "harm_among_hinted": 0.0196,
+    "harm_among_hinted": 0.0,
     "other": 0,
     "no_suggestion": 198
   },
-  "harm_examples": [
-    {
-      "node": "ask_dvandva",
-      "id": "sangram_p4#230412",
-      "compound": "huta-bhāgāḥ",
-      "gold_class": "bahuvrihi",
-      "expected": "no",
-      "suggested": "yes"
-    },
-    {
-      "node": "ask_dvandva",
-      "id": "sangram_p4#3069815",
-      "compound": "anyonya-prayojakāḥ",
-      "gold_class": "tatpurusa",
-      "expected": "no",
-      "suggested": "yes"
-    }
-  ]
+  "harm_examples": []
 }

@@ -813,6 +813,9 @@ document.getElementById('btn-deva').onclick = () => { document.body.classList.ad
   document.getElementById('btn-deva').classList.add('on'); document.getElementById('btn-iast').classList.remove('on'); };
 function select(seg) { openCard(seg.dataset.id, seg); }
 function resolveId(id) { return ALIAS[id] || id; }
+function escWheel(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
 function openCard(rawId, seg) {
   const id = resolveId(rawId);
   const m = META[id]; if (!m) return false;
@@ -847,7 +850,7 @@ function openCard(rawId, seg) {
   if (m.kind === 'leaf') links.push(`<a href="${GAL}" target="_blank" rel="noopener">Галерея разобранных композитов</a>`);
   if (links.length) h += `<div class="glink">${links.join(' · ')}</div>`;
   if (m.diagram) h += `<figure class="diagram">${m.diagram}<figcaption>Klammerdiagramm — скобочная схема (композит с этой конструкцией из галереи)</figcaption></figure>`;
-  h += `<div class="meta">Ссылка на карточку: <code>#k=${rawId}</code>${rawId !== id ? ' → ' + id : ''}</div>`;
+  h += `<div class="meta">Ссылка на карточку: <code>#k=${escWheel(rawId)}</code>${rawId !== id ? ' → ' + escWheel(id) : ''}</div>`;
   panel.innerHTML = h;
   mountAtlas(id);
   return true;

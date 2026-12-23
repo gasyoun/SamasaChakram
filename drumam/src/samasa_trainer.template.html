@@ -349,10 +349,13 @@ function renderCompoundHeader(q, cpdClass = 'compound') {
       ${q.comp ? `<div style="font-size:.82rem;color:#666;margin-bottom:8px;font-style:normal"><span style="color:#999;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em">${I18N.components}: </span>${q.comp}</div>` : ''}${matesHtml}`;
 }
 
+let t1Current = null;
+
 function renderQ1() {
   if (!t1Pool.length) t1Pool = shufflePool(t1Mode);
   const q = t1Pool[t1idx % t1Pool.length];
   const opts = shuffle(q.opts);
+  t1Current = { q, opts };
   const area = document.getElementById('q1-area');
   t1answered = false;
 
@@ -362,11 +365,19 @@ function renderQ1() {
       ${renderCompoundHeader(q)}
       <div class="prompt">Какому типу принадлежит это сложное слово?</div>
       <div class="options" id="opts1">
-        ${opts.map(o => `<button class="opt-btn" onclick="checkQ1(this,'${o}','${q.label}','${q.hint.replace(/'/g,"\\'")}','${q.compound.replace(/'/g,"\\'")}','${q.para}')">${o}</button>`).join('')}
+        ${opts.map((o, i) => `<button class="opt-btn" data-opt-idx="${i}"></button>`).join('')}
       </div>
       <div id="fb1"></div>
       <button class="btn-next" id="next1" onclick="nextQ1()" disabled>Следующее →</button>
     </div>`;
+  area.querySelectorAll('#opts1 .opt-btn').forEach((btn, i) => {
+    btn.textContent = opts[i];
+    btn.addEventListener('click', () => {
+      if (!t1Current) return;
+      const cur = t1Current.q;
+      checkQ1(btn, t1Current.opts[i], cur.label, cur.hint, cur.compound, cur.para);
+    });
+  });
 }
 
 function checkQ1(btn, chosen, correct, hint, compound, para) {

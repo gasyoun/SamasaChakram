@@ -14,8 +14,8 @@ Testing on `samasacakra/top1000/data/sc_h2_frozen_gold.tsv` (`N=100`, `0` `CANON
 |---|---:|---:|---|---:|---:|---:|---|---:|
 | `ask_bv_role` | 100 | 2 | 2.0% [0.005, 0.070] | 2 | 0 | 0 | 0.0% [0.000, 0.037] | 98 |
 | `check_avyayi` | 100 | 0 | 0.0% [0.000, 0.037] | 0 | 0 | 0 | 0.0% [0.000, 0.037] | 100 |
-| `ask_dvandva` | 100 | 100 | 100.0% [0.963, 1.000] | 89 | 9 | 2 | 2.0% [0.005, 0.070] | 0 |
-| **Total** | **300** | **102** | **34.0% [0.289, 0.395]** | **91** | **9** | **2** | **0.7% [0.002, 0.024]** | **198** |
+| `ask_dvandva` | 100 | 100 | 100.0% [0.963, 1.000] | 89 | 11 | 0 | 0.0% [0.000, 0.037] | 0 |
+| **Total** | **300** | **102** | **34.0% [0.289, 0.395]** | **91** | **11** | **0** | **0.0% [0.000, 0.013]** | **198** |
 
 ## `W12_MW_LEXICON` & `KNOWN_SPLITS` Generalization on OOD Compounds
 
@@ -25,7 +25,4 @@ Testing on `samasacakra/top1000/data/sc_h2_frozen_gold.tsv` (`N=100`, `0` `CANON
 
 ## Harmful Hint Examples (OOD)
 
-| Node | ID | Compound | Gold Class | Expected | Suggested |
-|---|---|---|---|---|---|
-| `ask_dvandva` | `sangram_p4#230412` | `huta-bhāgāḥ` | `bahuvrihi` | `no` | `yes` |
-| `ask_dvandva` | `sangram_p4#3069815` | `anyonya-prayojakāḥ` | `tatpurusa` | `no` | `yes` |
+Zero harmful binary hints observed on these `N=100` unseen compounds across `ask_bv_role`, `check_avyayi`, and `ask_dvandva` (upper 95% Wilson bound: `0.013` per check).

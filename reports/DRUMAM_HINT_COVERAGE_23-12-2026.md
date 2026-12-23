@@ -5,7 +5,7 @@ _Generated: 23-12-2026 from `docs/drumam/index.html` (`CANONICAL_DB`)_
 | Node | Total | Hinted | Agree | Ambiguous | Other | No Suggestion | Coverage |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `start` | 204 | 204 | 175 | 18 | 11 | 0 | 100.0% |
-| `ask_dvandva` | 190 | 190 | 154 | 35 | 1 | 0 | 100.0% |
+| `ask_dvandva` | 190 | 190 | 151 | 38 | 1 | 0 | 100.0% |
 | `ask_bv_role` | 174 | 41 | 41 | 0 | 0 | 133 | 23.6% |
 | `ask_same_case` | 145 | 45 | 45 | 0 | 0 | 100 | 31.0% |
 | `ask_tp_numeral` | 116 | 116 | 116 | 0 | 0 | 0 | 100.0% |
@@ -18,4 +18,4 @@ _Generated: 23-12-2026 from `docs/drumam/index.html` (`CANONICAL_DB`)_
 | `ask_dvandva_or_ubhaya` | 16 | 10 | 4 | 6 | 0 | 6 | 62.5% |
 | `check_avyayi` | 14 | 11 | 11 | 0 | 0 | 3 | 78.6% |
 | `ask_samahara` | 14 | 14 | 14 | 0 | 0 | 0 | 100.0% |
-| **Total** | **1354** | **961** | **865** | **84** | **12** | **393** | **71.0%** |
+| **Total** | **1354** | **961** | **862** | **87** | **12** | **393** | **71.0%** |

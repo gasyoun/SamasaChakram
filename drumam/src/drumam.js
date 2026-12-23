@@ -1,4 +1,4 @@
-// ── HTML ESCAPING (XSS hardening for user/localStorage strings) ───────────────
+// ── HTML ESCAPING & TAG STRIPPING (XSS hardening for user/localStorage strings) ──
 function escHtml(s) {
   return String(s == null ? '' : s)
     .replace(/&/g, '&amp;')
@@ -6,6 +6,11 @@ function escHtml(s) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+function stripHtmlTags(s) {
+  var out = String(s == null ? '' : s), prev;
+  do { prev = out; out = out.replace(/<[^>]*>/g, ''); } while (out !== prev);
+  return out;
 }
 
 // ── STATE ─────────────────────────────────────────────────────────────────────
@@ -880,8 +885,8 @@ function getWordHints(word) {
                'Ends -aḥ → Nom.sg.m. → not avyayībhāva')],
     [/au$/,  L('Оканч. -au → Nom./Acc. du. → возможна itaretara-dvandva',
                'Ends -au → Nom./Acc. du. → possible itaretara-dvandva')],
-    [/āḥ$/,  L('Оканч. -āḥ → Nom.pl.m. или Nom.sg.f. → возможна dvandva (pl.)',
-               'Ends -āḥ → Nom.pl.m. or Nom.sg.f. → possible dvandva (pl.)')],
+    [/āḥ$/,  L('Оканч. -āḥ → Nom.pl.m. или Nom.sg.f. → бывает у dvandva, tatpuruṣa и bahuvrīhi',
+               'Ends -āḥ → Nom.pl.m. or Nom.sg.f. → occurs in dvandva, tatpuruṣa, and bahuvrīhi')],
     [/iḥ$/,  L('Оканч. -iḥ → Nom.sg.m. (i-основа) → скорее всего существительное',
                'Ends -iḥ → Nom.sg.m. (i-stem) → likely noun')],
   ];
@@ -2315,12 +2320,15 @@ function showNoneFits() {
 }
 
 // Number of the compound itself, from its final ending: 'sgnt' for the
-// neuter singular (-am), 'dupl' for dual/plural. The dvandva and samāhāra
-// steps are distinguished by exactly this ending.
+// neuter singular (-am), 'du' for dual (-au/-ou/-ū), 'pl' for plural (-āḥ).
+// Plural -āḥ is common on non-dvandva adjectives/BV/TP (OOD eval 23-12-2026),
+// so ask_dvandva treats 'pl' as ambiguous while ask_samahara treats both 'du'
+// and 'pl' as non-samāhāra.
 function compoundNumberEnding(word) {
   var w = (word || '').trim().toLowerCase();
   if (/(am|aṃ)$/.test(w)) return 'sgnt';
-  if (/(au|ou|āḥ|ū)$/.test(w)) return 'dupl';
+  if (/(au|ou|ū)$/.test(w)) return 'du';
+  if (/āḥ$/.test(w)) return 'pl';
   return null;
 }
 
@@ -2375,29 +2383,29 @@ function getAutoSuggestion(nodeId, word) {
     if (firstPre) {
       return {
         suggest: 'yes', certainty: 'definite',
-        msg: L('Первая часть разбиения <strong>' + (prefixFirst || firstPre.label) + '</strong> — превербальный префикс' + (firstPre.label !== prefixFirst ? ' (<strong>' + firstPre.label + '</strong>)' : '') + '. Ответ: <strong>Да</strong> → prādi/gati-tatpuruṣa.',
-               'The first member of the split, <strong>' + (prefixFirst || firstPre.label) + '</strong>, is a preverb' + (firstPre.label !== prefixFirst ? ' (<strong>' + firstPre.label + '</strong>)' : '') + '. Answer: <strong>Yes</strong> → prādi/gati-tatpuruṣa.')
+        msg: L('Первая часть разбиения <strong>' + escHtml(prefixFirst || firstPre.label) + '</strong> — превербальный префикс' + (firstPre.label !== prefixFirst ? ' (<strong>' + escHtml(firstPre.label) + '</strong>)' : '') + '. Ответ: <strong>Да</strong> → prādi/gati-tatpuruṣa.',
+               'The first member of the split, <strong>' + escHtml(prefixFirst || firstPre.label) + '</strong>, is a preverb' + (firstPre.label !== prefixFirst ? ' (<strong>' + escHtml(firstPre.label) + '</strong>)' : '') + '. Answer: <strong>Yes</strong> → prādi/gati-tatpuruṣa.')
       };
     }
     if (p && (p.type === 'avyaya' || p.type === 'su_dur')) {
       if (prefixFirst) {
         return {
           suggest: 'ambiguous', certainty: 'check',
-          msg: L('Слово начинается с <strong>' + p.label + '</strong>, но разбиение даёт первую часть <strong>' + prefixFirst + '</strong> — проверьте, преверб ли это.',
-                 'The word starts with <strong>' + p.label + '</strong>, but the split gives <strong>' + prefixFirst + '</strong> as the first member — check whether it is a preverb.')
+          msg: L('Слово начинается с <strong>' + escHtml(p.label) + '</strong>, но разбиение даёт первую часть <strong>' + escHtml(prefixFirst) + '</strong> — проверьте, преверб ли это.',
+                 'The word starts with <strong>' + escHtml(p.label) + '</strong>, but the split gives <strong>' + escHtml(prefixFirst) + '</strong> as the first member — check whether it is a preverb.')
         };
       }
       return {
         suggest: 'yes', certainty: 'definite',
-        msg: L('Первая часть — превербальный префикс <strong>' + p.label + '</strong>. Ответ: <strong>Да</strong> → prādi/gati-tatpuruṣa.',
-               'First member is a preverb <strong>' + p.label + '</strong>. Answer: <strong>Yes</strong> → prādi/gati-tatpuruṣa.')
+        msg: L('Первая часть — превербальный префикс <strong>' + escHtml(p.label) + '</strong>. Ответ: <strong>Да</strong> → prādi/gati-tatpuruṣa.',
+               'First member is a preverb <strong>' + escHtml(p.label) + '</strong>. Answer: <strong>Yes</strong> → prādi/gati-tatpuruṣa.')
       };
     }
     if (w.length > 3) {
       return {
         suggest: 'no', certainty: 'likely',
-        msg: L('Первая часть <strong>«⁠' + word + '⁠»</strong> не начинается с prādi-префикса → не prādi-tatpuruṣa. Ответ: <strong>Нет</strong>.',
-               'First member of <strong>«⁠' + word + '⁠»</strong> does not start with a prādi prefix → not prādi-tatpuruṣa. Answer: <strong>No</strong>.')
+        msg: L('Первая часть <strong>«⁠' + escHtml(word) + '⁠»</strong> не начинается с prādi-префикса → не prādi-tatpuruṣa. Ответ: <strong>Нет</strong>.',
+               'First member of <strong>«⁠' + escHtml(word) + '⁠»</strong> does not start with a prādi prefix → not prādi-tatpuruṣa. Answer: <strong>No</strong>.')
       };
     }
   }
@@ -2408,15 +2416,15 @@ function getAutoSuggestion(nodeId, word) {
     if (aluk) {
       return {
         suggest: 'yes', certainty: 'likely',
-        msg: L('Обнаружено возможное сохранённое окончание <strong>' + aluk.vibh + '</strong> в первой части. Возможен aluk-samāsa.',
-               'Detected possible retained ending <strong>' + aluk.vibh + '</strong> in first member. Possible aluk-samāsa.')
+        msg: L('Обнаружено возможное сохранённое окончание <strong>' + escHtml(aluk.vibh) + '</strong> в первой части. Возможен aluk-samāsa.',
+               'Detected possible retained ending <strong>' + escHtml(aluk.vibh) + '</strong> in first member. Possible aluk-samāsa.')
       };
     }
     if (w.length > 4) {
       return {
         suggest: 'no', certainty: 'likely',
-        msg: L('Первая часть <strong>«⁠' + word + '⁠»</strong> — чистая основа без видимого падежного окончания → не aluk-samāsa. Ответ: <strong>Нет</strong>.',
-               'First member of <strong>«⁠' + word + '⁠»</strong> is a plain stem with no visible case ending → not aluk-samāsa. Answer: <strong>No</strong>.')
+        msg: L('Первая часть <strong>«⁠' + escHtml(word) + '⁠»</strong> — чистая основа без видимого падежного окончания → не aluk-samāsa. Ответ: <strong>Нет</strong>.',
+               'First member of <strong>«⁠' + escHtml(word) + '⁠»</strong> is a plain stem with no visible case ending → not aluk-samāsa. Answer: <strong>No</strong>.')
       };
     }
   }
@@ -2441,21 +2449,28 @@ function getAutoSuggestion(nodeId, word) {
       var best = caseSug[0];
       var secondWord = best.split ? best.split.second : '?';
       var msg = L(
-        'Правая часть <strong>«' + secondWord + '»</strong> (маркер «' + best.marker + '») → вероятен <strong>' + best.info.ru + '</strong> (<a href="https://ashtadhyayi.com/sutraani/2/1/24" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Пан. 2.1.24–41</a>).',
-        'Right member <strong>"' + secondWord + '"</strong> (marker "' + best.marker + '") → likely <strong>' + best.info.en + '</strong> (<a href="https://ashtadhyayi.com/sutraani/2/1/24" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Pāṇ. 2.1.24–41</a>).'
+        'Правая часть <strong>«' + escHtml(secondWord) + '»</strong> (маркер «' + escHtml(best.marker) + '») → вероятен <strong>' + escHtml(best.info.ru) + '</strong> (<a href="https://ashtadhyayi.com/sutraani/2/1/24" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Пан. 2.1.24–41</a>).',
+        'Right member <strong>"' + escHtml(secondWord) + '"</strong> (marker "' + escHtml(best.marker) + '") → likely <strong>' + escHtml(best.info.en) + '</strong> (<a href="https://ashtadhyayi.com/sutraani/2/1/24" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Pāṇ. 2.1.24–41</a>).'
       );
       return {suggest: 'yes', option: best.info.key, certainty: 'likely', msg: msg};
     }
   }
 
-  // ── ask_dvandva: du./pl. enumerates; sg.nt. is the samāhāra shape ──
+  // ── ask_dvandva: dual hints Yes; plural -āḥ & sg.nt. -am stay ambiguous ──
   if (nodeId === 'ask_dvandva') {
     var dvNum = compoundNumberEnding(word);
-    if (dvNum === 'dupl') {
+    if (dvNum === 'du') {
       return {
         suggest: 'yes', certainty: 'likely',
-        msg: L('Окончание в двойственном/множественном числе → части перечисляются: вероятно <strong>Да</strong> (dvandva).',
-               'Dual/plural ending → the members are enumerated: likely <strong>Yes</strong> (dvandva).')
+        msg: L('Окончание в двойственном числе (-au/-ou/-ū) → части часто перечисляются: вероятно <strong>Да</strong> (dvandva; проверьте, не прилагательное/bahuvrīhi ли это в дв.ч.).',
+               'Dual ending (-au/-ou/-ū) → members are often enumerated: likely <strong>Yes</strong> (dvandva; verify it is not a dual adjective/bahuvrīhi).')
+      };
+    }
+    if (dvNum === 'pl') {
+      return {
+        suggest: 'ambiguous', certainty: 'check',
+        msg: L('Мн.ч. (-āḥ) бывает и у dvandva, и у согласованных tatpuruṣa/bahuvrīhi → <strong>неоднозначно</strong>: проверьте, соединяются ли части союзом «и».',
+               'Plural (-āḥ) occurs in dvandva as well as in agreeing tatpuruṣa/bahuvrīhi → <strong>ambiguous</strong>: check whether the members are joined with "and".')
       };
     }
     if (dvNum === 'sgnt') {
@@ -2482,7 +2497,7 @@ function getAutoSuggestion(nodeId, word) {
                'Result is neuter singular (-am) → likely <strong>Yes</strong> (samāhāra).')
       };
     }
-    if (smNum === 'dupl') {
+    if (smNum === 'du' || smNum === 'pl') {
       return {
         suggest: 'no', certainty: 'likely',
         msg: L('Итог в двойственном/множественном числе → <strong>Нет</strong> (itaretara).',
@@ -2508,29 +2523,29 @@ function getAutoSuggestion(nodeId, word) {
         if (bvKnown) {
           return {
             suggest: 'yes', option: 'r_bv_pradi', certainty: 'likely',
-            msg: L('Первая часть <strong>' + bvFirst + '</strong> — преверб → <strong>prādi-bahuvrīhi</strong> (второй вариант).',
-                   'First member <strong>' + bvFirst + '</strong> is a preverb → <strong>prādi-bahuvrīhi</strong> (second option).')
+            msg: L('Первая часть <strong>' + escHtml(bvFirst) + '</strong> — преверб → <strong>prādi-bahuvrīhi</strong> (второй вариант).',
+                   'First member <strong>' + escHtml(bvFirst) + '</strong> is a preverb → <strong>prādi-bahuvrīhi</strong> (second option).')
           };
         }
         return {
           suggest: 'ambiguous', certainty: 'check',
-          msg: L('Первая часть похожа на преверб (<strong>' + bvFirst + '</strong>), но разбиение не подтверждено → проверьте: saha / prādi / обычный bv.',
-                 'First member looks like a preverb (<strong>' + bvFirst + '</strong>) but the split is not confirmed → check: saha / prādi / regular bv.')
+          msg: L('Первая часть похожа на преверб (<strong>' + escHtml(bvFirst) + '</strong>), но разбиение не подтверждено → проверьте: saha / prādi / обычный bv.',
+                 'First member looks like a preverb (<strong>' + escHtml(bvFirst) + '</strong>) but the split is not confirmed → check: saha / prādi / regular bv.')
         };
       }
       if (bvKnown) {
         return {
           suggest: 'yes', option: 'r_bahuvrishi', certainty: 'likely',
-          msg: L('Первая часть <strong>' + bvFirst + '</strong> не sa- и не преверб → обычный <strong>bahuvrīhi</strong> (третий вариант).',
-                 'First member <strong>' + bvFirst + '</strong> is neither sa- nor a preverb → regular <strong>bahuvrīhi</strong> (third option).')
+          msg: L('Первая часть <strong>' + escHtml(bvFirst) + '</strong> не sa- и не преверб → обычный <strong>bahuvrīhi</strong> (третий вариант).',
+                 'First member <strong>' + escHtml(bvFirst) + '</strong> is neither sa- nor a preverb → regular <strong>bahuvrīhi</strong> (third option).')
         };
       }
       var bvSurf = detectPrefix(word);
       if (bvSurf && (bvSurf.type === 'avyaya' || bvSurf.type === 'su_dur')) {
         return {
           suggest: 'ambiguous', certainty: 'check',
-          msg: L('Слово начинается с <strong>' + bvSurf.label + '</strong>, но разбиение даёт первую часть <strong>' + bvFirst + '</strong> → проверьте, prādi ли это.',
-                 'Word starts with <strong>' + bvSurf.label + '</strong> but the split gives <strong>' + bvFirst + '</strong> → check whether it is prādi.')
+          msg: L('Слово начинается с <strong>' + escHtml(bvSurf.label) + '</strong>, но разбиение даёт первую часть <strong>' + escHtml(bvFirst) + '</strong> → проверьте, prādi ли это.',
+                 'Word starts with <strong>' + escHtml(bvSurf.label) + '</strong> but the split gives <strong>' + escHtml(bvFirst) + '</strong> → check whether it is prādi.')
         };
       }
     }
@@ -2547,8 +2562,8 @@ function getAutoSuggestion(nodeId, word) {
         if (tpStem === KRDANTA_MARKERS[tki]) {
           return {
             suggest: 'ambiguous', certainty: 'check',
-            msg: L('Правая часть «<strong>' + tpSecond + '</strong>» похожа на крданту: если левая — её обязательное дополнение → <strong>Да</strong> (upapada), иначе <strong>Нет</strong> (vibhakti-tatpuruṣa).',
-                   'Right member «<strong>' + tpSecond + '</strong>» looks kṛdanta: if the left member is its required complement → <strong>Yes</strong> (upapada), otherwise <strong>No</strong> (vibhakti-tatpuruṣa).')
+            msg: L('Правая часть «<strong>' + escHtml(tpSecond) + '</strong>» похожа на крданту: если левая — её обязательное дополнение → <strong>Да</strong> (upapada), иначе <strong>Нет</strong> (vibhakti-tatpuruṣa).',
+                   'Right member «<strong>' + escHtml(tpSecond) + '</strong>» looks kṛdanta: if the left member is its required complement → <strong>Yes</strong> (upapada), otherwise <strong>No</strong> (vibhakti-tatpuruṣa).')
           };
         }
       }
@@ -2577,8 +2592,8 @@ function getAutoSuggestion(nodeId, word) {
       var avLabel = (avFirst && (isKnownAvyaya(avFirst) || preverbForStem(avFirst))) ? avFirst : (p ? p.label : avFirst);
       return {
         suggest: 'yes', certainty: 'likely',
-        msg: L('В словаре MW лемма отмечена как неизменяемая (<strong>ind.</strong>), а первая часть <strong>' + avLabel + '</strong> — преверб/avyaya → вероятно <strong>Да</strong> (avyayībhāva; в контексте при существительном проверьте prādi-bahuvrīhi).',
-               'Monier-Williams marks this lemma as indeclinable (<strong>ind.</strong>) and the first member <strong>' + avLabel + '</strong> is a preverb/avyaya → likely <strong>Yes</strong> (avyayībhāva; if modifying a noun in context, check prādi-bahuvrīhi).')
+        msg: L('В словаре MW лемма отмечена как неизменяемая (<strong>ind.</strong>), а первая часть <strong>' + escHtml(avLabel) + '</strong> — преверб/avyaya → вероятно <strong>Да</strong> (avyayībhāva; в контексте при существительном проверьте prādi-bahuvrīhi).',
+               'Monier-Williams marks this lemma as indeclinable (<strong>ind.</strong>) and the first member <strong>' + escHtml(avLabel) + '</strong> is a preverb/avyaya → likely <strong>Yes</strong> (avyayībhāva; if modifying a noun in context, check prādi-bahuvrīhi).')
       };
     }
   }
@@ -2599,15 +2614,15 @@ function getAutoSuggestion(nodeId, word) {
         if (allStrictNoun) {
           return {
             suggest: 'no', certainty: 'likely',
-            msg: L('По данным MW все части (<strong>' + duMembers.join(' + ') + '</strong>) — существительные (без <em>mfn.</em>) → вероятно <strong>Нет</strong> (dvandva, не ubhayapada).',
-                   'In Monier-Williams all members (<strong>' + duMembers.join(' + ') + '</strong>) are strictly nominal (no <em>mfn.</em>) → likely <strong>No</strong> (dvandva, not ubhayapada).')
+            msg: L('По данным MW все части (<strong>' + escHtml(duMembers.join(' + ')) + '</strong>) — существительные (без <em>mfn.</em>) → вероятно <strong>Нет</strong> (dvandva, не ubhayapada).',
+                   'In Monier-Williams all members (<strong>' + escHtml(duMembers.join(' + ')) + '</strong>) are strictly nominal (no <em>mfn.</em>) → likely <strong>No</strong> (dvandva, not ubhayapada).')
           };
         }
         if (allHasMfn) {
           return {
             suggest: 'ambiguous', certainty: 'check',
-            msg: L('В MW все части (<strong>' + duMembers.join(' + ') + '</strong>) имеют значения прилагательных (<em>mfn.</em>) и имён → проверьте по контексту: два признака одного предмета (<strong>Да</strong>, ubhayapada) или два предмета (<strong>Нет</strong>, dvandva).',
-                   'In Monier-Williams all members (<strong>' + duMembers.join(' + ') + '</strong>) carry adjectival (<em>mfn.</em>) as well as nominal senses → check context: two qualities of one referent (<strong>Yes</strong>, ubhayapada) or two entities (<strong>No</strong>, dvandva).')
+            msg: L('В MW все части (<strong>' + escHtml(duMembers.join(' + ')) + '</strong>) имеют значения прилагательных (<em>mfn.</em>) и имён → проверьте по контексту: два признака одного предмета (<strong>Да</strong>, ubhayapada) или два предмета (<strong>Нет</strong>, dvandva).',
+                   'In Monier-Williams all members (<strong>' + escHtml(duMembers.join(' + ')) + '</strong>) carry adjectival (<em>mfn.</em>) as well as nominal senses → check context: two qualities of one referent (<strong>Yes</strong>, ubhayapada) or two entities (<strong>No</strong>, dvandva).')
           };
         }
       }
@@ -2661,12 +2676,12 @@ function getAutoSuggestion(nodeId, word) {
         certainty: 'definite',
         msg: L(
           (isPreverb
-            ? 'Слово начинается с <strong>' + p.label + '</strong> и является avyaya. '
-            : 'Слово <strong>«⁠' + word + '⁠»</strong> присутствует в списке avyaya. ')
+            ? 'Слово начинается с <strong>' + escHtml(p.label) + '</strong> и является avyaya. '
+            : 'Слово <strong>«⁠' + escHtml(word) + '⁠»</strong> присутствует в списке avyaya. ')
           + '<strong>Первый компонент — неизменяемое слово.</strong> Ответ: <strong>Да</strong>.',
           (isPreverb
-            ? 'Word starts with <strong>' + p.label + '</strong> and is an avyaya. '
-            : 'Word <strong>«⁠' + word + '⁠»</strong> is in the avyaya list. ')
+            ? 'Word starts with <strong>' + escHtml(p.label) + '</strong> and is an avyaya. '
+            : 'Word <strong>«⁠' + escHtml(word) + '⁠»</strong> is in the avyaya list. ')
           + '<strong>First member is an indeclinable.</strong> Answer: <strong>Yes</strong>.'
         )
       };
@@ -2681,8 +2696,8 @@ function getAutoSuggestion(nodeId, word) {
             suggest: 'ambiguous',
             certainty: 'check',
             msg: L(
-              'Слово начинается с <strong>' + p.label + '</strong>, но первая часть разбиения — <strong>' + startFirst + '</strong>; проверьте, неизменяемое ли это слово.',
-              'The word starts with <strong>' + p.label + '</strong>, but the split gives <strong>' + startFirst + '</strong> as the first member; check whether it is an indeclinable.'
+              'Слово начинается с <strong>' + escHtml(p.label) + '</strong>, но первая часть разбиения — <strong>' + escHtml(startFirst) + '</strong>; проверьте, неизменяемое ли это слово.',
+              'The word starts with <strong>' + escHtml(p.label) + '</strong>, but the split gives <strong>' + escHtml(startFirst) + '</strong> as the first member; check whether it is an indeclinable.'
             )
           };
         }
@@ -2730,8 +2745,8 @@ function getAutoSuggestion(nodeId, word) {
         suggest: 'no',
         certainty: 'likely',
         msg: L(
-          'Слово <strong>«⁠' + word + '⁠»</strong> не начинается с известного авьяя-префикса<br>и не найдено в списке avyaya. Вероятный ответ: <strong>Нет</strong>.',
-          'Word <strong>«⁠' + word + '⁠»</strong> does not start with a known avyaya prefix<br>and is not in the avyaya list. Likely answer: <strong>No</strong>.'
+          'Слово <strong>«⁠' + escHtml(word) + '⁠»</strong> не начинается с известного авьяя-префикса<br>и не найдено в списке avyaya. Вероятный ответ: <strong>Нет</strong>.',
+          'Word <strong>«⁠' + escHtml(word) + '⁠»</strong> does not start with a known avyaya prefix<br>and is not in the avyaya list. Likely answer: <strong>No</strong>.'
         )
       };
     }
@@ -2835,7 +2850,7 @@ function render() {
         : fs.status === 'unlikely'
           ? ' <span style="font-size:.68rem;background:#fef3cd;color:#7a5a00;padding:1px 6px;border-radius:8px;vertical-align:middle">' + L('⚠ маловероятно','⚠ unlikely') + '</span>'
           : '';
-      var reasonTip = fs.reason ? ' title="' + fs.reason.replace(/"/g,'&quot;') + '"' : '';
+      var reasonTip = fs.reason ? ' title="' + escHtml(fs.reason) + '"' : '';
       var shortcut = '<span style="float:right;font-size:.65rem;color:#bbb;margin-left:8px">' + (idx+1) + '</span>';
       html += '<button class="btn-opt"' + reasonTip
         + (disabled ? ' disabled onclick="return false"' : ' onclick="goResult(\''+opt.next+'\',\''+opt.label().replace(/'/g,'&#39;').replace(/"/g,'&quot;')+'\')"')
@@ -2862,9 +2877,9 @@ function render() {
 
 function makeStep(nodeId, nextId, label, isYes) {
   var qFull = NODES[nodeId].q();
-  var qShort = qFull.replace(/<[^>]+>/g,'').substring(0,25).replace(/\s+\S*$/,'')+'…';
+  var qShort = stripHtmlTags(qFull).substring(0,25).replace(/\s+\S*$/,'')+'…';
   // Truncate long option labels for breadcrumbs (keep first ~25 chars)
-  var shortLabel = label.replace(/<[^>]+>/g,'');
+  var shortLabel = stripHtmlTags(label);
   if (shortLabel.length > 30) shortLabel = shortLabel.substring(0,28) + '…';
   return {nodeId:nodeId, nextId:nextId, qShort:qShort, label:shortLabel, yes:isYes};
 }
@@ -2998,7 +3013,7 @@ function answerLabel(node, nextId) {
   var opt = node.options.find(function(o) { return o.next === nextId; });
   if (!opt) return '';
   // A sample inflection or corpus percentage is not part of the answer.
-  var label = opt.label().replace(/<[^>]+>/g, '');
+  var label = stripHtmlTags(opt.label());
   return node === NODES.ask_tp_case ? label.split(/ \(| ★/)[0] : label;
 }
 

@@ -89,7 +89,7 @@ const ctx = {
   clearTimeout,
 };
 
-const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n');
+const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/gi)].map((m) => m[1]).join('\n');
 vm.runInNewContext(scripts, ctx);
 
 const payload = `"><img src=x onerror="alert(1)">'`;
@@ -141,5 +141,27 @@ assert.ok(getEl('lb-err-words').innerHTML.includes('data-load-word="'), 'expecte
 assert.ok(!ctx.mwLink(payload).includes('<img src=x'), 'unescaped <img> XSS in mwLink()');
 assert.ok(!ctx.dcsLink(payload).includes('<img src=x'), 'unescaped <img> XSS in dcsLink()');
 assert.ok(!ctx.inriaLink(payload).includes('<img src=x'), 'unescaped <img> XSS in inriaLink()');
+
+// Regression: stripHtmlTags eliminates nested tag reconstruction (CodeQL js/incomplete-multi-character-sanitization)
+assert.equal(ctx.stripHtmlTags('<b>hi</b> <em>world</em>'), 'hi world');
+assert.ok(!ctx.stripHtmlTags('<scr<script>ipt>alert(1)</scr</script>ipt>').includes('<script'));
+assert.ok(!ctx.stripHtmlTags('<scr<script>ipt>alert(1)</scr</script>ipt>').includes('<'));
+
+// Regression: getAutoSuggestion escapes DOM-sourced word text (CodeQL js/xss-through-dom)
+for (const nid of ['start', 'ask_tp_prefix', 'ask_tp_aluk']) {
+  const sug = ctx.getAutoSuggestion(nid, payload);
+  if (sug && sug.msg) {
+    assert.ok(!sug.msg.includes('<img src=x'), `unescaped <img> XSS in getAutoSuggestion(${nid})`);
+  }
+}
+
+// Regression: ask_dvandva treats plural -āḥ as ambiguous (fixes 2 OOD harms) while preserving ask_samahara 'no'
+for (const w of ['huta-bhāgāḥ', 'anyonya-prayojakāḥ', 'devāsurāḥ']) {
+  assert.equal(ctx.compoundNumberEnding(w), 'pl', `expected 'pl' for ${w}`);
+  assert.equal(ctx.getAutoSuggestion('ask_dvandva', w).suggest, 'ambiguous', `expected ambiguous ask_dvandva for ${w}`);
+  assert.equal(ctx.getAutoSuggestion('ask_samahara', w).suggest, 'no', `expected 'no' ask_samahara for ${w}`);
+}
+assert.equal(ctx.compoundNumberEnding('mātāpitarau'), 'du');
+assert.equal(ctx.getAutoSuggestion('ask_dvandva', 'mātāpitarau').suggest, 'yes');
 
 console.log(`OK: Drumam security & bloat checks green (0 VERB entries, ${utf8Bytes} UTF-8 bytes, 8/8 sinks escaped, CSP present)`);

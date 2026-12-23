@@ -7,8 +7,10 @@ from pathlib import Path
 from scripts.eval_sandhi_split import (
     _gold_boundaries,
     _load_dcs_conllu,
+    align_target_tokens,
     evaluate_bench,
     evaluate_sandhied_items,
+    evaluate_sandhied_items_by_key,
     member_boundaries,
     parse_dharmamitra_raw,
 )
@@ -71,15 +73,78 @@ def test_evaluate_sandhied_items_stratifies_and_tracks_harm() -> None:
     assert res["m_ge_4"]["harm_rate"] == 1.0
 
 
+def test_align_target_tokens_non_oracle_handles_sandhi_and_truncation() -> None:
+    # Sandhi expansion in neighboring words does not shift target slice
+    aligned, sim = align_target_tokens(
+        ["mahendra", "iva", "vasudheva", "kṣamānvitaḥ"],
+        3,
+        ["mahā", "indraḥ", "iva", "vasudhā", "iva", "kṣamā", "anvitaḥ"],
+    )
+    assert aligned == ["kṣamā", "anvitaḥ"]
+    assert sim >= 0.85
+
+    # Prefix truncation drops earlier words without losing the target
+    aligned_trunc, sim_trunc = align_target_tokens(
+        ["vimāne", "bhāsvare", "tiṣṭhan", "haṃsayukte", "yaśaskare"],
+        3,
+        ["tiṣṭhan", "haṃsa", "yukte", "yaśaskare"],
+    )
+    assert aligned_trunc == ["haṃsa", "yukte"]
+    assert sim_trunc >= 0.85
+
+    # Missing target in truncated prefix abstains cleanly instead of misaligning
+    aligned_miss, sim_miss = align_target_tokens(
+        ["ijyādhyayanadānāni", "tapaḥ", "satyaṃ", "kṣamā", "damaḥ"],
+        0,
+        ["tapaḥ", "satyam", "kṣamā", "damaḥ"],
+    )
+    assert aligned_miss == []
+    assert sim_miss == 0.0
+
+    # Single-word sentence returns all predicted tokens
+    aligned_one, sim_one = align_target_tokens(
+        ["rājaputraḥ"],
+        0,
+        ["rāja", "putraḥ"],
+    )
+    assert aligned_one == ["rāja", "putraḥ"]
+    assert sim_one == 1.0
+
+
+def test_evaluate_sandhied_items_by_key_avoids_duplicate_id_collision() -> None:
+    items = [
+        {"id": "dup:1-2", "m_count": 2, "surface": "rājaputraḥ", "gold_members": ["rāja", "putraḥ"]},
+        {"id": "dup:1-2", "m_count": 2, "surface": "devadattaḥ", "gold_members": ["deva", "dattaḥ"]},
+    ]
+    preds = {
+        ("dup:1-2", "rājaputraḥ"): ["rāja", "putraḥ"],
+        ("dup:1-2", "devadattaḥ"): ["deva", "dattaḥ"],
+    }
+    res = evaluate_sandhied_items_by_key(items, preds)
+    assert res["all"]["n"] == 2
+    assert res["all"]["em"] == 1.0
+    assert res["all"]["harm_rate"] == 0.0
+
+
 def test_evaluate_bench_offline_smoke() -> None:
     report = evaluate_bench()
     assert report["n_total"] == 200
+    assert report["duplicate_bench_ids"] == 6
+    assert report["keying"] == "(id, surface)"
     assert set(report["models"]) == {
         "uniform2",
         "drumam_once",
         "drumam_rec",
         "dharmamitra_e2e",
         "dharmamitra_valid",
+        "dharmamitra_context_e2e",
+        "dharmamitra_context_valid_sent",
+        "dharmamitra_context_valid_slice",
     }
     assert report["models"]["drumam_once"]["m_eq_2"]["f05"] > report["models"]["uniform2"]["m_eq_2"]["f05"]
-    assert report["models"]["dharmamitra_valid"]["all"]["n"] > 100
+    assert report["models"]["dharmamitra_valid"]["all"]["n"] == 169
+    assert report["context_diagnostics"]["valid_sent"] == 194
+    assert report["context_diagnostics"]["alignment_abstentions"] == 3
+    assert report["models"]["dharmamitra_context_e2e"]["all"]["cov"] > report["models"]["dharmamitra_e2e"]["all"]["cov"]
+    assert report["models"]["dharmamitra_context_e2e"]["all"]["em"] > report["models"]["dharmamitra_e2e"]["all"]["em"]
+    assert report["models"]["dharmamitra_context_e2e"]["m_ge_4"]["harm_rate"] < report["models"]["dharmamitra_e2e"]["m_ge_4"]["harm_rate"]

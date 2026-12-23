@@ -1,0 +1,21 @@
+{
+  "tokens": [
+    "candra",
+    "kāntiḥ"
+  ],
+  "II_START": 1,
+  "trailing_hyphen": false,
+  "style": {
+    "FS": 46
+  },
+  "nodes": [
+    [
+      "A",
+      0,
+      1,
+      222
+    ]
+  ],
+  "title": "Klammerdiagramm — candrakāntiḥ",
+  "desc": "Exact-word Klammerdiagramm for candrakāntiḥ (candrasyeva kāntir yasya, 'лунной красоты (Рама)') — vyadhikaraṇa-bahuvrīhi (genitive left) (Month-2 Atlas batch M2-B2). Analysis source: leitan/leitan-samasa-konspekt-export-15-07-2026.txt L496 and samasacakra-taxonomy.json leaf gen-bv."
+}

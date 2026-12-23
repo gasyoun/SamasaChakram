@@ -1,0 +1,21 @@
+{
+  "tokens": [
+    "dakṣiṇa",
+    "pūrvā"
+  ],
+  "II_START": 1,
+  "trailing_hyphen": false,
+  "style": {
+    "FS": 46
+  },
+  "nodes": [
+    [
+      "A",
+      0,
+      1,
+      233
+    ]
+  ],
+  "title": "Klammerdiagramm — dakṣiṇapūrvā",
+  "desc": "Exact-word Klammerdiagramm for dakṣiṇapūrvā (dakṣiṇasyāḥ pūrvasyāś ca diśor antarālam, 'юго-восток') — dig-bahuvrīhi (Month-2 Atlas batch M2-B2). Analysis source: leitan/leitan-samasa-konspekt-export-15-07-2026.txt L557 and samasacakra-taxonomy.json leaf dig."
+}

@@ -1,0 +1,30 @@
+{
+  "tokens": [
+    "bhava",
+    "netra",
+    "janmā"
+  ],
+  "II_START": 2,
+  "trailing_hyphen": false,
+  "style": {
+    "FS": 46
+  },
+  "nodes": [
+    [
+      "A",
+      0,
+      1,
+      195,
+      0
+    ],
+    [
+      "B",
+      "A",
+      2,
+      325,
+      1
+    ]
+  ],
+  "title": "Klammerdiagramm — bhavanetrajanmā",
+  "desc": "Exact-word Klammerdiagramm for bhavanetrajanmā (bhavasya netrāj janma yasya, 'рождённый из ока Бхавы') — vibhakti-bahuvrīhi (Kumārasambhava 3.75 via Mallinātha; left-branching) (Month-2 Atlas batch M2-B2). Analysis source: leitan/leitan-samasa-konspekt-export-15-07-2026.txt L585 and samasacakra-taxonomy.json leaf vibhakti-bv."
+}

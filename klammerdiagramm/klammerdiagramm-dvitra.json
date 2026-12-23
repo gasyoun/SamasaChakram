@@ -1,0 +1,21 @@
+{
+  "tokens": [
+    "dvi",
+    "trāḥ"
+  ],
+  "II_START": 1,
+  "trailing_hyphen": false,
+  "style": {
+    "FS": 46
+  },
+  "nodes": [
+    [
+      "A",
+      0,
+      1,
+      133
+    ]
+  ],
+  "title": "Klammerdiagramm — dvitrāḥ",
+  "desc": "Exact-word Klammerdiagramm for dvitrāḥ (dvau vā trayo vā, 'два-три') — saṃkhyā-bahuvrīhi (dvau vā trayo vā) (Month-2 Atlas batch M2-B2). Analysis source: leitan/leitan-samasa-konspekt-export-15-07-2026.txt L548 and samasacakra-taxonomy.json leaf sankhya."
+}

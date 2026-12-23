@@ -1,0 +1,21 @@
+{
+  "tokens": [
+    "pra",
+    "añjaliḥ"
+  ],
+  "II_START": 1,
+  "trailing_hyphen": false,
+  "style": {
+    "FS": 46
+  },
+  "nodes": [
+    [
+      "A",
+      0,
+      1,
+      156
+    ]
+  ],
+  "title": "Klammerdiagramm — prāñjaliḥ",
+  "desc": "Exact-word Klammerdiagramm for prāñjaliḥ (prabaddho ñjalir yena, 'со сложенными ладонями') — prādi-bahuvrīhi (sandhi a+a→ā) (Month-2 Atlas batch M2-B2). Analysis source: leitan/leitan-samasa-konspekt-export-15-07-2026.txt L471 and samasacakra-taxonomy.json leaf pradi-bv."
+}

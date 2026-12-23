@@ -103,7 +103,8 @@
               "term": "gati-",
               "ex": "puraskāraḥ",
               "vigraha": "puras + √kṛ",
-              "ru": "почитание, поставление вперёд"
+              "ru": "почитание, поставление вперёд",
+              "diagram": "klammerdiagramm-puraskara-example.svg"
             },
             {
               "id": "upapada",
@@ -169,7 +170,8 @@
               "term": "viśeṣya-pūrvapada",
               "ex": "gopālabālaḥ",
               "vigraha": "gopālaś cāsau bālaś ca",
-              "ru": "мальчик-пастушок"
+              "ru": "мальчик-пастушок",
+              "diagram": "klammerdiagramm-gopalabala-example.svg"
             },
             {
               "id": "ubhayapada",
@@ -264,28 +266,32 @@
               "term": "dvitīyārtha",
               "ex": "prāptodakaḥ",
               "vigraha": "prāptam udakaṃ yam [grāmaḥ]",
-              "ru": "деревня, до которой дошла вода"
+              "ru": "деревня, до которой дошла вода",
+              "diagram": "klammerdiagramm-praptodaka-example.svg"
             },
             {
               "id": "trtiyartha",
               "term": "tṛtīyārtha",
               "ex": "ūḍharathaḥ",
               "vigraha": "ūḍho ratho yena",
-              "ru": "бык, тянущий повозку"
+              "ru": "бык, тянущий повозку",
+              "diagram": "klammerdiagramm-udharatha-example.svg"
             },
             {
               "id": "caturthyartha",
               "term": "caturthyartha",
               "ex": "upahatapaśuḥ",
               "vigraha": "upahataḥ paśur yasmai",
-              "ru": "Рудра, которому забивают скот"
+              "ru": "Рудра, которому забивают скот",
+              "diagram": "klammerdiagramm-upahatapasu-example.svg"
             },
             {
               "id": "pancamyartha",
               "term": "pañcamyartha",
               "ex": "uddhṛtaudanā",
               "vigraha": "uddhṛta odano yasyāḥ [sthālī]",
-              "ru": "кастрюля, из которой вычерпана каша"
+              "ru": "кастрюля, из которой вычерпана каша",
+              "diagram": "klammerdiagramm-uddhrtaudana-example.svg"
             },
             {
               "id": "sasthyartha",
@@ -300,7 +306,8 @@
               "term": "saptamyartha",
               "ex": "vīrapuruṣaḥ",
               "vigraha": "vīrāḥ puruṣā yasmin [grāmaḥ]",
-              "ru": "деревня героев"
+              "ru": "деревня героев",
+              "diagram": "klammerdiagramm-virapurusa-example.svg"
             }
           ]
         },
@@ -321,7 +328,8 @@
               "term": "генетив слева",
               "ex": "candrakāntiḥ",
               "vigraha": "candrasyeva kāntir yasya",
-              "ru": "лунной красоты (Рама)"
+              "ru": "лунной красоты (Рама)",
+              "diagram": "klammerdiagramm-candrakanti-example.svg"
             }
           ]
         },
@@ -346,7 +354,8 @@
               "term": "prādi-",
               "ex": "prāñjaliḥ",
               "vigraha": "prabaddho ñjalir yena",
-              "ru": "со сложенными ладонями"
+              "ru": "со сложенными ладонями",
+              "diagram": "klammerdiagramm-pranjali-example.svg"
             },
             {
               "id": "saha",
@@ -361,42 +370,48 @@
               "term": "saṃkhyā-",
               "ex": "dvitrāḥ",
               "vigraha": "dvau vā trayo vā",
-              "ru": "два-три"
+              "ru": "два-три",
+              "diagram": "klammerdiagramm-dvitra-example.svg"
             },
             {
               "id": "dig",
               "term": "dig-",
               "ex": "dakṣiṇapūrvā",
               "vigraha": "dakṣiṇasyāḥ pūrvasyāś ca diśor antarālam",
-              "ru": "юго-восток"
+              "ru": "юго-восток",
+              "diagram": "klammerdiagramm-daksinapurva-example.svg"
             },
             {
               "id": "adverbial",
               "term": "наречные",
               "ex": "keśākeśi",
               "vigraha": "keśeṣu keśeṣu gṛhītvā",
-              "ru": "волос-к-волосу"
+              "ru": "волос-к-волосу",
+              "diagram": "klammerdiagramm-kesakesi-example.svg"
             },
             {
               "id": "ahitagni",
               "term": "āhitāgnyādi",
               "ex": "āhitāgniḥ",
               "vigraha": "āhito gnir yena",
-              "ru": "разложивший [ритуальный] огонь"
+              "ru": "разложивший [ритуальный] огонь",
+              "diagram": "klammerdiagramm-ahitagni-example.svg"
             },
             {
               "id": "vibhakti-bv",
               "term": "vibhakti-",
               "ex": "bhavanetrajanmā",
               "vigraha": "bhavasya netrāj janma yasya",
-              "ru": "рождённый из ока Бхавы"
+              "ru": "рождённый из ока Бхавы",
+              "diagram": "klammerdiagramm-bhavanetrajanma-example.svg"
             },
             {
               "id": "kim",
               "term": "kiṃ-",
               "ex": "kiṃlakṣaṇaḥ",
               "vigraha": "kiṃ lakṣaṇaṃ yasya",
-              "ru": "какова характеристика?"
+              "ru": "какова характеристика?",
+              "diagram": "klammerdiagramm-kimlaksana-example.svg"
             },
             {
               "id": "adi",

@@ -1,5 +1,5 @@
 {
-  "stage": "month2-batch1",
+  "stage": "month2-batch2",
   "source_revision": "a6e99c34a6beffb03fd6abc9a59f8f66a19204a1",
   "default_anchor": "dvandva--dv--samahara-dv",
   "comparisons": [
@@ -590,6 +590,428 @@
           "vigraha": "rāga ādir yeṣām",
           "similarity": "Оба слова отсылают к множеству объектов.",
           "difference": "В rāmakṛṣṇau перечислены оба члена множества, а в rāgādayaḥ назван лишь первый (rāga-), остальные подразумеваются через ādi."
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "id": "tatpurusa--vibhakti--pancami",
+        "record": "caurabhaya-a4",
+        "diagram": "klammerdiagramm-caurabhaya-example.svg",
+        "source_line": 44,
+        "example": "caurabhayam",
+        "vigraha": "caurād bhayam"
+      },
+      "choices": [
+        {
+          "id": "tatpurusa--vibhakti--dvitiya",
+          "record": "gramagata-a4",
+          "diagram": "klammerdiagramm-gramagata-example.svg",
+          "source_line": 41,
+          "example": "grāmagataḥ",
+          "vigraha": "grāmaṃ gataḥ",
+          "similarity": "Оба слова — падежные татпуруши с правым главным членом.",
+          "difference": "В caurabhayam первый член стоит в аблативе (caurād — «от вора»), в grāmagataḥ — в аккузативе (grāmaṃ — цель движения)."
+        },
+        {
+          "id": "tatpurusa--vibhakti--saptami",
+          "record": "vanavasa-a4",
+          "diagram": "klammerdiagramm-vanavasa-example.svg",
+          "source_line": 45,
+          "example": "vanavāsaḥ",
+          "vigraha": "vane vāsaḥ",
+          "similarity": "Оба слова уточняют главное имя через косвенный падеж первого члена.",
+          "difference": "В caurabhayam указан источник страха (аблатив), в vanavāsaḥ — место пребывания (локатив)."
+        },
+        {
+          "id": "tatpurusa--vibhakti--caturthi",
+          "record": "yupadaru-a4",
+          "diagram": "klammerdiagramm-yupadaru-example.svg",
+          "source_line": 43,
+          "example": "yūpadāruḥ",
+          "vigraha": "yūpāya dāruḥ",
+          "similarity": "Оба слова — vibhakti-tatpuruṣa из двух частей.",
+          "difference": "В caurabhayam отношения «от чего», а в yūpadāruḥ — «для чего» (датив предназначения yūpāya)."
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "id": "tatpurusa--tp-special--upapada",
+        "record": "kumbhakara-pr95",
+        "diagram": "klammerdiagramm-kumbhakara-example.svg",
+        "source_line": 52,
+        "example": "kumbhakāraḥ",
+        "vigraha": "kumbhaṃ karoti iti"
+      },
+      "choices": [
+        {
+          "id": "tatpurusa--vibhakti--dvitiya",
+          "record": "gramagata-a4",
+          "diagram": "klammerdiagramm-gramagata-example.svg",
+          "source_line": 41,
+          "example": "grāmagataḥ",
+          "vigraha": "grāmaṃ gataḥ",
+          "similarity": "В обеих виграхах первый член стоит в аккузативе.",
+          "difference": "В kumbhakāraḥ второй член — глагольная основа -kāra (karoti iti), не существующая отдельно с таким же управлением; в grāmagataḥ это причастие gataḥ."
+        },
+        {
+          "id": "tatpurusa--tp-special--aluk",
+          "record": "yudhisthira-a4",
+          "diagram": "klammerdiagramm-yudhisthira-example.svg",
+          "source_line": 47,
+          "example": "yudhiṣṭhiraḥ",
+          "vigraha": "yudhi sthiraḥ",
+          "similarity": "Оба слова относятся к особым татпурушам с нетипичным оформлением стыка.",
+          "difference": "В kumbhakāraḥ падежное окончание -m опускается, но добавляется глагольное пояснение karoti iti; в yudhiṣṭhiraḥ сохраняется окончание локатива yudhi-."
+        },
+        {
+          "id": "tatpurusa--vibhakti--sasthi",
+          "record": "rajaputra-pr95",
+          "diagram": "klammerdiagramm-rajaputra-example.svg",
+          "source_line": 51,
+          "example": "rājaputraḥ",
+          "vigraha": "rājñaḥ putraḥ",
+          "similarity": "Оба слова называют лицо или предмет через второй член.",
+          "difference": "В kumbhakāraḥ левый член — прямое дополнение к корню √kṛ (kumbhaṃ karoti), в rājaputraḥ — зависимый генитив (rājñaḥ putraḥ)."
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "id": "tatpurusa--tp-special--aluk",
+        "record": "yudhisthira-a4",
+        "diagram": "klammerdiagramm-yudhisthira-example.svg",
+        "source_line": 47,
+        "example": "yudhiṣṭhiraḥ",
+        "vigraha": "yudhi sthiraḥ"
+      },
+      "choices": [
+        {
+          "id": "tatpurusa--vibhakti--saptami",
+          "record": "vanavasa-a4",
+          "diagram": "klammerdiagramm-vanavasa-example.svg",
+          "source_line": 45,
+          "example": "vanavāsaḥ",
+          "vigraha": "vane vāsaḥ",
+          "similarity": "В обеих виграхах первый член стоит в локативе.",
+          "difference": "В yudhiṣṭhiraḥ окончание локатива yudhi- сохранилось прямо внутри слова (aluk), а в vanavāsaḥ оно отпало."
+        },
+        {
+          "id": "tatpurusa--tp-special--upapada",
+          "record": "kumbhakara-pr95",
+          "diagram": "klammerdiagramm-kumbhakara-example.svg",
+          "source_line": 52,
+          "example": "kumbhakāraḥ",
+          "vigraha": "kumbhaṃ karoti iti",
+          "similarity": "Оба слова — особые татпуруши с тесной связкой основы и признака.",
+          "difference": "В yudhiṣṭhiraḥ признаком служит сохранённое падежное окончание yudhi-; в kumbhakāraḥ — обязательное дополнение перед глагольным производным -kāra."
+        },
+        {
+          "id": "tatpurusa--vibhakti--sasthi",
+          "record": "rajaputra-pr95",
+          "diagram": "klammerdiagramm-rajaputra-example.svg",
+          "source_line": 51,
+          "example": "rājaputraḥ",
+          "vigraha": "rājñaḥ putraḥ",
+          "similarity": "Оба слова — двучленные эндоцентрические татпуруши.",
+          "difference": "В yudhiṣṭhiraḥ первый член сохраняет живой падеж, а в rājaputraḥ к правому члену присоединена чистая основа rāja-."
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "id": "tatpurusa--tp-special--madhyamapadalopin",
+        "record": "sakapriyaparthivah",
+        "diagram": "klammerdiagramm-sakapriyaparthivah-example.svg",
+        "source_line": 40,
+        "example": "śāka-[priya]-pārthivaḥ",
+        "vigraha": "śākapriyaḥ pārthivaḥ",
+        "restored": "priya"
+      },
+      "choices": [
+        {
+          "id": "tatpurusa--tp-special--mayura",
+          "record": "vanantara",
+          "diagram": "klammerdiagramm-vanantara-example.svg",
+          "source_line": 38,
+          "example": "vanāntaram",
+          "vigraha": "anyad vanam",
+          "similarity": "В обоих словах буквальное сопоставление основ не раскрывает виграху полностью.",
+          "difference": "В śākapārthivaḥ восстанавливается выпавший средний член [priya] (śākapriyaḥ pārthivaḥ), а в vanāntaram меняется сам состав слов и их порядок (anyad vanam)."
+        },
+        {
+          "id": "dvandva--dv--samahara-dv",
+          "record": "panipadamukha",
+          "diagram": "klammerdiagramm-panipadamukha-example.svg",
+          "source_line": 36,
+          "example": "pāṇipādamukham",
+          "vigraha": "pāṇī ca pādau ca mukhaṃ ca",
+          "similarity": "В обоих примерах на схеме видно все связанные элементы.",
+          "difference": "В śākapārthivaḥ средний член [priya] восстановлен только для разбора, а в pāṇipādamukham все три члена даны явно."
+        },
+        {
+          "id": "tatpurusa--vibhakti--sasthi",
+          "record": "rajaputra-pr95",
+          "diagram": "klammerdiagramm-rajaputra-example.svg",
+          "source_line": 51,
+          "example": "rājaputraḥ",
+          "vigraha": "rājñaḥ putraḥ",
+          "similarity": "Оба слова обозначают царя (или сына царя) с правым главным членом.",
+          "difference": "В rājaputraḥ связь видна без вставки пропущенного слова, а в śākapārthivaḥ без [priya] смысл «царь овощей» был бы неверен."
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "id": "tatpurusa--tp-special--mayura",
+        "record": "vanantara",
+        "diagram": "klammerdiagramm-vanantara-example.svg",
+        "source_line": 38,
+        "example": "vanāntaram",
+        "vigraha": "anyad vanam"
+      },
+      "choices": [
+        {
+          "id": "tatpurusa--vibhakti--prathama",
+          "record": "purvakaya-pr95",
+          "diagram": "klammerdiagramm-purvakaya-example.svg",
+          "source_line": 50,
+          "example": "pūrvakāyaḥ",
+          "vigraha": "pūrvaṃ kāyasya",
+          "similarity": "Оба слова нарушают обычный порядок «зависимое слева — главное справа».",
+          "difference": "В vanāntaram виграха вводит иное определение и меняет порядок (anyad vanam), а в pūrvakāyaḥ остаётся то же существительное в генитиве (pūrvaṃ kāyasya)."
+        },
+        {
+          "id": "tatpurusa--tp-special--madhyamapadalopin",
+          "record": "sakapriyaparthivah",
+          "diagram": "klammerdiagramm-sakapriyaparthivah-example.svg",
+          "source_line": 40,
+          "example": "śāka-[priya]-pārthivaḥ",
+          "vigraha": "śākapriyaḥ pārthivaḥ",
+          "restored": "priya",
+          "similarity": "Оба слова относятся к особым татпурушам, где буквальный разбор недостаточен.",
+          "difference": "В vanāntaram нет пропущенного среднего звена (слово — устойчивое исключение типа mayūravyamsakādi), а в śākapārthivaḥ восстанавливается [priya]."
+        },
+        {
+          "id": "tatpurusa--vibhakti--saptami",
+          "record": "vanavasa-a4",
+          "diagram": "klammerdiagramm-vanavasa-example.svg",
+          "source_line": 45,
+          "example": "vanavāsaḥ",
+          "vigraha": "vane vāsaḥ",
+          "similarity": "Оба слова включают основу vana- («лес»).",
+          "difference": "В vanavāsaḥ основа vana- стоит в локативе («жизнь в лесу»), а в vanāntaram слово означает «другой лес» (anyad vanam)."
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "id": "tatpurusa--karmadharaya--appositional",
+        "record": "rajarsivamsah",
+        "diagram": "klammerdiagramm-rajarsivamsah-example.svg",
+        "source_line": 24,
+        "example": "rājarṣiḥ",
+        "vigraha": "rājā ca sa ṛṣiś ca"
+      },
+      "choices": [
+        {
+          "id": "tatpurusa--karmadharaya--upamita",
+          "record": "purusavyaghra-pr95",
+          "diagram": "klammerdiagramm-purusavyaghra-example.svg",
+          "source_line": 53,
+          "example": "puruṣavyāghraḥ",
+          "vigraha": "puruṣo vyāghra iva",
+          "similarity": "Оба слова — кармадхараи с двумя согласованными частями.",
+          "difference": "В rājarṣiḥ оба слова прямо называют одно лицо («и царь, и мудрец»), а в puruṣavyāghraḥ второе имя выступает образом сравнения (iva)."
+        },
+        {
+          "id": "tatpurusa--karmadharaya--rupaka",
+          "record": "samsararnava-pr95",
+          "diagram": "klammerdiagramm-samsararnava-example.svg",
+          "source_line": 54,
+          "example": "saṃsārārṇavaḥ",
+          "vigraha": "saṃsāra eva arṇavaḥ",
+          "similarity": "Оба слова отождествляют два понятия в одном референте.",
+          "difference": "В rājarṣiḥ нет переносной метафоры («царь-мудрец»), а в saṃsārārṇavaḥ сансара метафорически приравнивается к океану (eva)."
+        },
+        {
+          "id": "tatpurusa--karmadharaya--ubhayapada",
+          "record": "sitosna",
+          "diagram": "klammerdiagramm-sitosna-example.svg",
+          "source_line": 39,
+          "example": "śītoṣṇam",
+          "vigraha": "śītaṃ ca tad uṣṇaṃ ca",
+          "similarity": "В обеих виграхах присутствует союз ca с согласованием.",
+          "difference": "В rājarṣiḥ соединены два существительных-статуса, а в śītoṣṇam — два прилагательных-качества (śītaṃ, uṣṇam)."
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "id": "tatpurusa--karmadharaya--ubhayapada",
+        "record": "sitosna",
+        "diagram": "klammerdiagramm-sitosna-example.svg",
+        "source_line": 39,
+        "example": "śītoṣṇam",
+        "vigraha": "śītaṃ ca tad uṣṇaṃ ca"
+      },
+      "choices": [
+        {
+          "id": "dvandva--dv--samahara-dv",
+          "record": "panipadamukha",
+          "diagram": "klammerdiagramm-panipadamukha-example.svg",
+          "source_line": 36,
+          "example": "pāṇipādamukham",
+          "vigraha": "pāṇī ca pādau ca mukhaṃ ca",
+          "similarity": "Оба слова заканчиваются на -am и содержат ca в виграхе.",
+          "difference": "В śītoṣṇam два признака характеризуют один предмет (вода), а в pāṇipādamukham перечислены три разных предмета — это двандва."
+        },
+        {
+          "id": "tatpurusa--karmadharaya--appositional",
+          "record": "rajarsivamsah",
+          "diagram": "klammerdiagramm-rajarsivamsah-example.svg",
+          "source_line": 24,
+          "example": "rājarṣiḥ",
+          "vigraha": "rājā ca sa ṛṣiś ca",
+          "similarity": "Оба слова — кармадхараи с одинаковым падежом частей.",
+          "difference": "В śītoṣṇam обе части — прилагательные (ubhayapada-viśeṣaṇa), а в rājarṣiḥ — существительные в приложении."
+        },
+        {
+          "id": "dvandva--dv--itaretara",
+          "record": "ramakrsnau-pr95",
+          "diagram": "klammerdiagramm-ramakrsnau-example.svg",
+          "source_line": 58,
+          "example": "rāmakṛṣṇau",
+          "vigraha": "rāmaś ca kṛṣṇaś ca",
+          "similarity": "В обеих виграхах используется повтор ca.",
+          "difference": "В rāmakṛṣṇau союз ca соединяет два отдельных лица (двойственное число), а в śītoṣṇam — два свойства одного предмета."
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "id": "tatpurusa--karmadharaya--upamanapurvapada",
+        "record": "meghasyama-a4",
+        "diagram": "klammerdiagramm-meghasyama-example.svg",
+        "source_line": 48,
+        "example": "meghaśyāmaḥ",
+        "vigraha": "megha iva śyāmaḥ"
+      },
+      "choices": [
+        {
+          "id": "tatpurusa--karmadharaya--upamita",
+          "record": "purusavyaghra-pr95",
+          "diagram": "klammerdiagramm-purusavyaghra-example.svg",
+          "source_line": 53,
+          "example": "puruṣavyāghraḥ",
+          "vigraha": "puruṣo vyāghra iva",
+          "similarity": "Обе виграхи содержат сравнительную частицу iva.",
+          "difference": "В meghaśyāmaḥ эталон сравнения стоит слева (megha iva śyāmaḥ — «тёмный, как туча»), а в puruṣavyāghraḥ — справа (puruṣo vyāghra iva)."
+        },
+        {
+          "id": "tatpurusa--karmadharaya--rupaka",
+          "record": "samsararnava-pr95",
+          "diagram": "klammerdiagramm-samsararnava-example.svg",
+          "source_line": 54,
+          "example": "saṃsārārṇavaḥ",
+          "vigraha": "saṃsāra eva arṇavaḥ",
+          "similarity": "Оба слова строят образное сближение двух понятий.",
+          "difference": "В meghaśyāmaḥ сохраняется сравнение с iva («как туча»), а в saṃsārārṇavaḥ стоит метафорическое отождествление с eva."
+        },
+        {
+          "id": "tatpurusa--karmadharaya--appositional",
+          "record": "rajarsivamsah",
+          "diagram": "klammerdiagramm-rajarsivamsah-example.svg",
+          "source_line": 24,
+          "example": "rājarṣiḥ",
+          "vigraha": "rājā ca sa ṛṣiś ca",
+          "similarity": "Оба слова — кармадхараи с общим падежом членов.",
+          "difference": "В meghaśyāmaḥ первый член служит образом сравнения качества śyāmaḥ, а в rājarṣiḥ обе части прямо называют одно и то же лицо."
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "id": "tatpurusa--dvigu--taddhitarthe",
+        "record": "pancakapala-a4",
+        "diagram": "klammerdiagramm-pancakapala-example.svg",
+        "source_line": 49,
+        "example": "pañcakapālaḥ",
+        "vigraha": "pañcasu kapāleṣu saṃskṛtaḥ"
+      },
+      "choices": [
+        {
+          "id": "tatpurusa--dvigu--samahare-dvigu",
+          "record": "tribhuvana",
+          "diagram": "klammerdiagramm-tribhuvana-example.svg",
+          "source_line": 35,
+          "example": "tribhuvanam",
+          "vigraha": "trayāṇāṃ bhuvanānāṃ samāhāraḥ",
+          "similarity": "Оба слова начинаются с числительного и относятся к dvigu.",
+          "difference": "В pañcakapālaḥ подразумевается суффикс/смысл таддхиты (pañcasu kapāleṣu saṃskṛtaḥ — «приготовленное в пяти горшках»), а в tribhuvanam — собирательная совокупность (samāhāraḥ)."
+        },
+        {
+          "id": "tatpurusa--vibhakti--saptami",
+          "record": "vanavasa-a4",
+          "diagram": "klammerdiagramm-vanavasa-example.svg",
+          "source_line": 45,
+          "example": "vanavāsaḥ",
+          "vigraha": "vane vāsaḥ",
+          "similarity": "В обеих виграхах первый член стоит в локативе (pañcasu kapāleṣu / vane).",
+          "difference": "В pañcakapālaḥ локатив уточняет ритуальный смысл с числительным (таддхитарте-двигу), а в vanavāsaḥ обозначает место действия."
+        },
+        {
+          "id": "bahuvrihi--samanadhikarana--sasthyartha",
+          "record": "pitambara-pr95",
+          "diagram": "klammerdiagramm-pitambara-example.svg",
+          "source_line": 55,
+          "example": "pītāmbaraḥ",
+          "vigraha": "pītam ambaraṃ yasya",
+          "similarity": "Оба слова выступают определениями внешнего предмета.",
+          "difference": "В pañcakapālaḥ согласование строится по локативу pañcasu kapāleṣu (таддхитарте-двигу), а в pītāmbaraḥ — чистый поссесивный бахуврихи (yasya)."
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "id": "bahuvrihi--bv-special--adi",
+        "record": "ragadayah-pr95",
+        "diagram": "klammerdiagramm-ragadayah-example.svg",
+        "source_line": 57,
+        "example": "rāgādayaḥ",
+        "vigraha": "rāga ādir yeṣām"
+      },
+      "choices": [
+        {
+          "id": "bahuvrihi--samanadhikarana--sasthyartha",
+          "record": "pitambara-pr95",
+          "diagram": "klammerdiagramm-pitambara-example.svg",
+          "source_line": 55,
+          "example": "pītāmbaraḥ",
+          "vigraha": "pītam ambaraṃ yasya",
+          "similarity": "Оба слова — бахуврихи с внешним носителем признака.",
+          "difference": "В rāgādayaḥ слово ādi означает «и тому подобное» (список, начинающийся со страсти), а в pītāmbaraḥ оба члена задают конкретный признак (жёлтое одеяние)."
+        },
+        {
+          "id": "bahuvrihi--vyadhikarana--loc-bv",
+          "record": "cakrapani-pr95",
+          "diagram": "klammerdiagramm-cakrapani-example.svg",
+          "source_line": 56,
+          "example": "cakrapāṇiḥ",
+          "vigraha": "cakraṃ pāṇau yasya",
+          "similarity": "Оба слова обозначают объекты или лиц через относительное местоимение.",
+          "difference": "В rāgādayaḥ левый и правый члены согласованы в номинативе (rāga ādiḥ yeṣām), а в cakrapāṇiḥ внутри стоит локатив (cakraṃ pāṇau yasya)."
+        },
+        {
+          "id": "dvandva--dv--itaretara",
+          "record": "ramakrsnau-pr95",
+          "diagram": "klammerdiagramm-ramakrsnau-example.svg",
+          "source_line": 58,
+          "example": "rāmakṛṣṇau",
+          "vigraha": "rāmaś ca kṛṣṇaś ca",
+          "similarity": "Оба слова употреблены не в единственном числе и вводят множество предметов.",
+          "difference": "В rāmakṛṣṇau перечислены конкретно оба названных члена, а в rāgādayaḥ назван только первый элемент списка перед ādi («и прочие»)."
         }
       ]
     }

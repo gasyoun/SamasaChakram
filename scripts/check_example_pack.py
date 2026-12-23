@@ -119,7 +119,7 @@ def check_schema(m: dict) -> None:
 
 def regen(config: Path) -> tuple[str, str] | None:
     """Render config to (svg_text, html_text) via the committed builder. None on builder error."""
-    with tempfile.TemporaryDirectory(dir=str(ROOT)) as td:
+    with tempfile.TemporaryDirectory() as td:
         out_base = str(Path(td) / "regen")  # --out is a BASE path: writes <base>.svg + <base>.html
         r = subprocess.run(
             [sys.executable, str(BUILD), "--config", str(config), "--out", out_base],

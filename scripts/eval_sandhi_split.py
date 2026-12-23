@@ -29,6 +29,11 @@ import subprocess
 from collections.abc import Callable
 from pathlib import Path
 
+try:
+    from scripts._stats import mcnemar_exact_p, wilson_ci
+except ModuleNotFoundError:  # pragma: no cover
+    from _stats import mcnemar_exact_p, wilson_ci
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = REPO_ROOT / "teaching-pack" / "example_pack_manifest.json"
 DEFAULT_BENCH_PATH = REPO_ROOT / "samasacakra" / "top1000" / "data" / "sc_h7_dcs_sandhi_bench.tsv"
@@ -436,8 +441,11 @@ def _evaluate_sandhied_lookup(
             "r": round(r, 4),
             "f05": round(_f05(p, r), 4),
             "em": round(em / n, 4) if n else 0.0,
+            "em_ci95": list(wilson_ci(em, n)),
             "first_acc": round(first_ok / n, 4) if n else 0.0,
+            "first_acc_ci95": list(wilson_ci(first_ok, n)),
             "harm_rate": round(harm / n, 4) if n else 0.0,
+            "harm_ci95": list(wilson_ci(harm, n)),
         }
     return out
 
@@ -561,6 +569,35 @@ def evaluate_bench(
     }
     if context_diag is not None:
         report["context_diagnostics"] = context_diag
+    if "dharmamitra_e2e" in results and "dharmamitra_context_e2e" in results:
+        em_b = em_c = h_b = h_c = 0
+        for x in items:
+            key = (x["id"], x["surface"])
+            g = x["gold_members"]
+            gb = member_boundaries(g)
+            p_bare = dm_e2e_preds[key]
+            p_ctx = ctx_e2e_preds[key]
+            bare_em = exact_members_match(p_bare, g)
+            ctx_em = exact_members_match(p_ctx, g)
+            if bare_em and not ctx_em:
+                em_b += 1
+            elif ctx_em and not bare_em:
+                em_c += 1
+            bare_harm = bool(member_boundaries(p_bare) - gb)
+            ctx_harm = bool(member_boundaries(p_ctx) - gb)
+            if bare_harm and not ctx_harm:
+                h_b += 1
+            elif ctx_harm and not bare_harm:
+                h_c += 1
+        report["paired_bare_vs_context"] = {
+            "n": len(items),
+            "em_delta": round(results["dharmamitra_context_e2e"]["all"]["em"] - results["dharmamitra_e2e"]["all"]["em"], 4),
+            "em_discordant_bare_only_vs_ctx_only": [em_b, em_c],
+            "em_mcnemar_p": mcnemar_exact_p(em_b, em_c),
+            "harm_delta": round(results["dharmamitra_context_e2e"]["all"]["harm_rate"] - results["dharmamitra_e2e"]["all"]["harm_rate"], 4),
+            "harm_discordant_bare_only_vs_ctx_only": [h_b, h_c],
+            "harm_mcnemar_p": mcnemar_exact_p(h_b, h_c),
+        }
     return report
 
 

@@ -22,8 +22,10 @@ from pathlib import Path
 
 try:
     from scripts.eval_cross_family_kappa import load_class_map, normalize_label
+    from scripts._stats import spearman_permutation_p, wilson_ci
 except ModuleNotFoundError:  # pragma: no cover - direct script invocation
     from eval_cross_family_kappa import load_class_map, normalize_label
+    from _stats import spearman_permutation_p, wilson_ci
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = REPO_ROOT / "teaching-pack" / "example_pack_manifest.json"
@@ -165,12 +167,14 @@ def evaluate(
             "n": n,
             "hits": hits,
             "accuracy": round(acc, 4),
+            "accuracy_ci95": list(wilson_ci(hits, n)),
             "f05": round(_f_beta(acc, acc, 0.5), 4),
             "macro_f1": round(_macro_f1(subset), 4),
             "mean_conf": round(mean_conf, 4),
             "ece": round(abs(mean_conf - acc), 4),
             "gate_060_cov": round(gate_cov, 4),
             "gate_060_prec": round(gate_prec, 4),
+            "gate_060_prec_ci95": list(wilson_ci(sum(1 for x in gated if x["hit"]), len(gated))),
         }
 
     strata = {
@@ -185,10 +189,10 @@ def evaluate(
         by_depth[x["depth"]].append(x)
     exact_depths = {str(d): _summarize(by_depth[d]) for d in sorted(by_depth)}
 
-    rho = _spearman_rho(
-        [float(x["depth"]) for x in enriched],
-        [x["error"] for x in enriched],
-    )
+    depths_vec = [float(x["depth"]) for x in enriched]
+    errors_vec = [x["error"] for x in enriched]
+    rho = _spearman_rho(depths_vec, errors_vec)
+    rho_p = spearman_permutation_p(depths_vec, errors_vec) if rho is not None else None
     macro_hits = sum(macro_confusion[c][c] for c in MACRO_CLASSES)
     n_matched = len(enriched)
 
@@ -198,12 +202,14 @@ def evaluate(
         "n_matched": n_matched,
         "unmatched_stems": unmatched,
         "spearman_rho_depth_vs_error": round(rho, 4) if rho is not None else None,
+        "spearman_p_perm": rho_p,
         "strata": strata,
         "by_exact_depth": exact_depths,
         "macro_4class": {
             "n": n_matched,
             "hits": macro_hits,
             "accuracy": round(macro_hits / n_matched, 4) if n_matched else 0.0,
+            "accuracy_ci95": list(wilson_ci(macro_hits, n_matched)),
             "macro_f1": round(_macro_f1(macro_items), 4),
             "confusion_matrix": macro_confusion,
         },

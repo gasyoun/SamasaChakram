@@ -1,5 +1,7 @@
 # SamasaChakram — Next Implementation Plan (Post-16-12-2026 Wave)
 
+> **Superseded (23-12-2026):** All Track A units, `@DECIDE-A..J` (`PR #206`, `#211`, `#222`), `W1.1` reconciliation (`51+16+8=75`), and `W4.2` (`16` gates, `check_repo_truth.py`, `PR #223`) are complete. See the active plan in [`docs/ROADMAP_2026_2027.md`](../ROADMAP_2026_2027.md). Figures below (`15` gates, `59/67 §§`) preserve the 16–21-12-2026 historical snapshot.
+
 _Created: 16-12-2026 · Anchor: `main` (`4b6e310`, updated at `e3da191`) · Roadmap: [`docs/ROADMAP_2026_2027.md`](../ROADMAP_2026_2027.md) · Research Agenda: [`docs/SAMASACHAKRAM_RESEARCH_AGENDA.md`](../SAMASACHAKRAM_RESEARCH_AGENDA.md)_
 _Revised: 16-12-2026 (critique pass + research-agenda re-baseline): A1/A2/A5 marked DONE (`#179`, `#180`, `#181`); A3 re-targeted onto validated `N=725` gold + Kulkarni & Kumar 2013 Table 5 (no unvalidated `top1000_typed` labels); A4 updated to the true `9` `taxonomy_link_audit` proxy links (`8/17 = 0.4706` baseline) + `evaluate_wheel_coverage()` bug fix._
 _Revised: 21-12-2026 (truth pass): Track A is drained — A3 marked DONE (`#183` population lens + no-zero-padding Gini; `#208` restored its report section; `#209` implemented `lorenz_curve_58leaves()` / `corpus_lorenz`), A4 DONE (`#185`), A6 DONE (`#178`, `#194`, `#206`) with its `@DECIDE-A..E` items still awaiting MG. Track B is human-gated; nothing agent-executable remains in this plan._

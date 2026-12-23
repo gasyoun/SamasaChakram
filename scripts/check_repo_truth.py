@@ -140,6 +140,25 @@ def main() -> int:
     check_contains("docs/ROADMAP_2026_2027.md", rf"{linked}/{leaves}", f"wheel coverage ({linked}/{leaves})", errors)
     check_contains("docs/SAMASACHAKRAM_RESEARCH_AGENDA.md", rf"{linked}/{leaves}", f"wheel coverage ({linked}/{leaves})", errors)
 
+    # AGENTS.md and llms.txt parity
+    check_contains("AGENTS.md", rf"\b{gates}\s+gates\b", f"CI gate count ({gates})", errors)
+    check_contains("AGENTS.md", r"w12_mw_lexicon\.js", "w12_mw_lexicon.js entry", errors)
+    check_contains("AGENTS.md", r"check_repo_truth\.py", "check_repo_truth.py entry", errors)
+
+    root_llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+    docs_llms = (ROOT / "docs/llms.txt").read_text(encoding="utf-8")
+    if root_llms != docs_llms:
+        errors.append("llms.txt != docs/llms.txt (keep both byte-identical)")
+    for token in ("/chastotnosti/", "/ocenka/", "/route/", "papers/"):
+        if token not in root_llms:
+            errors.append(f"llms.txt: missing entry {token}")
+
+    # Every numbered ADR file must be listed in README.md
+    readme_txt = (ROOT / "README.md").read_text(encoding="utf-8")
+    for adr in sorted((ROOT / "docs/adr").glob("[0-9][0-9][0-9][0-9]-*.md")):
+        if adr.name not in readme_txt:
+            errors.append(f"README.md: missing link to {adr.name}")
+
     links_checked = check_links(errors)
 
     if errors:

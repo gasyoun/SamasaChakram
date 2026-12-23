@@ -1,0 +1,33 @@
+<svg viewBox="0 0 338 290" xmlns="http://www.w3.org/2000/svg" role="img" font-family="'Klammer Serif', 'Charis SIL', Charis, 'Gentium Plus', Georgia, serif">
+<title>Klammerdiagramm — ūḍharathaḥ</title>
+<desc>Exact-word Klammerdiagramm for ūḍharathaḥ (ūḍho ratho yena, 'бык, тянущий повозку') — tṛtīyārtha-bahuvrīhi (Month-2 Atlas batch M2-B2). Analysis source: leitan/leitan-samasa-konspekt-export-15-07-2026.txt L442 and samasacakra-taxonomy.json leaf trtiyartha.</desc>
+<defs>
+<pattern id="hatch" width="5.5" height="5.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5.5" stroke="currentColor" stroke-width="0.8"/></pattern>
+</defs>
+<path d="M93 52 C 127 54 147 70 153 96" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2.5 4.5"/>
+<path d="M213 52 C 179 54 159 70 153 96" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2.5 4.5"/>
+<text x="69" y="59" font-size="21" text-anchor="middle" fill="currentColor">I часть</text>
+<text x="251" y="59" font-size="21" text-anchor="middle" fill="currentColor">II часть</text>
+<text y="126" font-size="46" fill="currentColor">
+<tspan x="44.0">ūḍha-</tspan>
+<tspan x="160.6">rathaḥ</tspan>
+</text>
+<rect x="49" y="162" width="92" height="84" fill="url(#hatch)"/>
+<rect x="141" y="198" width="29" height="48" fill="url(#hatch)"/>
+<path d="M49 146 L44 157 L53 157 Z" fill="currentColor"/>
+<path d="M141 146 L136 157 L145 157 Z" fill="currentColor"/>
+<line x1="49" y1="155" x2="49" y2="246" stroke="currentColor" stroke-width="1.3"/>
+<line x1="141" y1="155" x2="141" y2="198" stroke="currentColor" stroke-width="1.3"/>
+<line x1="141" y1="198" x2="170" y2="198" stroke="currentColor" stroke-width="1.3"/>
+<line x1="49" y1="246" x2="170" y2="246" stroke="currentColor" stroke-width="1.3"/>
+<line x1="170" y1="198" x2="170" y2="246" stroke="currentColor" stroke-width="1.3"/>
+<rect x="181" y="162" width="92" height="36" fill="url(#hatch)"/>
+<rect x="204" y="198" width="69" height="48" fill="url(#hatch)"/>
+<path d="M181 146 L177 157 L186 157 Z" fill="currentColor"/>
+<path d="M273 146 L269 157 L278 157 Z" fill="currentColor"/>
+<line x1="181" y1="155" x2="181" y2="198" stroke="currentColor" stroke-width="1.3"/>
+<line x1="273" y1="155" x2="273" y2="246" stroke="currentColor" stroke-width="1.3"/>
+<line x1="204" y1="198" x2="204" y2="246" stroke="currentColor" stroke-width="1.3"/>
+<line x1="204" y1="246" x2="273" y2="246" stroke="currentColor" stroke-width="1.3"/>
+<text x="187" y="231" font-size="26" text-anchor="middle" fill="currentColor">A</text>
+</svg>

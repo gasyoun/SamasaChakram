@@ -65,7 +65,7 @@ def atlas_pilot_payload(config, pack, meta, diagram_for):
             "choices": config["choices"],
         }]
     stage = config["stage"]
-    if stage not in ("editorial-pilot", "month2-batch1") or not entries:
+    if stage not in ("editorial-pilot", "month2-batch1", "month2-batch2") or not entries:
         raise ValueError("atlas: expected a recognised stage and at least one comparison")
     default_revision = config.get("source_revision", "")
     default_anchor = config.get("default_anchor") or entries[0]["anchor"]["id"]

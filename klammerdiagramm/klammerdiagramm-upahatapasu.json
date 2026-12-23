@@ -1,0 +1,21 @@
+{
+  "tokens": [
+    "upahata",
+    "paśuḥ"
+  ],
+  "II_START": 1,
+  "trailing_hyphen": false,
+  "style": {
+    "FS": 46
+  },
+  "nodes": [
+    [
+      "A",
+      0,
+      1,
+      243
+    ]
+  ],
+  "title": "Klammerdiagramm — upahatapaśuḥ",
+  "desc": "Exact-word Klammerdiagramm for upahatapaśuḥ (upahataḥ paśur yasmai, 'Рудра, которому забивают скот') — caturthyartha-bahuvrīhi (Month-2 Atlas batch M2-B2). Analysis source: leitan/leitan-samasa-konspekt-export-15-07-2026.txt L446 and samasacakra-taxonomy.json leaf caturthyartha."
+}

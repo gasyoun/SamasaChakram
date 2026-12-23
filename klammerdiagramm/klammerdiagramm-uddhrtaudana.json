@@ -1,0 +1,21 @@
+{
+  "tokens": [
+    "uddhṛta",
+    "odanā"
+  ],
+  "II_START": 1,
+  "trailing_hyphen": false,
+  "style": {
+    "FS": 46
+  },
+  "nodes": [
+    [
+      "A",
+      0,
+      1,
+      242
+    ]
+  ],
+  "title": "Klammerdiagramm — uddhṛtaudanā",
+  "desc": "Exact-word Klammerdiagramm for uddhṛtaudanā (uddhṛta odano yasyāḥ [sthālī], 'кастрюля, из которой вычерпана каша') — pañcamyartha-bahuvrīhi (sandhi a+o→au; export L449 typo uddhṛtaudanāḥ) (Month-2 Atlas batch M2-B2). Analysis source: leitan/leitan-samasa-konspekt-export-15-07-2026.txt L449 and samasacakra-taxonomy.json leaf pancamyartha."
+}

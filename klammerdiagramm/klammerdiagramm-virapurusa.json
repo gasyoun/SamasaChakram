@@ -1,0 +1,21 @@
+{
+  "tokens": [
+    "vīra",
+    "puruṣaḥ"
+  ],
+  "II_START": 1,
+  "trailing_hyphen": false,
+  "style": {
+    "FS": 46
+  },
+  "nodes": [
+    [
+      "A",
+      0,
+      1,
+      180
+    ]
+  ],
+  "title": "Klammerdiagramm — vīrapuruṣaḥ",
+  "desc": "Exact-word Klammerdiagramm for vīrapuruṣaḥ (vīrāḥ puruṣā yasmin [grāmaḥ], 'деревня героев') — saptamyartha-bahuvrīhi (Month-2 Atlas batch M2-B2). Analysis source: leitan/leitan-samasa-konspekt-export-15-07-2026.txt L455 and samasacakra-taxonomy.json leaf saptamyartha."
+}

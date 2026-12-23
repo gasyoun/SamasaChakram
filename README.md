@@ -29,7 +29,7 @@ _Created: 11-07-2026 · Last updated: 23-12-2026_
 одного файла таксономии, плюс система bracket-диаграмм Klammerdiagramm, метод чтения
 справа налево и научное сличение, на котором всё построено. Таксономия содержит
 **4 класса, 9 семейств и 58 подтипов**; канонический пример каждого подтипа взят из
-конспекта Лейтан. У **43 лепестков** есть собственная exact-word bracket-диаграмма (44 адреса SVG —
+конспекта Лейтан. У **58 лепестков** (все 58/58) есть собственная exact-word bracket-диаграмма (59 адресов SVG —
 у одного лепестка две); подробный аудит — в [EXAMPLE_PACK.md](https://github.com/gasyoun/SamasaChakram/blob/main/teaching-pack/EXAMPLE_PACK.md).
 
 ## Что можно делать прямо сейчас
@@ -98,7 +98,7 @@ _Created: 11-07-2026 · Last updated: 23-12-2026_
   (267 проверок), [samasacakra/check_quiz.py](https://github.com/gasyoun/SamasaChakram/blob/main/samasacakra/check_quiz.py)
   (7 маркеров в двух страницах, 58+ ответов),
   [scripts/check_example_pack.py](https://github.com/gasyoun/SamasaChakram/blob/main/scripts/check_example_pack.py)
-  (55 примеров: 37 approved / 18 withheld, 0 жёстких ошибок) и
+  (70 примеров: 37 approved / 33 withheld, 0 жёстких ошибок) и
   [scripts/check_repo_truth.py](https://github.com/gasyoun/SamasaChakram/blob/main/scripts/check_repo_truth.py)
   (сверка ручных чисел и локальных ссылок).
 
@@ -121,7 +121,7 @@ python scripts/check_repo_truth.py        # REPO TRUTH CHECK: PASS
 | Путь | Что там |
 |---|---|
 | [samasacakra/](https://github.com/gasyoun/SamasaChakram/tree/main/samasacakra) | таксономия, генератор, колесо (SVG/HTML/PNG), страницы Pages, подмножество Klammer Deva, [DATASHEET.md](https://github.com/gasyoun/SamasaChakram/blob/main/samasacakra/DATASHEET.md) |
-| [klammerdiagramm/](https://github.com/gasyoun/SamasaChakram/tree/main/klammerdiagramm) | [генератор](https://github.com/gasyoun/SamasaChakram/blob/main/klammerdiagramm/build_klammerdiagramm.py), 58 SVG-пластин, 59 конфигураций JSON, подмножество Charis и его лицензия |
+| [klammerdiagramm/](https://github.com/gasyoun/SamasaChakram/tree/main/klammerdiagramm) | [генератор](https://github.com/gasyoun/SamasaChakram/blob/main/klammerdiagramm/build_klammerdiagramm.py), 73 SVG-пластины, 74 конфигурации JSON, подмножество Charis и его лицензия |
 | [klammerdiagramm-worked-examples.md](https://github.com/gasyoun/SamasaChakram/blob/main/klammerdiagramm-worked-examples.md) | галерея: 11 разобранных разделов, от пары лемм до итогового примера со всеми пятью видами |
 | [sanskrit-right-to-left-reading.md](https://github.com/gasyoun/SamasaChakram/blob/main/sanskrit-right-to-left-reading.md) | канонический метод чтения справа налево (head last) и все решения MG о направлении; общий источник для навыков `/sanskrit-parse`, `/klammeruebersetzung`, `/klammerdiagramm` |
 | [KLAMMERDIAGRAMM_LEITAN_SAMASA_COMPARISON.md](https://github.com/gasyoun/SamasaChakram/blob/main/KLAMMERDIAGRAMM_LEITAN_SAMASA_COMPARISON.md) | сличение системы рисунка с конспектом Лейтан, шесть голосований D1–D6 |
@@ -157,12 +157,14 @@ python scripts/check_repo_truth.py        # REPO TRUTH CHECK: PASS
 
 Жив с 16-07-2026: консолидация H1010 → колесо H1016 → деванагари H1017 → постер H1021 →
 Pages H1036 → пилот H8573 → встроенный квиз #40 → релиз **`v1.0.0`** (#207) →
-волны Astra 6.3 (`#218`–`#224`: 43/58 точных пластин, `SC-H5` Lorenz SVG, `SC-H7`
-контекстный DharmaMitra, сверка §§ Лейтана `51+16+8=75`, MW-лексикон W1.2 с `71.0%`
-покрытием и `0` вреда, truth pass `W4.2`, черновик статьи `papers/`). Дорожная карта
+волны Astra 6.3 (`#218`–`#224`: `SC-H5` Lorenz SVG, контекстный DharmaMitra `SC-H7`,
+сверка §§ Лейтана `51+16+8=75`, MW-лексикон W1.2 с `71.0%` покрытием и `0` вреда, truth pass
+`W4.2`, черновик статьи `papers/samasachakram.tex`) → релиз **`v1.1.0`** (`#231`) и фиксы
+OOD/CodeQL/Scorecard (`#232`) → пакет **M2-B2** (`58/58` точных пластин, `70` примеров:
+`37 approved / 33 withheld`, `24` одобренных якоря атласа / `72` выбора). Дорожная карта
 обновлена 23-12-2026 ([ROADMAP_2026_2027.md](https://github.com/gasyoun/SamasaChakram/blob/main/docs/ROADMAP_2026_2027.md)):
-следующие шаги — релиз **`v1.1.0`** и ретро (`#198`) → сравнительный атлас M2
-(**`v2.0.0`**, 43→58/58 + `#37`) → тренажёр Drumam M3 (**`v2.1.0`**); параллельно
+следующие шаги — ревью МГ по `32` пластинам `M2-B1`/`M2-B2` и расширение атласа M2
+(`24 → 58` якорей + `#37`, релиз **`v2.0.0`**) → тренажёр Drumam M3 (**`v2.1.0`**); параллельно
 линия `W5` (харнессы Sitting A/B, подготовка подачи статьи, `DepNeCTI` `BLOCKED`).
 Текущие релизы — в
 [CHANGELOG.md](https://github.com/gasyoun/SamasaChakram/blob/main/CHANGELOG.md) и на

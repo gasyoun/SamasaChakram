@@ -45,10 +45,10 @@ class AtlasComparisonsTest(unittest.TestCase):
 
     def test_both_public_entry_points_keep_the_same_atlas_and_quiz(self):
         expected = self.build(self.config, self.pack, self.meta, self.read_diagram)
-        self.assertEqual(expected["stage"], "month2-batch1")
-        self.assertEqual(len(expected["comparisons"]), 14)
+        self.assertEqual(expected["stage"], "month2-batch2")
+        self.assertEqual(len(expected["comparisons"]), 24)
         self.assertEqual(len(expected["cards"]), 24)
-        self.assertEqual(sum(len(v) for v in expected["comparisons"].values()), 42)
+        self.assertEqual(sum(len(v) for v in expected["comparisons"].values()), 72)
         default_anchor = expected["default_anchor"]
         self.assertIn(default_anchor, expected["comparisons"])
         for anchor_id, choices in expected["comparisons"].items():

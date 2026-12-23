@@ -1,10 +1,10 @@
 name: CodeQL
 
-# Static application security testing (OSSF Scorecard / SAST). The repo's
-# executable surface is Python (samasacakra/top1000, scripts/), so a single
-# Python CodeQL analysis pass covers it. Actions are pinned by full commit SHA
-# and all permissions are read-only at top level, with the one required write
-# scoped to the analysis job.
+# Static application security testing (OSSF Scorecard / SAST). Scans both
+# executable surfaces: Python (samasacakra/top1000, scripts/) and JavaScript
+# (drumam/src/*.js, scripts/*.mjs, docs/didactics-proto/index.html). Actions
+# are pinned by full commit SHA and all permissions are read-only at top level,
+# with the one required write scoped to the analysis job.
 
 on:
   push:
@@ -19,12 +19,16 @@ permissions:
 
 jobs:
   analyze:
-    name: Analyze (python)
+    name: Analyze (${{ matrix.language }})
     runs-on: ubuntu-latest
     permissions:
       actions: read
       contents: read
       security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, javascript-typescript]
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -32,9 +36,8 @@ jobs:
       - name: Initialize CodeQL
         uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
         with:
-          languages: python
-
-      # Python needs no build step: CodeQL analyses the source directly.
+          languages: ${{ matrix.language }}
+          build-mode: none
 
       - name: Perform CodeQL analysis
         uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4

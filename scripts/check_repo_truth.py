@@ -59,6 +59,13 @@ def load_live_facts() -> dict[str, object]:
         m = re.search(r"^\|\s*\*\*Total\*\*.*?\|\s*\*\*(\d+\.\d+%)\*\*\s*\|$", hc_files[0].read_text(encoding="utf-8"), re.M)
         if m:
             hc_pct = m.group(1)
+    else:
+        raise RuntimeError(
+            f"expected exactly 1 reports/DRUMAM_HINT_COVERAGE_*.md file, found {len(hc_files)}: "
+            f"{[p.name for p in hc_files]}"
+        )
+    if hc_pct is None:
+        raise RuntimeError(f"could not parse Total coverage percentage from {hc_files[0].name}")
 
     svg_count = len(list((ROOT / "klammerdiagramm").glob("*.svg")))
     json_count = len(list((ROOT / "klammerdiagramm").glob("*.json")))
@@ -138,7 +145,14 @@ def main() -> int:
         check_contains("docs/ROADMAP_2026_2027.md", re.escape(str(hc)), f"hint coverage ({hc})", errors)
 
     check_contains("docs/ROADMAP_2026_2027.md", rf"{linked}/{leaves}", f"wheel coverage ({linked}/{leaves})", errors)
+    check_contains("docs/ROADMAP_2026_2027.md", rf"`{gates}`\s+ворот\s+CI", f"CI gate count ({gates})", errors)
+    roadmap_txt = (ROOT / "docs/ROADMAP_2026_2027.md").read_text(encoding="utf-8")
+    if "Kalammerdiagramm" in roadmap_txt:
+        errors.append("docs/ROADMAP_2026_2027.md: typo 'Kalammerdiagramm' (use 'Klammerdiagramm')")
     check_contains("docs/SAMASACHAKRAM_RESEARCH_AGENDA.md", rf"{linked}/{leaves}", f"wheel coverage ({linked}/{leaves})", errors)
+    check_contains("papers/samasachakram.tex", rf"\b{gates}\b.*(?:CI gates|unified offline CI)", f"papers CI gate count ({gates})", errors)
+    if not (ROOT / "docs/didactics-proto/index.html").is_file():
+        errors.append("docs/didactics-proto/index.html: missing")
 
     # AGENTS.md and llms.txt parity
     check_contains("AGENTS.md", rf"\b{gates}\s+gates\b", f"CI gate count ({gates})", errors)

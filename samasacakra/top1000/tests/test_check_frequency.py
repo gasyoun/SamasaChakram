@@ -40,7 +40,7 @@ def test_selftest_refuses_every_mutation_and_passes_the_control():
     assert proc.returncode == 0, proc.stdout + proc.stderr
     lines = proc.stdout.splitlines()
     refused = [ln for ln in lines if ln.startswith("PASS  refused:")]
-    assert len(refused) == 7, proc.stdout
+    assert len(refused) == 8, proc.stdout
     assert any("wrong corpus N" in ln for ln in refused), proc.stdout
     assert any("source link escapes the Pages root" in ln for ln in refused), proc.stdout
     assert any(ln.startswith("PASS  control:") for ln in lines), proc.stdout

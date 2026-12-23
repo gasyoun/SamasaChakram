@@ -1,0 +1,18 @@
+{
+  "tokens": [
+    "a",
+    "bhāryaḥ"
+  ],
+  "II_START": 1,
+  "trailing_hyphen": false,
+  "nodes": [
+    [
+      "A",
+      0,
+      1,
+      107
+    ]
+  ],
+  "title": "Klammerdiagramm — abhāryaḥ",
+  "desc": "Exact-word Klammerdiagramm for abhāryaḥ (avidyamānā bhāryā yasya, 'неженатый') — nañ-bahuvrīhi (Month-2 Atlas batch M2-B1). Analysis source: leitan/leitan-samasa-konspekt-export-15-07-2026.txt L461 and samasacakra-taxonomy.json leaf nan-bv."
+}

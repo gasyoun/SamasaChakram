@@ -1,0 +1,18 @@
+{
+  "tokens": [
+    "dharma",
+    "parā"
+  ],
+  "II_START": 1,
+  "trailing_hyphen": false,
+  "nodes": [
+    [
+      "A",
+      0,
+      1,
+      199
+    ]
+  ],
+  "title": "Klammerdiagramm — dharmaparā",
+  "desc": "Exact-word Klammerdiagramm for dharmaparā (dharmaḥ paraṃ yasyāḥ, 'преданная Дхарме') — X-para bahuvrīhi (Rāmāyaṇa 5.4.16 crit. ed.) (Month-2 Atlas batch M2-B1). Analysis source: leitan/leitan-samasa-konspekt-export-15-07-2026.txt L612 and samasacakra-taxonomy.json leaf para."
+}

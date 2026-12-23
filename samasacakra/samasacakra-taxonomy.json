@@ -95,7 +95,8 @@
               "term": "prādi-",
               "ex": "prapitāmahaḥ",
               "vigraha": "pragataḥ pitāmahaḥ",
-              "ru": "прадед"
+              "ru": "прадед",
+              "diagram": "klammerdiagramm-prapitamaha-example.svg"
             },
             {
               "id": "gati",
@@ -152,7 +153,8 @@
               "term": "viśeṣaṇa-pūrvapada",
               "ex": "kṛṣṇasarpaḥ",
               "vigraha": "kṛṣṇaś cāsau sarpaś ca",
-              "ru": "чёрная змея"
+              "ru": "чёрная змея",
+              "diagram": "klammerdiagramm-krsnasarpa-example.svg"
             },
             {
               "id": "appositional",
@@ -207,7 +209,8 @@
               "term": "sambhāvanā",
               "ex": "guṇabuddhiḥ",
               "vigraha": "guṇa iti buddhiḥ",
-              "ru": "представление «качество»"
+              "ru": "представление «качество»",
+              "diagram": "klammerdiagramm-gunabuddhi-example.svg"
             }
           ]
         },
@@ -335,7 +338,8 @@
               "route": {
                 "title": "Маршрут: aputraḥ — открытые трактовки",
                 "href": "https://gasyoun.github.io/SamasaChakram/route/#nan-reconstruction"
-              }
+              },
+              "diagram": "klammerdiagramm-abharya-example.svg"
             },
             {
               "id": "pradi-bv",
@@ -349,7 +353,8 @@
               "term": "saha-",
               "ex": "saputraḥ",
               "vigraha": "saha putreṇa",
-              "ru": "вместе с сыном"
+              "ru": "вместе с сыном",
+              "diagram": "klammerdiagramm-saputra-example.svg"
             },
             {
               "id": "sankhya",
@@ -406,14 +411,16 @@
               "term": "X-para-",
               "ex": "dharmaparā",
               "vigraha": "dharmaḥ paraṃ yasyāḥ",
-              "ru": "преданная Дхарме"
+              "ru": "преданная Дхарме",
+              "diagram": "klammerdiagramm-dharmapara-example.svg"
             },
             {
               "id": "matra",
               "term": "X-mātra-",
               "ex": "dehamātram",
               "vigraha": "deha eva",
-              "ru": "всего лишь тело"
+              "ru": "всего лишь тело",
+              "diagram": "klammerdiagramm-dehamatram-example.svg"
             }
           ]
         }
@@ -470,63 +477,72 @@
               "term": "vibhakti",
               "ex": "adhihari",
               "vigraha": "harau iti",
-              "ru": "касательно Хари"
+              "ru": "касательно Хари",
+              "diagram": "klammerdiagramm-adhihari-example.svg"
             },
             {
               "id": "samipa",
               "term": "samīpa",
               "ex": "upagaṅgam",
               "vigraha": "gaṅgāyāḥ samīpam",
-              "ru": "близ Ганги"
+              "ru": "близ Ганги",
+              "diagram": "klammerdiagramm-upagangam-example.svg"
             },
             {
               "id": "samrddhi",
               "term": "samṛddhi",
               "ex": "sumagadham",
               "vigraha": "magadhānāṃ samṛddhiḥ",
-              "ru": "процветание Магадхи"
+              "ru": "процветание Магадхи",
+              "diagram": "klammerdiagramm-sumagadham-example.svg"
             },
             {
               "id": "vyrddhi",
               "term": "vyṛddhi",
               "ex": "duryavanam",
               "vigraha": "yavanānāṃ vyṛddhiḥ",
-              "ru": "нужда варваров"
+              "ru": "нужда варваров",
+              "diagram": "klammerdiagramm-duryavanam-example.svg"
             },
             {
               "id": "arthabhava",
               "term": "arthābhāva",
               "ex": "nirmakṣikam",
               "vigraha": "makṣikāṇām abhāvaḥ",
-              "ru": "безмушно"
+              "ru": "безмушно",
+              "diagram": "klammerdiagramm-nirmaksikam-example.svg"
             },
             {
               "id": "atyaya",
               "term": "atyaya",
               "ex": "atihimam",
               "vigraha": "himasya atyayaḥ",
-              "ru": "конец мороза"
+              "ru": "конец мороза",
+              "diagram": "klammerdiagramm-atihimam-example.svg"
             },
             {
               "id": "asamprati",
               "term": "asamprati",
               "ex": "atinidram",
               "vigraha": "nidrāṃ samprati na yujyate",
-              "ru": "не ко сну"
+              "ru": "не ко сну",
+              "diagram": "klammerdiagramm-atinidram-example.svg"
             },
             {
               "id": "sabda",
               "term": "śabda-prādurbhāva",
               "ex": "itihari",
               "vigraha": "hari-śabdasya prādurbhāvaḥ",
-              "ru": "выговаривание «Хари»"
+              "ru": "выговаривание «Хари»",
+              "diagram": "klammerdiagramm-itihari-example.svg"
             },
             {
               "id": "pascat",
               "term": "paścāt",
               "ex": "anuratham",
               "vigraha": "rathasya paścāt",
-              "ru": "вслед за повозкой"
+              "ru": "вслед за повозкой",
+              "diagram": "klammerdiagramm-anuratham-example.svg"
             },
             {
               "id": "yatha",
@@ -541,7 +557,8 @@
               "term": "vīpsā",
               "ex": "pratigrāmam",
               "vigraha": "grāmaṃ grāmaṃ prati",
-              "ru": "в каждой деревне"
+              "ru": "в каждой деревне",
+              "diagram": "klammerdiagramm-pratigramam-example.svg"
             }
           ]
         }

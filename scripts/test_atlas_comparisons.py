@@ -1,4 +1,4 @@
-"""Offline contract for the wheel's first comparative atlas slice."""
+"""Offline contract for the wheel's comparative atlas (Month-2 batch 1)."""
 import ast
 import copy
 import json
@@ -43,18 +43,26 @@ class AtlasComparisonsTest(unittest.TestCase):
     def read_diagram(name):
         return (ROOT / "klammerdiagramm" / name).read_text(encoding="utf-8")
 
-    def test_both_public_entry_points_keep_the_same_pilot_and_quiz(self):
+    def test_both_public_entry_points_keep_the_same_atlas_and_quiz(self):
         expected = self.build(self.config, self.pack, self.meta, self.read_diagram)
-        self.assertEqual(expected["stage"], "editorial-pilot")
-        keys = [expected["anchor"]["id"], *(row["id"] for row in expected["choices"])]
-        self.assertEqual(len(set(keys)), 4)
+        self.assertEqual(expected["stage"], "month2-batch1")
+        self.assertEqual(len(expected["comparisons"]), 14)
+        self.assertEqual(len(expected["cards"]), 24)
+        self.assertEqual(sum(len(v) for v in expected["comparisons"].values()), 42)
+        default_anchor = expected["default_anchor"]
+        self.assertIn(default_anchor, expected["comparisons"])
+        for anchor_id, choices in expected["comparisons"].items():
+            keys = [anchor_id, *(item["id"] for item in choices)]
+            self.assertEqual(len(set(keys)), 4)
+            for key in keys:
+                self.assertIn(key, expected["cards"])
         for page in self.pages:
             self.assertEqual(json_declaration(page, "STUDENT_ATLAS"), expected)
             self.assertEqual(len([row for row in json_declaration(page, "META").values()
                                   if row["kind"] == "leaf"]), 58)
-            for key in keys:
+            for key in expected["cards"]:
                 self.assertIn(f'data-id="{key}"', page)
-            self.assertIn(f'href="#k={keys[0]}" id="atlas-entry"', page)
+            self.assertIn(f'href="#k={default_anchor}" id="atlas-entry"', page)
             self.assertIn('id="quizbtn"', page)
             self.assertIn('id="btn-deva"', page)
 
@@ -65,58 +73,71 @@ class AtlasComparisonsTest(unittest.TestCase):
             self.assertIsNotNone(raw)
             self.assertEqual(json.loads(raw.group(1)), self.meta)
 
-    def test_only_the_own_diagram_and_editorial_restoration(self):
+    def test_only_own_diagrams_unique_svg_ids_and_editorial_restoration(self):
         result = self.build(self.config, self.pack, self.meta, self.read_diagram)
-        rows = [result["anchor"], *result["choices"]]
         ids = []
-        for row, spec in zip(rows, [self.config["anchor"], *self.config["choices"]], strict=True):
-            self.assertEqual(row["diagram"].count("<svg "), 1)
-            ids.extend(re.findall(r'\bid="([^"]+)"', row["diagram"]))
-            self.assertIn(f'#L{spec["source_line"]}', row["source"])
-            self.assertIn(f'/{self.config["source_revision"]}/teaching-pack/', row["source"])
+        default_rev = self.config["source_revision"]
+        specs_by_id = {}
+        for entry in self.config["comparisons"]:
+            rev = entry.get("source_revision") or default_rev
+            for spec in [entry["anchor"], *entry["choices"]]:
+                specs_by_id.setdefault(spec["id"], (spec, rev))
+
+        for lid, card in result["cards"].items():
+            spec, rev = specs_by_id[lid]
+            self.assertEqual(card["diagram"].count("<svg "), 1)
+            ids.extend(re.findall(r'\bid="([^"]+)"', card["diagram"]))
+            self.assertIn(f'#L{spec["source_line"]}', card["source"])
+            self.assertIn(f'/{rev}/teaching-pack/', card["source"])
             self.assertIn(f'| \x60{spec["record"]}\x60 | ✅ approved |', self.pack_lines[spec["source_line"] - 1])
         self.assertTrue(ids)
         self.assertEqual(len(ids), len(set(ids)))
-        restored = rows[-1]
+
+        restored = result["cards"]["tatpurusa--tp-special--madhyamapadalopin"]
         self.assertEqual(restored["surface"], "śākapārthivaḥ")
         self.assertEqual(restored["surface_deva"], "शाकपार्थिवः")
         self.assertEqual(restored["restored"], "priya")
         self.assertIn("śākapārthivaḥ", restored["diagram"])
         self.assertNotIn("abhijñānaśākuntalam", restored["diagram"])
 
-    def test_missing_duplicate_and_self_neighbors_fail(self):
-        variants = []
-        for change in ("missing", "duplicate", "self"):
+    def test_missing_duplicate_self_and_duplicate_anchor_fail(self):
+        for change in ("missing", "duplicate", "self", "dup-anchor"):
             config = copy.deepcopy(self.config)
             if change == "missing":
-                config["choices"].pop()
+                config["comparisons"][0]["choices"].pop()
+                pattern = "three different"
             elif change == "duplicate":
-                config["choices"][1] = config["choices"][0]
+                config["comparisons"][0]["choices"][1] = config["comparisons"][0]["choices"][0]
+                pattern = "three different"
+            elif change == "self":
+                config["comparisons"][0]["choices"][1] = config["comparisons"][0]["anchor"]
+                pattern = "three different"
             else:
-                config["choices"][1] = config["anchor"]
-            variants.append((change, config))
-        for change, config in variants:
-            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "three different"):
+                config["comparisons"].append(copy.deepcopy(config["comparisons"][0]))
+                pattern = "duplicate anchor"
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, pattern):
                 self.build(config, self.pack, self.meta, self.read_diagram)
 
     def test_withheld_or_changed_vigraha_fails(self):
         pack = copy.deepcopy(self.pack)
-        record = next(row for row in pack["examples"] if row["id"] == self.config["choices"][0]["record"])
+        target = self.config["comparisons"][0]["choices"][0]["record"]
+        record = next(row for row in pack["examples"] if row["id"] == target)
         record["review_status"] = "withheld"
         with self.assertRaisesRegex(ValueError, "approved teaching-pack"):
             self.build(self.config, pack, self.meta, self.read_diagram)
         bad_meta = copy.deepcopy(self.meta)
-        bad_meta[self.config["choices"][0]["id"]]["vigraha"] += " X"
+        bad_meta[self.config["comparisons"][0]["choices"][0]["id"]]["vigraha"] += " X"
         with self.assertRaisesRegex(ValueError, "vigraha or translation changed"):
             self.build(self.config, self.pack, bad_meta, self.read_diagram)
 
     def test_other_leaf_plate_and_missing_distinction_fail(self):
+        entry = self.config["comparisons"][0]
         bad_meta = copy.deepcopy(self.meta)
-        bad_meta[self.config["choices"][-1]["id"]]["diagram"] = bad_meta[self.config["anchor"]["id"]]["diagram"]
+        bad_meta[entry["choices"][-1]["id"]]["diagram"] = bad_meta[entry["anchor"]["id"]]["diagram"]
         with self.assertRaisesRegex(ValueError, "leaf's own example diagram"):
             self.build(self.config, self.pack, bad_meta, self.read_diagram)
         config = copy.deepcopy(self.config)
-        config["choices"][0]["difference"] = " "
+        config["comparisons"][0]["choices"][0]["difference"] = " "
         with self.assertRaisesRegex(ValueError, "incomplete comparison"):
             self.build(config, self.pack, self.meta, self.read_diagram)
 

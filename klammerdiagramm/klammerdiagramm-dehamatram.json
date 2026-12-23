@@ -1,0 +1,18 @@
+{
+  "tokens": [
+    "deha",
+    "mātram"
+  ],
+  "II_START": 1,
+  "trailing_hyphen": false,
+  "nodes": [
+    [
+      "A",
+      0,
+      1,
+      167
+    ]
+  ],
+  "title": "Klammerdiagramm — dehamātram",
+  "desc": "Exact-word Klammerdiagramm for dehamātram (deha eva, 'всего лишь тело') — X-mātra compound (Month-2 Atlas batch M2-B1). Analysis source: leitan/leitan-samasa-konspekt-export-15-07-2026.txt L296 and samasacakra-taxonomy.json leaf matra."
+}

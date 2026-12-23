@@ -19,20 +19,20 @@
     "withheld"
   ],
   "scope": {
-    "includes": "All 38 registered klammerdiagramm render configs (config + SVG + HTML, plus PNG where rendered) as the rendered reading subset, cross-linked to their samasacakra-taxonomy.json leaves where the leaf example matches the rendered compound.",
+    "includes": "All 55 registered klammerdiagramm render configs (config + SVG + HTML, plus PNG where rendered) as the rendered reading subset, cross-linked to their samasacakra-taxonomy.json leaves where the leaf example matches the rendered compound.",
     "coverage": {
-      "rendered_examples": 38,
+      "rendered_examples": 55,
       "taxonomy_leaves": 58,
-      "taxonomy_leaves_with_diagram_link": 26,
+      "taxonomy_leaves_with_diagram_link": 43,
       "family_illustration_links": 0,
       "correction_canaries": 3
     },
     "exclusions": [
-      "32 taxonomy leaves without a rendered diagram — wheel examples only, not yet drawn; not part of the rendered reading subset.",
+      "15 taxonomy leaves without a rendered diagram — wheel examples only, not yet drawn; not part of the rendered reading subset.",
       "klammerdiagramm-uddama-plate-historical — superseded reading (MG vote D5, 16-07-2026); retained as geometry-calibration reference, withheld from the lesson subset.",
       "Taxonomy diagram links whose linked render does not contain the leaf's example word (family/type illustrations) — audited under `taxonomy_link_audit`, not treated as example provenance (0 remaining after Q1 resolution)."
     ],
-    "no_quota": "No example count, lesson count or effectiveness threshold is invented here; coverage is exactly what the repository renders (38) and what the wheel carries (58 leaves)."
+    "no_quota": "No example count, lesson count or effectiveness threshold is invented here; coverage is exactly what the repository renders (55) and what the wheel carries (58 leaves)."
   },
   "examples": [
     {
@@ -1034,6 +1034,448 @@
       },
       "review_status": "approved",
       "reviewer_provenance": "MG @DECIDE-D approved 21-12-2026 (consolidated review sheet, PR #95 batch)"
+    },
+    {
+      "id": "prapitamaha-m2b1",
+      "source_text": "pra-pitāmahaḥ",
+      "source_anchor": "leitan/leitan-samasa-konspekt-export-15-07-2026.txt L239; samasacakra-taxonomy.json leaf `pradi-tp` (prādi-tatpuruṣa)",
+      "constituent_groups": [
+        "A = pra-pitāmahaḥ (two-member pradi-tp pair, right-branching)"
+      ],
+      "category": "pradi-tp — two-member exact-word plate",
+      "analytical_expansion": "pragataḥ pitāmahaḥ (pra-pitāmahaḥ = «прадед»)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "прадед",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-prapitamaha.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-prapitamaha-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-prapitamaha-example.html",
+          "png": "klammerdiagramm/klammerdiagramm-prapitamaha-example.png"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry)",
+      "reviewer_provenance": "pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026)"
+    },
+    {
+      "id": "krsnasarpa-m2b1",
+      "source_text": "kṛṣṇa-sarpaḥ",
+      "source_anchor": "leitan/leitan-samasa-konspekt-export-15-07-2026.txt L322; samasacakra-taxonomy.json leaf `visesanapurvapada` (viśeṣaṇapūrvapada-karmadhāraya (export typo kraṣṇasarpaḥ on L322))",
+      "constituent_groups": [
+        "A = kṛṣṇa-sarpaḥ (two-member visesanapurvapada pair, right-branching)"
+      ],
+      "category": "visesanapurvapada — two-member exact-word plate",
+      "analytical_expansion": "kṛṣṇaś cāsau sarpaś ca (kṛṣṇa-sarpaḥ = «чёрная змея»)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "чёрная змея",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-krsnasarpa.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-krsnasarpa-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-krsnasarpa-example.html",
+          "png": "klammerdiagramm/klammerdiagramm-krsnasarpa-example.png"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry)",
+      "reviewer_provenance": "pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026)"
+    },
+    {
+      "id": "gunabuddhi-m2b1",
+      "source_text": "guṇa-buddhiḥ",
+      "source_anchor": "leitan/leitan-samasa-konspekt-export-15-07-2026.txt L389; samasacakra-taxonomy.json leaf `sambhavana` (sambhāvanāpūrvapada-karmadhāraya)",
+      "constituent_groups": [
+        "A = guṇa-buddhiḥ (two-member sambhavana pair, right-branching)"
+      ],
+      "category": "sambhavana — two-member exact-word plate",
+      "analytical_expansion": "guṇa iti buddhiḥ (guṇa-buddhiḥ = «представление «качество»»)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "представление «качество»",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-gunabuddhi.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-gunabuddhi-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-gunabuddhi-example.html",
+          "png": "klammerdiagramm/klammerdiagramm-gunabuddhi-example.png"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry)",
+      "reviewer_provenance": "pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026)"
+    },
+    {
+      "id": "abharya-m2b1",
+      "source_text": "a-bhāryaḥ",
+      "source_anchor": "leitan/leitan-samasa-konspekt-export-15-07-2026.txt L461; samasacakra-taxonomy.json leaf `nan-bv` (nañ-bahuvrīhi)",
+      "constituent_groups": [
+        "A = a-bhāryaḥ (two-member nan-bv pair, right-branching)"
+      ],
+      "category": "nan-bv — two-member exact-word plate",
+      "analytical_expansion": "avidyamānā bhāryā yasya (a-bhāryaḥ = «неженатый»)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "неженатый",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-abharya.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-abharya-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-abharya-example.html",
+          "png": "klammerdiagramm/klammerdiagramm-abharya-example.png"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry)",
+      "reviewer_provenance": "pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026)"
+    },
+    {
+      "id": "saputra-m2b1",
+      "source_text": "sa-putraḥ",
+      "source_anchor": "leitan/leitan-samasa-konspekt-export-15-07-2026.txt L477; samasacakra-taxonomy.json leaf `saha` (saha-bahuvrīhi)",
+      "constituent_groups": [
+        "A = sa-putraḥ (two-member saha pair, right-branching)"
+      ],
+      "category": "saha — two-member exact-word plate",
+      "analytical_expansion": "saha putreṇa (sa-putraḥ = «вместе с сыном»)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "вместе с сыном",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-saputra.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-saputra-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-saputra-example.html",
+          "png": "klammerdiagramm/klammerdiagramm-saputra-example.png"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry)",
+      "reviewer_provenance": "pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026)"
+    },
+    {
+      "id": "dharmapara-m2b1",
+      "source_text": "dharma-parā",
+      "source_anchor": "leitan/leitan-samasa-konspekt-export-15-07-2026.txt L612; samasacakra-taxonomy.json leaf `para` (X-para bahuvrīhi (Rāmāyaṇa 5.4.16 crit. ed.))",
+      "constituent_groups": [
+        "A = dharma-parā (two-member para pair, right-branching)"
+      ],
+      "category": "para — two-member exact-word plate",
+      "analytical_expansion": "dharmaḥ paraṃ yasyāḥ (dharma-parā = «преданная Дхарме»)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "преданная Дхарме",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-dharmapara.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-dharmapara-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-dharmapara-example.html",
+          "png": "klammerdiagramm/klammerdiagramm-dharmapara-example.png"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry)",
+      "reviewer_provenance": "pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026)"
+    },
+    {
+      "id": "dehamatram-m2b1",
+      "source_text": "deha-mātram",
+      "source_anchor": "leitan/leitan-samasa-konspekt-export-15-07-2026.txt L296; samasacakra-taxonomy.json leaf `matra` (X-mātra compound)",
+      "constituent_groups": [
+        "A = deha-mātram (two-member matra pair, right-branching)"
+      ],
+      "category": "matra — two-member exact-word plate",
+      "analytical_expansion": "deha eva (deha-mātram = «всего лишь тело»)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "всего лишь тело",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-dehamatram.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-dehamatram-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-dehamatram-example.html",
+          "png": "klammerdiagramm/klammerdiagramm-dehamatram-example.png"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry)",
+      "reviewer_provenance": "pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026)"
+    },
+    {
+      "id": "adhihari-m2b1",
+      "source_text": "adhi-hari",
+      "source_anchor": "leitan/leitan-samasa-konspekt-export-15-07-2026.txt L708; samasacakra-taxonomy.json leaf `vibhakti-av` (avyayībhāva (vibhakti))",
+      "constituent_groups": [
+        "A = adhi-hari (two-member vibhakti-av pair, right-branching)"
+      ],
+      "category": "vibhakti-av — two-member exact-word plate",
+      "analytical_expansion": "harau iti (adhi-hari = «касательно Хари»)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "касательно Хари",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-adhihari.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-adhihari-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-adhihari-example.html",
+          "png": "klammerdiagramm/klammerdiagramm-adhihari-example.png"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry)",
+      "reviewer_provenance": "pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026)"
+    },
+    {
+      "id": "upagangam-m2b1",
+      "source_text": "upa-gaṅgam",
+      "source_anchor": "leitan/leitan-samasa-konspekt-export-15-07-2026.txt L723; samasacakra-taxonomy.json leaf `samipa` (avyayībhāva (samīpa; also L698))",
+      "constituent_groups": [
+        "A = upa-gaṅgam (two-member samipa pair, right-branching)"
+      ],
+      "category": "samipa — two-member exact-word plate",
+      "analytical_expansion": "gaṅgāyāḥ samīpam (upa-gaṅgam = «близ Ганги»)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "близ Ганги",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-upagangam.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-upagangam-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-upagangam-example.html",
+          "png": "klammerdiagramm/klammerdiagramm-upagangam-example.png"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry)",
+      "reviewer_provenance": "pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026)"
+    },
+    {
+      "id": "sumagadham-m2b1",
+      "source_text": "su-magadham",
+      "source_anchor": "leitan/leitan-samasa-konspekt-export-15-07-2026.txt L728; samasacakra-taxonomy.json leaf `samrddhi` (avyayībhāva (samṛddhi))",
+      "constituent_groups": [
+        "A = su-magadham (two-member samrddhi pair, right-branching)"
+      ],
+      "category": "samrddhi — two-member exact-word plate",
+      "analytical_expansion": "magadhānāṃ samṛddhiḥ (su-magadham = «процветание Магадхи»)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "процветание Магадхи",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-sumagadham.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-sumagadham-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-sumagadham-example.html",
+          "png": "klammerdiagramm/klammerdiagramm-sumagadham-example.png"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry)",
+      "reviewer_provenance": "pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026)"
+    },
+    {
+      "id": "duryavanam-m2b1",
+      "source_text": "dur-yavanam",
+      "source_anchor": "leitan/leitan-samasa-konspekt-export-15-07-2026.txt L735; samasacakra-taxonomy.json leaf `vyrddhi` (avyayībhāva (vyṛddhi))",
+      "constituent_groups": [
+        "A = dur-yavanam (two-member vyrddhi pair, right-branching)"
+      ],
+      "category": "vyrddhi — two-member exact-word plate",
+      "analytical_expansion": "yavanānāṃ vyṛddhiḥ (dur-yavanam = «нужда варваров»)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "нужда варваров",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-duryavanam.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-duryavanam-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-duryavanam-example.html",
+          "png": "klammerdiagramm/klammerdiagramm-duryavanam-example.png"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry)",
+      "reviewer_provenance": "pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026)"
+    },
+    {
+      "id": "nirmaksikam-m2b1",
+      "source_text": "nir-makṣikam",
+      "source_anchor": "leitan/leitan-samasa-konspekt-export-15-07-2026.txt L742; samasacakra-taxonomy.json leaf `arthabhava` (avyayībhāva (arthābhāva))",
+      "constituent_groups": [
+        "A = nir-makṣikam (two-member arthabhava pair, right-branching)"
+      ],
+      "category": "arthabhava — two-member exact-word plate",
+      "analytical_expansion": "makṣikāṇām abhāvaḥ (nir-makṣikam = «безмушно»)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "безмушно",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-nirmaksikam.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-nirmaksikam-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-nirmaksikam-example.html",
+          "png": "klammerdiagramm/klammerdiagramm-nirmaksikam-example.png"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry)",
+      "reviewer_provenance": "pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026)"
+    },
+    {
+      "id": "atihimam-m2b1",
+      "source_text": "ati-himam",
+      "source_anchor": "leitan/leitan-samasa-konspekt-export-15-07-2026.txt L756; samasacakra-taxonomy.json leaf `atyaya` (avyayībhāva (atyaya))",
+      "constituent_groups": [
+        "A = ati-himam (two-member atyaya pair, right-branching)"
+      ],
+      "category": "atyaya — two-member exact-word plate",
+      "analytical_expansion": "himasya atyayaḥ (ati-himam = «конец мороза»)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "конец мороза",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-atihimam.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-atihimam-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-atihimam-example.html",
+          "png": "klammerdiagramm/klammerdiagramm-atihimam-example.png"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry)",
+      "reviewer_provenance": "pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026)"
+    },
+    {
+      "id": "atinidram-m2b1",
+      "source_text": "ati-nidram",
+      "source_anchor": "leitan/leitan-samasa-konspekt-export-15-07-2026.txt L765; samasacakra-taxonomy.json leaf `asamprati` (avyayībhāva (asamprati))",
+      "constituent_groups": [
+        "A = ati-nidram (two-member asamprati pair, right-branching)"
+      ],
+      "category": "asamprati — two-member exact-word plate",
+      "analytical_expansion": "nidrāṃ samprati na yujyate (ati-nidram = «не ко сну»)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "не ко сну",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-atinidram.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-atinidram-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-atinidram-example.html",
+          "png": "klammerdiagramm/klammerdiagramm-atinidram-example.png"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry)",
+      "reviewer_provenance": "pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026)"
+    },
+    {
+      "id": "itihari-m2b1",
+      "source_text": "iti-hari",
+      "source_anchor": "leitan/leitan-samasa-konspekt-export-15-07-2026.txt L773; samasacakra-taxonomy.json leaf `sabda` (avyayībhāva (śabda-prādurbhāva))",
+      "constituent_groups": [
+        "A = iti-hari (two-member sabda pair, right-branching)"
+      ],
+      "category": "sabda — two-member exact-word plate",
+      "analytical_expansion": "hari-śabdasya prādurbhāvaḥ (iti-hari = «выговаривание «Хари»»)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "выговаривание «Хари»",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-itihari.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-itihari-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-itihari-example.html",
+          "png": "klammerdiagramm/klammerdiagramm-itihari-example.png"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry)",
+      "reviewer_provenance": "pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026)"
+    },
+    {
+      "id": "anuratham-m2b1",
+      "source_text": "anu-ratham",
+      "source_anchor": "leitan/leitan-samasa-konspekt-export-15-07-2026.txt L780; samasacakra-taxonomy.json leaf `pascat` (avyayībhāva (paścāt))",
+      "constituent_groups": [
+        "A = anu-ratham (two-member pascat pair, right-branching)"
+      ],
+      "category": "pascat — two-member exact-word plate",
+      "analytical_expansion": "rathasya paścāt (anu-ratham = «вслед за повозкой»)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "вслед за повозкой",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-anuratham.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-anuratham-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-anuratham-example.html",
+          "png": "klammerdiagramm/klammerdiagramm-anuratham-example.png"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry)",
+      "reviewer_provenance": "pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026)"
+    },
+    {
+      "id": "pratigramam-m2b1",
+      "source_text": "prati-grāmam",
+      "source_anchor": "leitan/leitan-samasa-konspekt-export-15-07-2026.txt L790; samasacakra-taxonomy.json leaf `vipsa` (avyayībhāva (vīpsā))",
+      "constituent_groups": [
+        "A = prati-grāmam (two-member vipsa pair, right-branching)"
+      ],
+      "category": "vipsa — two-member exact-word plate",
+      "analytical_expansion": "grāmaṃ grāmaṃ prati (prati-grāmam = «в каждой деревне»)",
+      "aligned_translation": {
+        "lang": "ru",
+        "text": "в каждой деревне",
+        "source": "samasacakra-taxonomy.json leaf ru field (conspekt gloss)"
+      },
+      "provenance": {
+        "config": "klammerdiagramm/klammerdiagramm-pratigramam.json",
+        "renders": {
+          "svg": "klammerdiagramm/klammerdiagramm-pratigramam-example.svg",
+          "html": "klammerdiagramm/klammerdiagramm-pratigramam-example.html",
+          "png": "klammerdiagramm/klammerdiagramm-pratigramam-example.png"
+        }
+      },
+      "review_status": "withheld",
+      "withheld_reason": "Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry)",
+      "reviewer_provenance": "pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026)"
     }
   ],
   "correction_canaries": [
@@ -1069,7 +1511,7 @@
     }
   ],
   "taxonomy_link_audit": {
-    "method": "For each of the 26 samasacakra-taxonomy.json leaves carrying a `diagram` link: file must exist (hard check); every linked leaf must carry an exact-word render matching its conspekt example (PR #95 replaced the 9 original family-illustration pointers; madhyamapadalopin retains abhijnanasakuntalam as a secondary gallery plate alongside its primary exact-word sakapriyaparthivah plate).",
+    "method": "For each of the 43 samasacakra-taxonomy.json leaves carrying a `diagram` link: file must exist (hard check); every linked leaf must carry an exact-word render matching its conspekt example (PR #95 replaced the 9 original family-illustration pointers; madhyamapadalopin retains abhijnanasakuntalam as a secondary gallery plate alongside its primary exact-word sakapriyaparthivah plate).",
     "family_illustration_links": [],
     "verdict": "Resolved (SC-H3 / unit A4, 16-12-2026): all 9 previously flagged family-illustration links (prathama, sasthi, upapada, madhyamapadalopin, upamita, rupaka, sasthyartha, adi, itaretara) now carry exact-word plates in samasacakra-taxonomy.json; 0 family-illustration proxies remain."
   },

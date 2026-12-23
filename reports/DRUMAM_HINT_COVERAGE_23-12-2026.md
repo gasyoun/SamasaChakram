@@ -1,6 +1,6 @@
 # Drumam Per-Node Hint Coverage Dashboard (W1.4)
 
-_Generated: 15-12-2026 from `docs/drumam/index.html` (`CANONICAL_DB`)_
+_Generated: 23-12-2026 from `docs/drumam/index.html` (`CANONICAL_DB`)_
 
 | Node | Total | Hinted | Agree | Ambiguous | Other | No Suggestion | Coverage |
 |---|---:|---:|---:|---:|---:|---:|---:|

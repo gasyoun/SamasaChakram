@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SamasaChakram — Core 8 Socratic &amp; Layered SVG Prototype</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --surface-2: #eef1f5;
+    --ink: #1a222d;
+    --muted: #526071;
+    --border: #cfd6df;
+    --accent: #1d4e89;
+    --accent-soft: #e6eff9;
+    --tp: #1d4e89;
+    --bv: #1b6e5e;
+    --dv: #9a5b13;
+    --av: #7a2e46;
+    --warn: #8a4b08;
+    --warn-bg: #fff6e6;
+    --badge-ink: #ffffff;
+    --radius: 12px;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-serif: "Charis SIL", "Gentium Plus", "Noto Serif", Georgia, serif;
+    --font-deva: "Noto Serif Devanagari", "Kohinoor Devanagari", "Nirmala UI", serif;
+  }
+  [data-theme="dark"] {
+    --bg: #11161d;
+    --surface: #18202a;
+    --surface-2: #212c39;
+    --ink: #e8eef5;
+    --muted: #a1b0c2;
+    --border: #324152;
+    --accent: #7ab3f0;
+    --accent-soft: #1d3147;
+    --tp: #7ab3f0;
+    --bv: #67d1bd;
+    --dv: #f0b367;
+    --av: #e795ae;
+    --warn: #f0b367;
+    --warn-bg: #2e2415;
+    --badge-ink: #0f141b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 18px 16px 40px; }
+  header.top {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    align-items: center; justify-content: space-between;
+    padding-bottom: 14px; border-bottom: 1px solid var(--border);
+  }
+  .brand h1 { margin: 0; font-size: 1.25rem; letter-spacing: -0.01em; }
+  .brand p { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+  button.ctrl {
+    font: inherit; font-size: 0.84rem; font-weight: 600;
+    padding: 7px 12px; border-radius: 8px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+  }
+  button.ctrl[aria-pressed="true"] {
+    background: var(--accent); color: var(--badge-ink); border-color: var(--accent);
+  }
+  button.ctrl:focus-visible, .pill:focus-visible, .step-btn:focus-visible {
+    outline: 3px solid var(--accent); outline-offset: 2px;
+  }
+
+  /* 3-ring reading route bar */
+  .route {
+    margin: 14px 0 10px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  }
+  .ring {
+    padding: 8px 12px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--surface); font-size: 0.8rem; color: var(--muted);
+  }
+  .ring strong { display: block; color: var(--ink); font-size: 0.84rem; }
+  .ring.active { border-color: var(--accent); background: var(--accent-soft); }
+  .ring.active strong { color: var(--accent); }
+
+  /* Core 8 pills */
+  .pills {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px; margin: 12px 0 16px;
+  }
+  @media (max-width: 720px) {
+    .pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .pill {
+    text-align: left; padding: 8px 10px; border-radius: 9px; cursor: pointer;
+    border: 1.5px solid var(--border); background: var(--surface); color: var(--ink);
+    font: inherit; font-size: 0.8rem; min-width: 0;
+  }
+  .pill .tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.02em;
+    color: var(--muted); margin-bottom: 2px;
+  }
+  .pill .word {
+    display: block; font-family: var(--font-serif); font-size: 0.96rem;
+    font-weight: 600; overflow-wrap: anywhere;
+  }
+  .pill.deva .word { font-family: var(--font-deva); font-size: 1.02rem; }
+  .pill[aria-current="true"] { border-width: 2px; border-color: var(--c, var(--accent)); background: var(--surface-2); }
+  .pill[data-cls="tp"] { --c: var(--tp); }
+  .pill[data-cls="bv"] { --c: var(--bv); }
+  .pill[data-cls="dv"] { --c: var(--dv); }
+  .pill[data-cls="av"] { --c: var(--av); }
+  .dot {
+    width: 15px; height: 15px; flex-shrink: 0; border-radius: 50%; display: inline-flex;
+    align-items: center; justify-content: center; font-size: 0.62rem;
+    font-weight: 800; color: var(--badge-ink); background: var(--c, var(--accent));
+  }
+
+  /* Main card */
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px;
+  }
+  .card-head {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between;
+    align-items: flex-start; border-bottom: 1px solid var(--border); padding-bottom: 12px;
+  }
+  .compound-title {
+    margin: 0; font-family: var(--font-serif); font-size: 1.85rem; line-height: 1.2;
+    cursor: help;
+  }
+  .compound-title.deva { font-family: var(--font-deva); font-size: 2.0rem; }
+  .alt-script { font-size: 0.9rem; color: var(--muted); margin-top: 2px; }
+  .meta-badges { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+  .badge {
+    font-size: 0.74rem; padding: 3px 8px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--ink);
+  }
+  .badge.cert { border-style: solid; border-color: var(--tp); font-weight: 700; }
+  .badge.ambig { border-style: dashed; border-color: var(--warn); background: var(--warn-bg); color: var(--warn); font-weight: 600; }
+
+  /* Layered SVG container */
+  .svg-stage {
+    margin: 14px 0 8px; padding: 10px; border: 1px solid var(--border);
+    border-radius: 10px; background: var(--surface); overflow-x: auto;
+  }
+  svg#kd { width: 100%; height: auto; max-height: 230px; display: block; min-width: 480px; }
+  .layer-bar {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .step-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  .step-btn {
+    font: inherit; font-size: 0.8rem; font-weight: 600;
+    padding: 6px 10px; border-radius: 8px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--ink);
+  }
+  .step-btn[aria-pressed="true"] {
+    background: var(--accent); color: var(--badge-ink); border-color: var(--accent);
+  }
+  .rl-note { font-size: 0.8rem; color: var(--muted); }
+
+  /* Socratic panel */
+  .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; margin-top: 12px; }
+  @media (max-width: 760px) {
+    .grid-2, .route { grid-template-columns: 1fr; }
+  }
+  .panel {
+    border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+    background: var(--surface);
+  }
+  .panel h2 { margin: 0 0 8px; font-size: 0.96rem; display: flex; align-items: center; gap: 6px; }
+  .socratic-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .sq {
+    padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface-2); font-size: 0.87rem;
+  }
+  .sq.locked { opacity: 0.48; }
+  .sq .sq-label {
+    font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.04em; color: var(--muted); margin-bottom: 2px;
+  }
+  .sq textarea {
+    width: 100%; margin-top: 6px; padding: 6px 8px; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    font: inherit; font-size: 0.82rem; resize: vertical; min-height: 36px;
+  }
+  .reveal-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+  .btn-primary {
+    font: inherit; font-size: 0.86rem; font-weight: 700;
+    padding: 8px 14px; border-radius: 8px; cursor: pointer;
+    border: 1.5px solid var(--accent); background: var(--accent); color: var(--badge-ink);
+  }
+  .solution-box {
+    margin-top: 10px; padding: 12px; border-radius: 8px;
+    border: 2px solid var(--c, var(--accent)); background: var(--surface-2);
+    font-size: 0.88rem;
+  }
+  .solution-box .vig { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 700; }
+  .solution-box .vig.deva { font-family: var(--font-deva); font-size: 1.12rem; }
+  .contrast-card {
+    margin-top: 8px; padding: 10px 12px; border-radius: 8px;
+    border: 1px dashed var(--border); background: var(--bg); font-size: 0.84rem;
+  }
+  .contrast-pair {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0;
+  }
+  .contrast-mini {
+    padding: 7px 9px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface);
+  }
+  .contrast-mini strong { font-family: var(--font-serif); display: block; }
+  .contrast-mini.deva strong { font-family: var(--font-deva); }
+  .note-small { font-size: 0.77rem; color: var(--muted); margin-top: 8px; }
+  footer {
+    margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--border);
+    font-size: 0.78rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between;
+  }
+  [hidden] { display: none !important; }
+
+  /* Monochrome-safe print layout */
+  @media print {
+    :root, [data-theme="dark"] {
+      --bg: #ffffff; --surface: #ffffff; --surface-2: #f4f4f4;
+      --ink: #000000; --muted: #333333; --border: #000000;
+      --accent: #000000; --accent-soft: #f4f4f4;
+      --tp: #000000; --bv: #000000; --dv: #000000; --av: #000000;
+      --warn: #000000; --warn-bg: #ffffff; --badge-ink: #ffffff;
+    }
+    .controls, .pills, .layer-bar, .reveal-row, .sq textarea { display: none !important; }
+    .solution-box, .contrast-card { display: block !important; }
+    [hidden].print-show { display: block !important; }
+    .card, .panel, .svg-stage { break-inside: avoid; border-width: 1px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>SamasaChakram · Прототип дидактики (Core 8)</h1>
+      <p>Layered Klammerdiagramm SVG + вопросный Сократ-режим (без спойлеров «Да/Нет») · <a href="../plans/2026-12-23-didactics-and-visualisation-spec.md">Спецификация</a></p>
+    </div>
+    <div class="controls">
+      <button id="btnScript" class="ctrl" type="button" aria-pressed="false" title="Клавиша S">IAST ⇄ देवनागरी (S)</button>
+      <button id="btnTheme" class="ctrl" type="button" aria-pressed="false" title="Клавиша T">Тема (T)</button>
+      <button id="btnPrint" class="ctrl" type="button" onclick="window.print()">Печать (монохром)</button>
+    </div>
+  </header>
+
+  <section class="route" aria-label="Трёхкольцевой маршрут чтения">
+    <div class="ring active">
+      <strong>Кольцо 1 · Core 8 (активно)</strong>
+      Опорные 8 подтипов (по 2 из 4 классов; база Month-3 Drumam, 64 задания)
+    </div>
+    <div class="ring">
+      <strong>Кольцо 2 · Высокочастотные</strong>
+      Измеренные Table-5 (K1, Tn, U; ADR 0002) + частые 2-членные словарные (SC-H12)
+    </div>
+    <div class="ring">
+      <strong>Кольцо 3 · Редкие и вложенные</strong>
+      3–4+ членные без статьи в MW/PWG (99.1%–100%, SC-H12) · aluk, upapada, цепи
+    </div>
+  </section>
+
+  <nav class="pills" id="pillNav" aria-label="Выбор примера Core 8"></nav>
+
+  <main class="card" id="mainCard" data-cls="tp">
+    <div class="card-head">
+      <div>
+        <h2 class="compound-title" id="wordTitle"></h2>
+        <div class="alt-script" id="altScript"></div>
+      </div>
+      <div class="meta-badges" id="metaBadges"></div>
+    </div>
+
+    <div class="svg-stage">
+      <svg id="kd" viewBox="0 0 760 270" role="img" aria-labelledby="kdTitle kdDesc">
+        <title id="kdTitle">Layered Klammerdiagramm</title>
+        <desc id="kdDesc">Схема границ композита: скобки сверху, пронумерованные слоты виграхи снизу.</desc>
+      </svg>
+    </div>
+
+    <div class="layer-bar">
+      <div class="step-btns" role="group" aria-label="Слои схемы">
+        <button class="step-btn" data-step="0" type="button" aria-pressed="true">0. Слово</button>
+        <button class="step-btn" data-step="1" type="button" aria-pressed="false">1. Границы</button>
+        <button class="step-btn" data-step="2" type="button" aria-pressed="false">2. Фокус (R→L)</button>
+        <button class="step-btn" data-step="3" type="button" aria-pressed="false">3. Слоты виграхи</button>
+      </div>
+      <span class="rl-note" id="stepNote">← / → — переключение слоёв · R — открыть полный разбор</span>
+    </div>
+
+    <div class="grid-2">
+      <section class="panel" aria-label="Вопросный Сократ-режим">
+        <h2>Сократические вопросы <span class="badge">без Да/Нет</span></h2>
+        <ol class="socratic-list" id="socraticList"></ol>
+        <div class="reveal-row">
+          <button id="btnReveal" class="btn-primary" type="button" aria-expanded="false">Показать полный разбор (R)</button>
+          <span class="note-small" style="margin:0">Режим учителя/CI (<code>?hints=yesno</code>, ADR 0007) остаётся в live Drumam — 0 вреда / 3 060 состояний.</span>
+        </div>
+        <div id="solutionBox" class="solution-box print-show" hidden aria-hidden="true"></div>
+      </section>
+
+      <section class="panel" aria-label="Сравнительный сосед (Month-2 Atlas)">
+        <h2>Контрастная пара <span class="badge" id="atlasStatus"></span></h2>
+        <p class="note-small" id="contrastGate" style="margin-top:0">Откройте полный разбор, чтобы сопоставить это слово с близким «ложным другом» без спойлера.</p>
+        <div id="contrastBox" class="contrast-card print-show" hidden aria-hidden="true"></div>
+        <p class="note-small" id="sourceLine"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <span>Прототип использует реальные записи <code>samasacakra-taxonomy.json</code>, <code>klammerdiagramm/*.json</code> и <code>atlas_comparisons.json</code>.</span>
+    <span>Офлайн · без внешних CDN · цвет дублирован номерами ①②③ и пунктиром.</span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  // Verified Core 8 entries from samasacakra/samasacakra-taxonomy.json,
+  // klammerdiagramm/*.json, and samasacakra/atlas_comparisons.json.
+  // Devanāgarī verified via indic_transliteration (IAST -> DEVANAGARI).
+  const ITEMS = [
+    {
+      idx: 1, id: "dvitiya", cls: "tp", clsMark: "T", clsName: "tatpuruṣa · dvitīyā",
+      wordIast: "grāmagataḥ", wordDeva: "ग्रामगतः",
+      tokensIast: ["grāma", "gataḥ"], tokensDeva: ["ग्राम", "गतः"],
+      headIdx: 1,
+      vigrahaIast: "grāmaṃ gataḥ", vigrahaDeva: "ग्रामं गतः",
+      slotsIast: ["grāmaṃ (acc. sg.)", "gataḥ (nom. sg.)"],
+      slotsDeva: ["ग्रामं (вин. ед.)", "गतः (им. ед.)"],
+      ru: "пошедший в деревню",
+      shareBadge: "нет сопоставимой доли (ADR 0002)", shareCert: false,
+      ambig: null,
+      flat: false,
+      questions: [
+        ["1. Границы", "Где проходит шов между основой цели и причастием?"],
+        ["2. Отношение (R→L)", "Какое слово главное по смыслу — и на какой вопрос к нему отвечает левая часть?"],
+        ["3. Форма виграхи", "Какой падеж первого слова выражает цель движения при gataḥ?"],
+        ["4. Класс и подтип", "Остаётся ли референт внутри второго члена? Какой это падежный подтип?"]
+      ],
+      atlasSource: "atlas_comparisons.json (M2-B1)",
+      contrast: {
+        wordIast: "vākkalahaḥ", wordDeva: "वाक्कलहः",
+        vigrahaIast: "vāgbhiḥ kalahaḥ", vigrahaDeva: "वाग्भिः कलहः",
+        sim: "Обе формы — двучленные падежные татпуруши.",
+        diff: "В grāmagataḥ первый член в винительном задаёт цель движения, а в vākkalahaḥ творительный vāgbhiḥ обозначает средство спора."
+      },
+      source: "klammerdiagramm-gramagata.json · Leitan §4.1.2"
+    },
+    {
+      idx: 2, id: "sasthi", cls: "tp", clsMark: "T", clsName: "tatpuruṣa · ṣaṣṭhī",
+      wordIast: "rājaputraḥ", wordDeva: "राजपुत्रः",
+      tokensIast: ["rāja", "putraḥ"], tokensDeva: ["राज", "पुत्रः"],
+      headIdx: 1,
+      vigrahaIast: "rājñaḥ putraḥ", vigrahaDeva: "राज्ञः पुत्रः",
+      slotsIast: ["rājñaḥ (gen. sg.)", "putraḥ (nom. sg.)"],
+      slotsDeva: ["राज्ञः (род. ед.)", "पुत्रः (им. ед.)"],
+      ru: "сын царя",
+      shareBadge: "T6: 40,56% (Kulkarni 2013, ≈64k)", shareCert: true,
+      ambig: null,
+      flat: false,
+      questions: [
+        ["1. Границы", "Какие две леммы соединились и изменилась ли основа первой?"],
+        ["2. Отношение (R→L)", "Кого именно называет целое слово и как первый член уточняет второго?"],
+        ["3. Форма виграхи", "Какой падежной формой основы rājan- вы ответите на вопрос «чей сын?»?"],
+        ["4. Класс и подтип", "Зависимый член стоит справа или слева? Какой это подтип татпуруши?"]
+      ],
+      atlasSource: "atlas_comparisons.json (M2-B1)",
+      contrast: {
+        wordIast: "grāmagataḥ", wordDeva: "ग्रामगतः",
+        vigrahaIast: "grāmaṃ gataḥ", vigrahaDeva: "ग्रामं गतः",
+        sim: "Оба слова — падежные татпуруши с главным правым членом.",
+        diff: "В grāmagataḥ первый член стоит в винительном и задаёт цель движения, а в rājaputraḥ родительный rājñaḥ отвечает на вопрос «чей сын?»."
+      },
+      source: "klammerdiagramm-rajaputra.json · Leitan §4.1.6"
+    },
+    {
+      idx: 3, id: "sasthyartha", cls: "bv", clsMark: "B", clsName: "bahuvrīhi · ṣaṣṭhyartha",
+      wordIast: "pītāmbaraḥ", wordDeva: "पीताम्बरः",
+      tokensIast: ["pīta", "ambaraḥ"], tokensDeva: ["पीत", "अम्बरः"],
+      headIdx: 1,
+      vigrahaIast: "pītam ambaraṃ yasya", vigrahaDeva: "पीतम् अम्बरं यस्य",
+      slotsIast: ["pītam (nom./acc. n.)", "ambaraṃ (n.) + [yasya]"],
+      slotsDeva: ["पीतम् (ср. р.)", "अम्बरं + [यस्य]"],
+      ru: "жёлтоодеждный (Хари)",
+      shareBadge: "Bs6: 6,39% (Kulkarni 2013, ≈64k)", shareCert: true,
+      ambig: "Неоднозначность без контекста: pītam ambaram (karmadhāraya «жёлтая одежда», ср. р.) vs. pītāmbaraḥ (bahuvrīhi «чьё одеяние жёлтое», м. р.).",
+      flat: false,
+      questions: [
+        ["1. Границы", "Какое сандхи гласных слилось внутри слова и какие две основы получаются?"],
+        ["2. Отношение (R→L)", "В предложении это слово называет саму одежду или её носителя?"],
+        ["3. Форма виграхи", "Какое относительное местоимение нужно добавить, чтобы указать на внешнего референта?"],
+        ["4. Класс и подтип", "В виграхе pītam и ambaraṃ стоят в одном падеже или в разных?"]
+      ],
+      atlasSource: "atlas_comparisons.json (M2-B1)",
+      contrast: {
+        wordIast: "cakrapāṇiḥ", wordDeva: "चक्रपाणिः",
+        vigrahaIast: "cakraṃ pāṇau yasya", vigrahaDeva: "चक्रं पाणौ यस्य",
+        sim: "Оба слова — бахуврихи с относительным местоимением yasya.",
+        diff: "В pītāmbaraḥ оба члена виграхи в одном падеже (pītam ambaraṃ), а в cakrapāṇiḥ — в разных (cakraṃ pāṇau)."
+      },
+      source: "klammerdiagramm-pitambara.json · Leitan §5.1.1"
+    },
+    {
+      idx: 4, id: "loc-bv", cls: "bv", clsMark: "B", clsName: "bahuvrīhi · vyadhikaraṇa (lok.)",
+      wordIast: "cakrapāṇiḥ", wordDeva: "चक्रपाणिः",
+      tokensIast: ["cakra", "pāṇiḥ"], tokensDeva: ["चक्र", "पाणिः"],
+      headIdx: 1,
+      vigrahaIast: "cakraṃ pāṇau yasya", vigrahaDeva: "चक्रं पाणौ यस्य",
+      slotsIast: ["cakraṃ (nom. sg.)", "pāṇau (loc. sg.) + [yasya]"],
+      slotsDeva: ["चक्रं (им. ед.)", "पाणौ (мест. ед.) + [यस्य]"],
+      ru: "с диском в руке (Вишну)",
+      shareBadge: "нет сопоставимой доли (ADR 0002)", shareCert: false,
+      ambig: null,
+      flat: false,
+      questions: [
+        ["1. Границы", "Какие две основы образуют композит (обратите внимание на род pāṇi-)?"],
+        ["2. Отношение (R→L)", "Где находится диск и кого обозначает всё слово целиком?"],
+        ["3. Форма виграхи", "В какой падеж поставить pāṇi-, чтобы выразить «в руке»?"],
+        ["4. Класс и подтип", "Совпадают ли падежи cakraṃ и pāṇau в виграхе?"]
+      ],
+      atlasSource: "atlas_comparisons.json (M2-B1)",
+      contrast: {
+        wordIast: "pītāmbaraḥ", wordDeva: "पीताम्बरः",
+        vigrahaIast: "pītam ambaraṃ yasya", vigrahaDeva: "पीतम् अम्बरं यस्य",
+        sim: "Оба композита — эпитеты Вишну типа бахуврихи.",
+        diff: "В cakrapāṇiḥ члены виграхи стоят в разных падежах (cakraṃ pāṇau), а в pītāmbaraḥ — в одном (pītam ambaraṃ)."
+      },
+      source: "klammerdiagramm-cakrapani.json · Leitan §5.1.2"
+    },
+    {
+      idx: 5, id: "itaretara", cls: "dv", clsMark: "D", clsName: "dvandva · itaretara",
+      wordIast: "rāmakṛṣṇau", wordDeva: "रामकृष्णौ",
+      tokensIast: ["rāma", "kṛṣṇau"], tokensDeva: ["राम", "कृष्णौ"],
+      headIdx: 1,
+      vigrahaIast: "rāmaś ca kṛṣṇaś ca", vigrahaDeva: "रामश् च कृष्णश् च",
+      slotsIast: ["rāmaś ca", "kṛṣṇaś ca (dual -au)"],
+      slotsDeva: ["रामश् च", "कृष्णश् च (дв. ч. -औ)"],
+      ru: "Рама и Кришна",
+      shareBadge: "нет сопоставимой доли (оценка §14 ~9%, без полосы)", shareCert: false,
+      ambig: null,
+      flat: true,
+      questions: [
+        ["1. Границы", "Можно ли назвать один из компонентов подчинённым другому?"],
+        ["2. Отношение (плоское)", "Как окончание двойственного числа -au связывает обе части?"],
+        ["3. Форма виграхи", "Какая частица вводится после каждого члена при развёртывании?"],
+        ["4. Класс и подтип", "Это перечень отдельных участников или единое собирательное понятие (ср. род ед. ч.)?"]
+      ],
+      atlasSource: "atlas_comparisons.json (M2-B1)",
+      contrast: {
+        wordIast: "pāṇipādamukham", wordDeva: "पाणिपादमुखम्",
+        vigrahaIast: "pāṇī ca pādau ca mukhaṃ ca", vigrahaDeva: "पाणी च पादौ च मुखं च",
+        sim: "Оба слова — плоские двандвы с равноправными членами и ca в виграхе.",
+        diff: "В rāmakṛṣṇau число двойственное (два самостоятельных лица), а в pāṇipādamukham всё объединено в средний род ед. ч. (совокупность)."
+      },
+      source: "klammerdiagramm-ramakrsnau.json · Leitan §6.1.1"
+    },
+    {
+      idx: 6, id: "samahara-dv", cls: "dv", clsMark: "D", clsName: "dvandva · samāhāra",
+      wordIast: "pāṇipādamukham", wordDeva: "पाणिपादमुखम्",
+      tokensIast: ["pāṇi", "pāda", "mukham"], tokensDeva: ["पाणि", "पाद", "मुखम्"],
+      headIdx: 2,
+      vigrahaIast: "pāṇī ca pādau ca mukhaṃ ca", vigrahaDeva: "पाणी च पादौ च मुखं च",
+      slotsIast: ["pāṇī ca (du.)", "pādau ca (du.)", "mukhaṃ ca (sg. n.)"],
+      slotsDeva: ["पाणी च (дв.)", "पादौ च (дв.)", "मुखं च (ед. ср.)"],
+      ru: "руки, ноги и лицо (вместе)",
+      shareBadge: "нет сопоставимой доли (оценка §14 ~3%, без полосы)", shareCert: false,
+      ambig: "Плоское 3-членное сочинение (закон двандвы MG): не вводить искусственную бинарную скобку без контекста.",
+      flat: true,
+      questions: [
+        ["1. Границы", "Сколько равноправных частей тела перечислено — и нужна ли между ними вложенная скобка?"],
+        ["2. Отношение (плоское)", "Почему целое слово стоит в среднем роде ед. числа (-am), хотя органов несколько?"],
+        ["3. Форма виграхи", "В каком числе стоят pāṇi- и pāda- (парные органы), а в каком mukha-?"],
+        ["4. Класс и подтип", "Чем это собирательное целое отличается от itaretara-dvandva и dvigu?"]
+      ],
+      atlasSource: "atlas_comparisons.json (M2-B1)",
+      contrast: {
+        wordIast: "tribhuvanam", wordDeva: "त्रिभुवनम्",
+        vigrahaIast: "trayāṇāṃ bhuvanānāṃ samāhāraḥ", vigrahaDeva: "त्रयाणां भुवनानां समाहारः",
+        sim: "Оба слова называют совокупность.",
+        diff: "В pāṇipādamukham части перечислены, а в tribhuvanam числительное tri- задаёт, сколько миров входит в целое."
+      },
+      source: "klammerdiagramm-panipadamukha.json · Leitan §6.2.2 (D2)"
+    },
+    {
+      idx: 7, id: "yatha", cls: "av", clsMark: "A", clsName: "avyayībhāva · yathā",
+      wordIast: "yathāśakti", wordDeva: "यथाशक्ति",
+      tokensIast: ["yathā", "śakti"], tokensDeva: ["यथा", "शक्ति"],
+      headIdx: 0,
+      vigrahaIast: "śaktim anatikramya", vigrahaDeva: "शक्तिम् अनतिक्रम्य",
+      slotsIast: ["[anatikramya] (← yathā)", "śaktim (acc. sg.)"],
+      slotsDeva: ["[अनतिक्रम्य] (← यथा)", "शक्तिम् (вин. ед.)"],
+      ru: "по силам",
+      shareBadge: "нет сопоставимой доли (группа A1 §14 ~2,0%)", shareCert: false,
+      ambig: "В таксономии пластина пока вложена в 9-членный пример yathāśaktidattānnapānadānapuṇyaphalabhāgī; отдельная пластина — цель Month-2.",
+      flat: false,
+      questions: [
+        ["1. Границы", "Какая неизменяемая частица открывает слово и какой существительный член следует за ней?"],
+        ["2. Отношение (семант. vs. скобка)", "Как действует всё слово в предложении — как прилагательное, существительное или наречие?"],
+        ["3. Форма виграхи", "Какое деепричастие традиционно разворачивает yathā в значении «не превосходя / в меру»?"],
+        ["4. Класс и подтип", "Изменяется ли слово по падежам и какое значение задаёт префикс yathā-?"]
+      ],
+      atlasSource: "черновик прототипа (ждёт сверки M2)",
+      contrast: {
+        wordIast: "pratigrāmam", wordDeva: "प्रतिग्रामम्",
+        vigrahaIast: "grāmaṃ grāmaṃ prati", vigrahaDeva: "ग्रामं ग्रामं प्रति",
+        sim: "Оба слова — неизменяемые авйайибхавы с левой служебной частью.",
+        diff: "В yathāśakti частица yathā- задаёт предел/меру («не превышая силы»), а в pratigrāmam приставка prati- выражает распределительность («в каждой деревне»)."
+      },
+      source: "samasacakra-taxonomy.json · Leitan §7.3"
+    },
+    {
+      idx: 8, id: "vipsa", cls: "av", clsMark: "A", clsName: "avyayībhāva · vīpsā",
+      wordIast: "pratigrāmam", wordDeva: "प्रतिग्रामम्",
+      tokensIast: ["prati", "grāmam"], tokensDeva: ["प्रति", "ग्रामम्"],
+      headIdx: 0,
+      vigrahaIast: "grāmaṃ grāmaṃ prati", vigrahaDeva: "ग्रामं ग्रामं प्रति",
+      slotsIast: ["prati (avyaya)", "grāmaṃ grāmaṃ (удвоение)"],
+      slotsDeva: ["प्रति (неизм.)", "ग्रामं ग्रामं (удвоение)"],
+      ru: "в каждой деревне",
+      shareBadge: "нет сопоставимой доли (группа A1 §14 ~2,0%)", shareCert: false,
+      ambig: null,
+      flat: false,
+      questions: [
+        ["1. Границы", "Какой преверб/послелог стоит слева и как оформлен правый член?"],
+        ["2. Отношение (семант. vs. скобка)", "Меняет ли окончание -am форму слова в разных падежах предложения?"],
+        ["3. Форма виграхи", "Каким приёмом виграха передаёт значение «каждый / поочерёдно»?"],
+        ["4. Класс и подтип", "К какому подтипу avyayībhāva относится распределительное повторение?"]
+      ],
+      atlasSource: "черновик прототипа (ждёт сверки M2)",
+      contrast: {
+        wordIast: "grāmagataḥ", wordDeva: "ग्रामगतः",
+        vigrahaIast: "grāmaṃ gataḥ", vigrahaDeva: "ग्रामं गतः",
+        sim: "Оба слова содержат основу grāma- («деревня»).",
+        diff: "grāmagataḥ — изменяемое прилагательное/причастие (tatpuruṣa, «пошедший в деревню»); pratigrāmam — неизменяемое наречие (avyayībhāva, «в каждой деревне»)."
+      },
+      source: "klammerdiagramm-pratigramam.json · Leitan §7.11"
+    }
+  ];
+
+  const CLS_COLOR = { tp: "var(--tp)", bv: "var(--bv)", dv: "var(--dv)", av: "var(--av)" };
+  const state = { idx: 1, step: 1, deva: false, revealed: false, dark: false, notes: {} };
+
+  const $ = (id) => document.getElementById(id);
+  const svgNS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs = {}, text = null) {
+    const n = document.createElementNS(svgNS, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (text !== null) n.textContent = text;
+    return n;
+  }
+
+  function renderPills() {
+    const nav = $("pillNav");
+    nav.innerHTML = "";
+    ITEMS.forEach((it, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "pill" + (state.deva ? " deva" : "");
+      b.dataset.cls = it.cls;
+      b.setAttribute("aria-current", i === state.idx ? "true" : "false");
+      b.innerHTML = `<span class="tag"><span class="dot">${it.clsMark}</span>#${it.idx} · ${it.id}</span>`
+                  + `<span class="word">${state.deva ? it.wordDeva : it.wordIast}</span>`;
+      b.addEventListener("click", () => selectItem(i));
+      nav.appendChild(b);
+    });
+  }
+
+  function renderSVG(it) {
+    const svg = $("kd");
+    while (svg.children.length > 2) svg.removeChild(svg.lastChild);
+    const col = CLS_COLOR[it.cls];
+    const tokens = state.deva ? it.tokensDeva : it.tokensIast;
+    const slots = state.deva ? it.slotsDeva : it.slotsIast;
+    const n = tokens.length;
+    const W = 760, tokY = 128;
+    const spanW = Math.min(540, n * 210);
+    const x0 = (W - spanW) / 2;
+    const stepX = spanW / n;
+    const centers = tokens.map((_, i) => x0 + stepX * i + stepX / 2);
+    const fontFamily = state.deva ? "var(--font-deva)" : "var(--font-serif)";
+
+    // Step 1+: Top brackets (above the word)
+    if (state.step >= 1) {
+      const dash = (it.ambig || it.flat) ? "8 5" : "";
+      const yTop = 58, yDrop = 86;
+      const g = el("g", { id: "layer-brackets" });
+      if (it.flat) {
+        g.appendChild(el("path", {
+          d: `M ${x0 + 18} ${yDrop} L ${x0 + 18} ${yTop} L ${x0 + spanW - 18} ${yTop} L ${x0 + spanW - 18} ${yDrop}`,
+          fill: "none", stroke: col, "stroke-width": "2.6",
+          ...(dash ? { "stroke-dasharray": dash } : {})
+        }));
+      } else {
+        // Bracket above the pair with subtle drop ticks
+        g.appendChild(el("path", {
+          d: `M ${centers[0]} ${yDrop} L ${centers[0]} ${yTop} L ${centers[n - 1]} ${yTop} L ${centers[n - 1]} ${yDrop}`,
+          fill: "none", stroke: col, "stroke-width": "2.6",
+          ...(dash ? { "stroke-dasharray": dash } : {})
+        }));
+        // Vertical constituent boundary divider
+        for (let i = 1; i < n; i++) {
+          const sx = x0 + stepX * i;
+          g.appendChild(el("line", {
+            x1: sx, y1: 92, x2: sx, y2: 150,
+            stroke: "var(--muted)", "stroke-width": "1.6", "stroke-dasharray": "4 4"
+          }));
+        }
+      }
+      // Numbered monochrome-safe label badge above bracket
+      const midX = (centers[0] + centers[n - 1]) / 2;
+      g.appendChild(el("rect", {
+        x: midX - 46, y: yTop - 13, width: 92, height: 22, rx: 11,
+        fill: "var(--surface)", stroke: col, "stroke-width": "1.8",
+        ...(it.ambig ? { "stroke-dasharray": "4 3" } : {})
+      }));
+      const lbl = it.flat ? "плоско · D" : (it.ambig ? "⚠ спорн." : `узел A`);
+      g.appendChild(el("text", {
+        x: midX, y: yTop + 3, "text-anchor": "middle",
+        "font-size": "12", "font-weight": "700", fill: "var(--ink)"
+      }, lbl));
+      svg.appendChild(g);
+    }
+
+    // Step 2+: R→L focus highlight
+    if (state.step >= 2) {
+      const h = it.headIdx;
+      const hx = centers[h];
+      svg.appendChild(el("rect", {
+        x: hx - Math.min(stepX * 0.42, 92), y: 94,
+        width: Math.min(stepX * 0.84, 184), height: 54, rx: 10,
+        fill: "var(--accent-soft)", stroke: col, "stroke-width": "2"
+      }));
+      const focusNote = it.cls === "av"
+        ? "семант. фокус слева (avyaya), чтение правого → к нему"
+        : (it.flat ? "равноправные члены (без главного)" : "главный (pradhāna) — правый член (R→L)");
+      svg.appendChild(el("text", {
+        x: W / 2, y: 26, "text-anchor": "middle",
+        "font-size": "12", "font-weight": "600", fill: "var(--muted)"
+      }, focusNote));
+    }
+
+    // Base layer (always visible): tokens + numbered circles
+    tokens.forEach((tok, i) => {
+      const cx = centers[i];
+      svg.appendChild(el("text", {
+        x: cx, y: tokY, "text-anchor": "middle",
+        "font-family": fontFamily, "font-size": state.deva ? "34" : "32",
+        "font-weight": "600", fill: "var(--ink)"
+      }, i < n - 1 && !state.deva ? `${tok}-` : tok));
+
+      if (state.step >= 1) {
+        svg.appendChild(el("circle", { cx, cy: 158, r: 12, fill: col }));
+        svg.appendChild(el("text", {
+          x: cx, y: 162, "text-anchor": "middle",
+          "font-size": "12", "font-weight": "800", fill: "var(--badge-ink)"
+        }, String(i + 1)));
+      }
+    });
+
+    // Step 3: Vigraha slots BELOW the word (masked until revealed!)
+    if (state.step >= 3) {
+      slots.forEach((slotTxt, i) => {
+        const cx = centers[i];
+        const sw = Math.min(stepX - 18, 220);
+        svg.appendChild(el("line", {
+          x1: cx, y1: 170, x2: cx, y2: 196,
+          stroke: col, "stroke-width": "1.6",
+          ...(state.revealed ? {} : { "stroke-dasharray": "4 3" })
+        }));
+        svg.appendChild(el("rect", {
+          x: cx - sw / 2, y: 198, width: sw, height: 48, rx: 9,
+          fill: state.revealed ? "var(--surface-2)" : "var(--bg)",
+          stroke: col, "stroke-width": "1.6",
+          ...(state.revealed ? {} : { "stroke-dasharray": "5 4" })
+        }));
+        svg.appendChild(el("text", {
+          x: cx, y: 217, "text-anchor": "middle",
+          "font-size": "11", "font-weight": "700", fill: "var(--muted)"
+        }, `слот ${i + 1}`));
+        svg.appendChild(el("text", {
+          x: cx, y: 235, "text-anchor": "middle",
+          "font-family": state.revealed ? fontFamily : "var(--font-sans)",
+          "font-size": state.revealed ? "14" : "12",
+          "font-weight": state.revealed ? "700" : "500",
+          fill: "var(--ink)"
+        }, state.revealed ? slotTxt : "??? (R — открыть)"));
+      });
+    }
+  }
+
+  function render() {
+    const it = ITEMS[state.idx];
+    document.documentElement.dataset.theme = state.dark ? "dark" : "light";
+    $("btnScript").setAttribute("aria-pressed", state.deva ? "true" : "false");
+    $("btnTheme").setAttribute("aria-pressed", state.dark ? "true" : "false");
+    $("mainCard").dataset.cls = it.cls;
+
+    renderPills();
+
+    const titleEl = $("wordTitle");
+    titleEl.className = "compound-title" + (state.deva ? " deva" : "");
+    titleEl.textContent = state.deva ? it.wordDeva : it.wordIast;
+    titleEl.title = state.deva ? it.wordIast : it.wordDeva;
+    $("altScript").textContent = (state.deva ? `IAST: ${it.wordIast}` : `देवनागरी: ${it.wordDeva}`)
+      + ` · #${it.idx} в Core 8`;
+
+    const mb = $("metaBadges");
+    mb.innerHTML = "";
+    const sb = document.createElement("span");
+    sb.className = "badge" + (it.shareCert ? " cert" : "");
+    sb.textContent = it.shareBadge;
+    mb.appendChild(sb);
+    if (it.ambig) {
+      const ab = document.createElement("span");
+      ab.className = "badge ambig";
+      ab.textContent = "пунктир: неоднозначность";
+      ab.title = it.ambig;
+      mb.appendChild(ab);
+    }
+
+    document.querySelectorAll(".step-btn").forEach((b) => {
+      b.setAttribute("aria-pressed", Number(b.dataset.step) === state.step ? "true" : "false");
+    });
+
+    renderSVG(it);
+
+    const sl = $("socraticList");
+    sl.innerHTML = "";
+    it.questions.forEach(([label, q], qi) => {
+      const li = document.createElement("li");
+      li.className = "sq" + (qi > state.step && !state.revealed ? " locked" : "");
+      const lbl = document.createElement("div");
+      lbl.className = "sq-label";
+      lbl.textContent = label;
+      const qDiv = document.createElement("div");
+      qDiv.textContent = q;
+      const ta = document.createElement("textarea");
+      const nk = `${it.id}:${qi}`;
+      ta.placeholder = "Ваш разбор (не оценивается автоматически)…";
+      ta.setAttribute("aria-label", label);
+      ta.value = state.notes[nk] || "";
+      ta.addEventListener("input", () => { state.notes[nk] = ta.value; });
+      li.appendChild(lbl);
+      li.appendChild(qDiv);
+      li.appendChild(ta);
+      sl.appendChild(li);
+    });
+
+    const revBtn = $("btnReveal");
+    revBtn.setAttribute("aria-expanded", state.revealed ? "true" : "false");
+    revBtn.textContent = state.revealed ? "Скрыть разбор (R)" : "Показать полный разбор (R)";
+
+    const sol = $("solutionBox");
+    sol.hidden = !state.revealed;
+    sol.setAttribute("aria-hidden", state.revealed ? "false" : "true");
+    sol.style.setProperty("--c", CLS_COLOR[it.cls]);
+    sol.innerHTML = `<div><strong>Класс / подтип:</strong> ${it.clsName}</div>`
+      + `<div class="vig${state.deva ? " deva" : ""}">${state.deva ? it.vigrahaDeva : it.vigrahaIast}</div>`
+      + `<div><strong>Значение:</strong> ${it.ru}</div>`
+      + (it.ambig ? `<div class="note-small" style="color:var(--warn)"><strong>Примечание:</strong> ${it.ambig}</div>` : "");
+
+    $("atlasStatus").textContent = it.atlasSource;
+    $("contrastGate").hidden = state.revealed;
+    const cbox = $("contrastBox");
+    cbox.hidden = !state.revealed;
+    cbox.setAttribute("aria-hidden", state.revealed ? "false" : "true");
+    const c = it.contrast;
+    cbox.innerHTML = `<div class="contrast-pair">`
+      + `<div class="contrast-mini${state.deva ? " deva" : ""}"><strong>${state.deva ? it.wordDeva : it.wordIast}</strong><span>${state.deva ? it.vigrahaDeva : it.vigrahaIast}</span></div>`
+      + `<div class="contrast-mini${state.deva ? " deva" : ""}"><strong>${state.deva ? c.wordDeva : c.wordIast}</strong><span>${state.deva ? c.vigrahaDeva : c.vigrahaIast}</span></div>`
+      + `</div>`
+      + `<div><strong>Сходство:</strong> ${c.sim}</div>`
+      + `<div style="margin-top:4px"><strong>Решающее отличие:</strong> ${c.diff}</div>`;
+
+    $("sourceLine").textContent = `Источник: ${it.source}`;
+  }
+
+  function selectItem(i) {
+    state.idx = (i + ITEMS.length) % ITEMS.length;
+    state.step = 0;
+    state.revealed = false;
+    render();
+  }
+
+  $("btnScript").addEventListener("click", () => { state.deva = !state.deva; render(); });
+  $("btnTheme").addEventListener("click", () => { state.dark = !state.dark; render(); });
+  $("btnReveal").addEventListener("click", () => {
+    state.revealed = !state.revealed;
+    if (state.revealed && state.step < 3) state.step = 3;
+    render();
+  });
+  document.querySelectorAll(".step-btn").forEach((b) => {
+    b.addEventListener("click", () => { state.step = Number(b.dataset.step); render(); });
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT") return;
+    if (e.key === "ArrowRight") { state.step = Math.min(3, state.step + 1); render(); }
+    else if (e.key === "ArrowLeft") { state.step = Math.max(0, state.step - 1); render(); }
+    else if (e.key === "s" || e.key === "S") { state.deva = !state.deva; render(); }
+    else if (e.key === "t" || e.key === "T") { state.dark = !state.dark; render(); }
+    else if (e.key === "r" || e.key === "R") { $("btnReveal").click(); }
+    else if (/^[1-8]$/.test(e.key)) { selectItem(Number(e.key) - 1); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

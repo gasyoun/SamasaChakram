@@ -1,6 +1,6 @@
 # Drumam: политика семантических подсказок по узлам (W1.2)
 
-_Created: 17-12-2026 · Anchor: `origin/main` (`e082642`) · Связано: [DRUMAM_CASE_MARKER_DECISIONS_08-12-2026.md](DRUMAM_CASE_MARKER_DECISIONS_08-12-2026.md), [DRUMAM_SEMANTIC_SIGNALS_15-12-2026.md](../reports/DRUMAM_SEMANTIC_SIGNALS_15-12-2026.md), [DRUMAM_HINT_COVERAGE_15-12-2026.md](../reports/DRUMAM_HINT_COVERAGE_15-12-2026.md), [SC_H2_MULTISOURCE_PRIOR_ABLATION_2026-12-16.md](../reports/SC_H2_MULTISOURCE_PRIOR_ABLATION_2026-12-16.md)_
+_Created: 17-12-2026 · Anchor: `origin/main` (`e082642`) · Связано: [DRUMAM_CASE_MARKER_DECISIONS_08-12-2026.md](DRUMAM_CASE_MARKER_DECISIONS_08-12-2026.md), [DRUMAM_SEMANTIC_SIGNALS_15-12-2026.md](../reports/DRUMAM_SEMANTIC_SIGNALS_15-12-2026.md), [DRUMAM_HINT_COVERAGE_23-12-2026.md](../reports/DRUMAM_HINT_COVERAGE_23-12-2026.md), [SC_H2_MULTISOURCE_PRIOR_ABLATION_2026-12-16.md](../reports/SC_H2_MULTISOURCE_PRIOR_ABLATION_2026-12-16.md)_
 
 Этот документ задаёт письменную политику для четырёх узлов волны **W1.2** (`ask_bv_role`, `ask_dvandva_or_ubhaya`, `ask_same_case`, `check_avyayi`) в рамках развилки **D-6** из [ROADMAP_2026_2027.md](ROADMAP_2026_2027.md): утвердительная подсказка (`yes`/`no`) допустима **только при 100% точности на `CANONICAL_DB` и `0` вреда во всех достижимых состояниях**; при невыполнении этого условия узел даёт лишь формальный контр-сигнал, «неоднозначно» или молчит.
 
@@ -9,7 +9,7 @@ _Created: 17-12-2026 · Anchor: `origin/main` (`e082642`) · Связано: [DR
 1. **Запрет корпусных униграммных априоров:** эксперимент `SC-H2` ([отчёт](../reports/SC_H2_MULTISOURCE_PRIOR_ABLATION_2026-12-16.md)) перевёл priors-по-основам (`norm_s1_s2`) в статус **`DEFER`** (провал OOD `79.17%`, `1 gain < 5 harms` и каноническая симуляция `2 < 4`). Частотные priors основ из `top1000`/DCS не встраиваются в `getAutoSuggestion()`.
 2. **Запрет мажоритарных угадываний:** на всех четырёх узлах базовые классы перекошены (`80–100%`), но утверждение majority-класса без морфологического свидетельства немедленно нарушает порог `0` вреда на меньшинстве (`29` yes в `ask_bv_role`, `2` yes в `ask_dvandva_or_ubhaya`, `29` yes в `ask_same_case`).
 3. **Разделение формальных контр-сигналов и семантики:** формальные детекторы (`detectAlukEnding`, `suggestCaseByUttarapada`, `detectNumeral` с точным совпадением основы) уже работают на этих узлах с `0` вреда. Семантические подсказки подключаются только после появления лексического/контекстного источника, проходящего гейт `0` вреда во всех состояниях (`3,060` состояний по `204` словам `CANONICAL_DB`).
-4. **Примечание к замеру 15-12-2026:** [`reports/DRUMAM_SEMANTIC_SIGNALS_15-12-2026.md`](../reports/DRUMAM_SEMANTIC_SIGNALS_15-12-2026.md) был снят до W1.1 rescue (`166`/`142`/`10`). Живые числа на `204` эталонах приведены в §2 (сверяются с [`reports/DRUMAM_HINT_COVERAGE_15-12-2026.md`](../reports/DRUMAM_HINT_COVERAGE_15-12-2026.md)).
+4. **Примечание к замеру 15-12-2026:** [`reports/DRUMAM_SEMANTIC_SIGNALS_15-12-2026.md`](../reports/DRUMAM_SEMANTIC_SIGNALS_15-12-2026.md) был снят до W1.1 rescue (`166`/`142`/`10`). Живые числа на `204` эталонах приведены в §2 (сверяются с [`reports/DRUMAM_HINT_COVERAGE_23-12-2026.md`](../reports/DRUMAM_HINT_COVERAGE_23-12-2026.md)).
 
 ## 2. Политика по каждому узлу (W1.2)
 

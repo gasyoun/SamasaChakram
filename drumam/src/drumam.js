@@ -2126,17 +2126,26 @@ function detectNumeral(word) {
   return null;
 }
 
-// Exocentric-bahuvrīhi guard for numeral compounds: numeral + body-part second
-// member ("four-armed", "three-eyed") denotes a possessive external referent,
-// not a dvigu collection/price (W0.1 restriction; H9109 audit rows: caturbhuja,
-// dvipada, tripadā, trinetrā, triśirā, sahasradhāra, sahasrahasta, sahasraśīrṣā).
+// Exocentric-bahuvrīhi guard for numeral compounds: numeral + body-part or
+// possessive-attribute second member ("four-armed", "three-eyed", "one-leafed",
+// "three-horned", "ten-charioted") denotes an external referent, not a dvigu
+// collection/price (W0.1 restriction; H9109 audit rows: caturbhuja, dvipada,
+// tripadā, trinetrā, triśirā, sahasradhāra, sahasrahasta, sahasraśīrṣā;
+// GTD ZSN residuals: ekaparṇā, triśṛṅga, daśarathaḥ).
 var NUMERAL_BV_BODY_PARTS = ['bhuja','pada','padā','pād','netra','netrā','śiras','śirā',
   'śīrṣa','śīrṣā','dhāra','hasta','karṇa','mukha','vaktra','locana','aṅgula',
-  'aṅgulī','aṅguli','oṣṭha','jihvā'];
+  'aṅgulī','aṅguli','oṣṭha','jihvā',
+  'parṇa','parṇā','śṛṅga','śṛṅgā','ratha','rathā'];
 
 function numeralPointsBahuvrihi(word) {
   var sp = typeof splitCompound === 'function' ? splitCompound(word) : null;
   if (!sp || !sp.length) return false;
+  // Require the first member to match the numeral stem itself, not a longer
+  // stem that merely begins with it (e.g. daśarathaputraḥ → daśaratha + putra,
+  // whose raw split[0] is daśa + rathaputra).
+  var num = typeof detectNumeral === 'function' ? detectNumeral(word) : null;
+  var fm = typeof firstMemberOf === 'function' ? firstMemberOf(word) : null;
+  if (num && fm && foldStem(fm) !== foldStem(num.pre)) return false;
   var second = sp[0].second.toLowerCase().replace(/[ḥṃ]$/, '');
   for (var i = 0; i < NUMERAL_BV_BODY_PARTS.length; i++) {
     if (second === NUMERAL_BV_BODY_PARTS[i] || second.indexOf(NUMERAL_BV_BODY_PARTS[i]) === 0) return true;
@@ -2315,12 +2324,12 @@ function getAutoSuggestion(nodeId, word) {
     var tpNum = detectNumeral(word);
     var tpNumFirst = firstMemberOf(word);
     if (tpNum && (!tpNumFirst || foldStem(tpNumFirst) === foldStem(tpNum.pre))) {
-      // Numeral + body-part second member = exocentric bahuvrīhi, not dvigu.
+      // Numeral + body-part or possessive-attribute second member = exocentric bahuvrīhi, not dvigu.
       if (numeralPointsBahuvrihi(word)) {
         return {
           suggest: 'no', certainty: 'likely',
-          msg: L('Числительное <strong>' + tpNum.label + '</strong> + часть тела → слово обозначает внешнего носителя признака (<strong>bahuvrīhi</strong>: «четырёхрукий»), а не совокупность/цену → вероятно <strong>Нет</strong>.',
-                 'Numeral <strong>' + tpNum.label + '</strong> + a body-part member → the compound denotes an external possessor of the trait (<strong>bahuvrīhi</strong>: "four-armed"), not a collection/price → likely <strong>No</strong>.')
+          msg: L('Числительное <strong>' + tpNum.label + '</strong> + часть тела или внешний признак → слово обозначает внешнего носителя признака (<strong>bahuvrīhi</strong>: «четырёхрукий», «однолистный»), а не совокупность/цену → вероятно <strong>Нет</strong>.',
+                 'Numeral <strong>' + tpNum.label + '</strong> + a body-part or possessive attribute → the compound denotes an external possessor of the trait (<strong>bahuvrīhi</strong>: "four-armed", "one-leafed"), not a collection/price → likely <strong>No</strong>.')
         };
       }
       return {

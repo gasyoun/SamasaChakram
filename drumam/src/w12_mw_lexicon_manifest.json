@@ -1,0 +1,21 @@
+{
+  "counts": {
+    "canonical_words_scanned": 204,
+    "ind_entries": 13,
+    "mw_headwords_with_lex": 174098,
+    "output_bytes": 7008,
+    "pos_entries": 232,
+    "split_stems_scanned": 239
+  },
+  "generated_by": "scripts/build_w12_mw_lexicon.py",
+  "inputs": {
+    "csl-orig/v02/mw/mw.txt": {
+      "commit": "6fc1ae9",
+      "sha256": "e4641dc4384de459408368a9b34b2a13c90a19b0ecd4671f92c055b7578d0129"
+    },
+    "drumam/src/drumam.js": "a3f8ddaef8abc14bfc8346240dd619b4b07047d8f4efd72e9076ac678fe95f65"
+  },
+  "outputs": {
+    "drumam/src/w12_mw_lexicon.js": "0103921f9f6e2e058135da48ee5fe5a239fac67f4ee72936171c429c9e9a6e64"
+  }
+}

@@ -112,3 +112,21 @@ and pass the hint-coverage gate 3/3).
 - SC-H4/SC-H9: learner cohort trials (N ≥ 20).
 - ~~W1.2 sign-off: semantic hint policy D-6~~ → **CLOSED** (Section 5 above, 21-12-2026).
 - W1.3 sign-off: dvigu branches D-2–D-4.
+
+## 6. `@DECIDE-A` & `@DECIDE-B` reconciliation (23-12-2026, Issue #197, `awaiting-mg`)
+
+### `@DECIDE-B` — exact `67` vs `75` denominator proof
+
+Previously `scripts/audit_leitan_coverage.mjs` printed `59 / 67` with `16` uncovered because it divided two non-identical sets:
+
+- `docs/paragrafy/index.html` distinct `§§`: **`67`**
+- `CANONICAL_DB` Leitan-anchored distinct `§§`: **`59`**
+- **Overlap (in both):** **`51`**
+- **`paragrafy`-only (uncovered):** **`16`** (`§5.1, §5.2, §5.3, §6.1, §6.2, §10, §10.1, §10.2, §11, §12, §12.1, §12.2, §12.3, §12.4, §13, §14`)
+- **`CANONICAL_DB`-only (missing from `paragrafy` index):** **`8`** (`§5, §5.2.1, §5.2.2, §6.1.1, §6.1.3, §6.1.4, §6.2.2, §6.2.3`)
+- **Reconciled union:** `51 + 16 + 8 =` **`75`** distinct `§§`
+
+### `@DECIDE-A` — 14 structural `"примера нет"` rows + `§10.2` / `§12.3` check
+
+- The **14** structural `§§` are recorded as explicit `"примера нет"` rows in [LEITAN_COVERAGE_AUDIT_15-12-2026.md](LEITAN_COVERAGE_AUDIT_15-12-2026.md).
+- **`§10.2`** and **`§12.3`** do **not** appear as numbered headings in `leitan/leitan-samasa-konspekt-export-15-07-2026.txt` (they originate from the external `paragrafy` / edited DOCX outline). Per `D-5` (no unverified Leitan anchors), zero new `CANONICAL_DB` rows were added; the attested candidate compounds found in the export (`yatpādāmbhojasevāruciśucimanasāṃ`, `uddāmājñānarūpaprabalatamatamaḥstomasomasvabhāvāṃ` on lines 633–656; `pādapa-`, `mantradṛś-`, `mantrakṛt` on lines 33 & 259) are logged in the audit table for MG's ruling.

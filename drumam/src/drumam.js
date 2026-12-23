@@ -2553,6 +2553,57 @@ function getAutoSuggestion(nodeId, word) {
     }
   }
 
+  // ── check_avyayi (W1.2, strict D-6): MW `ind.` + confirmed avyaya/preverb first member ──
+  // Excludes nañ/bahuvrīhi words that MW also tags `ind.` (e.g. akāraṇam, daṇḍādaṇḍi).
+  if (nodeId === 'check_avyayi' && typeof W12_MW_LEXICON !== 'undefined' && W12_MW_LEXICON.ind) {
+    var avBase = w.replace(/\s*\[.*$/, '').trim();
+    var avFirst = firstMemberOf(word);
+    var avIsInd = Boolean(W12_MW_LEXICON.ind[avBase]);
+    var avPrefixOk = Boolean(
+      (avFirst && (isKnownAvyaya(avFirst) || preverbForStem(avFirst))) ||
+      (p && (p.type === 'avyaya' || p.type === 'su_dur'))
+    );
+    if (avIsInd && avPrefixOk) {
+      var avLabel = (avFirst && (isKnownAvyaya(avFirst) || preverbForStem(avFirst))) ? avFirst : (p ? p.label : avFirst);
+      return {
+        suggest: 'yes', certainty: 'likely',
+        msg: L('В словаре MW лемма отмечена как неизменяемая (<strong>ind.</strong>), а первая часть <strong>' + avLabel + '</strong> — преверб/avyaya → вероятно <strong>Да</strong> (avyayībhāva; в контексте при существительном проверьте prādi-bahuvrīhi).',
+               'Monier-Williams marks this lemma as indeclinable (<strong>ind.</strong>) and the first member <strong>' + avLabel + '</strong> is a preverb/avyaya → likely <strong>Yes</strong> (avyayībhāva; if modifying a noun in context, check prādi-bahuvrīhi).')
+      };
+    }
+  }
+
+  // ── ask_dvandva_or_ubhaya (W1.2, strict D-6): MW POS lookup over split members ──
+  if (nodeId === 'ask_dvandva_or_ubhaya' && typeof W12_MW_LEXICON !== 'undefined' && W12_MW_LEXICON.pos) {
+    var duKnown = (typeof KNOWN_SPLITS !== 'undefined') && (KNOWN_SPLITS[word.trim()] || KNOWN_SPLITS[w]);
+    var duSplit = !duKnown && typeof splitCompound === 'function' ? splitCompound(word) : null;
+    var duRaw = duKnown ? [duKnown[0], duKnown[1]] : (duSplit && duSplit[0] ? [duSplit[0].first, duSplit[0].second] : null);
+    if (duRaw && duRaw[0] && duRaw[1]) {
+      var duMembers = [duRaw[0].toLowerCase()].concat(duRaw[1].toLowerCase().split('+')).map(function (s) { return s.trim(); }).filter(Boolean);
+      var duTags = duMembers.map(function (m) { return W12_MW_LEXICON.pos[m] || null; });
+      if (duMembers.length >= 2 && duTags.every(Boolean)) {
+        var allStrictNoun = duTags.every(function (ts) {
+          return ts.indexOf('mfn') === -1 && ts.some(function (t) { return t === 'm' || t === 'f' || t === 'n'; });
+        });
+        var allHasMfn = duTags.every(function (ts) { return ts.indexOf('mfn') !== -1; });
+        if (allStrictNoun) {
+          return {
+            suggest: 'no', certainty: 'likely',
+            msg: L('По данным MW все части (<strong>' + duMembers.join(' + ') + '</strong>) — существительные (без <em>mfn.</em>) → вероятно <strong>Нет</strong> (dvandva, не ubhayapada).',
+                   'In Monier-Williams all members (<strong>' + duMembers.join(' + ') + '</strong>) are strictly nominal (no <em>mfn.</em>) → likely <strong>No</strong> (dvandva, not ubhayapada).')
+          };
+        }
+        if (allHasMfn) {
+          return {
+            suggest: 'ambiguous', certainty: 'check',
+            msg: L('В MW все части (<strong>' + duMembers.join(' + ') + '</strong>) имеют значения прилагательных (<em>mfn.</em>) и имён → проверьте по контексту: два признака одного предмета (<strong>Да</strong>, ubhayapada) или два предмета (<strong>Нет</strong>, dvandva).',
+                   'In Monier-Williams all members (<strong>' + duMembers.join(' + ') + '</strong>) carry adjectival (<em>mfn.</em>) as well as nominal senses → check context: two qualities of one referent (<strong>Yes</strong>, ubhayapada) or two entities (<strong>No</strong>, dvandva).')
+          };
+        }
+      }
+    }
+  }
+
   // ── ask_bv_role: aluk or uttarapada case marker points away from bahuvrīhi (No) ──
   if (nodeId === 'ask_bv_role') {
     if (detectAlukEnding(word) || (suggestCaseByUttarapada(word) || []).length > 0) {

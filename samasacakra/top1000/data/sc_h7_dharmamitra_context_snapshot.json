@@ -1,0 +1,3676 @@
+{
+  "benchmark": "SC-H7 DCS sandhied compound bench (N=200), full DCS sentence context",
+  "date": "2026-12-23",
+  "endpoint": "https://dharmamitra.org/api/tagging/",
+  "model": "chronbmm/sanskrit5-multitask",
+  "mode": "unsandhied",
+  "input_encoding": "iast",
+  "batch_size": 10,
+  "source_corpus": "dcs-conllu (# text line per matched sent_id)",
+  "errors": 0,
+  "items": [
+    {
+      "id": "Mahābhārata-0337-MBh, 3, 40-2519:2-3",
+      "sent_id": "191811",
+      "file": "Mahābhārata-0337-MBh, 3, 40-2519.conllu",
+      "m_count": 2,
+      "surface": "daṇḍadhārasya",
+      "tok_pos": 1,
+      "tok_count": 5,
+      "surface_tokens": [
+        "nayāmi",
+        "daṇḍadhārasya",
+        "yamasya",
+        "sadanaṃ",
+        "prati"
+      ],
+      "sent_text": "nayāmi daṇḍadhārasya yamasya sadanaṃ prati",
+      "sent_raw": "nayāmi_daṇḍadhārasya_yamasya_sadanam_prati_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0575-MBh, 3, 278-2856:7-8",
+      "sent_id": "209500",
+      "file": "Mahābhārata-0575-MBh, 3, 278-2856.conllu",
+      "m_count": 2,
+      "surface": "kṣamānvitaḥ",
+      "tok_pos": 5,
+      "tok_count": 6,
+      "surface_tokens": [
+        "mahendra",
+        "iva",
+        "śūraś",
+        "ca",
+        "vasudheva",
+        "kṣamānvitaḥ"
+      ],
+      "sent_text": "mahendra iva śūraś ca vasudheva kṣamānvitaḥ",
+      "sent_raw": "mahā_indraḥ_iva_śūraḥ_ca_vasudhā_iva_kṣamā_anvitaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0430-MBh, 3, 133-2660:4-5",
+      "sent_id": "198366",
+      "file": "Mahābhārata-0430-MBh, 3, 133-2660.conllu",
+      "m_count": 2,
+      "surface": "jitendriyāś",
+      "tok_pos": 2,
+      "tok_count": 9,
+      "surface_tokens": [
+        "śuśrūṣavaś",
+        "cāpi",
+        "jitendriyāś",
+        "ca",
+        "jñānāgame",
+        "cāpi",
+        "gatāḥ",
+        "sma",
+        "niṣṭhām"
+      ],
+      "sent_text": "śuśrūṣavaś cāpi jitendriyāś ca jñānāgame cāpi gatāḥ sma niṣṭhām",
+      "sent_raw": "śuśrūṣavaḥ_ca_api_jita_indriyāḥ_ca_jñāna_āgame_ca_api_gatāḥ_sma_niṣṭhām_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0254-Rām, Ār, 68-1802:4-5",
+      "sent_id": "126451",
+      "file": "Rāmāyaṇa-0254-Rām, Ār, 68-1802.conllu",
+      "m_count": 2,
+      "surface": "haṃsayukte",
+      "tok_pos": 3,
+      "tok_count": 5,
+      "surface_tokens": [
+        "vimāne",
+        "bhāsvare",
+        "tiṣṭhan",
+        "haṃsayukte",
+        "yaśaskare"
+      ],
+      "sent_text": "vimāne bhāsvare tiṣṭhan haṃsayukte yaśaskare",
+      "sent_raw": "______________",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0083-Rām, Ay, 8-1168:5-6",
+      "sent_id": "116569",
+      "file": "Rāmāyaṇa-0083-Rām, Ay, 8-1168.conllu",
+      "m_count": 2,
+      "surface": "saubhāgyavattayā",
+      "tok_pos": 4,
+      "tok_count": 5,
+      "surface_tokens": [
+        "darpān",
+        "nirākṛtā",
+        "pūrvaṃ",
+        "tvayā",
+        "saubhāgyavattayā"
+      ],
+      "sent_text": "darpān nirākṛtā pūrvaṃ tvayā saubhāgyavattayā",
+      "sent_raw": "darpāt_nirākṛtā_pūrvam_tvayā_saubhāgyavat_tayā_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0059-Rām, Bā, 60-1136:1-2",
+      "sent_id": "115224",
+      "file": "Rāmāyaṇa-0059-Rām, Bā, 60-1136.conllu",
+      "m_count": 2,
+      "surface": "mahāvighnaḥ",
+      "tok_pos": 0,
+      "tok_count": 6,
+      "surface_tokens": [
+        "mahāvighnaḥ",
+        "pravṛtto",
+        "'yaṃ",
+        "dakṣiṇām",
+        "āsthito",
+        "diśam"
+      ],
+      "sent_text": "mahāvighnaḥ pravṛtto 'yaṃ dakṣiṇām āsthito diśam",
+      "sent_raw": "mahā_vighnaḥ_pravṛttaḥ_ayam_dakṣiṇām_āsthitaḥ_diśam_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0156-Rām, Ay, 81-1378:5-6",
+      "sent_id": "120558",
+      "file": "Rāmāyaṇa-0156-Rām, Ay, 81-1378.conllu",
+      "m_count": 2,
+      "surface": "rāghavakāraṇāt",
+      "tok_pos": 4,
+      "tok_count": 5,
+      "surface_tokens": [
+        "svayam",
+        "ānīya",
+        "barhīṃṣi",
+        "kṣipraṃ",
+        "rāghavakāraṇāt"
+      ],
+      "sent_text": "svayam ānīya barhīṃṣi kṣipraṃ rāghavakāraṇāt",
+      "sent_raw": "svayam_ānīya_barhīṃṣi_kṣipram_rāghava_kāraṇāt_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0232-Rām, Ār, 46-1732:1-2",
+      "sent_id": "125139",
+      "file": "Rāmāyaṇa-0232-Rām, Ār, 46-1732.conllu",
+      "m_count": 2,
+      "surface": "niṣkampapattrās",
+      "tok_pos": 0,
+      "tok_count": 5,
+      "surface_tokens": [
+        "niṣkampapattrās",
+        "taravo",
+        "nadyaś",
+        "ca",
+        "stimitodakāḥ"
+      ],
+      "sent_text": "niṣkampapattrās taravo nadyaś ca stimitodakāḥ",
+      "sent_raw": "niṣkampa_pattrāḥ_taravaḥ_nadyaḥ_ca_stimita_udakāḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0026-Rām, Bā, 27-1095:5-6",
+      "sent_id": "113607",
+      "file": "Rāmāyaṇa-0026-Rām, Bā, 27-1095.conllu",
+      "m_count": 2,
+      "surface": "dṛḍhanābhasunābhakau",
+      "tok_pos": 2,
+      "tok_count": 3,
+      "surface_tokens": [
+        "lakṣākṣaviṣamau",
+        "caiva",
+        "dṛḍhanābhasunābhakau"
+      ],
+      "sent_text": "lakṣākṣaviṣamau caiva dṛḍhanābhasunābhakau",
+      "sent_raw": "lakṣākṣa_viṣamau_ca_eva_dṛḍhanābha_sunābhakau_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0007-Rām, Bā, 8-1076:2-3",
+      "sent_id": "112624",
+      "file": "Rāmāyaṇa-0007-Rām, Bā, 8-1076.conllu",
+      "m_count": 2,
+      "surface": "śrutadharmāṇo",
+      "tok_pos": 1,
+      "tok_count": 4,
+      "surface_tokens": [
+        "bhavantaḥ",
+        "śrutadharmāṇo",
+        "loke",
+        "cāritravedinaḥ"
+      ],
+      "sent_text": "bhavantaḥ śrutadharmāṇo loke cāritravedinaḥ",
+      "sent_raw": "bhavantaḥ_śruta_dharmāṇaḥ_loke_cāritra_vedinaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0385-MBh, 3, 88-2583:1-2",
+      "sent_id": "195941",
+      "file": "Mahābhārata-0385-MBh, 3, 88-2583.conllu",
+      "m_count": 2,
+      "surface": "kāmakṛd",
+      "tok_pos": 0,
+      "tok_count": 7,
+      "surface_tokens": [
+        "kāmakṛd",
+        "yo",
+        "dvijātīnāṃ",
+        "śrutas",
+        "tāta",
+        "mayā",
+        "purā"
+      ],
+      "sent_text": "kāmakṛd yo dvijātīnāṃ śrutas tāta mayā purā",
+      "sent_raw": "kāma_kṛt_yaḥ_dvijātīnām_śrutaḥ_tāta_mayā_purā_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0144-Rām, Ay, 69-1352:5-6",
+      "sent_id": "119978",
+      "file": "Rāmāyaṇa-0144-Rām, Ay, 69-1352.conllu",
+      "m_count": 2,
+      "surface": "naṣṭacetanām",
+      "tok_pos": 3,
+      "tok_count": 4,
+      "surface_tokens": [
+        "paryaṣvajetāṃ",
+        "duḥkhārtāṃ",
+        "patitāṃ",
+        "naṣṭacetanām"
+      ],
+      "sent_text": "paryaṣvajetāṃ duḥkhārtāṃ patitāṃ naṣṭacetanām",
+      "sent_raw": "paryaṣvajetām_duḥkha_ārtām_patitām_naṣṭa_cetanām_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0455-MBh, 3, 158-2692:1-2",
+      "sent_id": "200386",
+      "file": "Mahābhārata-0455-MBh, 3, 158-2692.conllu",
+      "m_count": 2,
+      "surface": "rājadviṣṭaṃ",
+      "tok_pos": 0,
+      "tok_count": 6,
+      "surface_tokens": [
+        "rājadviṣṭaṃ",
+        "na",
+        "kartavyam",
+        "iti",
+        "dharmavido",
+        "viduḥ"
+      ],
+      "sent_text": "rājadviṣṭaṃ na kartavyam iti dharmavido viduḥ",
+      "sent_raw": "rāja_dviṣṭam_na_kartavyam_iti_dharma_vidaḥ_viduḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0330-MBh, 3, 33-2496:3-4",
+      "sent_id": "191150",
+      "file": "Mahābhārata-0330-MBh, 3, 33-2496.conllu",
+      "m_count": 2,
+      "surface": "karmaratā",
+      "tok_pos": 2,
+      "tok_count": 7,
+      "surface_tokens": [
+        "dhīrā",
+        "narāḥ",
+        "karmaratā",
+        "na",
+        "tu",
+        "niḥsaṃśayaṃ",
+        "kvacit"
+      ],
+      "sent_text": "dhīrā narāḥ karmaratā na tu niḥsaṃśayaṃ kvacit",
+      "sent_raw": "dhīrāḥ_narāḥ_karma_ratāḥ_na_tu_niḥsaṃśayam_kvacid_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0133-Rām, Ay, 58-1262:2-3",
+      "sent_id": "119401",
+      "file": "Rāmāyaṇa-0133-Rām, Ay, 58-1262.conllu",
+      "m_count": 2,
+      "surface": "cāpahasto",
+      "tok_pos": 1,
+      "tok_count": 5,
+      "surface_tokens": [
+        "bhagavaṃś",
+        "cāpahasto",
+        "'haṃ",
+        "sarayūtīram",
+        "āgataḥ"
+      ],
+      "sent_text": "bhagavaṃś cāpahasto 'haṃ sarayūtīram āgataḥ",
+      "sent_raw": "bhagavan_cāpa_hastaḥ_aham_sarayū_tīram_āgataḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0187-Rām, Ār, 1-1510:3-4",
+      "sent_id": "122474",
+      "file": "Rāmāyaṇa-0187-Rām, Ār, 1-1510.conllu",
+      "m_count": 2,
+      "surface": "niyatāhāraiḥ",
+      "tok_pos": 2,
+      "tok_count": 5,
+      "surface_tokens": [
+        "puṇyaiś",
+        "ca",
+        "niyatāhāraiḥ",
+        "śobhitaṃ",
+        "paramarṣibhiḥ"
+      ],
+      "sent_text": "puṇyaiś ca niyatāhāraiḥ śobhitaṃ paramarṣibhiḥ",
+      "sent_raw": "puṇyaiḥ_ca_niyata_āhāraiḥ_śobhitam_parama_ṛṣibhiḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0323-MBh, 3, 26-2481:5-6",
+      "sent_id": "190573",
+      "file": "Mahābhārata-0323-MBh, 3, 26-2481.conllu",
+      "m_count": 2,
+      "surface": "samaprabhāvo",
+      "tok_pos": 3,
+      "tok_count": 6,
+      "surface_tokens": [
+        "sa",
+        "cāpi",
+        "śakrasya",
+        "samaprabhāvo",
+        "mahānubhāvaḥ",
+        "samareṣvajeyaḥ"
+      ],
+      "sent_text": "sa cāpi śakrasya samaprabhāvo mahānubhāvaḥ samareṣvajeyaḥ",
+      "sent_raw": "sa_ca_api_śakrasya_sama_prabhāvaḥ_mahā_anubhāvaḥ_samareṣu_ajeyaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0000-Rām, Bā, 1-1067:5-6",
+      "sent_id": "112156",
+      "file": "Rāmāyaṇa-0000-Rām, Bā, 1-1067.conllu",
+      "m_count": 2,
+      "surface": "priyakāraṇāt",
+      "tok_pos": 3,
+      "tok_count": 4,
+      "surface_tokens": [
+        "pitur",
+        "vacananirdeśāt",
+        "kaikeyyāḥ",
+        "priyakāraṇāt"
+      ],
+      "sent_text": "pitur vacananirdeśāt kaikeyyāḥ priyakāraṇāt",
+      "sent_raw": "pituḥ_vacana_nirdeśāt_kaikeyyāḥ_priya_kāraṇāt_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0033-Rām, Bā, 34-1102:1-2",
+      "sent_id": "113924",
+      "file": "Rāmāyaṇa-0033-Rām, Bā, 34-1102.conllu",
+      "m_count": 2,
+      "surface": "samprahṛṣṭamanā",
+      "tok_pos": 0,
+      "tok_count": 4,
+      "surface_tokens": [
+        "samprahṛṣṭamanā",
+        "rāmo",
+        "viśvāmitram",
+        "athābravīt"
+      ],
+      "sent_text": "samprahṛṣṭamanā rāmo viśvāmitram athābravīt",
+      "sent_raw": "samprahṛṣṭa_manāḥ_rāmaḥ_viśvāmitram_atha_abravīt_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0485-MBh, 3, 188-2747:5-6",
+      "sent_id": "202996",
+      "file": "Mahābhārata-0485-MBh, 3, 188-2747.conllu",
+      "m_count": 2,
+      "surface": "māṃsādāḥ",
+      "tok_pos": 3,
+      "tok_count": 6,
+      "surface_tokens": [
+        "yadā",
+        "raudrā",
+        "dharmahīnā",
+        "māṃsādāḥ",
+        "pānapās",
+        "tathā"
+      ],
+      "sent_text": "yadā raudrā dharmahīnā māṃsādāḥ pānapās tathā",
+      "sent_raw": "yadā_raudrāḥ_dharma_hīnāḥ_māṃsa_ādāḥ_pānapāḥ_tathā_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0104-Rām, Ay, 29-1198:7-8",
+      "sent_id": "117770",
+      "file": "Rāmāyaṇa-0104-Rām, Ay, 29-1198.conllu",
+      "m_count": 2,
+      "surface": "brāhmaṇottamau",
+      "tok_pos": 5,
+      "tok_count": 6,
+      "surface_tokens": [
+        "agastyaṃ",
+        "kauśikaṃ",
+        "caiva",
+        "tāv",
+        "ubhau",
+        "brāhmaṇottamau"
+      ],
+      "sent_text": "agastyaṃ kauśikaṃ caiva tāv ubhau brāhmaṇottamau",
+      "sent_raw": "agastyam_kauśikam_ca_eva_tau_ubhau_brāhmaṇa_uttamau_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0559-MBh, 3, 262-2836:3-4",
+      "sent_id": "208183",
+      "file": "Mahābhārata-0559-MBh, 3, 262-2836.conllu",
+      "m_count": 2,
+      "surface": "baddhatūṇīraḥ",
+      "tok_pos": 2,
+      "tok_count": 4,
+      "surface_tokens": [
+        "sa",
+        "dhanvī",
+        "baddhatūṇīraḥ",
+        "khaḍgagodhāṅgulitravān"
+      ],
+      "sent_text": "sa dhanvī baddhatūṇīraḥ khaḍgagodhāṅgulitravān",
+      "sent_raw": "sa_dhanvī_baddha_tūṇīraḥ_khaḍga_godhā_aṅgulitravān_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0231-Rām, Ār, 45-1731:4-5",
+      "sent_id": "125039",
+      "file": "Rāmāyaṇa-0231-Rām, Ār, 45-1731.conllu",
+      "m_count": 2,
+      "surface": "rājamantribhiḥ",
+      "tok_pos": 3,
+      "tok_count": 4,
+      "surface_tokens": [
+        "abhiṣecayituṃ",
+        "rāmaṃ",
+        "sameto",
+        "rājamantribhiḥ"
+      ],
+      "sent_text": "abhiṣecayituṃ rāmaṃ sameto rājamantribhiḥ",
+      "sent_raw": "abhiṣecayitum_rāmam_sametaḥ_rāja_mantribhiḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0487-MBh, 3, 190-2750:11-12",
+      "sent_id": "203322",
+      "file": "Mahābhārata-0487-MBh, 3, 190-2750.conllu",
+      "m_count": 2,
+      "surface": "kurupravīra",
+      "tok_pos": 7,
+      "tok_count": 8,
+      "surface_tokens": [
+        "śrutvā",
+        "vacaḥ",
+        "sa",
+        "munī",
+        "rājaputryās",
+        "tathāstviti",
+        "prāha",
+        "kurupravīra"
+      ],
+      "sent_text": "śrutvā vacaḥ sa munī rājaputryās tathāstviti prāha kurupravīra",
+      "sent_raw": "śrutvā_vacaḥ_sa_muniḥ_rāja_putryāḥ_tathā_astu_iti_prāha_kuru_pravīra_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0312-MBh, 3, 15-2468:8-9",
+      "sent_id": "189911",
+      "file": "Mahābhārata-0312-MBh, 3, 15-2468.conllu",
+      "m_count": 2,
+      "surface": "saṃgrāmamūrdhani",
+      "tok_pos": 7,
+      "tok_count": 8,
+      "surface_tokens": [
+        "bhrātā",
+        "bālaś",
+        "ca",
+        "rājā",
+        "ca",
+        "na",
+        "ca",
+        "saṃgrāmamūrdhani"
+      ],
+      "sent_text": "bhrātā bālaś ca rājā ca na ca saṃgrāmamūrdhani",
+      "sent_raw": "bhrātā_bālaḥ_ca_rājā_ca_na_ca_saṃgrāma_mūrdhani_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0167-Rām, Ay, 92-1411:6-7",
+      "sent_id": "121193",
+      "file": "Rāmāyaṇa-0167-Rām, Ay, 92-1411.conllu",
+      "m_count": 2,
+      "surface": "vyālaniṣevitam",
+      "tok_pos": 4,
+      "tok_count": 5,
+      "surface_tokens": [
+        "kṛtakāryam",
+        "idaṃ",
+        "durgaṃ",
+        "vanaṃ",
+        "vyālaniṣevitam"
+      ],
+      "sent_text": "kṛtakāryam idaṃ durgaṃ vanaṃ vyālaniṣevitam",
+      "sent_raw": "kṛta_kāryam_idam_durgam_vanam_vyāla_niṣevitam_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0177-Rām, Ay, 102-1480:7-8",
+      "sent_id": "121921",
+      "file": "Rāmāyaṇa-0177-Rām, Ay, 102-1480.conllu",
+      "m_count": 2,
+      "surface": "putrajanmani",
+      "tok_pos": 5,
+      "tok_count": 6,
+      "surface_tokens": [
+        "sa",
+        "tām",
+        "abhyavadad",
+        "vipro",
+        "varepsuṃ",
+        "putrajanmani"
+      ],
+      "sent_text": "sa tām abhyavadad vipro varepsuṃ putrajanmani",
+      "sent_raw": "sa_tām_abhyavadat_vipraḥ_vara_īpsum_putra_janmani_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0569-MBh, 3, 272-2847:5-6",
+      "sent_id": "209045",
+      "file": "Mahābhārata-0569-MBh, 3, 272-2847.conllu",
+      "m_count": 2,
+      "surface": "vānarapuṃgavam",
+      "tok_pos": 3,
+      "tok_count": 4,
+      "surface_tokens": [
+        "gadayātāḍayat",
+        "savye",
+        "pārśve",
+        "vānarapuṃgavam"
+      ],
+      "sent_text": "gadayātāḍayat savye pārśve vānarapuṃgavam",
+      "sent_raw": "____atāḍayat__________",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0106-Rām, Ay, 31-1206:2-3",
+      "sent_id": "117862",
+      "file": "Rāmāyaṇa-0106-Rām, Ay, 31-1206.conllu",
+      "m_count": 2,
+      "surface": "rājaguṇaiḥ",
+      "tok_pos": 1,
+      "tok_count": 6,
+      "surface_tokens": [
+        "vṛtaṃ",
+        "rājaguṇaiḥ",
+        "sarvair",
+        "ādityam",
+        "iva",
+        "raśmibhiḥ"
+      ],
+      "sent_text": "vṛtaṃ rājaguṇaiḥ sarvair ādityam iva raśmibhiḥ",
+      "sent_raw": "_____________________",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0572-MBh, 3, 275-2852:2-3",
+      "sent_id": "209342",
+      "file": "Mahābhārata-0572-MBh, 3, 275-2852.conllu",
+      "m_count": 2,
+      "surface": "devarṣisahitaḥ",
+      "tok_pos": 1,
+      "tok_count": 5,
+      "surface_tokens": [
+        "tato",
+        "devarṣisahitaḥ",
+        "saritaṃ",
+        "gomatīm",
+        "anu"
+      ],
+      "sent_text": "tato devarṣisahitaḥ saritaṃ gomatīm anu",
+      "sent_raw": "tatas_devarṣi_sahitaḥ_saritam_gomatīm_anu_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0377-MBh, 3, 80-2569:4-5",
+      "sent_id": "194744",
+      "file": "Mahābhārata-0377-MBh, 3, 80-2569.conllu",
+      "m_count": 2,
+      "surface": "rājasūyaśatena",
+      "tok_pos": 2,
+      "tok_count": 4,
+      "surface_tokens": [
+        "gavāṃ",
+        "śatasahasreṇa",
+        "rājasūyaśatena",
+        "ca"
+      ],
+      "sent_text": "gavāṃ śatasahasreṇa rājasūyaśatena ca",
+      "sent_raw": "gavām_śata_sahasreṇa_rājasūya_śatena_ca_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0135-Rām, Ay, 60-1290:5-6",
+      "sent_id": "119522",
+      "file": "Rāmāyaṇa-0135-Rām, Ay, 60-1290.conllu",
+      "m_count": 2,
+      "surface": "ambuhīnam",
+      "tok_pos": 4,
+      "tok_count": 6,
+      "surface_tokens": [
+        "tam",
+        "agnim",
+        "iva",
+        "saṃśāntam",
+        "ambuhīnam",
+        "ivārṇavam"
+      ],
+      "sent_text": "tam agnim iva saṃśāntam ambuhīnam ivārṇavam",
+      "sent_raw": "tam_agnim_iva_saṃśāntam_ambu_hīnam_iva_arṇavam_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0512-MBh, 3, 215-2781:5-6",
+      "sent_id": "205213",
+      "file": "Mahābhārata-0512-MBh, 3, 215-2781.conllu",
+      "m_count": 2,
+      "surface": "lohitabhojanā",
+      "tok_pos": 3,
+      "tok_count": 4,
+      "surface_tokens": [
+        "lohitasyodadheḥ",
+        "kanyā",
+        "krūrā",
+        "lohitabhojanā"
+      ],
+      "sent_text": "lohitasyodadheḥ kanyā krūrā lohitabhojanā",
+      "sent_raw": "lohitasya_udadheḥ_kanyā_krūrā_lohita_bhojanā_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0375-MBh, 3, 78-2563:1-2",
+      "sent_id": "194437",
+      "file": "Mahābhārata-0375-MBh, 3, 78-2563.conllu",
+      "m_count": 2,
+      "surface": "akṣajña",
+      "tok_pos": 0,
+      "tok_count": 7,
+      "surface_tokens": [
+        "akṣajña",
+        "iti",
+        "tat",
+        "te",
+        "'haṃ",
+        "nāśayiṣyāmi",
+        "pārthiva"
+      ],
+      "sent_text": "akṣajña iti tat te 'haṃ nāśayiṣyāmi pārthiva",
+      "sent_raw": "akṣa_jñaḥ_iti_tat_te_aham_nāśayiṣyāmi_pārthiva_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0379-MBh, 3, 82-2573:1-2",
+      "sent_id": "195305",
+      "file": "Mahābhārata-0379-MBh, 3, 82-2573.conllu",
+      "m_count": 2,
+      "surface": "kṛttikāmaghayoś",
+      "tok_pos": 0,
+      "tok_count": 5,
+      "surface_tokens": [
+        "kṛttikāmaghayoś",
+        "caiva",
+        "tīrtham",
+        "āsādya",
+        "bhārata"
+      ],
+      "sent_text": "kṛttikāmaghayoś caiva tīrtham āsādya bhārata",
+      "sent_raw": "kṛttikā_maghayoḥ_ca_eva_tīrtham_āsādya_bhārata_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0574-MBh, 3, 277-2855:1-2",
+      "sent_id": "209419",
+      "file": "Mahābhārata-0574-MBh, 3, 277-2855.conllu",
+      "m_count": 2,
+      "surface": "svarājye",
+      "tok_pos": 0,
+      "tok_count": 6,
+      "surface_tokens": [
+        "svarājye",
+        "cāvasat",
+        "prītaḥ",
+        "prajā",
+        "dharmeṇa",
+        "pālayan"
+      ],
+      "sent_text": "svarājye cāvasat prītaḥ prajā dharmeṇa pālayan",
+      "sent_raw": "sva_rājye_ca_avasat_prītaḥ_prajāḥ_dharmeṇa_pālayan_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0014-Rām, Bā, 15-1083:5-6",
+      "sent_id": "113035",
+      "file": "Rāmāyaṇa-0014-Rām, Bā, 15-1083.conllu",
+      "m_count": 2,
+      "surface": "raktāsyaṃ",
+      "tok_pos": 2,
+      "tok_count": 4,
+      "surface_tokens": [
+        "kṛṣṇaṃ",
+        "raktāmbaradharaṃ",
+        "raktāsyaṃ",
+        "dundubhisvanam"
+      ],
+      "sent_text": "kṛṣṇaṃ raktāmbaradharaṃ raktāsyaṃ dundubhisvanam",
+      "sent_raw": "kṛṣṇam_rakta_ambara_dharam_rakta_āsyam_dundubhi_svanam_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0418-MBh, 3, 121-2644:7-8",
+      "sent_id": "197718",
+      "file": "Mahābhārata-0418-MBh, 3, 121-2644.conllu",
+      "m_count": 2,
+      "surface": "mahānadīm",
+      "tok_pos": 4,
+      "tok_count": 5,
+      "surface_tokens": [
+        "vaiḍūryaparvataṃ",
+        "caiva",
+        "narmadāṃ",
+        "ca",
+        "mahānadīm"
+      ],
+      "sent_text": "vaiḍūryaparvataṃ caiva narmadāṃ ca mahānadīm",
+      "sent_raw": "vaiḍūrya_parvatam_ca_eva_narmadām_ca_mahā_nadīm_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0079-Rām, Ay, 4-1161:1-2",
+      "sent_id": "116345",
+      "file": "Rāmāyaṇa-0079-Rām, Ay, 4-1161.conllu",
+      "m_count": 2,
+      "surface": "lakṣmaṇemāṃ",
+      "tok_pos": 0,
+      "tok_count": 6,
+      "surface_tokens": [
+        "lakṣmaṇemāṃ",
+        "mayā",
+        "sārdhaṃ",
+        "praśādhi",
+        "tvaṃ",
+        "vasuṃdharām"
+      ],
+      "sent_text": "lakṣmaṇemāṃ mayā sārdhaṃ praśādhi tvaṃ vasuṃdharām",
+      "sent_raw": "lakṣmaṇa_imām_mayā_sārdham_praśādhi_tvam_vasuṃdharām_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0208-Rām, Ār, 22-1618:6-7",
+      "sent_id": "123738",
+      "file": "Rāmāyaṇa-0208-Rām, Ār, 22-1618.conllu",
+      "m_count": 2,
+      "surface": "saṃdhyākālaṃ",
+      "tok_pos": 1,
+      "tok_count": 4,
+      "surface_tokens": [
+        "kṣatajārdrasavarṇābhā",
+        "saṃdhyākālaṃ",
+        "vinā",
+        "babhau"
+      ],
+      "sent_text": "kṣatajārdrasavarṇābhā saṃdhyākālaṃ vinā babhau",
+      "sent_raw": "taja_ārdra_savarṇa_ābhā_saṃdhyā_kālam_vinā_babhau_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0225-Rām, Ār, 39-1717:2-3",
+      "sent_id": "124656",
+      "file": "Rāmāyaṇa-0225-Rām, Ār, 39-1717.conllu",
+      "m_count": 2,
+      "surface": "tīkṣṇamantrāḥ",
+      "tok_pos": 1,
+      "tok_count": 7,
+      "surface_tokens": [
+        "ye",
+        "tīkṣṇamantrāḥ",
+        "sacivā",
+        "bhajyante",
+        "saha",
+        "tena",
+        "vai"
+      ],
+      "sent_text": "ye tīkṣṇamantrāḥ sacivā bhajyante saha tena vai",
+      "sent_raw": "ye_tīkṣṇa_mantrāḥ_sacivāḥ_bhajyante_saha_tena_vai_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0095-Rām, Ay, 20-1185:6-7",
+      "sent_id": "117293",
+      "file": "Rāmāyaṇa-0095-Rām, Ay, 20-1185.conllu",
+      "m_count": 2,
+      "surface": "duḥkhaharṣayoḥ",
+      "tok_pos": 4,
+      "tok_count": 5,
+      "surface_tokens": [
+        "śrutvā",
+        "madhyaṃ",
+        "jagāmeva",
+        "manasā",
+        "duḥkhaharṣayoḥ"
+      ],
+      "sent_text": "śrutvā madhyaṃ jagāmeva manasā duḥkhaharṣayoḥ",
+      "sent_raw": "śrutvā_madhyam_jagāma_iva_manasā_duḥkha_harṣayoḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0257-Rām, Ār, 71-1812:7-8",
+      "sent_id": "126662",
+      "file": "Rāmāyaṇa-0257-Rām, Ār, 71-1812.conllu",
+      "m_count": 2,
+      "surface": "dhātumaṇḍitaḥ",
+      "tok_pos": 5,
+      "tok_count": 6,
+      "surface_tokens": [
+        "asyās",
+        "tīre",
+        "tu",
+        "pūrvoktaḥ",
+        "parvato",
+        "dhātumaṇḍitaḥ"
+      ],
+      "sent_text": "asyās tīre tu pūrvoktaḥ parvato dhātumaṇḍitaḥ",
+      "sent_raw": "asyāḥ_tīre_tu_pūrva_uktaḥ_parvataḥ_dhātu_maṇḍitaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0561-MBh, 3, 264-2839:4-5",
+      "sent_id": "208424",
+      "file": "Mahābhārata-0561-MBh, 3, 264-2839.conllu",
+      "m_count": 2,
+      "surface": "tālagatā",
+      "tok_pos": 3,
+      "tok_count": 5,
+      "surface_tokens": [
+        "śoṣayiṣyāmi",
+        "gātrāṇi",
+        "vyālī",
+        "tālagatā",
+        "yathā"
+      ],
+      "sent_text": "śoṣayiṣyāmi gātrāṇi vyālī tālagatā yathā",
+      "sent_raw": "śoṣayiṣyāmi_gātrāṇi_vyālī_tāla_gatā_yathā_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0325-MBh, 3, 28-2483:5-6",
+      "sent_id": "190702",
+      "file": "Mahābhārata-0325-MBh, 3, 28-2483.conllu",
+      "m_count": 2,
+      "surface": "bāṇaśatāni",
+      "tok_pos": 3,
+      "tok_count": 5,
+      "surface_tokens": [
+        "kṣipatyekena",
+        "vegena",
+        "pañca",
+        "bāṇaśatāni",
+        "yaḥ"
+      ],
+      "sent_text": "kṣipatyekena vegena pañca bāṇaśatāni yaḥ",
+      "sent_raw": "kṣipati_ekena_vegena_pañca_bāṇa_śatāni_yaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0358-MBh, 3, 61-2539:3-4",
+      "sent_id": "193279",
+      "file": "Mahābhārata-0358-MBh, 3, 61-2539.conllu",
+      "m_count": 2,
+      "surface": "tapovṛddhān",
+      "tok_pos": 1,
+      "tok_count": 4,
+      "surface_tokens": [
+        "sābhivādya",
+        "tapovṛddhān",
+        "vinayāvanatā",
+        "sthitā"
+      ],
+      "sent_text": "sābhivādya tapovṛddhān vinayāvanatā sthitā",
+      "sent_raw": "sā_abhivādya_tapaḥ_vṛddhān_vinaya_avanatā_sthitā_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0357-MBh, 3, 60-2538:6-7",
+      "sent_id": "193089",
+      "file": "Mahābhārata-0357-MBh, 3, 60-2538.conllu",
+      "m_count": 2,
+      "surface": "śramakarśitaḥ",
+      "tok_pos": 5,
+      "tok_count": 6,
+      "surface_tokens": [
+        "kathaṃ",
+        "nu",
+        "rājaṃs",
+        "tṛṣitaḥ",
+        "kṣudhitaḥ",
+        "śramakarśitaḥ"
+      ],
+      "sent_text": "kathaṃ nu rājaṃs tṛṣitaḥ kṣudhitaḥ śramakarśitaḥ",
+      "sent_raw": "katham_nu_rājan_tṛṣitaḥ_kṣudhitaḥ_śrama_karśitaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0000-Rām, Bā, 1-1067:3-4",
+      "sent_id": "112269",
+      "file": "Rāmāyaṇa-0000-Rām, Bā, 1-1067.conllu",
+      "m_count": 2,
+      "surface": "rāmacaritaṃ",
+      "tok_pos": 2,
+      "tok_count": 5,
+      "surface_tokens": [
+        "yaḥ",
+        "paṭhed",
+        "rāmacaritaṃ",
+        "sarvapāpaiḥ",
+        "pramucyate"
+      ],
+      "sent_text": "yaḥ paṭhed rāmacaritaṃ sarvapāpaiḥ pramucyate",
+      "sent_raw": "yaḥ_paṭhet_rāma_caritam_sarva_pāpaiḥ_pramucyate_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0446-MBh, 3, 149-2682:4-5",
+      "sent_id": "199547",
+      "file": "Mahābhārata-0446-MBh, 3, 149-2682.conllu",
+      "m_count": 2,
+      "surface": "snigdhagambhīrayā",
+      "tok_pos": 3,
+      "tok_count": 5,
+      "surface_tokens": [
+        "pratyuvāca",
+        "tato",
+        "vākyaṃ",
+        "snigdhagambhīrayā",
+        "girā"
+      ],
+      "sent_text": "pratyuvāca tato vākyaṃ snigdhagambhīrayā girā",
+      "sent_raw": "pratyuvāca_tatas_vākyam_snigdha_gambhīrayā_girā_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0133-Rām, Ay, 58-1262:5-6",
+      "sent_id": "119407",
+      "file": "Rāmāyaṇa-0133-Rām, Ay, 58-1262.conllu",
+      "m_count": 2,
+      "surface": "gajajighāṃsunā",
+      "tok_pos": 4,
+      "tok_count": 5,
+      "surface_tokens": [
+        "bhagavañ",
+        "śabdam",
+        "ālakṣya",
+        "mayā",
+        "gajajighāṃsunā"
+      ],
+      "sent_text": "bhagavañ śabdam ālakṣya mayā gajajighāṃsunā",
+      "sent_raw": "bhagavan_śabdam_ālakṣya_mayā_gaja_jighāṃsunā_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0440-MBh, 3, 143-2673:2-3",
+      "sent_id": "198974",
+      "file": "Mahābhārata-0440-MBh, 3, 143-2673.conllu",
+      "m_count": 2,
+      "surface": "mṛgajātāni",
+      "tok_pos": 1,
+      "tok_count": 5,
+      "surface_tokens": [
+        "paśyanto",
+        "mṛgajātāni",
+        "bahūni",
+        "vividhāni",
+        "ca"
+      ],
+      "sent_text": "paśyanto mṛgajātāni bahūni vividhāni ca",
+      "sent_raw": "paśyantaḥ_mṛga_jātāni_bahūni_vividhāni_ca_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0049-Rām, Bā, 50-1119:1-2",
+      "sent_id": "114753",
+      "file": "Rāmāyaṇa-0049-Rām, Bā, 50-1119.conllu",
+      "m_count": 2,
+      "surface": "prajāpatisutas",
+      "tok_pos": 0,
+      "tok_count": 6,
+      "surface_tokens": [
+        "prajāpatisutas",
+        "tv",
+        "āsīt",
+        "kuśo",
+        "nāma",
+        "mahīpatiḥ"
+      ],
+      "sent_text": "prajāpatisutas tv āsīt kuśo nāma mahīpatiḥ",
+      "sent_raw": "prajāpati_sutaḥ_tu_āsīt_kuśaḥ_nāma_mahīpatiḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0236-Rām, Ār, 50-1744:4-5",
+      "sent_id": "125420",
+      "file": "Rāmāyaṇa-0236-Rām, Ār, 50-1744.conllu",
+      "m_count": 2,
+      "surface": "nīlāṅgaṃ",
+      "tok_pos": 2,
+      "tok_count": 5,
+      "surface_tokens": [
+        "sā",
+        "hemavarṇā",
+        "nīlāṅgaṃ",
+        "maithilī",
+        "rākṣasādhipam"
+      ],
+      "sent_text": "sā hemavarṇā nīlāṅgaṃ maithilī rākṣasādhipam",
+      "sent_raw": "sā_hema_varṇā_nīla_aṅgam_maithilī_rākṣasa_adhipam_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0540-MBh, 3, 243-2815:6-7",
+      "sent_id": "207056",
+      "file": "Mahābhārata-0540-MBh, 3, 243-2815.conllu",
+      "m_count": 2,
+      "surface": "pārśvasthān",
+      "tok_pos": 4,
+      "tok_count": 6,
+      "surface_tokens": [
+        "so",
+        "'bravīt",
+        "suhṛdaś",
+        "cāpi",
+        "pārśvasthān",
+        "nṛpasattamaḥ"
+      ],
+      "sent_text": "so 'bravīt suhṛdaś cāpi pārśvasthān nṛpasattamaḥ",
+      "sent_raw": "saḥ_abravīt_suhṛdaḥ_ca_api_pārśva_sthān_nṛpa_sattamaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0354-MBh, 3, 57-2535:6-7",
+      "sent_id": "192935",
+      "file": "Mahābhārata-0354-MBh, 3, 57-2535.conllu",
+      "m_count": 2,
+      "surface": "nalasārathiḥ",
+      "tok_pos": 4,
+      "tok_count": 5,
+      "surface_tokens": [
+        "damayantyāstu",
+        "tad",
+        "vākyaṃ",
+        "vārṣṇeyo",
+        "nalasārathiḥ"
+      ],
+      "sent_text": "damayantyāstu tad vākyaṃ vārṣṇeyo nalasārathiḥ",
+      "sent_raw": "damayantyāḥ_tu_tat_vākyam_vārṣṇeyaḥ_nala_sārathiḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0521-MBh, 3, 224-2792:1-2",
+      "sent_id": "205939",
+      "file": "Mahābhārata-0521-MBh, 3, 224-2792.conllu",
+      "m_count": 2,
+      "surface": "bhojanācchādane",
+      "tok_pos": 0,
+      "tok_count": 6,
+      "surface_tokens": [
+        "bhojanācchādane",
+        "caiṣāṃ",
+        "nityaṃ",
+        "me",
+        "śvaśuraḥ",
+        "sthitaḥ"
+      ],
+      "sent_text": "bhojanācchādane caiṣāṃ nityaṃ me śvaśuraḥ sthitaḥ",
+      "sent_raw": "bhojana_ācchādane_ca_eṣām_nityam_mama_śvaśuraḥ_sthitaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0318-MBh, 3, 21-2474:6-7",
+      "sent_id": "190250",
+      "file": "Mahābhārata-0318-MBh, 3, 21-2474.conllu",
+      "m_count": 2,
+      "surface": "mahormiṇaḥ",
+      "tok_pos": 5,
+      "tok_count": 6,
+      "surface_tokens": [
+        "tataḥ",
+        "sāgaram",
+        "āsādya",
+        "kukṣau",
+        "tasya",
+        "mahormiṇaḥ"
+      ],
+      "sent_text": "tataḥ sāgaram āsādya kukṣau tasya mahormiṇaḥ",
+      "sent_raw": "tatas_sāgaram_āsādya_kukṣau_tasya_mahā_ūrmiṇaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0320-MBh, 3, 23-2476:3-4",
+      "sent_id": "190383",
+      "file": "Mahābhārata-0320-MBh, 3, 23-2476.conllu",
+      "m_count": 2,
+      "surface": "parvatacitaḥ",
+      "tok_pos": 2,
+      "tok_count": 5,
+      "surface_tokens": [
+        "tato",
+        "'haṃ",
+        "parvatacitaḥ",
+        "sahayaḥ",
+        "sahasārathiḥ"
+      ],
+      "sent_text": "tato 'haṃ parvatacitaḥ sahayaḥ sahasārathiḥ",
+      "sent_raw": "tatas_aham_parvata_citaḥ_sa_hayaḥ_saha_sārathiḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0095-Rām, Ay, 20-1185:1-2",
+      "sent_id": "117349",
+      "file": "Rāmāyaṇa-0095-Rām, Ay, 20-1185.conllu",
+      "m_count": 2,
+      "surface": "khaḍgadhārā",
+      "tok_pos": 0,
+      "tok_count": 6,
+      "surface_tokens": [
+        "khaḍgadhārā",
+        "hatā",
+        "me",
+        "'dya",
+        "dīpyamānā",
+        "ivādrayaḥ"
+      ],
+      "sent_text": "khaḍgadhārā hatā me 'dya dīpyamānā ivādrayaḥ",
+      "sent_raw": "khaḍga_dhārā_hatā_mama_adya_dīpyamānāḥ_iva_adrayaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0323-MBh, 3, 26-2481:3-4",
+      "sent_id": "190587",
+      "file": "Mahābhārata-0323-MBh, 3, 26-2481.conllu",
+      "m_count": 2,
+      "surface": "mahānubhāva",
+      "tok_pos": 2,
+      "tok_count": 8,
+      "surface_tokens": [
+        "yathāpratijñaṃ",
+        "ca",
+        "mahānubhāva",
+        "kṛcchraṃ",
+        "vane",
+        "vāsam",
+        "imaṃ",
+        "niruṣya"
+      ],
+      "sent_text": "yathāpratijñaṃ ca mahānubhāva kṛcchraṃ vane vāsam imaṃ niruṣya",
+      "sent_raw": "yathāpratijñam_ca_mahā_anubhāva_kṛcchram_vane_vāsam_imam_niruṣya_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0574-MBh, 3, 277-2855:6-7",
+      "sent_id": "209411",
+      "file": "Mahābhārata-0574-MBh, 3, 277-2855.conllu",
+      "m_count": 2,
+      "surface": "svayambhuvihitād",
+      "tok_pos": 3,
+      "tok_count": 5,
+      "surface_tokens": [
+        "prasādāccaiva",
+        "tasmāt",
+        "te",
+        "svayambhuvihitād",
+        "bhuvi"
+      ],
+      "sent_text": "prasādāccaiva tasmāt te svayambhuvihitād bhuvi",
+      "sent_raw": "prasādāt_ca_eva_tasmāt_te_svayambhu_vihitāt_bhuvi_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0138-Rām, Ay, 63-1323:3-4",
+      "sent_id": "119674",
+      "file": "Rāmāyaṇa-0138-Rām, Ay, 63-1323.conllu",
+      "m_count": 2,
+      "surface": "dhūmāgraṃ",
+      "tok_pos": 2,
+      "tok_count": 5,
+      "surface_tokens": [
+        "acirāt",
+        "tasya",
+        "dhūmāgraṃ",
+        "citāyāṃ",
+        "sampradṛśyate"
+      ],
+      "sent_text": "acirāt tasya dhūmāgraṃ citāyāṃ sampradṛśyate",
+      "sent_raw": "acirāt_tasya_dhūma_agram_citāyām_sampradṛśyate_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0397-MBh, 3, 100-2612:1-2",
+      "sent_id": "196577",
+      "file": "Mahābhārata-0397-MBh, 3, 100-2612.conllu",
+      "m_count": 2,
+      "surface": "bharadvājāśrame",
+      "tok_pos": 0,
+      "tok_count": 4,
+      "surface_tokens": [
+        "bharadvājāśrame",
+        "caiva",
+        "niyatā",
+        "brahmacāriṇaḥ"
+      ],
+      "sent_text": "bharadvājāśrame caiva niyatā brahmacāriṇaḥ",
+      "sent_raw": "bharadvāja_āśrame_ca_eva_niyatāḥ_brahmacāriṇaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0481-MBh, 3, 184-2741:3-4",
+      "sent_id": "202303",
+      "file": "Mahābhārata-0481-MBh, 3, 184-2741.conllu",
+      "m_count": 2,
+      "surface": "prītiyuktena",
+      "tok_pos": 2,
+      "tok_count": 6,
+      "surface_tokens": [
+        "evaṃ",
+        "pṛṣṭā",
+        "prītiyuktena",
+        "tena",
+        "śuśrūṣum",
+        "īkṣyottamabuddhiyuktam"
+      ],
+      "sent_text": "evaṃ pṛṣṭā prītiyuktena tena śuśrūṣum īkṣyottamabuddhiyuktam",
+      "sent_raw": "evam_pṛṣṭā_prīti_yuktena_tena_śuśrūṣum_īkṣya_uttama_buddhi_yuktam_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0247-Rām, Ār, 61-1769:5-6",
+      "sent_id": "126112",
+      "file": "Rāmāyaṇa-0247-Rām, Ār, 61-1769.conllu",
+      "m_count": 2,
+      "surface": "bhāryāpahāriṇam",
+      "tok_pos": 3,
+      "tok_count": 4,
+      "surface_tokens": [
+        "yāvan",
+        "nādhigamiṣyāmas",
+        "tava",
+        "bhāryāpahāriṇam"
+      ],
+      "sent_text": "yāvan nādhigamiṣyāmas tava bhāryāpahāriṇam",
+      "sent_raw": "yāvat_na_adhigamiṣyāmaḥ_tava_bhāryā_apahāriṇam_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0532-MBh, 3, 235-2806:1-2",
+      "sent_id": "206516",
+      "file": "Mahābhārata-0532-MBh, 3, 235-2806.conllu",
+      "m_count": 2,
+      "surface": "ajātaśatrus",
+      "tok_pos": 0,
+      "tok_count": 5,
+      "surface_tokens": [
+        "ajātaśatrus",
+        "tacchrutvā",
+        "gandharvasya",
+        "vacas",
+        "tadā"
+      ],
+      "sent_text": "ajātaśatrus tacchrutvā gandharvasya vacas tadā",
+      "sent_raw": "ajātaśatruḥ_tat_śrutvā_gandharvasya_vacaḥ_tadā_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0377-MBh, 3, 80-2569:1-2",
+      "sent_id": "194766",
+      "file": "Mahābhārata-0377-MBh, 3, 80-2569.conllu",
+      "m_count": 2,
+      "surface": "rājasūyāśvamedhābhyāṃ",
+      "tok_pos": 0,
+      "tok_count": 4,
+      "surface_tokens": [
+        "rājasūyāśvamedhābhyāṃ",
+        "phalaṃ",
+        "prāpnoti",
+        "mānavaḥ"
+      ],
+      "sent_text": "rājasūyāśvamedhābhyāṃ phalaṃ prāpnoti mānavaḥ",
+      "sent_raw": "rājasūya_aśvamedhābhyām_phalam_prāpnoti_mānavaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0306-MBh, 3, 9-2462:1-2",
+      "sent_id": "189287",
+      "file": "Mahābhārata-0306-MBh, 3, 9-2462.conllu",
+      "m_count": 2,
+      "surface": "vanasthāṃs",
+      "tok_pos": 0,
+      "tok_count": 7,
+      "surface_tokens": [
+        "vanasthāṃs",
+        "tān",
+        "ayaṃ",
+        "hantum",
+        "icchan",
+        "prāṇair",
+        "vimokṣyate"
+      ],
+      "sent_text": "vanasthāṃs tān ayaṃ hantum icchan prāṇair vimokṣyate",
+      "sent_raw": "vana_sthān_tān_ayam_hantum_icchan_prāṇaiḥ_vimokṣyate_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0516-MBh, 3, 219-2786:2-3",
+      "sent_id": "205522",
+      "file": "Mahābhārata-0516-MBh, 3, 219-2786.conllu",
+      "m_count": 2,
+      "surface": "krīḍitukāmo",
+      "tok_pos": 1,
+      "tok_count": 5,
+      "surface_tokens": [
+        "kaścit",
+        "krīḍitukāmo",
+        "vai",
+        "bhoktukāmas",
+        "tathāparaḥ"
+      ],
+      "sent_text": "kaścit krīḍitukāmo vai bhoktukāmas tathāparaḥ",
+      "sent_raw": "kaścid_krīḍitu_kāmaḥ_vai_bhoktu_kāmaḥ_tathā_aparaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0389-MBh, 3, 92-2600:5-6",
+      "sent_id": "196165",
+      "file": "Mahābhārata-0389-MBh, 3, 92-2600.conllu",
+      "m_count": 2,
+      "surface": "hīnavṛttān",
+      "tok_pos": 3,
+      "tok_count": 5,
+      "surface_tokens": [
+        "tān",
+        "alajjān",
+        "gatahrīkān",
+        "hīnavṛttān",
+        "vṛthāvratān"
+      ],
+      "sent_text": "tān alajjān gatahrīkān hīnavṛttān vṛthāvratān",
+      "sent_raw": "tān_alajjān_gata_hrīkān_hīna_vṛttān_vṛthāvratān_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0379-MBh, 3, 82-2573:5-6",
+      "sent_id": "195421",
+      "file": "Mahābhārata-0379-MBh, 3, 82-2573.conllu",
+      "m_count": 2,
+      "surface": "siddhaniṣevitām",
+      "tok_pos": 4,
+      "tok_count": 5,
+      "surface_tokens": [
+        "kampanāṃ",
+        "tu",
+        "samāsādya",
+        "nadīṃ",
+        "siddhaniṣevitām"
+      ],
+      "sent_text": "kampanāṃ tu samāsādya nadīṃ siddhaniṣevitām",
+      "sent_raw": "kampanām_tu_samāsādya_nadīm_siddha_niṣevitām_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0567-MBh, 3, 270-2845:5-6",
+      "sent_id": "208949",
+      "file": "Mahābhārata-0567-MBh, 3, 270-2845.conllu",
+      "m_count": 2,
+      "surface": "vajravegapramāthinau",
+      "tok_pos": 2,
+      "tok_count": 3,
+      "surface_tokens": [
+        "dūṣaṇāvarajau",
+        "caiva",
+        "vajravegapramāthinau"
+      ],
+      "sent_text": "dūṣaṇāvarajau caiva vajravegapramāthinau",
+      "sent_raw": "dūṣaṇa_avarajau_ca_eva_vajravega_pramāthinaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0578-MBh, 3, 281-2860:3-4",
+      "sent_id": "209837",
+      "file": "Mahābhārata-0578-MBh, 3, 281-2860.conllu",
+      "m_count": 2,
+      "surface": "vanāntāṃś",
+      "tok_pos": 2,
+      "tok_count": 6,
+      "surface_tokens": [
+        "diśaḥ",
+        "sarvā",
+        "vanāntāṃś",
+        "ca",
+        "nirīkṣyovāca",
+        "satyavān"
+      ],
+      "sent_text": "diśaḥ sarvā vanāntāṃś ca nirīkṣyovāca satyavān",
+      "sent_raw": "diśaḥ_sarvāḥ_vana_antān_ca_nirīkṣya_uvāca_satyavant_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0403-MBh, 3, 106-2618:2-3",
+      "sent_id": "196893",
+      "file": "Mahābhārata-0403-MBh, 3, 106-2618.conllu",
+      "m_count": 2,
+      "surface": "hitakāmena",
+      "tok_pos": 1,
+      "tok_count": 4,
+      "surface_tokens": [
+        "paurāṇāṃ",
+        "hitakāmena",
+        "sagareṇa",
+        "vivāsitaḥ"
+      ],
+      "sent_text": "paurāṇāṃ hitakāmena sagareṇa vivāsitaḥ",
+      "sent_raw": "paurāṇām_hita_kāmena_sagareṇa_vivāsitaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0578-MBh, 3, 281-2860:5-6",
+      "sent_id": "209832",
+      "file": "Mahābhārata-0578-MBh, 3, 281-2860.conllu",
+      "m_count": 2,
+      "surface": "prajāsaṃyamano",
+      "tok_pos": 4,
+      "tok_count": 6,
+      "surface_tokens": [
+        "gataḥ",
+        "sa",
+        "bhagavān",
+        "devaḥ",
+        "prajāsaṃyamano",
+        "yamaḥ"
+      ],
+      "sent_text": "gataḥ sa bhagavān devaḥ prajāsaṃyamano yamaḥ",
+      "sent_raw": "gataḥ_sa_bhagavān_devaḥ_prajā_saṃyamanaḥ_yamaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0003-Rām, Bā, 4-1072:1-2",
+      "sent_id": "112414",
+      "file": "Rāmāyaṇa-0003-Rām, Bā, 4-1072.conllu",
+      "m_count": 2,
+      "surface": "prāptarājyasya",
+      "tok_pos": 0,
+      "tok_count": 5,
+      "surface_tokens": [
+        "prāptarājyasya",
+        "rāmasya",
+        "vālmīkir",
+        "bhagavān",
+        "ṛṣiḥ"
+      ],
+      "sent_text": "prāptarājyasya rāmasya vālmīkir bhagavān ṛṣiḥ",
+      "sent_raw": "prāpta_rājyasya_rāmasya_vālmīkiḥ_bhagavān_ṛṣiḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0578-MBh, 3, 281-2860:2-3",
+      "sent_id": "209918",
+      "file": "Mahābhārata-0578-MBh, 3, 281-2860.conllu",
+      "m_count": 2,
+      "surface": "kaṭhinabhāraṃ",
+      "tok_pos": 1,
+      "tok_count": 4,
+      "surface_tokens": [
+        "kṛtvā",
+        "kaṭhinabhāraṃ",
+        "sā",
+        "vṛkṣaśākhāvalambinam"
+      ],
+      "sent_text": "kṛtvā kaṭhinabhāraṃ sā vṛkṣaśākhāvalambinam",
+      "sent_raw": "kṛtvā_kaṭhina_bhāram_sā_vṛkṣa_śākhā_avalambinam_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0542-MBh, 3, 245-2817:3-4",
+      "sent_id": "207186",
+      "file": "Mahābhārata-0542-MBh, 3, 245-2817.conllu",
+      "m_count": 2,
+      "surface": "dānadharmo",
+      "tok_pos": 1,
+      "tok_count": 4,
+      "surface_tokens": [
+        "anyāyasamupāttena",
+        "dānadharmo",
+        "dhanena",
+        "yaḥ"
+      ],
+      "sent_text": "anyāyasamupāttena dānadharmo dhanena yaḥ",
+      "sent_raw": "anyāya_samupāttena_dāna_dharmaḥ_dhanena_yaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0067-Rām, Bā, 68-1146:5-6",
+      "sent_id": "115629",
+      "file": "Rāmāyaṇa-0067-Rām, Bā, 68-1146.conllu",
+      "m_count": 2,
+      "surface": "vīryanirjitām",
+      "tok_pos": 4,
+      "tok_count": 5,
+      "surface_tokens": [
+        "putrayor",
+        "ubhayoḥ",
+        "prītiṃ",
+        "lapsyase",
+        "vīryanirjitām"
+      ],
+      "sent_text": "putrayor ubhayoḥ prītiṃ lapsyase vīryanirjitām",
+      "sent_raw": "putrayoḥ_ubhayayoḥ_prītim_lapsyase_vīrya_nirjitām_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0441-MBh, 3, 144-2674:5-6",
+      "sent_id": "199028",
+      "file": "Mahābhārata-0441-MBh, 3, 144-2674.conllu",
+      "m_count": 2,
+      "surface": "vivarṇavadanāṃ",
+      "tok_pos": 4,
+      "tok_count": 6,
+      "surface_tokens": [
+        "tām",
+        "avekṣya",
+        "tu",
+        "kaunteyo",
+        "vivarṇavadanāṃ",
+        "kṛśām"
+      ],
+      "sent_text": "tām avekṣya tu kaunteyo vivarṇavadanāṃ kṛśām",
+      "sent_raw": "tām_avekṣya_tu_kaunteyaḥ_vivarṇa_vadanām_kṛśām_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0088-Rām, Ay, 13-1174:4-6",
+      "sent_id": "116884",
+      "file": "Rāmāyaṇa-0088-Rām, Ay, 13-1174.conllu",
+      "m_count": 3,
+      "surface": "maṇividrumatoraṇam",
+      "tok_pos": 1,
+      "tok_count": 2,
+      "surface_tokens": [
+        "kāñcanapratimaikāgraṃ",
+        "maṇividrumatoraṇam"
+      ],
+      "sent_text": "kāñcanapratimaikāgraṃ maṇividrumatoraṇam",
+      "sent_raw": "kāñcana_pratimā_ekāgram_maṇi_vidruma_toraṇam_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0120-Rām, Ay, 45-1231:1-3",
+      "sent_id": "118629",
+      "file": "Rāmāyaṇa-0120-Rām, Ay, 45-1231.conllu",
+      "m_count": 3,
+      "surface": "harmyaprāsādasampannāṃ",
+      "tok_pos": 0,
+      "tok_count": 2,
+      "surface_tokens": [
+        "harmyaprāsādasampannāṃ",
+        "gaṇikāvaraśobhitām"
+      ],
+      "sent_text": "harmyaprāsādasampannāṃ gaṇikāvaraśobhitām",
+      "sent_raw": "harmya_prāsāda_sampannām_gaṇikā_vara_śobhitām_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0299-MBh, 3, 2-2455:1-3",
+      "sent_id": "188962",
+      "file": "Mahābhārata-0299-MBh, 3, 2-2455.conllu",
+      "m_count": 3,
+      "surface": "avidyākarmatṛṣṇābhir",
+      "tok_pos": 0,
+      "tok_count": 4,
+      "surface_tokens": [
+        "avidyākarmatṛṣṇābhir",
+        "bhrāmyamāṇo",
+        "'tha",
+        "cakravat"
+      ],
+      "sent_text": "avidyākarmatṛṣṇābhir bhrāmyamāṇo 'tha cakravat",
+      "sent_raw": "avidyā_karma_tṛṣṇābhiḥ_bhrāmyamāṇaḥ_atha_cakra_vat_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0337-MBh, 3, 40-2519:5-7",
+      "sent_id": "191740",
+      "file": "Mahābhārata-0337-MBh, 3, 40-2519.conllu",
+      "m_count": 3,
+      "surface": "samānavrataveṣayā",
+      "tok_pos": 3,
+      "tok_count": 4,
+      "surface_tokens": [
+        "devyā",
+        "sahomayā",
+        "śrīmān",
+        "samānavrataveṣayā"
+      ],
+      "sent_text": "devyā sahomayā śrīmān samānavrataveṣayā",
+      "sent_raw": "devyā_saha_umayā_śrīmān_samāna_vrata_veṣayā_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0564-MBh, 3, 267-2842:1-3",
+      "sent_id": "208716",
+      "file": "Mahābhārata-0564-MBh, 3, 267-2842.conllu",
+      "m_count": 3,
+      "surface": "prabhūtamadhumāṃseṣu",
+      "tok_pos": 0,
+      "tok_count": 4,
+      "surface_tokens": [
+        "prabhūtamadhumāṃseṣu",
+        "vārimatsu",
+        "śiveṣu",
+        "ca"
+      ],
+      "sent_text": "prabhūtamadhumāṃseṣu vārimatsu śiveṣu ca",
+      "sent_raw": "prabhūta_madhu_māṃseṣu_vārimatsu_śiveṣu_ca_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0416-MBh, 3, 119-2642:3-5",
+      "sent_id": "197600",
+      "file": "Mahābhārata-0416-MBh, 3, 119-2642.conllu",
+      "m_count": 3,
+      "surface": "pitṛlokabhūmau",
+      "tok_pos": 2,
+      "tok_count": 6,
+      "surface_tokens": [
+        "nūnaṃ",
+        "samṛddhān",
+        "pitṛlokabhūmau",
+        "cāmīkarābhān",
+        "kṣitijān",
+        "praphullān"
+      ],
+      "sent_text": "nūnaṃ samṛddhān pitṛlokabhūmau cāmīkarābhān kṣitijān praphullān",
+      "sent_raw": "nūnam_samṛddhān_pitṛ_loka_bhūmau_cāmīkara_ābhān_kṣitijān_praphullān_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0194-Rām, Ār, 8-1545:2-4",
+      "sent_id": "122825",
+      "file": "Rāmāyaṇa-0194-Rām, Ār, 8-1545.conllu",
+      "m_count": 3,
+      "surface": "vaśyendriyatvaṃ",
+      "tok_pos": 1,
+      "tok_count": 5,
+      "surface_tokens": [
+        "tava",
+        "vaśyendriyatvaṃ",
+        "ca",
+        "jānāmi",
+        "śubhadarśana"
+      ],
+      "sent_text": "tava vaśyendriyatvaṃ ca jānāmi śubhadarśana",
+      "sent_raw": "te_vaśya_indriya_tvam_ca_jānāmi_śubha_darśana_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0442-MBh, 3, 145-2675:1-3",
+      "sent_id": "199125",
+      "file": "Mahābhārata-0442-MBh, 3, 145-2675.conllu",
+      "m_count": 3,
+      "surface": "balihomārcitaṃ",
+      "tok_pos": 0,
+      "tok_count": 3,
+      "surface_tokens": [
+        "balihomārcitaṃ",
+        "divyaṃ",
+        "susaṃmṛṣṭānulepanam"
+      ],
+      "sent_text": "balihomārcitaṃ divyaṃ susaṃmṛṣṭānulepanam",
+      "sent_raw": "bali_homa_arcitam_divyam_su_saṃmṛṣṭa_anulepanam_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0208-Rām, Ār, 22-1618:4-6",
+      "sent_id": "123734",
+      "file": "Rāmāyaṇa-0208-Rām, Ār, 22-1618.conllu",
+      "m_count": 3,
+      "surface": "toyaśoṣitadhāriṇaḥ",
+      "tok_pos": 1,
+      "tok_count": 2,
+      "surface_tokens": [
+        "prabhinnagirisaṃkāśās",
+        "toyaśoṣitadhāriṇaḥ"
+      ],
+      "sent_text": "prabhinnagirisaṃkāśās toyaśoṣitadhāriṇaḥ",
+      "sent_raw": "prabhinna_giri_saṃkāśāḥ_toya_śoṣita_dhāriṇaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0452-MBh, 3, 155-2689:1-3",
+      "sent_id": "200129",
+      "file": "Mahābhārata-0452-MBh, 3, 155-2689.conllu",
+      "m_count": 3,
+      "surface": "bahutālasamutsedhāḥ",
+      "tok_pos": 0,
+      "tok_count": 3,
+      "surface_tokens": [
+        "bahutālasamutsedhāḥ",
+        "śailaśṛṅgāt",
+        "paricyutāḥ"
+      ],
+      "sent_text": "bahutālasamutsedhāḥ śailaśṛṅgāt paricyutāḥ",
+      "sent_raw": "bahu_tāla_samutsedhāḥ_śaila_śṛṅgāt_paricyutāḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0485-MBh, 3, 188-2747:4-6",
+      "sent_id": "202896",
+      "file": "Mahābhārata-0485-MBh, 3, 188-2747.conllu",
+      "m_count": 3,
+      "surface": "tapaḥsatyavivarjitāḥ",
+      "tok_pos": 2,
+      "tok_count": 3,
+      "surface_tokens": [
+        "śūdratulyā",
+        "bhaviṣyanti",
+        "tapaḥsatyavivarjitāḥ"
+      ],
+      "sent_text": "śūdratulyā bhaviṣyanti tapaḥsatyavivarjitāḥ",
+      "sent_raw": "śūdra_tulyāḥ_bhaviṣyanti_tapaḥ_satya_vivarjitāḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0004-Rām, Bā, 5-1073:1-3",
+      "sent_id": "112495",
+      "file": "Rāmāyaṇa-0004-Rām, Bā, 5-1073.conllu",
+      "m_count": 3,
+      "surface": "sāmantarājasaṃghaiś",
+      "tok_pos": 0,
+      "tok_count": 4,
+      "surface_tokens": [
+        "sāmantarājasaṃghaiś",
+        "ca",
+        "balikarmabhir",
+        "āvṛtām"
+      ],
+      "sent_text": "sāmantarājasaṃghaiś ca balikarmabhir āvṛtām",
+      "sent_raw": "sāmanta_rāja_saṃghaiḥ_ca_bali_karmabhiḥ_āvṛtām_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0391-MBh, 3, 94-2602:3-5",
+      "sent_id": "196297",
+      "file": "Mahābhārata-0391-MBh, 3, 94-2602.conllu",
+      "m_count": 3,
+      "surface": "dāsīśatavṛtā",
+      "tok_pos": 2,
+      "tok_count": 6,
+      "surface_tokens": [
+        "sā",
+        "sma",
+        "dāsīśatavṛtā",
+        "madhye",
+        "kanyāśatasya",
+        "ca"
+      ],
+      "sent_text": "sā sma dāsīśatavṛtā madhye kanyāśatasya ca",
+      "sent_raw": "sā_sma_dāsī_śata_vṛtā_madhye_kanyā_śatasya_ca_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0549-MBh, 3, 252-2825:3-5",
+      "sent_id": "207502",
+      "file": "Mahābhārata-0549-MBh, 3, 252-2825.conllu",
+      "m_count": 3,
+      "surface": "girikūṭakalpam",
+      "tok_pos": 2,
+      "tok_count": 6,
+      "surface_tokens": [
+        "nāgaṃ",
+        "prabhinnaṃ",
+        "girikūṭakalpam",
+        "upatyakāṃ",
+        "haimavatīṃ",
+        "carantam"
+      ],
+      "sent_text": "nāgaṃ prabhinnaṃ girikūṭakalpam upatyakāṃ haimavatīṃ carantam",
+      "sent_raw": "nāgam_prabhinnam_giri_kūṭa_kalpam_upatyakām_haimavatīm_carantam_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0445-MBh, 3, 148-2681:1-3",
+      "sent_id": "199473",
+      "file": "Mahābhārata-0445-MBh, 3, 148-2681.conllu",
+      "m_count": 3,
+      "surface": "ātmayogasamāyukto",
+      "tok_pos": 0,
+      "tok_count": 4,
+      "surface_tokens": [
+        "ātmayogasamāyukto",
+        "dharmo",
+        "'yaṃ",
+        "kṛtalakṣaṇaḥ"
+      ],
+      "sent_text": "ātmayogasamāyukto dharmo 'yaṃ kṛtalakṣaṇaḥ",
+      "sent_raw": "ātma_yoga_samāyuktaḥ_dharmaḥ_ayam_kṛta_lakṣaṇaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0149-Rām, Ay, 74-1359:4-6",
+      "sent_id": "120255",
+      "file": "Rāmāyaṇa-0149-Rām, Ay, 74-1359.conllu",
+      "m_count": 3,
+      "surface": "viṭaṅkāgravimānakaiḥ",
+      "tok_pos": 2,
+      "tok_count": 3,
+      "surface_tokens": [
+        "visarpadbhir",
+        "ivākāśe",
+        "viṭaṅkāgravimānakaiḥ"
+      ],
+      "sent_text": "visarpadbhir ivākāśe viṭaṅkāgravimānakaiḥ",
+      "sent_raw": "visarpadbhiḥ_iva_ākāśe_viṭaṅka_agra_vimānakaiḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0071-Rām, Bā, 72-1151:4-6",
+      "sent_id": "115826",
+      "file": "Rāmāyaṇa-0071-Rām, Bā, 72-1151.conllu",
+      "m_count": 3,
+      "surface": "sarvābharaṇabhūṣitaiḥ",
+      "tok_pos": 3,
+      "tok_count": 4,
+      "surface_tokens": [
+        "yukte",
+        "muhūrte",
+        "vijaye",
+        "sarvābharaṇabhūṣitaiḥ"
+      ],
+      "sent_text": "yukte muhūrte vijaye sarvābharaṇabhūṣitaiḥ",
+      "sent_raw": "yukte_muhūrte_vijaye_sarva_ābharaṇa_bhūṣitaiḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0128-Rām, Ay, 53-1251:1-3",
+      "sent_id": "119152",
+      "file": "Rāmāyaṇa-0128-Rām, Ay, 53-1251.conllu",
+      "m_count": 3,
+      "surface": "ārtasvaraparimlānā",
+      "tok_pos": 0,
+      "tok_count": 2,
+      "surface_tokens": [
+        "ārtasvaraparimlānā",
+        "viniḥśvasitaniḥsvanā"
+      ],
+      "sent_text": "ārtasvaraparimlānā viniḥśvasitaniḥsvanā",
+      "sent_raw": "ha_ārta_svara_parimlānā_viniḥśvasita_niḥsvanā_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0219-Rām, Ār, 33-1691:2-4",
+      "sent_id": "124389",
+      "file": "Rāmāyaṇa-0219-Rām, Ār, 33-1691.conllu",
+      "m_count": 3,
+      "surface": "maharṣigaṇair",
+      "tok_pos": 1,
+      "tok_count": 4,
+      "surface_tokens": [
+        "taṃ",
+        "maharṣigaṇair",
+        "juṣṭaṃ",
+        "suparṇakṛtalakṣaṇam"
+      ],
+      "sent_text": "taṃ maharṣigaṇair juṣṭaṃ suparṇakṛtalakṣaṇam",
+      "sent_raw": "tam_mahā_ṛṣi_gaṇaiḥ_juṣṭam_suparṇa_kṛta_lakṣaṇam_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0565-MBh, 3, 268-2843:4-6",
+      "sent_id": "208790",
+      "file": "Mahābhārata-0565-MBh, 3, 268-2843.conllu",
+      "m_count": 3,
+      "surface": "mīnanakrasamākulāḥ",
+      "tok_pos": 2,
+      "tok_count": 3,
+      "surface_tokens": [
+        "agādhatoyāḥ",
+        "parikhā",
+        "mīnanakrasamākulāḥ"
+      ],
+      "sent_text": "agādhatoyāḥ parikhā mīnanakrasamākulāḥ",
+      "sent_raw": "agādha_toyāḥ_parikhāḥ_mīna_nakra_samākulāḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0478-MBh, 3, 181-2737:1-3",
+      "sent_id": "202081",
+      "file": "Mahābhārata-0478-MBh, 3, 181-2737.conllu",
+      "m_count": 3,
+      "surface": "kathāsaṃjananārthāya",
+      "tok_pos": 0,
+      "tok_count": 3,
+      "surface_tokens": [
+        "kathāsaṃjananārthāya",
+        "codayāmāsa",
+        "pāṇḍavaḥ"
+      ],
+      "sent_text": "kathāsaṃjananārthāya codayāmāsa pāṇḍavaḥ",
+      "sent_raw": "kathā_saṃjanana_arthāya_codayāmāsa_pāṇḍavaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0301-MBh, 3, 4-2457:4-6",
+      "sent_id": "189076",
+      "file": "Mahābhārata-0301-MBh, 3, 4-2457.conllu",
+      "m_count": 3,
+      "surface": "divākarasamadyutiḥ",
+      "tok_pos": 3,
+      "tok_count": 4,
+      "surface_tokens": [
+        "evaṃ",
+        "divākarāt",
+        "prāpya",
+        "divākarasamadyutiḥ"
+      ],
+      "sent_text": "evaṃ divākarāt prāpya divākarasamadyutiḥ",
+      "sent_raw": "evam_divākarāt_prāpya_divākara_sama_dyutiḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0227-Rām, Ār, 41-1720:5-7",
+      "sent_id": "124799",
+      "file": "Rāmāyaṇa-0227-Rām, Ār, 41-1720.conllu",
+      "m_count": 3,
+      "surface": "maṇiratnasuvarṇinaḥ",
+      "tok_pos": 3,
+      "tok_count": 4,
+      "surface_tokens": [
+        "dhātavo",
+        "vividhāś",
+        "cāpi",
+        "maṇiratnasuvarṇinaḥ"
+      ],
+      "sent_text": "dhātavo vividhāś cāpi maṇiratnasuvarṇinaḥ",
+      "sent_raw": "dhātavaḥ_vividhāḥ_ca_api_maṇi_ratna_suvarṇinaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0077-Rām, Ay, 2-1159:2-4",
+      "sent_id": "116153",
+      "file": "Rāmāyaṇa-0077-Rām, Ay, 2-1159.conllu",
+      "m_count": 3,
+      "surface": "dharmārthaviduṣo",
+      "tok_pos": 1,
+      "tok_count": 5,
+      "surface_tokens": [
+        "tasya",
+        "dharmārthaviduṣo",
+        "bhāvam",
+        "ājñāya",
+        "sarvaśaḥ"
+      ],
+      "sent_text": "tasya dharmārthaviduṣo bhāvam ājñāya sarvaśaḥ",
+      "sent_raw": "tasya_dharma_artha_vidvasaḥ_bhāvam_ājñāya_sarvaśas_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0170-Rām, Ay, 95-1440:7-9",
+      "sent_id": "121501",
+      "file": "Rāmāyaṇa-0170-Rām, Ay, 95-1440.conllu",
+      "m_count": 3,
+      "surface": "mṛdaṅgaghoṣapratimo",
+      "tok_pos": 6,
+      "tok_count": 8,
+      "surface_tokens": [
+        "guhā",
+        "girīṇāṃ",
+        "ca",
+        "diśaś",
+        "ca",
+        "saṃtataṃ",
+        "mṛdaṅgaghoṣapratimo",
+        "viśuśruve"
+      ],
+      "sent_text": "guhā girīṇāṃ ca diśaś ca saṃtataṃ mṛdaṅgaghoṣapratimo viśuśruve",
+      "sent_raw": "guhāḥ_girīṇām_ca_diśaḥ_ca_saṃtatam_mṛdaṅga_ghoṣa_pratimaḥ_viśuśruve_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0367-MBh, 3, 70-2555:2-4",
+      "sent_id": "193971",
+      "file": "Mahābhārata-0367-MBh, 3, 70-2555.conllu",
+      "m_count": 3,
+      "surface": "viṣavimuktātmā",
+      "tok_pos": 1,
+      "tok_count": 5,
+      "surface_tokens": [
+        "tato",
+        "viṣavimuktātmā",
+        "svarūpam",
+        "akarot",
+        "kaliḥ"
+      ],
+      "sent_text": "tato viṣavimuktātmā svarūpam akarot kaliḥ",
+      "sent_raw": "tatas_viṣa_vimukta_ātmā_sva_rūpam_akarot_kaliḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0442-MBh, 3, 145-2675:1-3",
+      "sent_id": "199100",
+      "file": "Mahābhārata-0442-MBh, 3, 145-2675.conllu",
+      "m_count": 3,
+      "surface": "nadījālasamākīrṇān",
+      "tok_pos": 0,
+      "tok_count": 2,
+      "surface_tokens": [
+        "nadījālasamākīrṇān",
+        "nānāpakṣirutākulān"
+      ],
+      "sent_text": "nadījālasamākīrṇān nānāpakṣirutākulān",
+      "sent_raw": "nadī_jāla_samākīrṇān_nānā_pakṣi_ruta_ākulān_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0232-Rām, Ār, 46-1732:1-3",
+      "sent_id": "125131",
+      "file": "Rāmāyaṇa-0232-Rām, Ār, 46-1732.conllu",
+      "m_count": 3,
+      "surface": "madbhayārtaḥ",
+      "tok_pos": 0,
+      "tok_count": 5,
+      "surface_tokens": [
+        "madbhayārtaḥ",
+        "parityajya",
+        "svam",
+        "adhiṣṭhānam",
+        "ṛddhimat"
+      ],
+      "sent_text": "madbhayārtaḥ parityajya svam adhiṣṭhānam ṛddhimat",
+      "sent_raw": "mad_bhaya_ārtaḥ_parityajya_svam_adhiṣṭhānam_ṛddhimat_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0435-MBh, 3, 138-2667:4-6",
+      "sent_id": "198732",
+      "file": "Mahābhārata-0435-MBh, 3, 138-2667.conllu",
+      "m_count": 3,
+      "surface": "raibhyāvasathadarśanāt",
+      "tok_pos": 3,
+      "tok_count": 4,
+      "surface_tokens": [
+        "pratiṣiddho",
+        "mayā",
+        "tāta",
+        "raibhyāvasathadarśanāt"
+      ],
+      "sent_text": "pratiṣiddho mayā tāta raibhyāvasathadarśanāt",
+      "sent_raw": "pratiṣiddhaḥ_mayā_tāta_raibhya_āvasatha_darśanāt_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0299-MBh, 3, 2-2455:1-3",
+      "sent_id": "188969",
+      "file": "Mahābhārata-0299-MBh, 3, 2-2455.conllu",
+      "m_count": 3,
+      "surface": "ijyādhyayanadānāni",
+      "tok_pos": 0,
+      "tok_count": 5,
+      "surface_tokens": [
+        "ijyādhyayanadānāni",
+        "tapaḥ",
+        "satyaṃ",
+        "kṣamā",
+        "damaḥ"
+      ],
+      "sent_text": "ijyādhyayanadānāni tapaḥ satyaṃ kṣamā damaḥ",
+      "sent_raw": "tapaḥ_satyam_kṣamā_damaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0490-MBh, 3, 193-2753:1-3",
+      "sent_id": "203476",
+      "file": "Mahābhārata-0490-MBh, 3, 193-2753.conllu",
+      "m_count": 3,
+      "surface": "putrasaṃkrāmitaśrīs",
+      "tok_pos": 0,
+      "tok_count": 4,
+      "surface_tokens": [
+        "putrasaṃkrāmitaśrīs",
+        "tu",
+        "bṛhadaśvo",
+        "mahīpatiḥ"
+      ],
+      "sent_text": "putrasaṃkrāmitaśrīs tu bṛhadaśvo mahīpatiḥ",
+      "sent_raw": "putra_saṃkrāmita_śrīḥ_tu_bṛhadaśvaḥ_mahīpatiḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0454-MBh, 3, 157-2691:1-3",
+      "sent_id": "200258",
+      "file": "Mahābhārata-0454-MBh, 3, 157-2691.conllu",
+      "m_count": 3,
+      "surface": "suparṇānilavegena",
+      "tok_pos": 0,
+      "tok_count": 3,
+      "surface_tokens": [
+        "suparṇānilavegena",
+        "śvasanena",
+        "mahābalāt"
+      ],
+      "sent_text": "suparṇānilavegena śvasanena mahābalāt",
+      "sent_raw": "suparṇa_anila_vegena_śvasanena_mahā_balāt_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0128-Rām, Ay, 53-1251:4-6",
+      "sent_id": "119151",
+      "file": "Rāmāyaṇa-0128-Rām, Ay, 53-1251.conllu",
+      "m_count": 3,
+      "surface": "dīnanāgaturaṃgamā",
+      "tok_pos": 2,
+      "tok_count": 3,
+      "surface_tokens": [
+        "aprahṛṣṭamanuṣyā",
+        "ca",
+        "dīnanāgaturaṃgamā"
+      ],
+      "sent_text": "aprahṛṣṭamanuṣyā ca dīnanāgaturaṃgamā",
+      "sent_raw": "aprahṛṣṭa_manuṣyā_ca_dīna_nāga_turaṃgamā_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0041-Rām, Bā, 42-1111:4-6",
+      "sent_id": "114370",
+      "file": "Rāmāyaṇa-0041-Rām, Bā, 42-1111.conllu",
+      "m_count": 3,
+      "surface": "sarvapāpavināśinī",
+      "tok_pos": 3,
+      "tok_count": 4,
+      "surface_tokens": [
+        "jagāma",
+        "saritāṃ",
+        "śreṣṭhā",
+        "sarvapāpavināśinī"
+      ],
+      "sent_text": "jagāma saritāṃ śreṣṭhā sarvapāpavināśinī",
+      "sent_raw": "jagāma_saritām_śreṣṭhā_sarva_pāpa_vināśinī_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0023-Rām, Bā, 24-1092:6-8",
+      "sent_id": "113502",
+      "file": "Rāmāyaṇa-0023-Rām, Bā, 24-1092.conllu",
+      "m_count": 3,
+      "surface": "rājaputramahātmabhiḥ",
+      "tok_pos": 4,
+      "tok_count": 5,
+      "surface_tokens": [
+        "etaiś",
+        "cānyaiś",
+        "ca",
+        "bahubhī",
+        "rājaputramahātmabhiḥ"
+      ],
+      "sent_text": "etaiś cānyaiś ca bahubhī rājaputramahātmabhiḥ",
+      "sent_raw": "etaiḥ_ca_anyaiḥ_ca_bahubhiḥ_rāja_putra_mahātmabhiḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0338-MBh, 3, 41-2521:6-8",
+      "sent_id": "191889",
+      "file": "Mahābhārata-0338-MBh, 3, 41-2521.conllu",
+      "m_count": 3,
+      "surface": "bhaganetrahan",
+      "tok_pos": 5,
+      "tok_count": 6,
+      "surface_tokens": [
+        "eṣa",
+        "me",
+        "prathamaḥ",
+        "kāmo",
+        "bhagavan",
+        "bhaganetrahan"
+      ],
+      "sent_text": "eṣa me prathamaḥ kāmo bhagavan bhaganetrahan",
+      "sent_raw": "eṣa_mama_prathamaḥ_kāmaḥ_bhagavant_bhaga_netra_han_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0468-MBh, 3, 171-2708:4-6",
+      "sent_id": "201419",
+      "file": "Mahābhārata-0468-MBh, 3, 171-2708.conllu",
+      "m_count": 3,
+      "surface": "saṃrūḍhaśaravikṣatam",
+      "tok_pos": 3,
+      "tok_count": 4,
+      "surface_tokens": [
+        "tato",
+        "mām",
+        "abhiviśvastaṃ",
+        "saṃrūḍhaśaravikṣatam"
+      ],
+      "sent_text": "tato mām abhiviśvastaṃ saṃrūḍhaśaravikṣatam",
+      "sent_raw": "tatas_mām_abhiviśvastam_saṃrūḍha_śara_vikṣatam_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0384-MBh, 3, 87-2582:5-7",
+      "sent_id": "195896",
+      "file": "Mahābhārata-0384-MBh, 3, 87-2582.conllu",
+      "m_count": 3,
+      "surface": "vānīravanamālinī",
+      "tok_pos": 1,
+      "tok_count": 2,
+      "surface_tokens": [
+        "priyaṅgvāmravanopetā",
+        "vānīravanamālinī"
+      ],
+      "sent_text": "priyaṅgvāmravanopetā vānīravanamālinī",
+      "sent_raw": "priyaṅgu_āmra_vana_upetā_vānīra_vana_mālinī_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0446-MBh, 3, 149-2682:1-3",
+      "sent_id": "199521",
+      "file": "Mahābhārata-0446-MBh, 3, 149-2682.conllu",
+      "m_count": 3,
+      "surface": "samucchritamahākāyo",
+      "tok_pos": 0,
+      "tok_count": 4,
+      "surface_tokens": [
+        "samucchritamahākāyo",
+        "dvitīya",
+        "iva",
+        "parvataḥ"
+      ],
+      "sent_text": "samucchritamahākāyo dvitīya iva parvataḥ",
+      "sent_raw": "samucchrita_mahā_kāyaḥ_dvitīyaḥ_iva_parvataḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0022-Rām, Bā, 23-1091:4-6",
+      "sent_id": "113432",
+      "file": "Rāmāyaṇa-0022-Rām, Bā, 23-1091.conllu",
+      "m_count": 3,
+      "surface": "bilvatindukapāṭalaiḥ",
+      "tok_pos": 1,
+      "tok_count": 2,
+      "surface_tokens": [
+        "dhavāśvakarṇakakubhair",
+        "bilvatindukapāṭalaiḥ"
+      ],
+      "sent_text": "dhavāśvakarṇakakubhair bilvatindukapāṭalaiḥ",
+      "sent_raw": "dhava_aśvakarṇa_kakubhaiḥ_bilva_tinduka_pāṭalaiḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0230-Rām, Ār, 44-1727:5-8",
+      "sent_id": "124993",
+      "file": "Rāmāyaṇa-0230-Rām, Ār, 44-1727.conllu",
+      "m_count": 4,
+      "surface": "snigdhatālaphalopamau",
+      "tok_pos": 2,
+      "tok_count": 3,
+      "surface_tokens": [
+        "pīnonnatamukhau",
+        "kāntau",
+        "snigdhatālaphalopamau"
+      ],
+      "sent_text": "pīnonnatamukhau kāntau snigdhatālaphalopamau",
+      "sent_raw": "pīna_unnata_mukhau_kāntau_snigdha_tāla_phala_upamau_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0222-Rām, Ār, 36-1702:1-4",
+      "sent_id": "124530",
+      "file": "Rāmāyaṇa-0222-Rām, Ār, 36-1702.conllu",
+      "m_count": 4,
+      "surface": "krīḍāratividhijñānāṃ",
+      "tok_pos": 0,
+      "tok_count": 2,
+      "surface_tokens": [
+        "krīḍāratividhijñānāṃ",
+        "samājotsavaśālinām"
+      ],
+      "sent_text": "krīḍāratividhijñānāṃ samājotsavaśālinām",
+      "sent_raw": "krīḍā_rati_vidhi_jñānām_samāja_utsava_śālinām_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0192-Rām, Ār, 6-1538:5-8",
+      "sent_id": "122738",
+      "file": "Rāmāyaṇa-0192-Rām, Ār, 6-1538.conllu",
+      "m_count": 4,
+      "surface": "bahupuṣpaphaladrumam",
+      "tok_pos": 4,
+      "tok_count": 5,
+      "surface_tokens": [
+        "praviṣṭas",
+        "tu",
+        "vanaṃ",
+        "ghoraṃ",
+        "bahupuṣpaphaladrumam"
+      ],
+      "sent_text": "praviṣṭas tu vanaṃ ghoraṃ bahupuṣpaphaladrumam",
+      "sent_raw": "praviṣṭaḥ_tu_vanam_ghoram_bahu_puṣpa_phala_drumam_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0431-MBh, 3, 134-2661:3-6",
+      "sent_id": "198526",
+      "file": "Mahābhārata-0431-MBh, 3, 134-2661.conllu",
+      "m_count": 4,
+      "surface": "śucikarmaikabhaktir",
+      "tok_pos": 1,
+      "tok_count": 5,
+      "surface_tokens": [
+        "puṇyānyanyāni",
+        "śucikarmaikabhaktir",
+        "mayā",
+        "sārdhaṃ",
+        "caritāsyājamīḍha"
+      ],
+      "sent_text": "puṇyānyanyāni śucikarmaikabhaktir mayā sārdhaṃ caritāsyājamīḍha",
+      "sent_raw": "puṇyāni_anyāni_śuci_karmā_eka_bhaktiḥ_mayā_sārdham_caritāsi_ājamīḍha_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0330-MBh, 3, 33-2496:5-8",
+      "sent_id": "191135",
+      "file": "Mahābhārata-0330-MBh, 3, 33-2496.conllu",
+      "m_count": 4,
+      "surface": "iṣṭāniṣṭaphalapradaḥ",
+      "tok_pos": 3,
+      "tok_count": 4,
+      "surface_tokens": [
+        "tathaiva",
+        "dhātā",
+        "bhūtānām",
+        "iṣṭāniṣṭaphalapradaḥ"
+      ],
+      "sent_text": "tathaiva dhātā bhūtānām iṣṭāniṣṭaphalapradaḥ",
+      "sent_raw": "tathā_eva_dhātā_bhūtānām_iṣṭa_aniṣṭa_phala_pradaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0482-MBh, 3, 185-2742:4-7",
+      "sent_id": "202368",
+      "file": "Mahābhārata-0482-MBh, 3, 185-2742.conllu",
+      "m_count": 4,
+      "surface": "ārdracīrajaṭādharam",
+      "tok_pos": 3,
+      "tok_count": 4,
+      "surface_tokens": [
+        "taṃ",
+        "kadācit",
+        "tapasyantam",
+        "ārdracīrajaṭādharam"
+      ],
+      "sent_text": "taṃ kadācit tapasyantam ārdracīrajaṭādharam",
+      "sent_raw": "tam_kadācid_tapasyantam_ārdra_cīra_jaṭā_dharam_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0439-MBh, 3, 142-2672:4-7",
+      "sent_id": "198958",
+      "file": "Mahābhārata-0439-MBh, 3, 142-2672.conllu",
+      "m_count": 4,
+      "surface": "bhīmārjunapadaiṣiṇaḥ",
+      "tok_pos": 3,
+      "tok_count": 4,
+      "surface_tokens": [
+        "tatra",
+        "sarve",
+        "gamiṣyāmo",
+        "bhīmārjunapadaiṣiṇaḥ"
+      ],
+      "sent_text": "tatra sarve gamiṣyāmo bhīmārjunapadaiṣiṇaḥ",
+      "sent_raw": "tatra_sarve_gamiṣyāmaḥ_bhīma_arjuna_pada_eṣiṇaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0417-MBh, 3, 120-2643:1-5",
+      "sent_id": "197660",
+      "file": "Mahābhārata-0417-MBh, 3, 120-2643.conllu",
+      "m_count": 5,
+      "surface": "savṛṣṇibhojāndhakayodhamukhyā",
+      "tok_pos": 0,
+      "tok_count": 3,
+      "surface_tokens": [
+        "savṛṣṇibhojāndhakayodhamukhyā",
+        "samāgatā",
+        "kṣatriyaśūrasenā"
+      ],
+      "sent_text": "savṛṣṇibhojāndhakayodhamukhyā samāgatā kṣatriyaśūrasenā",
+      "sent_raw": "sa_vṛṣṇi_bhoja_andhaka_yodha_mukhyā_samāgatā_kṣatriya_śūra_senā_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0455-MBh, 3, 158-2692:6-9",
+      "sent_id": "200408",
+      "file": "Mahābhārata-0455-MBh, 3, 158-2692.conllu",
+      "m_count": 4,
+      "surface": "sarvayakṣagaṇādhipaḥ",
+      "tok_pos": 4,
+      "tok_count": 5,
+      "surface_tokens": [
+        "sa",
+        "tacchrutvā",
+        "tu",
+        "saṃkruddhaḥ",
+        "sarvayakṣagaṇādhipaḥ"
+      ],
+      "sent_text": "sa tacchrutvā tu saṃkruddhaḥ sarvayakṣagaṇādhipaḥ",
+      "sent_raw": "sa_tat_śrutvā_tu_saṃkruddhaḥ_sarva_yakṣa_gaṇa_adhipaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0513-MBh, 3, 216-2782:5-8",
+      "sent_id": "205250",
+      "file": "Mahābhārata-0513-MBh, 3, 216-2782.conllu",
+      "m_count": 4,
+      "surface": "kālānalasamadyutim",
+      "tok_pos": 4,
+      "tok_count": 5,
+      "surface_tokens": [
+        "taṃ",
+        "jātam",
+        "aparaṃ",
+        "dṛṣṭvā",
+        "kālānalasamadyutim"
+      ],
+      "sent_text": "taṃ jātam aparaṃ dṛṣṭvā kālānalasamadyutim",
+      "sent_raw": "tam_jātam_aparam_dṛṣṭvā_kāla_anala_sama_dyutim_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0443-MBh, 3, 146-2679:5-8",
+      "sent_id": "199218",
+      "file": "Mahābhārata-0443-MBh, 3, 146-2679.conllu",
+      "m_count": 4,
+      "surface": "ghṛṣṭopalaśilātalam",
+      "tok_pos": 1,
+      "tok_count": 2,
+      "surface_tokens": [
+        "digvāraṇaviṣāṇāgrair",
+        "ghṛṣṭopalaśilātalam"
+      ],
+      "sent_text": "digvāraṇaviṣāṇāgrair ghṛṣṭopalaśilātalam",
+      "sent_raw": "digvāraṇa_viṣāṇa_agraiḥ_ghṛṣṭa_upala_śilā_talam_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0176-Rām, Ay, 101-1477:1-4",
+      "sent_id": "121881",
+      "file": "Rāmāyaṇa-0176-Rām, Ay, 101-1477.conllu",
+      "m_count": 4,
+      "surface": "dvijātidevātithipūjanaṃ",
+      "tok_pos": 0,
+      "tok_count": 6,
+      "surface_tokens": [
+        "dvijātidevātithipūjanaṃ",
+        "ca",
+        "panthānam",
+        "āhus",
+        "tridivasya",
+        "santaḥ"
+      ],
+      "sent_text": "dvijātidevātithipūjanaṃ ca panthānam āhus tridivasya santaḥ",
+      "sent_raw": "dvijāti_deva_atithi_pūjanam_ca_pathinam_āhuḥ_tridivasya_santaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0471-MBh, 3, 174-2711:1-5",
+      "sent_id": "201597",
+      "file": "Mahābhārata-0471-MBh, 3, 174-2711.conllu",
+      "m_count": 5,
+      "surface": "tapodamācārasamādhiyuktās",
+      "tok_pos": 0,
+      "tok_count": 2,
+      "surface_tokens": [
+        "tapodamācārasamādhiyuktās",
+        "tṛṇodapātrāharaṇāśmakuṭṭāḥ"
+      ],
+      "sent_text": "tapodamācārasamādhiyuktās tṛṇodapātrāharaṇāśmakuṭṭāḥ",
+      "sent_raw": "tapaḥ_dama_ācāra_samādhi_yuktāḥ_tṛṇa_udapātra_āharaṇa_aśmakuṭṭāḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0129-Rām, Ay, 54-1252:3-6",
+      "sent_id": "119208",
+      "file": "Rāmāyaṇa-0129-Rām, Ay, 54-1252.conllu",
+      "m_count": 4,
+      "surface": "pūrṇacandropamaprabham",
+      "tok_pos": 2,
+      "tok_count": 3,
+      "surface_tokens": [
+        "sadṛśaṃ",
+        "śatapattrasya",
+        "pūrṇacandropamaprabham"
+      ],
+      "sent_text": "sadṛśaṃ śatapattrasya pūrṇacandropamaprabham",
+      "sent_raw": "sadṛśam_śatapattrasya_pūrṇa_candra_upama_prabham_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0109-Rām, Ay, 34-1210:1-4",
+      "sent_id": "118084",
+      "file": "Rāmāyaṇa-0109-Rām, Ay, 34-1210.conllu",
+      "m_count": 4,
+      "surface": "murajapaṇavameghaghoṣavad",
+      "tok_pos": 0,
+      "tok_count": 5,
+      "surface_tokens": [
+        "murajapaṇavameghaghoṣavad",
+        "daśarathaveśma",
+        "babhūva",
+        "yat",
+        "purā"
+      ],
+      "sent_text": "murajapaṇavameghaghoṣavad daśarathaveśma babhūva yat purā",
+      "sent_raw": "muraja_paṇava_megha_ghoṣavat_daśaratha_veśma_babhūva_yat_purā_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0382-MBh, 3, 85-2578:5-8",
+      "sent_id": "195798",
+      "file": "Mahābhārata-0382-MBh, 3, 85-2578.conllu",
+      "m_count": 4,
+      "surface": "rājarṣigaṇasevitām",
+      "tok_pos": 4,
+      "tok_count": 5,
+      "surface_tokens": [
+        "pūrvaṃ",
+        "prācīṃ",
+        "diśaṃ",
+        "rājan",
+        "rājarṣigaṇasevitām"
+      ],
+      "sent_text": "pūrvaṃ prācīṃ diśaṃ rājan rājarṣigaṇasevitām",
+      "sent_raw": "pūrvam_prāñcam_diśam_rājñ_rājarṣi_gaṇa_sevitām_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0358-MBh, 3, 61-2539:1-6",
+      "sent_id": "193401",
+      "file": "Mahābhārata-0358-MBh, 3, 61-2539.conllu",
+      "m_count": 6,
+      "surface": "kuñjaradvīpimahiṣaśārdūlarkṣamṛgān",
+      "tok_pos": 0,
+      "tok_count": 2,
+      "surface_tokens": [
+        "kuñjaradvīpimahiṣaśārdūlarkṣamṛgān",
+        "api"
+      ],
+      "sent_text": "kuñjaradvīpimahiṣaśārdūlarkṣamṛgān api",
+      "sent_raw": "kuñjara_dvīpi_mahiṣa_śārdūla_ṛkṣa_mṛgān_api_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0135-Rām, Ay, 60-1290:4-7",
+      "sent_id": "119555",
+      "file": "Rāmāyaṇa-0135-Rām, Ay, 60-1290.conllu",
+      "m_count": 4,
+      "surface": "hāhābhūtakulāṅganā",
+      "tok_pos": 1,
+      "tok_count": 2,
+      "surface_tokens": [
+        "bāṣpaparyākulajanā",
+        "hāhābhūtakulāṅganā"
+      ],
+      "sent_text": "bāṣpaparyākulajanā hāhābhūtakulāṅganā",
+      "sent_raw": "bāṣpa_paryākula_janā_hāhā_bhūta_kula_aṅganā_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0483-MBh, 3, 186-2743:1-4",
+      "sent_id": "202646",
+      "file": "Mahābhārata-0483-MBh, 3, 186-2743.conllu",
+      "m_count": 4,
+      "surface": "phullapadmaviśālākṣaṃ",
+      "tok_pos": 0,
+      "tok_count": 4,
+      "surface_tokens": [
+        "phullapadmaviśālākṣaṃ",
+        "bālaṃ",
+        "paśyāmi",
+        "bhārata"
+      ],
+      "sent_text": "phullapadmaviśālākṣaṃ bālaṃ paśyāmi bhārata",
+      "sent_raw": "phulla_padma_viśāla_akṣam_bālam_paśyāmi_bhārataiḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0454-MBh, 3, 157-2691:1-6",
+      "sent_id": "200306",
+      "file": "Mahābhārata-0454-MBh, 3, 157-2691.conllu",
+      "m_count": 6,
+      "surface": "gadāparighanistriṃśaśaktiśūlaparaśvadhāḥ",
+      "tok_pos": 0,
+      "tok_count": 1,
+      "surface_tokens": [
+        "gadāparighanistriṃśaśaktiśūlaparaśvadhāḥ"
+      ],
+      "sent_text": "gadāparighanistriṃśaśaktiśūlaparaśvadhāḥ",
+      "sent_raw": "gadā_parigha_nistriṃśa_śakti_śūla_paraśvadhāḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0209-Rām, Ār, 23-1619:4-7",
+      "sent_id": "123826",
+      "file": "Rāmāyaṇa-0209-Rām, Ār, 23-1619.conllu",
+      "m_count": 4,
+      "surface": "ghoravarmāyudhadhvajam",
+      "tok_pos": 2,
+      "tok_count": 3,
+      "surface_tokens": [
+        "tato",
+        "gambhīranirhrādaṃ",
+        "ghoravarmāyudhadhvajam"
+      ],
+      "sent_text": "tato gambhīranirhrādaṃ ghoravarmāyudhadhvajam",
+      "sent_raw": "tatas_gambhīra_nirhrādam_ghora_varma_āyudha_dhvajam_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0467-MBh, 3, 170-2706:4-7",
+      "sent_id": "201372",
+      "file": "Mahābhārata-0467-MBh, 3, 170-2706.conllu",
+      "m_count": 4,
+      "surface": "māṃsamedovasāśibhiḥ",
+      "tok_pos": 1,
+      "tok_count": 2,
+      "surface_tokens": [
+        "anekarūpasaṃyuktair",
+        "māṃsamedovasāśibhiḥ"
+      ],
+      "sent_text": "anekarūpasaṃyuktair māṃsamedovasāśibhiḥ",
+      "sent_raw": "aneka_rūpa_saṃyuktaiḥ_māṃsa_medaḥ_vasā_āśibhiḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0476-MBh, 3, 179-2731:5-8",
+      "sent_id": "201941",
+      "file": "Mahābhārata-0476-MBh, 3, 179-2731.conllu",
+      "m_count": 4,
+      "surface": "sarvabhūtasukhāvahaḥ",
+      "tok_pos": 2,
+      "tok_count": 3,
+      "surface_tokens": [
+        "nidāghāntakaraḥ",
+        "kālaḥ",
+        "sarvabhūtasukhāvahaḥ"
+      ],
+      "sent_text": "nidāghāntakaraḥ kālaḥ sarvabhūtasukhāvahaḥ",
+      "sent_raw": "nidāgha_anta_karaḥ_kālaḥ_sarva_bhūta_sukha_āvahaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0216-Rām, Ār, 30-1667:1-4",
+      "sent_id": "124202",
+      "file": "Rāmāyaṇa-0216-Rām, Ār, 30-1667.conllu",
+      "m_count": 4,
+      "surface": "sarvadivyāstrayoktāraṃ",
+      "tok_pos": 0,
+      "tok_count": 3,
+      "surface_tokens": [
+        "sarvadivyāstrayoktāraṃ",
+        "yajñavighnakaraṃ",
+        "sadā"
+      ],
+      "sent_text": "sarvadivyāstrayoktāraṃ yajñavighnakaraṃ sadā",
+      "sent_raw": "sarva_divya_astra_yoktāram_yajña_vighna_karam_sadā_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0253-Rām, Ār, 67-1781:4-7",
+      "sent_id": "126401",
+      "file": "Rāmāyaṇa-0253-Rām, Ār, 67-1781.conllu",
+      "m_count": 4,
+      "surface": "bhagnasakthiśiromukhaḥ",
+      "tok_pos": 3,
+      "tok_count": 4,
+      "surface_tokens": [
+        "anāhāraḥ",
+        "kathaṃ",
+        "śakto",
+        "bhagnasakthiśiromukhaḥ"
+      ],
+      "sent_text": "anāhāraḥ kathaṃ śakto bhagnasakthiśiromukhaḥ",
+      "sent_raw": "anāhāraḥ_katham_śaktaḥ_bhagna_sakthi_śiraḥ_mukhaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0042-Rām, Bā, 43-1112:3-6",
+      "sent_id": "114389",
+      "file": "Rāmāyaṇa-0042-Rām, Bā, 43-1112.conllu",
+      "m_count": 4,
+      "surface": "maharṣisamatejasā",
+      "tok_pos": 2,
+      "tok_count": 3,
+      "surface_tokens": [
+        "rājarṣiṇā",
+        "guṇavatā",
+        "maharṣisamatejasā"
+      ],
+      "sent_text": "rājarṣiṇā guṇavatā maharṣisamatejasā",
+      "sent_raw": "rājarṣiṇā_guṇavatā_mahā_ṛṣi_sama_tejasā_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0452-MBh, 3, 155-2689:5-8",
+      "sent_id": "200137",
+      "file": "Mahābhārata-0452-MBh, 3, 155-2689.conllu",
+      "m_count": 4,
+      "surface": "bālasūryasamaprabhāḥ",
+      "tok_pos": 1,
+      "tok_count": 2,
+      "surface_tokens": [
+        "sitāsitābhrapratimā",
+        "bālasūryasamaprabhāḥ"
+      ],
+      "sent_text": "sitāsitābhrapratimā bālasūryasamaprabhāḥ",
+      "sent_raw": "sita_asita_abhra_pratimāḥ_bāla_sūrya_sama_prabhāḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0358-MBh, 3, 61-2539:1-4",
+      "sent_id": "193267",
+      "file": "Mahābhārata-0358-MBh, 3, 61-2539.conllu",
+      "m_count": 4,
+      "surface": "vasiṣṭhabhṛgvatrisamais",
+      "tok_pos": 0,
+      "tok_count": 3,
+      "surface_tokens": [
+        "vasiṣṭhabhṛgvatrisamais",
+        "tāpasair",
+        "upaśobhitam"
+      ],
+      "sent_text": "vasiṣṭhabhṛgvatrisamais tāpasair upaśobhitam",
+      "sent_raw": "vasiṣṭha_bhṛgu_atri_samaiḥ_tāpasaiḥ_upaśobhitam_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0503-MBh, 3, 206-2769:1-4",
+      "sent_id": "204626",
+      "file": "Mahābhārata-0503-MBh, 3, 206-2769.conllu",
+      "m_count": 4,
+      "surface": "lokavṛttāntavṛttajñā",
+      "tok_pos": 0,
+      "tok_count": 3,
+      "surface_tokens": [
+        "lokavṛttāntavṛttajñā",
+        "nityaṃ",
+        "dharmaparāyaṇāḥ"
+      ],
+      "sent_text": "lokavṛttāntavṛttajñā nityaṃ dharmaparāyaṇāḥ",
+      "sent_raw": "loka_vṛttānta_vṛtta_jñāḥ_nityam_dharma_parāyaṇāḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0551-MBh, 3, 254-2827:2-5",
+      "sent_id": "207627",
+      "file": "Mahābhārata-0551-MBh, 3, 254-2827.conllu",
+      "m_count": 4,
+      "surface": "svadharmārthaviniścayajñaṃ",
+      "tok_pos": 1,
+      "tok_count": 6,
+      "surface_tokens": [
+        "etaṃ",
+        "svadharmārthaviniścayajñaṃ",
+        "sadā",
+        "janāḥ",
+        "kṛtyavanto",
+        "'nuyānti"
+      ],
+      "sent_text": "etaṃ svadharmārthaviniścayajñaṃ sadā janāḥ kṛtyavanto 'nuyānti",
+      "sent_raw": "etam_svadharma_artha_viniścaya_jñam_sadā_janāḥ_kṛtyavantaḥ_anuyānti_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0454-MBh, 3, 157-2691:2-7",
+      "sent_id": "200290",
+      "file": "Mahābhārata-0454-MBh, 3, 157-2691.conllu",
+      "m_count": 6,
+      "surface": "kiṃnaramahānāgamunigandharvarākṣasān",
+      "tok_pos": 1,
+      "tok_count": 2,
+      "surface_tokens": [
+        "sa",
+        "kiṃnaramahānāgamunigandharvarākṣasān"
+      ],
+      "sent_text": "sa kiṃnaramahānāgamunigandharvarākṣasān",
+      "sent_raw": "sa_kiṃnara_mahā_nāga_muni_gandharva_rākṣasān_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0444-MBh, 3, 147-2680:5-8",
+      "sent_id": "199360",
+      "file": "Mahābhārata-0444-MBh, 3, 147-2680.conllu",
+      "m_count": 4,
+      "surface": "buddhisattvabalānvitaḥ",
+      "tok_pos": 3,
+      "tok_count": 4,
+      "surface_tokens": [
+        "bhrātā",
+        "mama",
+        "guṇaślāghyo",
+        "buddhisattvabalānvitaḥ"
+      ],
+      "sent_text": "bhrātā mama guṇaślāghyo buddhisattvabalānvitaḥ",
+      "sent_raw": "bhrātā_mama_guṇa_ślāghyaḥ_buddhi_sattva_bala_anvitaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0164-Rām, Ay, 89-1398:3-6",
+      "sent_id": "121083",
+      "file": "Rāmāyaṇa-0164-Rām, Ay, 89-1398.conllu",
+      "m_count": 4,
+      "surface": "madhumūlaphalāśanaḥ",
+      "tok_pos": 2,
+      "tok_count": 3,
+      "surface_tokens": [
+        "upaspṛśaṃs",
+        "triṣavaṇaṃ",
+        "madhumūlaphalāśanaḥ"
+      ],
+      "sent_text": "upaspṛśaṃs triṣavaṇaṃ madhumūlaphalāśanaḥ",
+      "sent_raw": "upaspṛśan_triṣavaṇam_madhu_mūla_phala_aśanaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0454-MBh, 3, 157-2691:4-7",
+      "sent_id": "200283",
+      "file": "Mahābhārata-0454-MBh, 3, 157-2691.conllu",
+      "m_count": 4,
+      "surface": "bāṇakhaḍgadhanurdharam",
+      "tok_pos": 2,
+      "tok_count": 3,
+      "surface_tokens": [
+        "dadṛśuḥ",
+        "sarvabhūtāni",
+        "bāṇakhaḍgadhanurdharam"
+      ],
+      "sent_text": "dadṛśuḥ sarvabhūtāni bāṇakhaḍgadhanurdharam",
+      "sent_raw": "dadṛśuḥ_sarva_bhūtāni_bāṇa_khaḍga_dhanus_dharam_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0473-MBh, 3, 176-2725:1-4",
+      "sent_id": "201720",
+      "file": "Mahābhārata-0473-MBh, 3, 176-2725.conllu",
+      "m_count": 4,
+      "surface": "madbāhubalasaṃstabdhau",
+      "tok_pos": 0,
+      "tok_count": 3,
+      "surface_tokens": [
+        "madbāhubalasaṃstabdhau",
+        "nityaṃ",
+        "puruṣamāninau"
+      ],
+      "sent_text": "madbāhubalasaṃstabdhau nityaṃ puruṣamāninau",
+      "sent_raw": "mad_bāhu_bala_saṃstabdhau_nityam_puruṣa_māninaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0511-MBh, 3, 214-2780:6-9",
+      "sent_id": "205120",
+      "file": "Mahābhārata-0511-MBh, 3, 214-2780.conllu",
+      "m_count": 4,
+      "surface": "dvādaśākṣibhujakramaḥ",
+      "tok_pos": 2,
+      "tok_count": 3,
+      "surface_tokens": [
+        "ṣaṭśirā",
+        "dviguṇaśrotro",
+        "dvādaśākṣibhujakramaḥ"
+      ],
+      "sent_text": "ṣaṭśirā dviguṇaśrotro dvādaśākṣibhujakramaḥ",
+      "sent_raw": "tri_śirāḥ_dvi_guṇa_śrotraḥ_dvādaśa_akṣi_bhuja_kramaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0188-Rām, Ār, 2-1511:4-7",
+      "sent_id": "122525",
+      "file": "Rāmāyaṇa-0188-Rām, Ār, 2-1511.conllu",
+      "m_count": 4,
+      "surface": "śaracāpāsidhāriṇau",
+      "tok_pos": 2,
+      "tok_count": 3,
+      "surface_tokens": [
+        "praviṣṭau",
+        "daṇḍakāraṇyaṃ",
+        "śaracāpāsidhāriṇau"
+      ],
+      "sent_text": "praviṣṭau daṇḍakāraṇyaṃ śaracāpāsidhāriṇau",
+      "sent_raw": "praviṣṭau_daṇḍaka_araṇyam_śara_cāpa_asi_dhāriṇaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0339-MBh, 3, 42-2523:4-7",
+      "sent_id": "191965",
+      "file": "Mahābhārata-0339-MBh, 3, 42-2523.conllu",
+      "m_count": 4,
+      "surface": "svakarmaphalanirjitām",
+      "tok_pos": 3,
+      "tok_count": 4,
+      "surface_tokens": [
+        "tayā",
+        "nipātitā",
+        "yuddhe",
+        "svakarmaphalanirjitām"
+      ],
+      "sent_text": "tayā nipātitā yuddhe svakarmaphalanirjitām",
+      "sent_raw": "tayā_nipātitāḥ_yuddhe_sva_karma_phala_nirjitām_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0052-Rām, Bā, 53-1123:5-8",
+      "sent_id": "114901",
+      "file": "Rāmāyaṇa-0052-Rām, Bā, 53-1123.conllu",
+      "m_count": 4,
+      "surface": "tvadbrahmabalasaṃbhṛtām",
+      "tok_pos": 3,
+      "tok_count": 4,
+      "surface_tokens": [
+        "niyuṅkṣva",
+        "māṃ",
+        "mahātejas",
+        "tvadbrahmabalasaṃbhṛtām"
+      ],
+      "sent_text": "niyuṅkṣva māṃ mahātejas tvadbrahmabalasaṃbhṛtām",
+      "sent_raw": "niyuṅkṣva_mām_mahā_tejaḥ_tvad_brahma_bala_saṃbhṛtām_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0200-Rām, Ār, 14-1585:5-8",
+      "sent_id": "123307",
+      "file": "Rāmāyaṇa-0200-Rām, Ār, 14-1585.conllu",
+      "m_count": 4,
+      "surface": "samitpuṣpakuśodakam",
+      "tok_pos": 4,
+      "tok_count": 5,
+      "surface_tokens": [
+        "saṃnikṛṣṭaṃ",
+        "ca",
+        "yatra",
+        "syāt",
+        "samitpuṣpakuśodakam"
+      ],
+      "sent_text": "saṃnikṛṣṭaṃ ca yatra syāt samitpuṣpakuśodakam",
+      "sent_raw": "saṃnikṛṣṭam_ca_yatra_syāt_samidh_puṣpa_kuśa_udakam_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0557-MBh, 3, 260-2834:4-7",
+      "sent_id": "208013",
+      "file": "Mahābhārata-0557-MBh, 3, 260-2834.conllu",
+      "m_count": 4,
+      "surface": "kāmarūpabalānvitān",
+      "tok_pos": 3,
+      "tok_count": 4,
+      "surface_tokens": [
+        "janayadhvaṃ",
+        "sutān",
+        "vīrān",
+        "kāmarūpabalānvitān"
+      ],
+      "sent_text": "janayadhvaṃ sutān vīrān kāmarūpabalānvitān",
+      "sent_raw": "janayadhvam_sutān_vīrān_kāma_rūpa_bala_anvitān_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0309-MBh, 3, 12-2465:4-7",
+      "sent_id": "189570",
+      "file": "Mahābhārata-0309-MBh, 3, 12-2465.conllu",
+      "m_count": 4,
+      "surface": "bhinnabherīsamasvanam",
+      "tok_pos": 2,
+      "tok_count": 3,
+      "surface_tokens": [
+        "vinadantaṃ",
+        "mahānādaṃ",
+        "bhinnabherīsamasvanam"
+      ],
+      "sent_text": "vinadantaṃ mahānādaṃ bhinnabherīsamasvanam",
+      "sent_raw": "_________________",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0046-Rām, Bā, 47-1116:1-4",
+      "sent_id": "114562",
+      "file": "Rāmāyaṇa-0046-Rām, Bā, 47-1116.conllu",
+      "m_count": 4,
+      "surface": "padmapattraviśālākṣau",
+      "tok_pos": 0,
+      "tok_count": 2,
+      "surface_tokens": [
+        "padmapattraviśālākṣau",
+        "khaḍgatūṇīdhanurdharau"
+      ],
+      "sent_text": "padmapattraviśālākṣau khaḍgatūṇīdhanurdharau",
+      "sent_raw": "______________________________________________________",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0531-MBh, 3, 234-2805:1-4",
+      "sent_id": "206455",
+      "file": "Mahābhārata-0531-MBh, 3, 234-2805.conllu",
+      "m_count": 4,
+      "surface": "gadāśaktyasivṛṣṭīs",
+      "tok_pos": 0,
+      "tok_count": 5,
+      "surface_tokens": [
+        "gadāśaktyasivṛṣṭīs",
+        "tā",
+        "nihatya",
+        "sa",
+        "mahāstravit"
+      ],
+      "sent_text": "gadāśaktyasivṛṣṭīs tā nihatya sa mahāstravit",
+      "sent_raw": "gadā_śakti_asi_vṛṣṭīḥ_tāḥ_nihatya_sa_mahā_astra_vid_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0216-Rām, Ār, 30-1667:1-6",
+      "sent_id": "124213",
+      "file": "Rāmāyaṇa-0216-Rām, Ār, 30-1667.conllu",
+      "m_count": 6,
+      "surface": "devadānavagandharvapiśācapatagoragaiḥ",
+      "tok_pos": 0,
+      "tok_count": 1,
+      "surface_tokens": [
+        "devadānavagandharvapiśācapatagoragaiḥ"
+      ],
+      "sent_text": "devadānavagandharvapiśācapatagoragaiḥ",
+      "sent_raw": "deva_dānava_gandharva_piśāca_pataga_uragaiḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0471-MBh, 3, 174-2711:5-9",
+      "sent_id": "201584",
+      "file": "Mahābhārata-0471-MBh, 3, 174-2711.conllu",
+      "m_count": 5,
+      "surface": "himottarīyāruṇapāṇḍusānau",
+      "tok_pos": 3,
+      "tok_count": 4,
+      "surface_tokens": [
+        "tasmin",
+        "girau",
+        "prasravaṇopapanne",
+        "himottarīyāruṇapāṇḍusānau"
+      ],
+      "sent_text": "tasmin girau prasravaṇopapanne himottarīyāruṇapāṇḍusānau",
+      "sent_raw": "tasmin_girau_prasravaṇa_upapanne_hima_uttarīya_aruṇa_pāṇḍu_sānau_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0561-MBh, 3, 264-2839:1-4",
+      "sent_id": "208364",
+      "file": "Mahābhārata-0561-MBh, 3, 264-2839.conllu",
+      "m_count": 4,
+      "surface": "tulyārimitratāṃ",
+      "tok_pos": 0,
+      "tok_count": 4,
+      "surface_tokens": [
+        "tulyārimitratāṃ",
+        "prāptaḥ",
+        "sugrīveṇa",
+        "dhanurdharaḥ"
+      ],
+      "sent_text": "tulyārimitratāṃ prāptaḥ sugrīveṇa dhanurdharaḥ",
+      "sent_raw": "tulya_ari_mitra_tām_prāptaḥ_sugrīveṇa_dhanurdharaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0226-Rām, Ār, 40-1718:1-4",
+      "sent_id": "124698",
+      "file": "Rāmāyaṇa-0226-Rām, Ār, 40-1718.conllu",
+      "m_count": 4,
+      "surface": "maṇipravaraśṛṅgāgraḥ",
+      "tok_pos": 0,
+      "tok_count": 2,
+      "surface_tokens": [
+        "maṇipravaraśṛṅgāgraḥ",
+        "sitāsitamukhākṛtiḥ"
+      ],
+      "sent_text": "maṇipravaraśṛṅgāgraḥ sitāsitamukhākṛtiḥ",
+      "sent_raw": "maṇi_pravara_śṛṅga_agraḥ_sita_asita_mukha_ākṛtiḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0470-MBh, 3, 173-2710:1-4",
+      "sent_id": "201536",
+      "file": "Mahābhārata-0470-MBh, 3, 173-2710.conllu",
+      "m_count": 4,
+      "surface": "tvadarthasiddhyartham",
+      "tok_pos": 0,
+      "tok_count": 7,
+      "surface_tokens": [
+        "tvadarthasiddhyartham",
+        "abhipravṛttau",
+        "suparṇaketuś",
+        "ca",
+        "śineś",
+        "ca",
+        "naptā"
+      ],
+      "sent_text": "tvadarthasiddhyartham abhipravṛttau suparṇaketuś ca śineś ca naptā",
+      "sent_raw": "tvad_artha_siddhi_artham_abhipravṛttau_suparṇa_ketuḥ_ca_śineḥ_ca_naptā_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0561-MBh, 3, 264-2839:1-7",
+      "sent_id": "208410",
+      "file": "Mahābhārata-0561-MBh, 3, 264-2839.conllu",
+      "m_count": 7,
+      "surface": "prāsāsiśūlaparaśumudgarālātadhāriṇīḥ",
+      "tok_pos": 0,
+      "tok_count": 1,
+      "surface_tokens": [
+        "prāsāsiśūlaparaśumudgarālātadhāriṇīḥ"
+      ],
+      "sent_text": "prāsāsiśūlaparaśumudgarālātadhāriṇīḥ",
+      "sent_raw": "prāsa_asi_śūla_paraśu_mudgara_alāta_dhāriṇīḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0458-MBh, 3, 161-2696:1-4",
+      "sent_id": "200653",
+      "file": "Mahābhārata-0458-MBh, 3, 161-2696.conllu",
+      "m_count": 4,
+      "surface": "kādambakāraṇḍavahaṃsajuṣṭāḥ",
+      "tok_pos": 0,
+      "tok_count": 4,
+      "surface_tokens": [
+        "kādambakāraṇḍavahaṃsajuṣṭāḥ",
+        "padmākulāḥ",
+        "puṣkariṇīr",
+        "apaśyan"
+      ],
+      "sent_text": "kādambakāraṇḍavahaṃsajuṣṭāḥ padmākulāḥ puṣkariṇīr apaśyan",
+      "sent_raw": "padma_ākulāḥ_puṣkariṇīḥ_apaśyan_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0453-MBh, 3, 156-2690:1-4",
+      "sent_id": "200175",
+      "file": "Mahābhārata-0453-MBh, 3, 156-2690.conllu",
+      "m_count": 4,
+      "surface": "dānadharmatapaḥśaucair",
+      "tok_pos": 0,
+      "tok_count": 3,
+      "surface_tokens": [
+        "dānadharmatapaḥśaucair",
+        "ārjavena",
+        "titikṣayā"
+      ],
+      "sent_text": "dānadharmatapaḥśaucair ārjavena titikṣayā",
+      "sent_raw": "dāna_dharma_tapaḥ_śaucaiḥ_ārjavena_titikṣayā_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0155-Rām, Ay, 80-1369:1-5",
+      "sent_id": "120520",
+      "file": "Rāmāyaṇa-0155-Rām, Ay, 80-1369.conllu",
+      "m_count": 5,
+      "surface": "vareṣucāpāsidharau",
+      "tok_pos": 0,
+      "tok_count": 6,
+      "surface_tokens": [
+        "vareṣucāpāsidharau",
+        "paraṃtapau",
+        "vyavekṣamāṇau",
+        "saha",
+        "sītayā",
+        "gatau"
+      ],
+      "sent_text": "vareṣucāpāsidharau paraṃtapau vyavekṣamāṇau saha sītayā gatau",
+      "sent_raw": "92 vara_iṣu_cāpa_asi_dharau_paraṃtapau_vyavekṣamāṇau_saha_sītayā_gatau_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0244-Rām, Ār, 58-1755:5-8",
+      "sent_id": "125880",
+      "file": "Rāmāyaṇa-0244-Rām, Ār, 58-1755.conllu",
+      "m_count": 4,
+      "surface": "pakvatālaphalastanī",
+      "tok_pos": 4,
+      "tok_count": 5,
+      "surface_tokens": [
+        "yadi",
+        "tāla",
+        "tvayā",
+        "dṛṣṭā",
+        "pakvatālaphalastanī"
+      ],
+      "sent_text": "yadi tāla tvayā dṛṣṭā pakvatālaphalastanī",
+      "sent_raw": "yadi_tāla_tvayā_dṛṣṭā_pakva_tāla_phala_stanī_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0204-Rām, Ār, 18-1608:4-7",
+      "sent_id": "123559",
+      "file": "Rāmāyaṇa-0204-Rām, Ār, 18-1608.conllu",
+      "m_count": 4,
+      "surface": "cīrakṛṣṇājināmbarau",
+      "tok_pos": 1,
+      "tok_count": 2,
+      "surface_tokens": [
+        "puṇḍarīkaviśālākṣau",
+        "cīrakṛṣṇājināmbarau"
+      ],
+      "sent_text": "puṇḍarīkaviśālākṣau cīrakṛṣṇājināmbarau",
+      "sent_raw": "puṇḍarīka_viśāla_akṣau_cīra_kṛṣṇa_ajina_ambarau_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0443-MBh, 3, 146-2679:1-4",
+      "sent_id": "199296",
+      "file": "Mahābhārata-0443-MBh, 3, 146-2679.conllu",
+      "m_count": 4,
+      "surface": "kadalīvanamadhyastham",
+      "tok_pos": 0,
+      "tok_count": 4,
+      "surface_tokens": [
+        "kadalīvanamadhyastham",
+        "atha",
+        "pīne",
+        "śilātale"
+      ],
+      "sent_text": "kadalīvanamadhyastham atha pīne śilātale",
+      "sent_raw": "kadalī_vana_madhya_stham_atha_pīne_śilā_tale_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0108-Rām, Ay, 33-1209:2-6",
+      "sent_id": "118012",
+      "file": "Rāmāyaṇa-0108-Rām, Ay, 33-1209.conllu",
+      "m_count": 5,
+      "surface": "mahendropamajātagarbhiṇīṃ",
+      "tok_pos": 1,
+      "tok_count": 6,
+      "surface_tokens": [
+        "imāṃ",
+        "mahendropamajātagarbhiṇīṃ",
+        "tathā",
+        "vidhātuṃ",
+        "jananīṃ",
+        "mamārhasi"
+      ],
+      "sent_text": "imāṃ mahendropamajātagarbhiṇīṃ tathā vidhātuṃ jananīṃ mamārhasi",
+      "sent_raw": "imām_mahā_indra_upama_jāta_garbhiṇīm_tathā_vidhātum_jananīm_mama_arhasi_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0181-Rām, Ay, 106-1484:3-7",
+      "sent_id": "122123",
+      "file": "Rāmāyaṇa-0181-Rām, Ay, 106-1484.conllu",
+      "m_count": 5,
+      "surface": "rugṇagajavājirathadhvajām",
+      "tok_pos": 1,
+      "tok_count": 2,
+      "surface_tokens": [
+        "vidhvastakavacāṃ",
+        "rugṇagajavājirathadhvajām"
+      ],
+      "sent_text": "vidhvastakavacāṃ rugṇagajavājirathadhvajām",
+      "sent_raw": "_____________________",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0588-MBh, 3, 291-2870:1-5",
+      "sent_id": "210491",
+      "file": "Mahābhārata-0588-MBh, 3, 291-2870.conllu",
+      "m_count": 5,
+      "surface": "tvadvīryarūpasattvaujā",
+      "tok_pos": 0,
+      "tok_count": 5,
+      "surface_tokens": [
+        "tvadvīryarūpasattvaujā",
+        "dharmayukto",
+        "bhavet",
+        "sa",
+        "ca"
+      ],
+      "sent_text": "tvadvīryarūpasattvaujā dharmayukto bhavet sa ca",
+      "sent_raw": "tvad_vīrya_rūpa_sattva_ojāḥ_dharma_yuktaḥ_bhavet_saḥ_ca_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0544-MBh, 3, 247-2819:5-8",
+      "sent_id": "207350",
+      "file": "Mahābhārata-0544-MBh, 3, 247-2819.conllu",
+      "m_count": 4,
+      "surface": "samaloṣṭāśmakāñcanaḥ",
+      "tok_pos": 2,
+      "tok_count": 3,
+      "surface_tokens": [
+        "tulyanindāstutir",
+        "bhūtvā",
+        "samaloṣṭāśmakāñcanaḥ"
+      ],
+      "sent_text": "tulyanindāstutir bhūtvā samaloṣṭāśmakāñcanaḥ",
+      "sent_raw": "tulya_nindā_stutiḥ_bhūtvā_sama_loṣṭa_aśma_kāñcanaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0560-MBh, 3, 263-2837:5-8",
+      "sent_id": "208294",
+      "file": "Mahābhārata-0560-MBh, 3, 263-2837.conllu",
+      "m_count": 4,
+      "surface": "kuśalājaśamīlavaiḥ",
+      "tok_pos": 3,
+      "tok_count": 4,
+      "surface_tokens": [
+        "drakṣyantyāryasya",
+        "dhanyā",
+        "ye",
+        "kuśalājaśamīlavaiḥ"
+      ],
+      "sent_text": "drakṣyantyāryasya dhanyā ye kuśalājaśamīlavaiḥ",
+      "sent_raw": "drakṣyanti_āryasya_dhanyāḥ_ye_kuśa_lāja_śamī_lavaiḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0226-Rām, Ār, 40-1718:1-4",
+      "sent_id": "124677",
+      "file": "Rāmāyaṇa-0226-Rām, Ār, 40-1718.conllu",
+      "m_count": 4,
+      "surface": "madvadhodyataśastreṇa",
+      "tok_pos": 0,
+      "tok_count": 5,
+      "surface_tokens": [
+        "madvadhodyataśastreṇa",
+        "vinaṣṭaṃ",
+        "jīvitaṃ",
+        "ca",
+        "me"
+      ],
+      "sent_text": "madvadhodyataśastreṇa vinaṣṭaṃ jīvitaṃ ca me",
+      "sent_raw": "mad_vadha_udyata_śastreṇa_vinaṣṭam_jīvitam_ca_me_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0447-MBh, 3, 150-2683:4-7",
+      "sent_id": "199675",
+      "file": "Mahābhārata-0447-MBh, 3, 150-2683.conllu",
+      "m_count": 4,
+      "surface": "bālārkasadṛśadyuti",
+      "tok_pos": 2,
+      "tok_count": 3,
+      "surface_tokens": [
+        "apaśyat",
+        "prītijananaṃ",
+        "bālārkasadṛśadyuti"
+      ],
+      "sent_text": "apaśyat prītijananaṃ bālārkasadṛśadyuti",
+      "sent_raw": "apaśyat_prīti_jananam_bāla_arka_sadṛśa_dyuti_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0408-MBh, 3, 111-2628:5-8",
+      "sent_id": "197168",
+      "file": "Mahābhārata-0408-MBh, 3, 111-2628.conllu",
+      "m_count": 4,
+      "surface": "svādukāmaphalapradaiḥ",
+      "tok_pos": 1,
+      "tok_count": 2,
+      "surface_tokens": [
+        "nānāgulmalatopetaiḥ",
+        "svādukāmaphalapradaiḥ"
+      ],
+      "sent_text": "nānāgulmalatopetaiḥ svādukāmaphalapradaiḥ",
+      "sent_raw": "nānā_gulma_latā_upetaiḥ_svādu_kāma_phala_pradaiḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0340-MBh, 3, 43-2524:1-4",
+      "sent_id": "192022",
+      "file": "Mahābhārata-0340-MBh, 3, 43-2524.conllu",
+      "m_count": 4,
+      "surface": "sitābhrakūṭapratimāḥ",
+      "tok_pos": 0,
+      "tok_count": 3,
+      "surface_tokens": [
+        "sitābhrakūṭapratimāḥ",
+        "saṃhatāśca",
+        "yathopalāḥ"
+      ],
+      "sent_text": "sitābhrakūṭapratimāḥ saṃhatāśca yathopalāḥ",
+      "sent_raw": "sita_abhra_kūṭa_pratimāḥ_saṃhatāḥ_ca_yathā_upalāḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0102-Rām, Ay, 27-1196:1-4",
+      "sent_id": "117661",
+      "file": "Rāmāyaṇa-0102-Rām, Ay, 27-1196.conllu",
+      "m_count": 4,
+      "surface": "kuśakāśaśareṣīkā",
+      "tok_pos": 0,
+      "tok_count": 5,
+      "surface_tokens": [
+        "kuśakāśaśareṣīkā",
+        "ye",
+        "ca",
+        "kaṇṭakino",
+        "drumāḥ"
+      ],
+      "sent_text": "kuśakāśaśareṣīkā ye ca kaṇṭakino drumāḥ",
+      "sent_raw": "kuśa_kāśa_śara_iṣīkāḥ_ye_ca_kaṇṭakinaḥ_drumāḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0404-MBh, 3, 107-2624:1-4",
+      "sent_id": "196972",
+      "file": "Mahābhārata-0404-MBh, 3, 107-2624.conllu",
+      "m_count": 4,
+      "surface": "phalamūlāmbubhakṣo",
+      "tok_pos": 0,
+      "tok_count": 4,
+      "surface_tokens": [
+        "phalamūlāmbubhakṣo",
+        "'bhūt",
+        "sahasraṃ",
+        "parivatsarān"
+      ],
+      "sent_text": "phalamūlāmbubhakṣo 'bhūt sahasraṃ parivatsarān",
+      "sent_raw": "phala_mūla_ambu_bhakṣaḥ_abhūt_sahasram_parivatsarān_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0358-MBh, 3, 61-2539:1-4",
+      "sent_id": "193225",
+      "file": "Mahābhārata-0358-MBh, 3, 61-2539.conllu",
+      "m_count": 4,
+      "surface": "kiṃśukāśokabakulapuṃnāgair",
+      "tok_pos": 0,
+      "tok_count": 2,
+      "surface_tokens": [
+        "kiṃśukāśokabakulapuṃnāgair",
+        "upaśobhitam"
+      ],
+      "sent_text": "kiṃśukāśokabakulapuṃnāgair upaśobhitam",
+      "sent_raw": "kiṃśuka_aśoka_bakula_puṃnāgaiḥ_upaśobhitam_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0572-MBh, 3, 275-2852:2-5",
+      "sent_id": "209260",
+      "file": "Mahābhārata-0572-MBh, 3, 275-2852.conllu",
+      "m_count": 4,
+      "surface": "sadvṛttamārgasthe",
+      "tok_pos": 1,
+      "tok_count": 6,
+      "surface_tokens": [
+        "sādho",
+        "sadvṛttamārgasthe",
+        "śṛṇu",
+        "cedaṃ",
+        "vaco",
+        "mama"
+      ],
+      "sent_text": "sādho sadvṛttamārgasthe śṛṇu cedaṃ vaco mama",
+      "sent_raw": "sādho_sat_vṛtta_mārga_sthe_śṛṇu_ca_idam_vacaḥ_mama_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0322-MBh, 3, 25-2478:1-4",
+      "sent_id": "190536",
+      "file": "Mahābhārata-0322-MBh, 3, 25-2478.conllu",
+      "m_count": 4,
+      "surface": "mayūradātyūhacakorasaṃghās",
+      "tok_pos": 0,
+      "tok_count": 5,
+      "surface_tokens": [
+        "mayūradātyūhacakorasaṃghās",
+        "tasmin",
+        "vane",
+        "kānanakokilāś",
+        "ca"
+      ],
+      "sent_text": "mayūradātyūhacakorasaṃghās tasmin vane kānanakokilāś ca",
+      "sent_raw": "mayūra_dātyūha_cakora_saṃghāḥ_tasmin_vane_kānana_kokilāḥ_ca_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0348-MBh, 3, 51-1278:1-4",
+      "sent_id": "192614",
+      "file": "Mahābhārata-0348-MBh, 3, 51-1278.conllu",
+      "m_count": 4,
+      "surface": "hastyaśvarathaghoṣeṇa",
+      "tok_pos": 0,
+      "tok_count": 3,
+      "surface_tokens": [
+        "hastyaśvarathaghoṣeṇa",
+        "nādayanto",
+        "vasuṃdharām"
+      ],
+      "sent_text": "hastyaśvarathaghoṣeṇa nādayanto vasuṃdharām",
+      "sent_raw": "hasti_aśva_ratha_ghoṣeṇa_nādayantaḥ_vasuṃdharām_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0309-MBh, 3, 12-2465:1-4",
+      "sent_id": "189590",
+      "file": "Mahābhārata-0309-MBh, 3, 12-2465.conllu",
+      "m_count": 4,
+      "surface": "bhīmabāhubalotpiṣṭe",
+      "tok_pos": 0,
+      "tok_count": 4,
+      "surface_tokens": [
+        "bhīmabāhubalotpiṣṭe",
+        "vinaṣṭe",
+        "rākṣase",
+        "tataḥ"
+      ],
+      "sent_text": "bhīmabāhubalotpiṣṭe vinaṣṭe rākṣase tataḥ",
+      "sent_raw": "bhīma_bāhu_bala_utpiṣṭe_vinaṣṭe_rākṣase_tatas_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0443-MBh, 3, 146-2679:5-8",
+      "sent_id": "199200",
+      "file": "Mahābhārata-0443-MBh, 3, 146-2679.conllu",
+      "m_count": 4,
+      "surface": "dhātudrumamṛgāṇḍajaiḥ",
+      "tok_pos": 2,
+      "tok_count": 3,
+      "surface_tokens": [
+        "nānāvarṇadharaiś",
+        "citraṃ",
+        "dhātudrumamṛgāṇḍajaiḥ"
+      ],
+      "sent_text": "nānāvarṇadharaiś citraṃ dhātudrumamṛgāṇḍajaiḥ",
+      "sent_raw": "nānā_varṇa_dharaiḥ_citram_dhātu_druma_mṛga_aṇḍajaiḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0443-MBh, 3, 146-2679:1-4",
+      "sent_id": "199205",
+      "file": "Mahābhārata-0443-MBh, 3, 146-2679.conllu",
+      "m_count": 4,
+      "surface": "baddhaśrotramanaścakṣur",
+      "tok_pos": 0,
+      "tok_count": 2,
+      "surface_tokens": [
+        "baddhaśrotramanaścakṣur",
+        "jagāmāmitavikramaḥ"
+      ],
+      "sent_text": "baddhaśrotramanaścakṣur jagāmāmitavikramaḥ",
+      "sent_raw": "baddha_śrotra_manaḥ_cakṣūḥ_jagāma_amita_vikramaḥ_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0133-Rām, Ay, 58-1262:3-6",
+      "sent_id": "119434",
+      "file": "Rāmāyaṇa-0133-Rām, Ay, 58-1262.conllu",
+      "m_count": 4,
+      "surface": "putraśokabhayārditam",
+      "tok_pos": 2,
+      "tok_count": 3,
+      "surface_tokens": [
+        "ślāghayiṣyaty",
+        "upāsīnaḥ",
+        "putraśokabhayārditam"
+      ],
+      "sent_text": "ślāghayiṣyaty upāsīnaḥ putraśokabhayārditam",
+      "sent_raw": "ślāghayiṣyati_upāsīnaḥ_putra_śoka_bhaya_arditam_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0520-MBh, 3, 223-2791:1-4",
+      "sent_id": "205910",
+      "file": "Mahābhārata-0520-MBh, 3, 223-2791.conllu",
+      "m_count": 4,
+      "surface": "mahārhamālyābharaṇāṅgarāgā",
+      "tok_pos": 0,
+      "tok_count": 4,
+      "surface_tokens": [
+        "mahārhamālyābharaṇāṅgarāgā",
+        "bhartāram",
+        "ārādhaya",
+        "puṇyagandhā"
+      ],
+      "sent_text": "mahārhamālyābharaṇāṅgarāgā bhartāram ārādhaya puṇyagandhā",
+      "sent_raw": "mahārha_mālya_ābharaṇa_aṅgarāgā_bhartāram_ārādhaya_puṇya_gandhā_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0221-Rām, Ār, 35-1699:1-4",
+      "sent_id": "124471",
+      "file": "Rāmāyaṇa-0221-Rām, Ār, 35-1699.conllu",
+      "m_count": 4,
+      "surface": "dhanurvyāditadīptāsyaṃ",
+      "tok_pos": 0,
+      "tok_count": 3,
+      "surface_tokens": [
+        "dhanurvyāditadīptāsyaṃ",
+        "śarārciṣam",
+        "amarṣaṇam"
+      ],
+      "sent_text": "dhanurvyāditadīptāsyaṃ śarārciṣam amarṣaṇam",
+      "sent_raw": "dhanuḥ_vyādita_dīpta_āsyam_śara_arciṣam_amarṣaṇam_",
+      "api_status": 200
+    },
+    {
+      "id": "Rāmāyaṇa-0088-Rām, Ay, 13-1174:1-4",
+      "sent_id": "116885",
+      "file": "Rāmāyaṇa-0088-Rām, Ay, 13-1174.conllu",
+      "m_count": 4,
+      "surface": "śāradābhraghanaprakhyaṃ",
+      "tok_pos": 0,
+      "tok_count": 3,
+      "surface_tokens": [
+        "śāradābhraghanaprakhyaṃ",
+        "dīptaṃ",
+        "meruguhopamam"
+      ],
+      "sent_text": "śāradābhraghanaprakhyaṃ dīptaṃ meruguhopamam",
+      "sent_raw": "śārada_abhra_ghana_prakhyam_dīptam_meru_guhā_upamam_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0470-MBh, 3, 173-2710:1-5",
+      "sent_id": "201540",
+      "file": "Mahābhārata-0470-MBh, 3, 173-2710.conllu",
+      "m_count": 5,
+      "surface": "tvadarthayogaprabhavapradhānāḥ",
+      "tok_pos": 0,
+      "tok_count": 5,
+      "surface_tokens": [
+        "tvadarthayogaprabhavapradhānāḥ",
+        "samaṃ",
+        "kariṣyāma",
+        "parān",
+        "sametya"
+      ],
+      "sent_text": "tvadarthayogaprabhavapradhānāḥ samaṃ kariṣyāma parān sametya",
+      "sent_raw": "tvad_artha_yoga_prabhava_pradhānāḥ_samam_kariṣyāma_parān_sametya_",
+      "api_status": 200
+    },
+    {
+      "id": "Mahābhārata-0536-MBh, 3, 239-2810:1-4",
+      "sent_id": "206762",
+      "file": "Mahābhārata-0536-MBh, 3, 239-2810.conllu",
+      "m_count": 4,
+      "surface": "kuśacīrāmbaradharaḥ",
+      "tok_pos": 0,
+      "tok_count": 4,
+      "surface_tokens": [
+        "kuśacīrāmbaradharaḥ",
+        "paraṃ",
+        "niyamam",
+        "āsthitaḥ"
+      ],
+      "sent_text": "kuśacīrāmbaradharaḥ paraṃ niyamam āsthitaḥ",
+      "sent_raw": "kuśa_cīra_ambara_dharaḥ_param_niyamam_āsthitaḥ_",
+      "api_status": 200
+    }
+  ]
+}

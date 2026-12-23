@@ -12,7 +12,11 @@ Supports two complementary evaluation surfaces:
        - `drumam_once`: in-house `splitCompound()` binary heuristic (`drumam/src/drumam.js`)
        - `drumam_rec`: greedy recursive `splitCompound()` up to depth 8
        - `dharmamitra_e2e` / `dharmamitra_valid`: external DharmaMitra ByT5 (`unsandhied`)
-         from a committed snapshot JSON (offline/reproducible in CI).
+         on bare surfaces from a committed snapshot JSON (offline/reproducible in CI).
+       - `dharmamitra_context_e2e` / `dharmamitra_context_valid_sent` /
+         `dharmamitra_context_valid_slice`: external DharmaMitra ByT5 (`unsandhied`)
+         on full DCS sentence context (`# text`), sliced via a deterministic
+         non-oracle semi-global aligner (offline/reproducible in CI).
 """
 
 from __future__ import annotations
@@ -22,12 +26,16 @@ import csv
 import json
 import re
 import subprocess
+from collections.abc import Callable
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = REPO_ROOT / "teaching-pack" / "example_pack_manifest.json"
 DEFAULT_BENCH_PATH = REPO_ROOT / "samasacakra" / "top1000" / "data" / "sc_h7_dcs_sandhi_bench.tsv"
 DEFAULT_SNAPSHOT_PATH = REPO_ROOT / "samasacakra" / "top1000" / "data" / "sc_h7_dharmamitra_snapshot.json"
+DEFAULT_CONTEXT_SNAPSHOT_PATH = (
+    REPO_ROOT / "samasacakra" / "top1000" / "data" / "sc_h7_dharmamitra_context_snapshot.json"
+)
 DRUMAM_JS_PATH = REPO_ROOT / "drumam" / "src" / "drumam.js"
 
 _JUNK_RE = re.compile(r"[+/0-9]")
@@ -123,6 +131,128 @@ def parse_dharmamitra_raw(raw: str | None) -> tuple[list[str], bool]:
         if len(tok) <= 1 and tok.lower() != "a":
             return [], False
     return tokens, True
+
+
+def _align_skel(s: str) -> str:
+    """Sandhi-tolerant lowercase skeleton for non-oracle surface<->unsandhied alignment."""
+    s = s.lower()
+    s = re.sub(r"[ḥśṣs]", "s", s)
+    s = re.sub(r"[ṃṅñṇnm]", "m", s)
+    s = re.sub(r"[tdṭḍ]", "t", s)
+    s = re.sub(r"[pb]", "p", s)
+    s = re.sub(r"[kg]", "k", s)
+    s = re.sub(r"[cj]", "c", s)
+    s = s.replace("ā", "a").replace("ī", "i").replace("ū", "u")
+    s = s.replace("ṛ", "r").replace("ṝ", "r")
+    s = s.replace("ai", "e").replace("au", "o")
+    return s
+
+
+def _levenshtein(a: str, b: str) -> int:
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+        prev = cur
+    return prev[-1]
+
+
+def align_target_tokens(
+    surface_tokens: list[str],
+    tok_pos: int,
+    pred_tokens: list[str],
+) -> tuple[list[str], float]:
+    """Deterministically align `pred_tokens` to `surface_tokens[tok_pos]` (non-oracle).
+
+    Uses semi-global Levenshtein DP (free leading/trailing gaps over `surface_tokens`)
+    so dropped leading/trailing words in API output do not shift the target slice.
+    Never reads `gold_members`. Returns (aligned_tokens, normalized_similarity).
+    """
+    if not pred_tokens or not surface_tokens or not (0 <= tok_pos < len(surface_tokens)):
+        return [], 0.0
+    if len(surface_tokens) == 1:
+        target = _align_skel(surface_tokens[0])
+        joined = _align_skel("".join(pred_tokens))
+        sim = 1.0 - (_levenshtein(target, joined) / max(len(target), len(joined), 1))
+        return list(pred_tokens), round(sim, 4)
+
+    surf_chars: list[str] = []
+    surf_owner: list[int] = []
+    for idx, tok in enumerate(surface_tokens):
+        sk = _align_skel(tok)
+        surf_chars.extend(sk)
+        surf_owner.extend([idx] * len(sk))
+
+    pred_chars: list[str] = []
+    pred_owner: list[int] = []
+    for idx, tok in enumerate(pred_tokens):
+        sk = _align_skel(tok)
+        pred_chars.extend(sk)
+        pred_owner.extend([idx] * len(sk))
+
+    n, m = len(surf_chars), len(pred_chars)
+    if n == 0 or m == 0:
+        return [], 0.0
+
+    dp = [[0] * (m + 1) for _ in range(n + 1)]
+    bt = [[0] * (m + 1) for _ in range(n + 1)]  # 1=diag, 2=up(surf), 3=left(pred)
+    for j in range(1, m + 1):
+        dp[0][j] = j
+        bt[0][j] = 3
+    for i in range(1, n + 1):
+        dp[i][0] = 0
+        bt[i][0] = 2
+
+    for i in range(1, n + 1):
+        sc = surf_chars[i - 1]
+        for j in range(1, m + 1):
+            cost = 0 if sc == pred_chars[j - 1] else 1
+            best = dp[i - 1][j - 1] + cost
+            move = 1
+            if dp[i - 1][j] + 1 < best:
+                best = dp[i - 1][j] + 1
+                move = 2
+            if dp[i][j - 1] + 1 < best:
+                best = dp[i][j - 1] + 1
+                move = 3
+            dp[i][j] = best
+            bt[i][j] = move
+
+    end_i = min(range(n + 1), key=lambda idx: dp[idx][m])
+    i, j = end_i, m
+    votes: list[dict[int, int]] = [{} for _ in range(len(pred_tokens))]
+    while j > 0:
+        if i == 0:
+            j -= 1
+            continue
+        mv = bt[i][j]
+        if mv == 1:
+            so = surf_owner[i - 1]
+            po = pred_owner[j - 1]
+            votes[po][so] = votes[po].get(so, 0) + 1
+            i -= 1
+            j -= 1
+        elif mv == 2:
+            i -= 1
+        else:
+            j -= 1
+
+    selected: list[int] = []
+    for po, vd in enumerate(votes):
+        if not vd:
+            continue
+        best_so = max(vd.items(), key=lambda kv: (kv[1], -abs(kv[0] - tok_pos)))[0]
+        if best_so == tok_pos:
+            selected.append(po)
+
+    if not selected:
+        return [], 0.0
+    chosen = pred_tokens[min(selected) : max(selected) + 1]
+    target_sk = _align_skel(surface_tokens[tok_pos])
+    chosen_sk = _align_skel("".join(chosen))
+    sim = 1.0 - (_levenshtein(target_sk, chosen_sk) / max(len(target_sk), len(chosen_sk), 1))
+    return chosen, round(sim, 4)
 
 
 def run_drumam_split_compound(
@@ -263,9 +393,9 @@ def evaluate_items(
     return out
 
 
-def evaluate_sandhied_items(
+def _evaluate_sandhied_lookup(
     items: list[dict],
-    preds_by_id: dict[str, list[str]],
+    get_pred: Callable[[dict], list[str]],
 ) -> dict[str, dict]:
     """Score sandhied-form member predictions across all / m_eq_2 / m_eq_3 / m_ge_4."""
     buckets = {
@@ -279,7 +409,7 @@ def evaluate_sandhied_items(
         tp = fp = fn = em = first_ok = non_abstain = harm = 0
         for item in subset:
             gold_mem = item["gold_members"]
-            pred_mem = preds_by_id.get(item["id"], [])
+            pred_mem = get_pred(item)
             gold_b = member_boundaries(gold_mem)
             pred_b = member_boundaries(pred_mem)
             tp += len(gold_b & pred_b)
@@ -312,9 +442,32 @@ def evaluate_sandhied_items(
     return out
 
 
+def evaluate_sandhied_items(
+    items: list[dict],
+    preds_by_id: dict[str, list[str]],
+) -> dict[str, dict]:
+    """Score sandhied-form member predictions keyed by item `id`."""
+    return _evaluate_sandhied_lookup(items, lambda item: preds_by_id.get(item["id"], []))
+
+
+def evaluate_sandhied_items_by_key(
+    items: list[dict],
+    preds_by_key: dict[tuple[str, str], list[str]],
+) -> dict[str, dict]:
+    """Score sandhied-form member predictions keyed by `(id, surface)`.
+
+    Required on `sc_h7_dcs_sandhi_bench.tsv` because 6 CoNLL-U `span_id` keys
+    repeat across distinct sentences inside the same file (0 `(id, surface)` collisions).
+    """
+    return _evaluate_sandhied_lookup(
+        items, lambda item: preds_by_key.get((item["id"], item["surface"]), [])
+    )
+
+
 def evaluate_bench(
     bench_path: Path = DEFAULT_BENCH_PATH,
     snapshot_path: Path = DEFAULT_SNAPSHOT_PATH,
+    context_snapshot_path: Path = DEFAULT_CONTEXT_SNAPSHOT_PATH,
     drumam_js_path: Path = DRUMAM_JS_PATH,
 ) -> dict:
     """Run all offline predictors (uniform2, drumam_once, drumam_rec, dharmamitra) on bench."""
@@ -322,43 +475,100 @@ def evaluate_bench(
     surfaces = [x["surface"] for x in items]
     drumam_map = run_drumam_split_compound(surfaces, drumam_js_path=drumam_js_path)
 
+    seen_ids: dict[str, int] = {}
+    for x in items:
+        seen_ids[x["id"]] = seen_ids.get(x["id"], 0) + 1
+    duplicate_ids = sum(1 for c in seen_ids.values() if c > 1)
+
     uniform2_preds = {
-        x["id"]: [x["surface"][: len(x["surface"]) // 2], x["surface"][len(x["surface"]) // 2 :]]
+        (x["id"], x["surface"]): [x["surface"][: len(x["surface"]) // 2], x["surface"][len(x["surface"]) // 2 :]]
         for x in items
     }
-    drumam_once_preds = {x["id"]: drumam_map[x["surface"]]["once"] for x in items}
-    drumam_rec_preds = {x["id"]: drumam_map[x["surface"]]["rec"] for x in items}
+    drumam_once_preds = {(x["id"], x["surface"]): drumam_map[x["surface"]]["once"] for x in items}
+    drumam_rec_preds = {(x["id"], x["surface"]): drumam_map[x["surface"]]["rec"] for x in items}
 
     results: dict[str, dict] = {
-        "uniform2": evaluate_sandhied_items(items, uniform2_preds),
-        "drumam_once": evaluate_sandhied_items(items, drumam_once_preds),
-        "drumam_rec": evaluate_sandhied_items(items, drumam_rec_preds),
+        "uniform2": evaluate_sandhied_items_by_key(items, uniform2_preds),
+        "drumam_once": evaluate_sandhied_items_by_key(items, drumam_once_preds),
+        "drumam_rec": evaluate_sandhied_items_by_key(items, drumam_rec_preds),
     }
 
     if snapshot_path.exists():
         snap = json.loads(snapshot_path.read_text(encoding="utf-8"))
-        raw_by_id = {row["id"]: row.get("raw", "") for row in snap.get("items", [])}
-        dm_e2e_preds: dict[str, list[str]] = {}
+        raw_by_key = {(row["id"], row.get("surface", "")): row.get("raw", "") for row in snap.get("items", [])}
+        dm_e2e_preds: dict[tuple[str, str], list[str]] = {}
         valid_items: list[dict] = []
         for x in items:
-            toks, ok = parse_dharmamitra_raw(raw_by_id.get(x["id"]))
-            dm_e2e_preds[x["id"]] = toks
+            key = (x["id"], x["surface"])
+            toks, ok = parse_dharmamitra_raw(raw_by_key.get(key))
+            dm_e2e_preds[key] = toks
             if ok:
                 valid_items.append(x)
-        results["dharmamitra_e2e"] = evaluate_sandhied_items(items, dm_e2e_preds)
-        results["dharmamitra_valid"] = evaluate_sandhied_items(valid_items, dm_e2e_preds)
+        results["dharmamitra_e2e"] = evaluate_sandhied_items_by_key(items, dm_e2e_preds)
+        results["dharmamitra_valid"] = evaluate_sandhied_items_by_key(valid_items, dm_e2e_preds)
 
-    return {
+    context_diag: dict[str, int] | None = None
+    if context_snapshot_path.exists():
+        ctx_snap = json.loads(context_snapshot_path.read_text(encoding="utf-8"))
+        ctx_by_key = {(row["id"], row.get("surface", "")): row for row in ctx_snap.get("items", [])}
+        ctx_e2e_preds: dict[tuple[str, str], list[str]] = {}
+        valid_sent_items: list[dict] = []
+        valid_slice_items: list[dict] = []
+        aligned_nonempty = 0
+        align_abstentions = 0
+        for x in items:
+            key = (x["id"], x["surface"])
+            rec = ctx_by_key.get(key)
+            if rec is None:
+                ctx_e2e_preds[key] = []
+                continue
+            sent_toks, ok = parse_dharmamitra_raw(rec.get("sent_raw"))
+            if not ok:
+                ctx_e2e_preds[key] = []
+                continue
+            valid_sent_items.append(x)
+            aligned, sim = align_target_tokens(
+                rec.get("surface_tokens", []), int(rec.get("tok_pos", -1)), sent_toks
+            )
+            ctx_e2e_preds[key] = aligned
+            if aligned:
+                aligned_nonempty += 1
+            else:
+                align_abstentions += 1
+            if aligned and sim >= 0.5:
+                valid_slice_items.append(x)
+        results["dharmamitra_context_e2e"] = evaluate_sandhied_items_by_key(items, ctx_e2e_preds)
+        results["dharmamitra_context_valid_sent"] = evaluate_sandhied_items_by_key(
+            valid_sent_items, ctx_e2e_preds
+        )
+        results["dharmamitra_context_valid_slice"] = evaluate_sandhied_items_by_key(
+            valid_slice_items, ctx_e2e_preds
+        )
+        context_diag = {
+            "valid_sent": len(valid_sent_items),
+            "invalid_sent": len(items) - len(valid_sent_items),
+            "aligned_nonempty": aligned_nonempty,
+            "aligned_sim_ge_05": len(valid_slice_items),
+            "alignment_abstentions": align_abstentions,
+        }
+
+    report: dict = {
         "bench_path": str(bench_path),
         "n_total": len(items),
+        "duplicate_bench_ids": duplicate_ids,
+        "keying": "(id, surface)",
         "models": results,
     }
+    if context_diag is not None:
+        report["context_diagnostics"] = context_diag
+    return report
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="SC-H7 compound-boundary eval.")
     parser.add_argument("--bench", type=Path, nargs="?", const=DEFAULT_BENCH_PATH, default=None, help="Evaluate true-surface sandhied compound benchmark TSV.")
-    parser.add_argument("--snapshot", type=Path, default=DEFAULT_SNAPSHOT_PATH, help="DharmaMitra snapshot JSON for --bench mode.")
+    parser.add_argument("--snapshot", type=Path, default=DEFAULT_SNAPSHOT_PATH, help="Bare-token DharmaMitra snapshot JSON for --bench mode.")
+    parser.add_argument("--context-snapshot", type=Path, default=DEFAULT_CONTEXT_SNAPSHOT_PATH, help="Full-sentence DharmaMitra snapshot JSON for --bench mode.")
     parser.add_argument("--json", type=Path, default=None, help="Optional JSON output path in --bench mode.")
     parser.add_argument("--preds", type=Path, default=None, help="Optional predictions JSON.")
     parser.add_argument("--dcs-conllu", type=Path, default=None, help="Optional dcs-conllu file or directory (local-only; never gates in CI).")
@@ -367,7 +577,11 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.bench is not None:
-        report = evaluate_bench(bench_path=args.bench, snapshot_path=args.snapshot)
+        report = evaluate_bench(
+            bench_path=args.bench,
+            snapshot_path=args.snapshot,
+            context_snapshot_path=args.context_snapshot,
+        )
         if args.json is not None:
             args.json.parent.mkdir(parents=True, exist_ok=True)
             args.json.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

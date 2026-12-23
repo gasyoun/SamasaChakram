@@ -127,11 +127,13 @@ python scripts/check_repo_truth.py        # REPO TRUTH CHECK: PASS
 | [KLAMMERDIAGRAMM_LEITAN_SAMASA_COMPARISON.md](https://github.com/gasyoun/SamasaChakram/blob/main/KLAMMERDIAGRAMM_LEITAN_SAMASA_COMPARISON.md) | сличение системы рисунка с конспектом Лейтан, шесть голосований D1–D6 |
 | [leitan/](https://github.com/gasyoun/SamasaChakram/tree/main/leitan) | текстовая вычитка конспекта и [письмо-запрос рецензии](https://github.com/gasyoun/SamasaChakram/blob/main/leitan/LEITAN_REVIEW_REQUEST_DRAFT_16.07.26.md), отправленное 16-07-2026 |
 | [docs/](https://github.com/gasyoun/SamasaChakram/tree/main/docs) | источник Pages: [index.html](https://github.com/gasyoun/SamasaChakram/blob/main/docs/index.html), [samasa-indexes.html](https://github.com/gasyoun/SamasaChakram/blob/main/docs/samasa-indexes.html) (указатели классификации и материалов, H8638), [llms.txt](https://github.com/gasyoun/SamasaChakram/blob/main/docs/llms.txt), уроки, указатель §§, два DOCX конспекта и приложения |
-| [docs/adr/](https://github.com/gasyoun/SamasaChakram/tree/main/docs/adr) | [0001](https://github.com/gasyoun/SamasaChakram/blob/main/docs/adr/0001-leitan-source-and-editorial-differences.md) — конспект как главный источник; [0002](https://github.com/gasyoun/SamasaChakram/blob/main/docs/adr/0002-corpus-frequency-and-wheel-labels.md) — корпусная доля только по точной метке; [0003](https://github.com/gasyoun/SamasaChakram/blob/main/docs/adr/0003-corpus-share-band-scale.md) — новые полосы 20/10/5/1 % и цвет класса |
+| [docs/adr/](https://github.com/gasyoun/SamasaChakram/tree/main/docs/adr) | [0001](https://github.com/gasyoun/SamasaChakram/blob/main/docs/adr/0001-leitan-source-and-editorial-differences.md) — конспект как главный источник; [0002](https://github.com/gasyoun/SamasaChakram/blob/main/docs/adr/0002-corpus-frequency-and-wheel-labels.md) — корпусная доля только по точной метке; [0003](https://github.com/gasyoun/SamasaChakram/blob/main/docs/adr/0003-corpus-share-band-scale.md) — полосы 20/10/5/1 % и цвет класса; [0004](https://github.com/gasyoun/SamasaChakram/blob/main/docs/adr/0004-compound-forms-and-attestations.md) — общая форма и разбор употребления; [0005](https://github.com/gasyoun/SamasaChakram/blob/main/docs/adr/0005-static-lessons-and-corpus-indexes.md) — статические уроки и индексы; [0006](https://github.com/gasyoun/SamasaChakram/blob/main/docs/adr/0006-type-order-priors.md) — качественный порядок типов; [0007](https://github.com/gasyoun/SamasaChakram/blob/main/docs/adr/0007-semantic-hint-zero-harm-policy.md) — нулевой вред подсказок (`D-6`); [0008](https://github.com/gasyoun/SamasaChakram/blob/main/docs/adr/0008-canonical-db-anchor-and-sublist.md) — якорь Лейтан и редакторский суб-список (`D-5`) |
+| [papers/](https://github.com/gasyoun/SamasaChakram/tree/main/papers) | черновик статьи ACL/EMNLP (XeLaTeX + BibTeX, 11 стр., `PR #224`) |
+| [docs/ROADMAP_2026_2027.md](https://github.com/gasyoun/SamasaChakram/blob/main/docs/ROADMAP_2026_2027.md) | живая дорожная карта: закрытые волны декабря 2026, `#198`, атлас M2 (`v2.0.0`), тренажёр M3 (`v2.1.0`), линия `W5` и внешние ожидания |
 | [drumam/](https://github.com/gasyoun/SamasaChakram/tree/main/drumam) и [docs/drumam/](https://github.com/gasyoun/SamasaChakram/tree/main/docs/drumam) | исходник дерева решений, данные, архив версий; [диаграммы](https://github.com/gasyoun/SamasaChakram/tree/main/docs/drumam/diagrams) |
 | [teaching-pack/](https://github.com/gasyoun/SamasaChakram/tree/main/teaching-pack) | [EXAMPLE_PACK.md](https://github.com/gasyoun/SamasaChakram/blob/main/teaching-pack/EXAMPLE_PACK.md), манифест, проверочные canary и печатные/браузерные доказательства |
 | [reports/](https://github.com/gasyoun/SamasaChakram/tree/main/reports) | аудиты и отчёты, в т.ч. [LEITAN_COVERAGE_AUDIT_15-12-2026.md](https://github.com/gasyoun/SamasaChakram/blob/main/reports/LEITAN_COVERAGE_AUDIT_15-12-2026.md), [DRUMAM_HINT_COVERAGE_23-12-2026.md](https://github.com/gasyoun/SamasaChakram/blob/main/reports/DRUMAM_HINT_COVERAGE_23-12-2026.md), [SC_H7_DHARMAMITRA_CONTEXT_2026-12-23.md](https://github.com/gasyoun/SamasaChakram/blob/main/reports/SC_H7_DHARMAMITRA_CONTEXT_2026-12-23.md), [SC_H1_DEPNECTI_BLOCKED_2026-12-23.md](https://github.com/gasyoun/SamasaChakram/blob/main/reports/SC_H1_DEPNECTI_BLOCKED_2026-12-23.md) |
-| [CONTEXT.md](https://github.com/gasyoun/SamasaChakram/blob/main/CONTEXT.md) | глоссарий предметной области (samāsa, vigraha, pradhāna, класс/семейство/лепесток, измеренная доля/оценка) |
+| [CONTEXT.md](https://github.com/gasyoun/SamasaChakram/blob/main/CONTEXT.md) | глоссарий предметной области (samāsa, vigraha, pradhāna, класс/семейство/лепесток, сравнительный атлас, учебный пример/цитата, вредная подсказка, измеренная доля/оценка) |
 | [CHANGELOG.md](https://github.com/gasyoun/SamasaChakram/blob/main/CHANGELOG.md), [changelog_queue/](https://github.com/gasyoun/SamasaChakram/tree/main/changelog_queue), [SECURITY.md](https://github.com/gasyoun/SamasaChakram/blob/main/SECURITY.md), [.ai_state.md](https://github.com/gasyoun/SamasaChakram/blob/main/.ai_state.md), [AGENTS.md](https://github.com/gasyoun/SamasaChakram/blob/main/AGENTS.md) | release-notes, очередь записей, политика безопасности, журнал сессий и инструкции для агентов |
 
 ## Происхождение и правила
@@ -155,9 +157,14 @@ python scripts/check_repo_truth.py        # REPO TRUTH CHECK: PASS
 
 Жив с 16-07-2026: консолидация H1010 → колесо H1016 → деванагари H1017 → постер H1021 →
 Pages H1036 → пилот H8573 → встроенный квиз #40 → релиз **`v1.0.0`** (#207) →
-волны Astra 6.3 W1–W3 (`#218`–`#222`: 43/58 точных пластин, `SC-H5` Lorenz SVG, `SC-H7`
+волны Astra 6.3 (`#218`–`#224`: 43/58 точных пластин, `SC-H5` Lorenz SVG, `SC-H7`
 контекстный DharmaMitra, сверка §§ Лейтана `51+16+8=75`, MW-лексикон W1.2 с `71.0%`
-покрытием и `0` вреда). Текущие релизы — в
+покрытием и `0` вреда, truth pass `W4.2`, черновик статьи `papers/`). Дорожная карта
+обновлена 23-12-2026 ([ROADMAP_2026_2027.md](https://github.com/gasyoun/SamasaChakram/blob/main/docs/ROADMAP_2026_2027.md)):
+следующие шаги — релиз **`v1.1.0`** и ретро (`#198`) → сравнительный атлас M2
+(**`v2.0.0`**, 43→58/58 + `#37`) → тренажёр Drumam M3 (**`v2.1.0`**); параллельно
+линия `W5` (харнессы Sitting A/B, подготовка подачи статьи, `DepNeCTI` `BLOCKED`).
+Текущие релизы — в
 [CHANGELOG.md](https://github.com/gasyoun/SamasaChakram/blob/main/CHANGELOG.md) и на
 [странице релизов](https://github.com/gasyoun/SamasaChakram/releases).
 

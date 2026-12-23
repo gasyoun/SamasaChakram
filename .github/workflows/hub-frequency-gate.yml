@@ -10,11 +10,12 @@ on:
     paths:
       - 'docs/SAMASA_KNOWLEDGE_HUB.md'
 
+permissions:
+  contents: read
+
 jobs:
   frequency-gate:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -22,13 +23,16 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.11"
+          python-version: "3.12"
 
       - name: Install hash-pinned test dependencies
         run: python -m pip install --require-hashes -r requirements-test.txt
 
       - name: Run build_frequency.py
         run: python samasacakra/build_frequency.py
+
+      - name: Assert generated frequency page is committed and byte-current
+        run: git diff --exit-code -- docs/chastotnosti/index.html
 
       - name: Run check_frequency.py
         run: python samasacakra/check_frequency.py

@@ -19,7 +19,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -29,9 +31,25 @@ ROOT = Path(__file__).resolve().parent.parent
 KD = ROOT / "klammerdiagramm"
 BUILDER = KD / "build_klammerdiagramm.py"
 TAXONOMY = ROOT / "samasacakra" / "samasacakra-taxonomy.json"
-CHROME = Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe")
-EDGE = Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
-BROWSER = CHROME if CHROME.is_file() else EDGE
+def _find_browser() -> Path | None:
+    env_bin = os.environ.get("CHROME_BIN")
+    if env_bin and Path(env_bin).is_file():
+        return Path(env_bin)
+    for name in ("google-chrome", "chromium", "chromium-browser", "chrome", "msedge"):
+        found = shutil.which(name)
+        if found:
+            return Path(found)
+    for fallback in (
+        Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe"),
+        Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
+        Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"),
+    ):
+        if fallback.is_file():
+            return fallback
+    return None
+
+
+BROWSER = _find_browser()
 
 # (leaf_id, slug, tokens, leitan_line, extra_note)
 PLATES: list[tuple[str, str, list[str], int, str]] = [
@@ -114,7 +132,7 @@ def render_pngs_playwright(pairs: list[tuple[Path, Path]]) -> None:
 
     with sync_playwright() as p:
         launch_kwargs = {"headless": True}
-        if BROWSER.is_file():
+        if BROWSER is not None and BROWSER.is_file():
             launch_kwargs["executable_path"] = str(BROWSER)
         browser = p.chromium.launch(**launch_kwargs)
         page = browser.new_page(viewport={"width": 1100, "height": 760})
@@ -168,8 +186,8 @@ def main(argv: list[str] | None = None) -> int:
             render_pngs_playwright(png_pairs)
             print(f"ok  rendered {len(png_pairs)} PNGs via Playwright Chromium")
         except ImportError:
-            if not BROWSER.is_file():
-                print(f"FAIL: neither Playwright nor headless browser found ({CHROME}, {EDGE})", file=sys.stderr)
+            if BROWSER is None or not BROWSER.is_file():
+                print("FAIL: neither Playwright nor headless browser found (set CHROME_BIN or install Chrome/Edge/Chromium)", file=sys.stderr)
                 return 1
             for html_path, png_path in png_pairs:
                 screenshot_png(html_path, png_path)

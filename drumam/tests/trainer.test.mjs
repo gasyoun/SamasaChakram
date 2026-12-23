@@ -81,7 +81,7 @@ function boot(file, exportLine = '') {
   sandbox.globalThis = sandbox;
   const ctx = vm.createContext(sandbox);
   const html = fs.readFileSync(file, 'utf8');
-  const m = html.match(/<script>([\s\S]*?)<\/script>/);
+  const m = html.match(/<script>([\s\S]*?)<\/script>/i);
   if (!m) throw new Error('no inline <script> found in ' + file);
   vm.runInContext(m[1] + exportLine, ctx, { filename: file });
   return ctx;

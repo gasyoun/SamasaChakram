@@ -67,7 +67,7 @@ const sandbox = {
 sandbox.globalThis = sandbox;
 const ctx = vm.createContext(sandbox);
 const html = fs.readFileSync(PAGE, 'utf8');
-const m = html.match(/<script>([\s\S]*?)<\/script>/);
+const m = html.match(/<script>([\s\S]*?)<\/script>/i);
 if (!m) throw new Error('no inline <script> found in ' + PAGE);
 vm.runInContext(
   m[1] + '\n;globalThis.__A = {ATTESTED_SPLITS, getWordHints, firstMemberOf};',

@@ -28,6 +28,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -36,7 +37,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DRUMAM_JS = ROOT / "drumam" / "src" / "drumam.js"
-DEFAULT_MW = Path(r"C:/Users/COMPUTER/Documents/GitHub/csl-orig/v02/mw/mw.txt")
+DEFAULT_MW = Path(os.environ.get("CSL_ORIG_MW") or (ROOT.parent / "csl-orig" / "v02" / "mw" / "mw.txt"))
 OUT_JS = ROOT / "drumam" / "src" / "w12_mw_lexicon.js"
 OUT_MANIFEST = ROOT / "drumam" / "src" / "w12_mw_lexicon_manifest.json"
 

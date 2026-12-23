@@ -91,7 +91,7 @@ function boot() {
   sandbox.globalThis = sandbox;
   const c = vm.createContext(sandbox);
   const html = fs.readFileSync(PAGE, 'utf8');
-  const m = html.match(/<script>([\s\S]*?)<\/script>/);
+  const m = html.match(/<script>([\s\S]*?)<\/script>/i);
   if (!m) throw new Error('no inline <script> found in ' + PAGE);
   vm.runInContext(m[1], c, { filename: PAGE });
   ctx = c;
@@ -185,7 +185,7 @@ function caseScreenProblem(word) {
 // A shadowed duplicate top-level `var` (the original bug: a second
 // UTTARAPADA_MARKERS silently replaced the first with incompatible keys).
 function duplicateTopLevelVars() {
-  const script = fs.readFileSync(PAGE, 'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
+  const script = fs.readFileSync(PAGE, 'utf8').match(/<script>([\s\S]*?)<\/script>/i)[1];
   const seen = new Map();
   for (const line of script.split(/\r?\n/)) {
     const m = line.match(/^var (\w+)/);

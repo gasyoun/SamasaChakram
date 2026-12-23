@@ -111,7 +111,7 @@ const doc = {
   addEventListener: () => {},
 };
 
-const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/);
+const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/i);
 assert.ok(scriptMatch, 'missing inline <script>');
 vm.runInNewContext(scriptMatch[1], { document: doc, window: {}, console });
 

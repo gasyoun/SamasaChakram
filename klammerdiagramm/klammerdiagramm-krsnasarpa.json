@@ -1,0 +1,18 @@
+{
+  "tokens": [
+    "kṛṣṇa",
+    "sarpaḥ"
+  ],
+  "II_START": 1,
+  "trailing_hyphen": false,
+  "nodes": [
+    [
+      "A",
+      0,
+      1,
+      167
+    ]
+  ],
+  "title": "Klammerdiagramm — kṛṣṇasarpaḥ",
+  "desc": "Exact-word Klammerdiagramm for kṛṣṇasarpaḥ (kṛṣṇaś cāsau sarpaś ca, 'чёрная змея') — viśeṣaṇapūrvapada-karmadhāraya (export typo kraṣṇasarpaḥ on L322) (Month-2 Atlas batch M2-B1). Analysis source: leitan/leitan-samasa-konspekt-export-15-07-2026.txt L322 and samasacakra-taxonomy.json leaf visesanapurvapada."
+}

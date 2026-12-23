@@ -56,17 +56,25 @@ def load_diagram(fname):
 
 
 def atlas_pilot_payload(config, pack, meta, diagram_for):
-    """Bind one pilot comparison to existing editorial records, never citations."""
-    revision = config["source_revision"]
-    choices = config["choices"]
-    rows = [config["anchor"], *choices]
-    if config["stage"] != "editorial-pilot" or not re.fullmatch(r"[0-9a-f]{40}", revision) or not revision.strip("0"):
-        raise ValueError("atlas: expected an editorial pilot and a pinned source revision")
-    if len(choices) != 3 or len({row["id"] for row in rows}) != 4:
-        raise ValueError("atlas: expected three different neighbours, excluding the anchor")
+    """Bind editorial comparisons to MG-approved teaching-pack records, never citations."""
+    entries = config.get("comparisons")
+    if entries is None:
+        entries = [{
+            "source_revision": config["source_revision"],
+            "anchor": config["anchor"],
+            "choices": config["choices"],
+        }]
+    stage = config["stage"]
+    if stage not in ("editorial-pilot", "month2-batch1") or not entries:
+        raise ValueError("atlas: expected a recognised stage and at least one comparison")
+    default_revision = config.get("source_revision", "")
+    default_anchor = config.get("default_anchor") or entries[0]["anchor"]["id"]
 
-    payload = []
-    for position, row in enumerate(rows):
+    cards = {}
+    comparisons = {}
+    card_indices = {}
+
+    def load_card(row, revision):
         lid, record_id = row["id"], row["record"]
         if not re.fullmatch(r"[a-z0-9-]+", lid):
             raise ValueError(f"atlas: invalid wheel leaf key {lid!r}")
@@ -76,9 +84,12 @@ def atlas_pilot_payload(config, pack, meta, diagram_for):
             raise ValueError(f"atlas: {lid} needs one approved teaching-pack record and a wheel leaf")
         record = matches[0]
         expansion = record["analytical_expansion"]
-        if (card["ex"] != row["example"] or card["vigraha"] != row["vigraha"]
+        vigraha = card["vigraha"]
+        if (card["ex"] != row["example"] or vigraha != row["vigraha"]
                 or record["aligned_translation"]["text"] != card["ru"]
-                or not (expansion == card["vigraha"] or expansion.startswith(card["vigraha"] + " ("))):
+                or not (expansion == vigraha
+                        or expansion.startswith(vigraha + " (")
+                        or expansion.endswith(f"({vigraha})"))):
             raise ValueError(f"atlas: example, vigraha or translation changed for {lid}")
 
         diagram = row["diagram"]
@@ -89,10 +100,10 @@ def atlas_pilot_payload(config, pack, meta, diagram_for):
         plate = diagram_for(diagram)
         if f'<div class="dwrap">{plate}</div>' not in card["diagram"] or plate.count("<svg ") != 1:
             raise ValueError(f"atlas: expected the leaf's own example diagram for {lid}")
-        # The base card and the comparison can both show this plate. Avoid
-        # duplicate SVG IDs (notably the hatch pattern) in the HTML document.
+        idx = card_indices.setdefault(lid, len(card_indices))
+        # The base card and comparison table can both show this plate. Isolate SVG IDs per card.
         for sid in set(re.findall(r'\bid="([A-Za-z][\w-]*)"', plate)):
-            new_id = f"atlas-{position}-{sid}"
+            new_id = f"atlas-{idx}-{sid}"
             plate = plate.replace(f'id="{sid}"', f'id="{new_id}"').replace(f'url(#{sid})', f'url(#{new_id})')
 
         surface, surface_deva = card["ex"], card["ex_d"]
@@ -110,22 +121,47 @@ def atlas_pilot_payload(config, pack, meta, diagram_for):
         line = row["source_line"]
         if type(line) is not int or line < 1:
             raise ValueError(f"atlas: missing teaching-pack locator for {lid}")
-        comparison = {}
-        if position:
-            comparison = {field: row[field].strip() for field in ("similarity", "difference")}
-            if not all(comparison.values()):
-                raise ValueError(f"atlas: incomplete comparison for {lid}")
-
-        payload.append({
+        built = {
             "id": lid, "name": card["name"], "class": card["class"],
             "surface": surface, "surface_deva": surface_deva,
-            "vigraha": card["vigraha"], "vigraha_deva": card["vigraha_d"],
+            "vigraha": vigraha, "vigraha_deva": card["vigraha_d"],
             "translation": card["ru"], "diagram": plate,
             "restored": restored, "restored_deva": restored_deva,
             "source": f"https://github.com/gasyoun/SamasaChakram/blob/{revision}/teaching-pack/EXAMPLE_PACK.md#L{line}",
-            **comparison,
-        })
-    return {"stage": config["stage"], "anchor": payload[0], "choices": payload[1:]}
+        }
+        if lid in cards and cards[lid] != built:
+            raise ValueError(f"atlas: conflicting card definitions for {lid}")
+        cards[lid] = built
+        return lid
+
+    for entry in entries:
+        revision = entry.get("source_revision") or default_revision
+        if not re.fullmatch(r"[0-9a-f]{40}", revision) or not revision.strip("0"):
+            raise ValueError("atlas: expected a pinned 40-hex source revision")
+        choices = entry["choices"]
+        rows = [entry["anchor"], *choices]
+        if len(choices) != 3 or len({row["id"] for row in rows}) != 4:
+            raise ValueError("atlas: expected three different neighbours, excluding the anchor")
+        anchor_id = load_card(entry["anchor"], revision)
+        if anchor_id in comparisons:
+            raise ValueError(f"atlas: duplicate anchor {anchor_id!r}")
+        choice_list = []
+        for row in choices:
+            cid = load_card(row, revision)
+            comparison = {field: row[field].strip() for field in ("similarity", "difference")}
+            if not all(comparison.values()):
+                raise ValueError(f"atlas: incomplete comparison for {cid}")
+            choice_list.append({"id": cid, **comparison})
+        comparisons[anchor_id] = choice_list
+
+    if default_anchor not in comparisons:
+        raise ValueError(f"atlas: default anchor {default_anchor!r} is missing from comparisons")
+    return {
+        "stage": stage,
+        "default_anchor": default_anchor,
+        "cards": cards,
+        "comparisons": comparisons,
+    }
 
 
 CX = CY = 560
@@ -696,7 +732,7 @@ body.deva .atlas-deva { display:block; }
       <span class="goto">открыть →</span>
     </a>
     <a class="kevalachip" href="#k=__ATLAS_ANCHOR__" id="atlas-entry">
-      <span><b>Сравнительный атлас</b> · пробное сопоставление</span>
+      <span><b>Сравнительный атлас</b> · __ATLAS_COUNT__ из 58 карточек</span>
       <span class="goto">открыть →</span>
     </a>
     <div class="freqbar" role="group" aria-label="частотный слой">
@@ -871,14 +907,16 @@ function atlasPair(left, right) {
   return table;
 }
 function mountAtlas(id) {
-  const active = id === STUDENT_ATLAS.anchor.id;
+  const choices = STUDENT_ATLAS.comparisons[id];
+  const active = Boolean(choices);
   document.querySelector('main').classList.toggle('atlas-active', active);
   if (!active) return;
+  const anchor = STUDENT_ATLAS.cards[id];
   const section = atlasElement('section', '', 'atlas');
   section.setAttribute('aria-labelledby', 'atlas-heading');
   const heading = atlasElement('h3', 'Сравнить подтипы');
   heading.id = 'atlas-heading'; heading.tabIndex = -1;
-  section.append(heading, atlasElement('p', 'Пилот сравнения. Это учебные разборы, не корпусные цитаты.', 'atlas-status'));
+  section.append(heading, atlasElement('p', 'Проверенные учебные разборы (не корпусные цитаты).', 'atlas-status'));
   const options = atlasElement('div', '', 'atlas-options');
   options.setAttribute('role', 'group');
   options.setAttribute('aria-label', 'Выберите второй подтип');
@@ -887,15 +925,24 @@ function mountAtlas(id) {
   const result = atlasElement('div');
   result.id = 'atlas-result';
   const buttons = [];
-  STUDENT_ATLAS.choices.forEach(card => {
+  choices.forEach(item => {
+    const card = STUDENT_ATLAS.cards[item.id];
     const b = atlasElement('button', card.name + ' · ' + card.class);
     b.type = 'button';
     b.setAttribute('aria-controls', result.id);
     b.setAttribute('aria-pressed', 'false');
-    b.append(atlasElement('small', card.similarity));
+    b.append(atlasElement('small', item.similarity));
     b.addEventListener('click', () => {
       buttons.forEach(button => button.setAttribute('aria-pressed', String(button === b)));
-      result.replaceChildren(atlasPair(STUDENT_ATLAS.anchor, card), atlasElement('p', 'Решающее различие: ' + card.difference));
+      const nodes = [atlasPair(anchor, card), atlasElement('p', 'Решающее различие: ' + item.difference)];
+      if (STUDENT_ATLAS.comparisons[card.id]) {
+        const jump = atlasElement('p');
+        const link = atlasElement('a', 'Открыть сравнения для ' + card.name + ' →');
+        link.href = '#k=' + card.id;
+        jump.append(link);
+        nodes.push(jump);
+      }
+      result.replaceChildren(...nodes);
       status.textContent = 'Показано сравнение: ' + card.name + '.';
     });
     buttons.push(b); options.append(b);
@@ -911,7 +958,7 @@ const atlasEntry = document.getElementById('atlas-entry');
 atlasEntry.addEventListener('click', ev => {
   if (ev.button !== 0 || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
   if (location.hash === atlasEntry.hash) {
-    if (!document.getElementById('atlas-heading')) openCard(STUDENT_ATLAS.anchor.id, null);
+    if (!document.getElementById('atlas-heading')) openCard(STUDENT_ATLAS.default_anchor, null);
     focusAtlasHeading();
   } else {
     focusAtlasAfterRoute = true; // normal fragment navigation still creates a history entry
@@ -1015,7 +1062,8 @@ BANDLEGEND = "".join(
     for b in FREQ["bands"])
 html = (html.replace("__B64__", b64).replace("__B64I__", b64i).replace("__B64D__", b64d)
         .replace("__GAL__", GALLERY_URL).replace("__META__", meta_json)
-        .replace("__ATLAS__", atlas_json).replace("__ATLAS_ANCHOR__", atlas["anchor"]["id"])
+        .replace("__ATLAS__", atlas_json).replace("__ATLAS_ANCHOR__", atlas["default_anchor"])
+        .replace("__ATLAS_COUNT__", str(len(atlas["comparisons"])))
         .replace("__SVG__", svg_inline).replace("__ALIAS__", json.dumps(ALIAS, ensure_ascii=False))
         .replace("__BANDNOTE__", FREQ["band_note"]).replace("__BANDLEGEND__", BANDLEGEND))
 # The wheel in the repo keeps the canonical absolute Pages href; the Pages copy

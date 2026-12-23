@@ -1,0 +1,18 @@
+{
+  "tokens": [
+    "su",
+    "magadham"
+  ],
+  "II_START": 1,
+  "trailing_hyphen": false,
+  "nodes": [
+    [
+      "A",
+      0,
+      1,
+      150
+    ]
+  ],
+  "title": "Klammerdiagramm — sumagadham",
+  "desc": "Exact-word Klammerdiagramm for sumagadham (magadhānāṃ samṛddhiḥ, 'процветание Магадхи') — avyayībhāva (samṛddhi) (Month-2 Atlas batch M2-B1). Analysis source: leitan/leitan-samasa-konspekt-export-15-07-2026.txt L728 and samasacakra-taxonomy.json leaf samrddhi."
+}

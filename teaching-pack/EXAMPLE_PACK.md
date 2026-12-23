@@ -6,11 +6,11 @@ _Generated from `example_pack_manifest.json` — do not hand-edit; run `python s
 
 ## Scope & coverage
 
-- **Includes**: All 38 registered klammerdiagramm render configs (config + SVG + HTML, plus PNG where rendered) as the rendered reading subset, cross-linked to their samasacakra-taxonomy.json leaves where the leaf example matches the rendered compound.
-- **Coverage**: rendered_examples = 38 · taxonomy_leaves = 58 · taxonomy_leaves_with_diagram_link = 26 · family_illustration_links = 0 · correction_canaries = 3
-- **No quota**: No example count, lesson count or effectiveness threshold is invented here; coverage is exactly what the repository renders (38) and what the wheel carries (58 leaves).
+- **Includes**: All 55 registered klammerdiagramm render configs (config + SVG + HTML, plus PNG where rendered) as the rendered reading subset, cross-linked to their samasacakra-taxonomy.json leaves where the leaf example matches the rendered compound.
+- **Coverage**: rendered_examples = 55 · taxonomy_leaves = 58 · taxonomy_leaves_with_diagram_link = 43 · family_illustration_links = 0 · correction_canaries = 3
+- **No quota**: No example count, lesson count or effectiveness threshold is invented here; coverage is exactly what the repository renders (55) and what the wheel carries (58 leaves).
 
-- **Excluded**: 32 taxonomy leaves without a rendered diagram — wheel examples only, not yet drawn; not part of the rendered reading subset.
+- **Excluded**: 15 taxonomy leaves without a rendered diagram — wheel examples only, not yet drawn; not part of the rendered reading subset.
 - **Excluded**: klammerdiagramm-uddama-plate-historical — superseded reading (MG vote D5, 16-07-2026); retained as geometry-calibration reference, withheld from the lesson subset.
 - **Excluded**: Taxonomy diagram links whose linked render does not contain the leaf's example word (family/type illustrations) — audited under `taxonomy_link_audit`, not treated as example provenance (0 remaining after Q1 resolution).
 
@@ -38,46 +38,62 @@ _Generated from `example_pack_manifest.json` — do not hand-edit; run `python s
 | `vanantara` | ✅ approved | mayūravyaṃsakādi / X-antara bahuvrīhi | ru: другой лес… | klammerdiagramm-vanantara.json | MG vote D3, 16-07-2026 (H997); taxonomy leaf mayura |
 | `sitosna` | ✅ approved | viśeṣaṇobhayapada-karmadhāraya | ru: тепло-холодная [вода]… | klammerdiagramm-sitosna.json | MG vote D6, 16-07-2026 (H997); taxonomy leaf ubhayapada |
 | `sakapriyaparthivah` | ✅ approved | tatpuruṣa · madhyamapadalopin (elided middle member) | ru: царь-любитель овощей… | klammerdiagramm-sakapriyaparthivah.json | MG vote D4, 16-07-2026 (H997, corrected same day); gallery §11 |
-| `gramagata-a4` | 🚫 withheld | dvitiya | ru: пошедший в деревню… | klammerdiagramm-gramagata.json | pending MG pack review (unit A4, 16-12-2026) |
-| `vakkalaha-a4` | 🚫 withheld | trtiya | ru: словесный спор… | klammerdiagramm-vakkalaha.json | pending MG pack review (unit A4, 16-12-2026) |
-| `yupadaru-a4` | 🚫 withheld | caturthi | ru: древесина для жертвенного столба… | klammerdiagramm-yupadaru.json | pending MG pack review (unit A4, 16-12-2026) |
-| `caurabhaya-a4` | 🚫 withheld | pancami | ru: страх перед вором… | klammerdiagramm-caurabhaya.json | pending MG pack review (unit A4, 16-12-2026) |
-| `vanavasa-a4` | 🚫 withheld | saptami | ru: проживание в лесу… | klammerdiagramm-vanavasa.json | pending MG pack review (unit A4, 16-12-2026) |
-| `nanabrahmana-a4` | 🚫 withheld | nan-tp | ru: не-брахман… | klammerdiagramm-nanabrahmana.json | pending MG pack review (unit A4, 16-12-2026) |
-| `yudhisthira-a4` | 🚫 withheld | aluk | ru: стойкий в битве… | klammerdiagramm-yudhisthira.json | pending MG pack review (unit A4, 16-12-2026) |
-| `meghasyama-a4` | 🚫 withheld | upamanapurvapada | ru: тёмный, как туча… | klammerdiagramm-meghasyama.json | pending MG pack review (unit A4, 16-12-2026) |
-| `pancakapala-a4` | 🚫 withheld | taddhitarthe | ru: пятигоршечное [приношение]… | klammerdiagramm-pancakapala.json | pending MG pack review (unit A4, 16-12-2026) |
-| `purvakaya-pr95` | 🚫 withheld | prathama | ru: передняя [часть] тела… | klammerdiagramm-purvakaya.json | pending MG pack review (PR #95 plate registered in unit A4 closeout, 1 |
-| `rajaputra-pr95` | 🚫 withheld | sasthi | ru: сын царя… | klammerdiagramm-rajaputra.json | pending MG pack review (PR #95 plate registered in unit A4 closeout, 1 |
-| `kumbhakara-pr95` | 🚫 withheld | upapada | ru: горшечник… | klammerdiagramm-kumbhakara.json | pending MG pack review (PR #95 plate registered in unit A4 closeout, 1 |
-| `purusavyaghra-pr95` | 🚫 withheld | upamita | ru: человек-тигр… | klammerdiagramm-purusavyaghra.json | pending MG pack review (PR #95 plate registered in unit A4 closeout, 1 |
-| `samsararnava-pr95` | 🚫 withheld | rupaka | ru: океан — круговерть бытия… | klammerdiagramm-samsararnava.json | pending MG pack review (PR #95 plate registered in unit A4 closeout, 1 |
-| `pitambara-pr95` | 🚫 withheld | sasthyartha | ru: жёлтоодеждный (Хари)… | klammerdiagramm-pitambara.json | pending MG pack review (PR #95 plate registered in unit A4 closeout, 1 |
-| `cakrapani-pr95` | 🚫 withheld | loc-bv | ru: с диском в руке (Вишну)… | klammerdiagramm-cakrapani.json | pending MG pack review (PR #95 plate registered in unit A4 closeout, 1 |
-| `ragadayah-pr95` | 🚫 withheld | adi | ru: страсть и так далее… | klammerdiagramm-ragadayah.json | pending MG pack review (PR #95 plate registered in unit A4 closeout, 1 |
-| `ramakrsnau-pr95` | 🚫 withheld | itaretara | ru: Рама и Кришна… | klammerdiagramm-ramakrsnau.json | pending MG pack review (PR #95 plate registered in unit A4 closeout, 1 |
+| `gramagata-a4` | ✅ approved | dvitiya | ru: пошедший в деревню… | klammerdiagramm-gramagata.json | MG @DECIDE-D approved 21-12-2026 (consolidated review sheet, PR #185 + |
+| `vakkalaha-a4` | ✅ approved | trtiya | ru: словесный спор… | klammerdiagramm-vakkalaha.json | MG @DECIDE-D approved 21-12-2026 (consolidated review sheet, PR #185 + |
+| `yupadaru-a4` | ✅ approved | caturthi | ru: древесина для жертвенного столба… | klammerdiagramm-yupadaru.json | MG @DECIDE-D approved 21-12-2026 (consolidated review sheet, PR #185 + |
+| `caurabhaya-a4` | ✅ approved | pancami | ru: страх перед вором… | klammerdiagramm-caurabhaya.json | MG @DECIDE-D approved 21-12-2026 (consolidated review sheet, PR #185 + |
+| `vanavasa-a4` | ✅ approved | saptami | ru: проживание в лесу… | klammerdiagramm-vanavasa.json | MG @DECIDE-D approved 21-12-2026 (consolidated review sheet, PR #185 + |
+| `nanabrahmana-a4` | ✅ approved | nan-tp | ru: не-брахман… | klammerdiagramm-nanabrahmana.json | MG @DECIDE-D approved 21-12-2026 (consolidated review sheet, PR #185 + |
+| `yudhisthira-a4` | ✅ approved | aluk | ru: стойкий в битве… | klammerdiagramm-yudhisthira.json | MG @DECIDE-D approved 21-12-2026 (consolidated review sheet, PR #185 + |
+| `meghasyama-a4` | ✅ approved | upamanapurvapada | ru: тёмный, как туча… | klammerdiagramm-meghasyama.json | MG @DECIDE-D approved 21-12-2026 (consolidated review sheet, PR #185 + |
+| `pancakapala-a4` | ✅ approved | taddhitarthe | ru: пятигоршечное [приношение]… | klammerdiagramm-pancakapala.json | MG @DECIDE-D approved 21-12-2026 (consolidated review sheet, PR #185 + |
+| `purvakaya-pr95` | ✅ approved | prathama | ru: передняя [часть] тела… | klammerdiagramm-purvakaya.json | MG @DECIDE-D approved 21-12-2026 (consolidated review sheet, PR #95 ba |
+| `rajaputra-pr95` | ✅ approved | sasthi | ru: сын царя… | klammerdiagramm-rajaputra.json | MG @DECIDE-D approved 21-12-2026 (consolidated review sheet, PR #95 ba |
+| `kumbhakara-pr95` | ✅ approved | upapada | ru: горшечник… | klammerdiagramm-kumbhakara.json | MG @DECIDE-D approved 21-12-2026 (consolidated review sheet, PR #95 ba |
+| `purusavyaghra-pr95` | ✅ approved | upamita | ru: человек-тигр… | klammerdiagramm-purusavyaghra.json | MG @DECIDE-D approved 21-12-2026 (consolidated review sheet, PR #95 ba |
+| `samsararnava-pr95` | ✅ approved | rupaka | ru: океан — круговерть бытия… | klammerdiagramm-samsararnava.json | MG @DECIDE-D approved 21-12-2026 (consolidated review sheet, PR #95 ba |
+| `pitambara-pr95` | ✅ approved | sasthyartha | ru: жёлтоодеждный (Хари)… | klammerdiagramm-pitambara.json | MG @DECIDE-D approved 21-12-2026 (consolidated review sheet, PR #95 ba |
+| `cakrapani-pr95` | ✅ approved | loc-bv | ru: с диском в руке (Вишну)… | klammerdiagramm-cakrapani.json | MG @DECIDE-D approved 21-12-2026 (consolidated review sheet, PR #95 ba |
+| `ragadayah-pr95` | ✅ approved | adi | ru: страсть и так далее… | klammerdiagramm-ragadayah.json | MG @DECIDE-D approved 21-12-2026 (consolidated review sheet, PR #95 ba |
+| `ramakrsnau-pr95` | ✅ approved | itaretara | ru: Рама и Кришна… | klammerdiagramm-ramakrsnau.json | MG @DECIDE-D approved 21-12-2026 (consolidated review sheet, PR #95 ba |
+| `prapitamaha-m2b1` | 🚫 withheld | pradi-tp | ru: прадед… | klammerdiagramm-prapitamaha.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
+| `krsnasarpa-m2b1` | 🚫 withheld | visesanapurvapada | ru: чёрная змея… | klammerdiagramm-krsnasarpa.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
+| `gunabuddhi-m2b1` | 🚫 withheld | sambhavana | ru: представление «качество»… | klammerdiagramm-gunabuddhi.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
+| `abharya-m2b1` | 🚫 withheld | nan-bv | ru: неженатый… | klammerdiagramm-abharya.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
+| `saputra-m2b1` | 🚫 withheld | saha | ru: вместе с сыном… | klammerdiagramm-saputra.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
+| `dharmapara-m2b1` | 🚫 withheld | para | ru: преданная Дхарме… | klammerdiagramm-dharmapara.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
+| `dehamatram-m2b1` | 🚫 withheld | matra | ru: всего лишь тело… | klammerdiagramm-dehamatram.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
+| `adhihari-m2b1` | 🚫 withheld | vibhakti-av | ru: касательно Хари… | klammerdiagramm-adhihari.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
+| `upagangam-m2b1` | 🚫 withheld | samipa | ru: близ Ганги… | klammerdiagramm-upagangam.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
+| `sumagadham-m2b1` | 🚫 withheld | samrddhi | ru: процветание Магадхи… | klammerdiagramm-sumagadham.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
+| `duryavanam-m2b1` | 🚫 withheld | vyrddhi | ru: нужда варваров… | klammerdiagramm-duryavanam.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
+| `nirmaksikam-m2b1` | 🚫 withheld | arthabhava | ru: безмушно… | klammerdiagramm-nirmaksikam.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
+| `atihimam-m2b1` | 🚫 withheld | atyaya | ru: конец мороза… | klammerdiagramm-atihimam.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
+| `atinidram-m2b1` | 🚫 withheld | asamprati | ru: не ко сну… | klammerdiagramm-atinidram.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
+| `itihari-m2b1` | 🚫 withheld | sabda | ru: выговаривание «Хари»… | klammerdiagramm-itihari.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
+| `anuratham-m2b1` | 🚫 withheld | pascat | ru: вслед за повозкой… | klammerdiagramm-anuratham.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
+| `pratigramam-m2b1` | 🚫 withheld | vipsa | ru: в каждой деревне… | klammerdiagramm-pratigramam.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
 
 ### Withheld
 
 - **`uddama-plate-historical`** — superseded constituency (D5) — geometry reference only, not an approved lesson example (reviewer: plate reading signed off 15-07-2026; historical render is an editable scan-fitted reconstruction (not pixel-exact — H8424 18-11-2026); superseded by MG vote D5, 16-07-2026 (H997))
-- **`gramagata-a4`** — unit A4 batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha, already shipped via the W1.1 wave; MG decides approve/withhold per entry, cf. A6 review-sheet) (reviewer: pending MG pack review (unit A4, 16-12-2026))
-- **`vakkalaha-a4`** — unit A4 batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha, already shipped via the W1.1 wave; MG decides approve/withhold per entry, cf. A6 review-sheet) (reviewer: pending MG pack review (unit A4, 16-12-2026))
-- **`yupadaru-a4`** — unit A4 batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha, already shipped via the W1.1 wave; MG decides approve/withhold per entry, cf. A6 review-sheet) (reviewer: pending MG pack review (unit A4, 16-12-2026))
-- **`caurabhaya-a4`** — unit A4 batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha, already shipped via the W1.1 wave; MG decides approve/withhold per entry, cf. A6 review-sheet) (reviewer: pending MG pack review (unit A4, 16-12-2026))
-- **`vanavasa-a4`** — unit A4 batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha, already shipped via the W1.1 wave; MG decides approve/withhold per entry, cf. A6 review-sheet) (reviewer: pending MG pack review (unit A4, 16-12-2026))
-- **`nanabrahmana-a4`** — unit A4 batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha, already shipped via the W1.1 wave; MG decides approve/withhold per entry, cf. A6 review-sheet) (reviewer: pending MG pack review (unit A4, 16-12-2026))
-- **`yudhisthira-a4`** — unit A4 batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha, already shipped via the W1.1 wave; MG decides approve/withhold per entry, cf. A6 review-sheet) (reviewer: pending MG pack review (unit A4, 16-12-2026))
-- **`meghasyama-a4`** — unit A4 batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha, already shipped via the W1.1 wave; MG decides approve/withhold per entry, cf. A6 review-sheet) (reviewer: pending MG pack review (unit A4, 16-12-2026))
-- **`pancakapala-a4`** — unit A4 batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha, already shipped via the W1.1 wave; MG decides approve/withhold per entry, cf. A6 review-sheet) (reviewer: pending MG pack review (unit A4, 16-12-2026))
-- **`purvakaya-pr95`** — PR #95 exact-word leaf batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha; MG decides approve/withhold per entry) (reviewer: pending MG pack review (PR #95 plate registered in unit A4 closeout, 16-12-2026))
-- **`rajaputra-pr95`** — PR #95 exact-word leaf batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha; MG decides approve/withhold per entry) (reviewer: pending MG pack review (PR #95 plate registered in unit A4 closeout, 16-12-2026))
-- **`kumbhakara-pr95`** — PR #95 exact-word leaf batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha; MG decides approve/withhold per entry) (reviewer: pending MG pack review (PR #95 plate registered in unit A4 closeout, 16-12-2026))
-- **`purusavyaghra-pr95`** — PR #95 exact-word leaf batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha; MG decides approve/withhold per entry) (reviewer: pending MG pack review (PR #95 plate registered in unit A4 closeout, 16-12-2026))
-- **`samsararnava-pr95`** — PR #95 exact-word leaf batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha; MG decides approve/withhold per entry) (reviewer: pending MG pack review (PR #95 plate registered in unit A4 closeout, 16-12-2026))
-- **`pitambara-pr95`** — PR #95 exact-word leaf batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha; MG decides approve/withhold per entry) (reviewer: pending MG pack review (PR #95 plate registered in unit A4 closeout, 16-12-2026))
-- **`cakrapani-pr95`** — PR #95 exact-word leaf batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha; MG decides approve/withhold per entry) (reviewer: pending MG pack review (PR #95 plate registered in unit A4 closeout, 16-12-2026))
-- **`ragadayah-pr95`** — PR #95 exact-word leaf batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha; MG decides approve/withhold per entry) (reviewer: pending MG pack review (PR #95 plate registered in unit A4 closeout, 16-12-2026))
-- **`ramakrsnau-pr95`** — PR #95 exact-word leaf batch — awaiting MG pack review (analysis = the leaf's own conspekt vigraha; MG decides approve/withhold per entry) (reviewer: pending MG pack review (PR #95 plate registered in unit A4 closeout, 16-12-2026))
+- **`prapitamaha-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
+- **`krsnasarpa-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
+- **`gunabuddhi-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
+- **`abharya-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
+- **`saputra-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
+- **`dharmapara-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
+- **`dehamatram-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
+- **`adhihari-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
+- **`upagangam-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
+- **`sumagadham-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
+- **`duryavanam-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
+- **`nirmaksikam-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
+- **`atihimam-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
+- **`atinidram-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
+- **`itihari-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
+- **`anuratham-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
+- **`pratigramam-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
 
 ## Correction canaries
 

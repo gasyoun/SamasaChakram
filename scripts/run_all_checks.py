@@ -42,7 +42,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 PY = sys.executable
 GATES: list[list[str]] = [
-    [PY, "-m", "pytest", "samasacakra/top1000/tests", "scripts/test_eval_sandhi_split.py", "scripts/test_eval_samasachakram.py", "scripts/test_eval_iistart_reordering.py", "scripts/test_eval_lexicon_density.py", "scripts/test_atlas_comparisons.py", "scripts/test_stats.py", "scripts/test_eval_drumam_ood_hints.py", "scripts/test_para_subtype_links.py", "-q"],
+    [PY, "-m", "pytest", "samasacakra/top1000/tests", "scripts/test_eval_sandhi_split.py", "scripts/test_eval_samasachakram.py", "scripts/test_eval_iistart_reordering.py", "scripts/test_eval_lexicon_density.py", "scripts/test_atlas_comparisons.py", "scripts/test_stats.py", "scripts/test_eval_drumam_ood_hints.py", "scripts/test_para_subtype_links.py", "scripts/test_sittings.py", "-q"],
     [PY, "scripts/eval_sandhi_split.py"],
     [PY, "samasacakra/check_quiz.py"],
     [PY, "samasacakra/check_frequency.py"],

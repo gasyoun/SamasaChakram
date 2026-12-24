@@ -1,0 +1,16 @@
+item_id	pack_id	config_path	ref_has_ghost	ref_ii_start	review_status
+H10-01	atihimam-m2b1	klammerdiagramm/klammerdiagramm-atihimam.json	no	1	withheld
+H10-02	cakrapanicaranakamalasevaphalam	klammerdiagramm/klammerdiagramm-cakrapanicaranakamalasevaphalam.json	no	4	approved
+H10-03	janmarogamaranadi	klammerdiagramm/klammerdiagramm-janmarogamaranadi.json	no	3	approved
+H10-04	pancagavadhana	klammerdiagramm/klammerdiagramm-pancagavadhana.json	no	2	approved
+H10-05	panipadamukha	klammerdiagramm/klammerdiagramm-panipadamukha.json	no		approved
+H10-06	rajarsivamsah	klammerdiagramm/klammerdiagramm-rajarsivamsah.json	no	2	approved
+H10-07	sakapriyaparthivah	klammerdiagramm/klammerdiagramm-sakapriyaparthivah.json	yes		approved
+H10-08	sankhabherinadahastyasvaghosapurnanagaram	klammerdiagramm/klammerdiagramm-sankhabherinadahastyasvaghosapurnanagaram.json	no	6	approved
+H10-09	sitosna	klammerdiagramm/klammerdiagramm-sitosna.json	no		approved
+H10-10	sitosnasukhaduhkhadah	klammerdiagramm/klammerdiagramm-sitosnasukhaduhkhadah.json	no	4	approved
+H10-11	uddama-leitan	klammerdiagramm/klammerdiagramm-uddama-leitan.json	no	7	approved
+H10-12	uddhrtaudana-m2b2	klammerdiagramm/klammerdiagramm-uddhrtaudana.json	no	1	withheld
+H10-13	vanantara	klammerdiagramm/klammerdiagramm-vanantara.json	no		approved
+H10-14	yathasaktidattannapanadanapunyaphalabhagi	klammerdiagramm/klammerdiagramm-yathasaktidattannapanadanapunyaphalabhagi.json	no	6	approved
+H10-15	yatpadambhojasevarucisucimanasam	klammerdiagramm/klammerdiagramm-yatpadambhojasevarucisucimanasam.json	no	4	approved

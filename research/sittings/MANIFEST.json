@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "work_unit": "W5.1",
+  "seed": 20261224,
+  "status": "PENDING_HUMAN_DATA",
+  "human_responses_present": false,
+  "sources": {
+    "example_pack_manifest": "teaching-pack/example_pack_manifest.json",
+    "taxonomy": "samasacakra/samasacakra-taxonomy.json",
+    "klammerdiagramm_dir": "klammerdiagramm/",
+    "route_pilot": "docs/route/h8620_route_data.json"
+  },
+  "counts": {
+    "sitting_a_sc_h8": 20,
+    "sitting_a_sc_h10": 15,
+    "sitting_a_hh_50": 50,
+    "sitting_b_sc_h4_items": 12,
+    "sitting_b_sc_h4_template_rows": 0,
+    "sitting_b_sc_h9_items": 12,
+    "sitting_b_sc_h9_template_rows": 0
+  },
+  "strata": {
+    "sc_h8_ntok": {
+      "2": 12,
+      "3": 3,
+      "4+": 5
+    },
+    "sc_h10_ref_has_ghost": {
+      "no": 14,
+      "yes": 1
+    },
+    "sc_h10_ref_ii_start_present": 11,
+    "hh_50_ref_classes": {
+      "avyayibhava": 10,
+      "bahuvrihi": 17,
+      "dvandva": 2,
+      "tatpurusa": 21
+    },
+    "sc_h4_m_ge_4": 8
+  },
+  "files": {
+    "sitting_a_hh_50_pack.tsv": "36609d1ed7c8140d2d3efe083181a7b5f7cec51a25950e39f0974b877d2449af",
+    "sitting_a_hh_50_ref_anchors.tsv": "6b2e1363f3d004577f8f6bc57d3006b96148b754b0830a8f0daba10a24bbcb18",
+    "sitting_a_sc_h10_pack.tsv": "bc3598955512bc7afc8ae6bd0ef61c9020e9cf16353e24b04f31bfe1563fbc96",
+    "sitting_a_sc_h10_ref_anchors.tsv": "fbe6adc4407068676debc0036f8ef48e78d37939230cfa9a36a0449ea5c11b7d",
+    "sitting_a_sc_h8_pack.tsv": "0a91c406b13027fc9c343b39e8d41b693183dc5e332e4eb5a11b74809b5b8974",
+    "sitting_b_sc_h4_items.tsv": "e747e069c7d8b8ab889845073f7f9856bf2919c7002307e9e52c1f173654ac21",
+    "sitting_b_sc_h4_responses.template.tsv": "45f29894116d7c707f2c82b148715b2ab0a31429d9b7c784efcb0b51ee9b8177",
+    "sitting_b_sc_h9_items.tsv": "c598c91d1520f2f0255485f78dfcc16944ebd9720995d077118810c6e0a50544",
+    "sitting_b_sc_h9_responses.template.tsv": "384b57f22f812f7b73c4c876dd4e30fb582469c2707533e8a285b379d9e17cf1"
+  }
+}

@@ -1,0 +1,13 @@
+item_id	pack_id	compound	ntok	is_m_ge_4	crossover_block	source_anchor
+H4-01	yathavidhigandhapuspanilakanthapadapadmapujaphalam	yathā-vidhi-gandha-puṣpa-nīla-kaṇṭha-pāda-padma-pūjā-phalam	10	yes	A	series capstone — all five classical kinds; gallery §10
+H4-02	yathasaktidattannapanadanapunyaphalabhagi	yathā-śakti-datta-anna-pāna-dāna-puṇya-phala-bhāgī	9	yes	B	avyayībhāva teaching chain; taxonomy leaf yatha links this render; gallery §9
+H4-03	sankhabherinadahastyasvaghosapurnanagaram	śaṅkha-bherī-nāda-hasti-aśva-ghoṣa-pūrṇa-nagaram	8	yes	A	epic-style scene compound; taxonomy leaf sasthi links this render as the ṣaṣṭhī-family illustration
+H4-04	uddama-leitan	uddāma-ajñāna-rūpa-prabalatama-tamaḥ-stoma-soma-svabhāvā-	8	yes	B	Jalhaṇa, Sūktimuktāvalī 13 c. (strophe reproduced with full RU translation in leitan/leitan-samasa-konspekt-export-15-07-2026.txt, lines 631-660)
+H4-05	sankhacakragadapanicaranakamalaseva	śaṅkha-cakra-gadā-pāṇi-caraṇa-kamala-sevā	7	yes	A	built on the attested Viṣṇu epithet śaṅkhacakragadāpāṇiḥ; gallery §7
+H4-06	cakrapanicaranakamalasevaphalam	cakra-pāṇi-caraṇa-kamala-sevā-phalam	6	yes	B	bhakti-idiom chain; Leitan conspectus vyadhikaraṇa-bahuvrīhi example cakrapāṇi (comparison §2); taxonomy leaf loc-bv
+H4-07	hastyasvarathaghosah	hasti-aśva-ratha-ghoṣaḥ	4	yes	A	epic scene compound; comparison §2 dvandva family; gallery §4
+H4-08	janmarogamaranadi	janma-roga-maraṇa-ādiḥ	4	yes	B	Leitan conspectus X-ādi bahuvrīhi (line 605 of the pinned snapshot); comparison §3.1
+H4-09	bhavanetrajanma-m2b2	bhava-netra-janmā	3	no	A	leitan/leitan-samasa-konspekt-export-15-07-2026.txt L585; samasacakra-taxonomy.json leaf `vibhakti-bv` (vibhakti-bahuvrīhi (Kumārasambhava 3.75 via Mallinātha; left-branching))
+H4-10	pancagavadhana	pañca-gava-dhanaḥ	3	no	B	Leitan conspectus dvigu (uttarapade condition); comparison §2 dvigu row, §3.2
+H4-11	panipadamukha	pāṇi-pāda-mukham	3	no	A	Leitan conspectus samāhāra-dvandva example; comparison §2 itaretara/samāhāra row; taxonomy leaf samahara-dv
+H4-12	rajarsivamsah	rāja-ṛṣi-vaṃśaḥ	3	no	B	Leitan conspectus karmadhāraya appositional example (rājarṣi); comparison §2 row karmadhāraya

@@ -184,6 +184,12 @@ T = json.load(open(os.path.join(HERE, "samasacakra-taxonomy.json"), encoding="ut
 #      legacy-id resolution (ekadesin -> the merged prathama leaf).
 # All pilot content lives in pilot_data.json; this file only renders it.
 PILOT = json.load(open(os.path.join(HERE, "pilot_data.json"), encoding="utf-8"))
+PMAP = json.load(open(os.path.join(HERE, "para_subtype_map.json"), encoding="utf-8"))
+LEAF_PARAS = {}
+for _pnum, _pinfo in PMAP["sections"].items():
+    for _lid in _pinfo.get("leaves", []):
+        LEAF_PARAS.setdefault(_lid, []).append(_pnum)
+EXPORT_ONLY = PMAP["export_only_leaves"]
 FREQ = PILOT["frequency"]
 BANDS = [b["id"] for b in FREQ["bands"]]
 # Only a MEASURED, exactly-matched share may use the three visual bands. The
@@ -414,6 +420,19 @@ for c in classes:
             svg.append(dual(radial_label, R3a + 8, al + UNIT / 2, leaf["term"], LEAF_SIZE, "lbl lbl3"))
             nums.append(number_label(R3b - 12, al + UNIT / 2, str(n)))
             lz = LESSON_BY_LEAF.get(lid)
+            merged_paras = sorted(
+                set((lz["paras"] if lz else []) + LEAF_PARAS.get(lid, [])),
+                key=lambda s: [int(x) for x in s.split(".")],
+            )
+            exp_info = EXPORT_ONLY.get(lid)
+            exp_ref = (
+                {
+                    "lines": exp_info["lines"],
+                    "href": f'{PAGES}konspekt/#export-{lid.split("--")[-1]}',
+                    "paragrafy": f'{PAGES}paragrafy/#export-{lid.split("--")[-1]}',
+                }
+                if exp_info else None
+            )
             meta[lid] = {"kind": "leaf", "name": leaf["term"], "class": c["name"], "cid": c["id"],
                          "family": fname, "pradhana": c["pradhana"],
                          "structure": leaf.get("structure", c["structure"]),
@@ -422,8 +441,11 @@ for c in classes:
                          "note": leaf.get("note", ""),
                          "n": n, "band": band, "freq": freq_line(lid),
                          "est": est_line(lid),
-                         "paras": [{"num": p, "href": f'{PAGES}paragrafy/#p-{p.replace(".", "-")}'}
-                                   for p in (lz["paras"] if lz else [])],
+                         "paras": [{"num": p,
+                                    "href": f'{PAGES}paragrafy/#p-{p.replace(".", "-")}',
+                                    "konspekt": f'{PAGES}konspekt/#p-{p.replace(".", "-")}'}
+                                   for p in merged_paras],
+                         "export_ref": exp_ref,
                          "lesson": ({"title": lz["title"], "href": f'{PAGES}uroki/{lz["slug"]}.html'}
                                     if lz else None),
                          "route": leaf.get("route"),
@@ -450,7 +472,9 @@ meta["kevala"] = {"kind": "kevala", "name": K["title"], "class": "", "family": "
                   "ru": K["card"]["ru"], "note": K["card"]["note"],
                   "ex_d": deva(K["card"]["ex"]), "vigraha_d": deva(K["card"]["vigraha"]),
                   "pradhana": "", "structure": "", "freq": "", "n": None,
-                  "paras": [{"num": K["para"], "href": f'{PAGES}paragrafy/#p-{K["para"].replace(".", "-")}'}],
+                  "paras": [{"num": K["para"],
+                             "href": f'{PAGES}paragrafy/#p-{K["para"].replace(".", "-")}',
+                             "konspekt": f'{PAGES}konspekt/#p-{K["para"].replace(".", "-")}'}],
                   "lesson": {"title": "Урок 5 · kevala-samāsa",
                              "href": f'{PAGES}uroki/05-kevala-samasa.html'},
                   "context": K["card"]["context"], "rule": K["card"]["rule"],
@@ -727,8 +751,16 @@ body.deva .atlas-deva { display:block; }
       <span>§ 8 · <b>kevala-samāsa</b> — класс вне четырёх: отдельный вход</span>
       <span class="goto">карточка и задание →</span>
     </a>
+    <a class="kevalachip" href="__PARAHREF__" id="parachip">
+      <span><b>Вход по параграфам (§)</b> — указатель 67 §§ конспекта</span>
+      <span class="goto">открыть →</span>
+    </a>
+    <a class="kevalachip" href="__KONSPEKTHREF__" id="konspektchip">
+      <span><b>Конспект Лейтан</b> — полный справочный текст (§§ 1–14)</span>
+      <span class="goto">открыть →</span>
+    </a>
     <a class="kevalachip" href="__INDEXHREF__" id="indexchip">
-      <span><b>Указатели</b> — классификация (4/9/58) и материалы: перекрёстные ссылки</span>
+      <span><b>Вход по подтипам</b> — классификация (4/9/58) и материалы</span>
       <span class="goto">открыть →</span>
     </a>
     <a class="kevalachip" href="#k=__ATLAS_ANCHOR__" id="atlas-entry">
@@ -816,6 +848,27 @@ function resolveId(id) { return ALIAS[id] || id; }
 function escWheel(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
+const PARA_BASE = document.getElementById('parachip').getAttribute('href').split('#')[0];
+const KONSPEKT_BASE = document.getElementById('konspektchip').getAttribute('href').split('#')[0];
+const INDEX_BASE = document.getElementById('indexchip').getAttribute('href').split('#')[0];
+function updateRouteEntries(id, m) {
+  const pc = document.getElementById('parachip');
+  const kc = document.getElementById('konspektchip');
+  const ic = document.getElementById('indexchip');
+  if (m && m.paras && m.paras.length) {
+    const anch = '#p-' + m.paras[0].num.split('.').join('-');
+    if (pc) pc.href = PARA_BASE + anch;
+    if (kc) kc.href = KONSPEKT_BASE + anch;
+  } else if (m && m.export_ref) {
+    const anch = '#' + m.export_ref.href.split('#')[1];
+    if (pc) pc.href = PARA_BASE + anch;
+    if (kc) kc.href = KONSPEKT_BASE + anch;
+  } else {
+    if (pc) pc.href = PARA_BASE;
+    if (kc) kc.href = KONSPEKT_BASE;
+  }
+  if (ic) ic.href = id ? INDEX_BASE + '#tp-' + encodeURIComponent(id) : INDEX_BASE;
+}
 function openCard(rawId, seg) {
   const id = resolveId(rawId);
   const m = META[id]; if (!m) return false;
@@ -844,7 +897,16 @@ function openCard(rawId, seg) {
   if (m.freq) h += `<div class="note">${m.freq}</div>`;
   if (m.est) h += `<div class="note est">${m.est}</div>`;
   const links = [];
-  (m.paras || []).forEach(pp => links.push(`<a href="${pp.href}">§ ${pp.num} в указателе параграфов</a>`));
+  (m.paras || []).forEach(pp => {
+    const anch = '#p-' + pp.num.split('.').join('-');
+    links.push(`<a href="${PARA_BASE}${anch}">§ ${escWheel(pp.num)} (указатель)</a>`);
+    links.push(`<a href="${KONSPEKT_BASE}${anch}">конспект</a>`);
+  });
+  if (m.export_ref) {
+    const anch = '#' + m.export_ref.href.split('#')[1];
+    links.push(`<a href="${KONSPEKT_BASE}${anch}">экспорт leitan/, стр. ${escWheel(m.export_ref.lines)}</a>`);
+  }
+  links.push(`<a href="${INDEX_BASE}#tp-${escWheel(id)}">в указателе подтипов</a>`);
   if (m.lesson) links.push(`<a href="${m.lesson.href}">${m.lesson.title}</a>`);
   if (m.route) links.push(`<a href="${m.route.href}">${m.route.title}</a>`);
   if (m.kind === 'leaf') links.push(`<a href="${GAL}" target="_blank" rel="noopener">Галерея разобранных композитов</a>`);
@@ -852,6 +914,7 @@ function openCard(rawId, seg) {
   if (m.diagram) h += `<figure class="diagram">${m.diagram}<figcaption>Klammerdiagramm — скобочная схема (композит с этой конструкцией из галереи)</figcaption></figure>`;
   h += `<div class="meta">Ссылка на карточку: <code>#k=${escWheel(rawId)}</code>${rawId !== id ? ' → ' + escWheel(id) : ''}</div>`;
   panel.innerHTML = h;
+  updateRouteEntries(id, m);
   mountAtlas(id);
   return true;
 }
@@ -1071,7 +1134,9 @@ html = (html.replace("__B64__", b64).replace("__B64I__", b64i).replace("__B64D__
         .replace("__BANDNOTE__", FREQ["band_note"]).replace("__BANDLEGEND__", BANDLEGEND))
 # The wheel in the repo keeps the canonical absolute Pages href; the Pages copy
 # below gets a sibling-relative href so a local `docs/` preview resolves it too.
-wheel_html = html.replace("__INDEXHREF__", PAGES + "samasa-indexes.html")
+wheel_html = (html.replace("__INDEXHREF__", PAGES + "samasa-indexes.html")
+              .replace("__PARAHREF__", PAGES + "paragrafy/")
+              .replace("__KONSPEKTHREF__", PAGES + "konspekt/"))
 with open(os.path.join(HERE, "samasacakra-wheel.html"), "w", encoding="utf-8", newline="\n") as fh:
     fh.write(wheel_html)
 print("wrote samasacakra-wheel.html", len(html) // 1024, "KB;", total_leaves, "leaves")
@@ -1087,7 +1152,9 @@ SEO = """<meta name="description" content="samāsa-cakra — интеракти�
 """
 docs = os.path.join(HERE, "..", "docs")
 os.makedirs(docs, exist_ok=True)
-pages_html = html.replace("__INDEXHREF__", "samasa-indexes.html")
+pages_html = (html.replace("__INDEXHREF__", "samasa-indexes.html")
+              .replace("__PARAHREF__", "paragrafy/")
+              .replace("__KONSPEKTHREF__", "konspekt/"))
 pages_html = pages_html.replace('<meta name="viewport"', SEO + '<meta name="viewport"', 1)
 # H8620 review: ONE generated navigation link from the Pages start into the route
 # pilot -- injected into the /docs copy only (the wheel page, its frequency layer

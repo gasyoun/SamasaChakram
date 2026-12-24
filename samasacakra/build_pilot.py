@@ -31,6 +31,7 @@ PAGES = "https://gasyoun.github.io/SamasaChakram/"
 
 PILOT = json.load(open(os.path.join(HERE, "pilot_data.json"), encoding="utf-8"))
 TAX = json.load(open(os.path.join(HERE, "samasacakra-taxonomy.json"), encoding="utf-8"))
+PMAP = json.load(open(os.path.join(HERE, "para_subtype_map.json"), encoding="utf-8"))
 LESSONS = PILOT["lessons"]
 LESSON_BY_LEAF = {l["leaf"]: l for l in LESSONS}
 KEVALA = PILOT["kevala"]
@@ -172,10 +173,12 @@ def head(title, extra=""):
 <body>
 <main>
 <nav>
-  <a href="{PAGES}">← колесо</a>
-  <a href="{PAGES}paragrafy/">указатель параграфов</a>
-  <a href="{PAGES}uroki/">пять уроков</a>
-  <a href="{PAGES}drumam/samasa_trainer.html">практика Drumam</a>
+  <a id="nav-wheel" href="../">← колесо (подтипы)</a>
+  <a id="nav-paragrafy" href="../paragrafy/">указатель параграфов</a>
+  <a id="nav-konspekt" href="../konspekt/">конспект §§</a>
+  <a id="nav-indexes" href="../samasa-indexes.html">индексы (4/9/58)</a>
+  <a href="../uroki/">пять уроков</a>
+  <a href="../drumam/samasa_trainer.html">практика Drumam</a>
   <a href="../SAMASA_Leitan_COMPLETE.docx">конспект (DOCX)</a>
 </nav>
 """
@@ -236,43 +239,147 @@ def build_index():
         for num, title in s["items"]:
             total += 1
             les = para_lessons(num)
+            pinfo = PMAP["sections"].get(num, {})
+            kind = pinfo.get("kind", "overview")
             links = []
             for l in les:
                 links.append(f'<a href="{PAGES}uroki/{l["slug"]}.html">разбор: урок {l["n"]}</a>')
             if not links:
                 links.append('<span class="muted">разбора в пилоте нет</span>')
+            seen_wheel = set()
             leaf = LESSON_BY_LEAF.get(next((l["leaf"] for l in les), ""), None)
             if leaf and leaf["leaf"] in LEAVES:
                 n = LEAVES[leaf["leaf"]][0]
                 links.append(f'<a href="{PAGES}#k={leaf["leaf"]}">лепесток № {n} на колесе</a>')
+                seen_wheel.add(leaf["leaf"])
+            if kind == "subtype":
+                for lid in pinfo.get("leaves", []):
+                    if lid in seen_wheel:
+                        links.append(f'<a href="../samasa-indexes.html#tp-{lid}">индекс</a>')
+                        continue
+                    seen_wheel.add(lid)
+                    if lid == "kevala":
+                        links.append('<a href="../#k=kevala">kevala-samāsa на колесе</a>')
+                        links.append('<a href="../samasa-indexes.html#tp-kevala">индекс</a>')
+                    elif lid in LEAVES:
+                        ln, lobj = LEAVES[lid]
+                        links.append(f'<a href="../#k={lid}">лепесток № {ln} ({esc(lobj["term"])})</a>')
+                        links.append(f'<a href="../samasa-indexes.html#tp-{lid}">индекс</a>')
+            else:
+                links.append(f'<span class="muted">{esc(pinfo.get("status_label", "обзорный § — примера одного подтипа нет"))}</span>')
+                if pinfo.get("family"):
+                    links.append(f'<a href="../#k={pinfo["family"]}">семейство на колесе</a>')
+                elif pinfo.get("class"):
+                    links.append(f'<a href="../#k={pinfo["class"]}">класс на колесе</a>')
+                for lid in pinfo.get("related_leaves", []):
+                    if lid in LEAVES:
+                        ln, lobj = LEAVES[lid]
+                        links.append(f'<a href="../#k={lid}">связано: № {ln} ({esc(lobj["term"])})</a>')
+                if pinfo.get("external_page"):
+                    ext_lbl = "частотная страница" if "chastotnosti" in pinfo["external_page"] else "дерево Drumam"
+                    links.append(f'<a href="../{pinfo["external_page"]}">{ext_lbl}</a>')
+            links.append(f'<a href="../konspekt/#{para_id(num)}">текст в конспекте</a>')
             rows.append(
                 f'<li id="{para_id(num)}"><span class="num"><a href="#{para_id(num)}">§ {num}</a></span>'
                 f'<span>{esc(title)}<span class="links">{" · ".join(links)}</span></span></li>')
         rows.append("</ul>")
     body = "".join(rows)
+
+    exp_items = []
+    para_to_target = {}
+    target_to_para = {}
+    for pnum, pinfo in PMAP["sections"].items():
+        targets = pinfo.get("leaves") or pinfo.get("related_leaves") or []
+        if targets:
+            para_to_target[para_id(pnum)] = targets[0]
+        elif pinfo.get("family"):
+            para_to_target[para_id(pnum)] = pinfo["family"]
+        elif pinfo.get("class"):
+            para_to_target[para_id(pnum)] = pinfo["class"]
+        for lid in pinfo.get("leaves", []):
+            target_to_para.setdefault(lid, para_id(pnum))
+    for lid, einfo in PMAP["export_only_leaves"].items():
+        aid = "export-" + lid.split("--")[-1]
+        target_to_para.setdefault(lid, aid)
+        ln, lobj = LEAVES[lid]
+        exp_items.append(
+            f'<li id="{aid}" data-leaf="{lid}"><span class="num">№ {ln}</span>'
+            f'<span>{esc(lobj["term"])} — <span class="muted">без § в COMPLETE.docx</span>'
+            f'<span class="links">'
+            f'<a href="../#k={lid}">лепесток № {ln} на колесе</a> · '
+            f'<a href="../samasa-indexes.html#tp-{lid}">индекс</a> · '
+            f'<a href="../konspekt/#{aid}">приложение конспекта (стр. {esc(einfo["lines"])})</a>'
+            f'</span></span></li>'
+        )
+    exp_block = (
+        '<h2 class="sec" id="export-only-appendix">6 подтипов колеса без отдельного § в COMPLETE.docx</h2>'
+        '<p class="sub">Номера § не придумываются (ADR 0001): привязка дана к строкам исходного экспорта '
+        '<code>leitan/leitan-samasa-konspekt-export-15-07-2026.txt</code>.</p>'
+        f'<ul class="idx">{"".join(exp_items)}</ul>'
+    )
+    route_map_json = json.dumps(
+        {"paraToTarget": para_to_target, "targetToPara": target_to_para},
+        ensure_ascii=False,
+    ).replace("<", r"\u003c")
+
     html_out = head("Указатель параграфов — конспект Э. З. Лейтана") + f"""
 <h1>Указатель параграфов</h1>
 <p class="sub">Конспект Э. З. Лейтана, «Сложные слова в санскрите» — {total} параграфов.
-У каждого § постоянный якорь, название, ссылка на связанный разбор (если он входит в пилот)
-и на главный DOCX.</p>
+У каждого § постоянный якорь, связь с подтипом колеса и индексом, ссылка на полный текст конспекта,
+на разбор (если он входит в пилот) и на главный DOCX. Обзорные и справочные §§ без примера одного подтипа помечены явно.</p>
 <p class="lede">Ссылка на параграф выглядит так: <code>{PAGES}paragrafy/#p-4-1-1</code>.
 Якорь не меняется при обновлении текста конспекта: он выводится из номера §, а не из порядка
-абзацев. Ссылки на разборы ведут в пять уроков пилота; если разбора нет, это сказано прямо.</p>
+абзацев. Переключение к подтипам колеса, в индекс или полный конспект сохраняет текущий §.</p>
 <p class="lede"><a href="../SAMASA_Leitan_COMPLETE.docx">Главный DOCX конспекта</a> ·
+<a href="../konspekt/">полный справочный конспект</a> ·
+<a href="../samasa-indexes.html">указатель подтипов (4/9/58)</a> ·
 <a href="{PAGES}">колесо</a> ·
 <a href="{PAGES}uroki/">пять уроков</a></p>
-<input class="filter" id="q" type="search" placeholder="фильтр по номеру или названию §">
+<input class="filter" id="q" type="search" placeholder="фильтр по номеру, названию § или подтипу">
 {body}
-""" + foot() + """
+{exp_block}
+""" + foot() + f"""
 <script>
+const ROUTE_MAP = {route_map_json};
+function syncNav(hashVal) {{
+  const h = (hashVal || '').replace(/^#/, '');
+  let target = ROUTE_MAP.paraToTarget[h] || '';
+  if (!target && h.startsWith('export-')) {{
+    const el = document.getElementById(h);
+    if (el) target = el.dataset.leaf || '';
+  }}
+  const nw = document.getElementById('nav-wheel');
+  const nk = document.getElementById('nav-konspekt');
+  const ni = document.getElementById('nav-indexes');
+  if (nw) nw.href = target ? '../#k=' + encodeURIComponent(target) : '../';
+  if (ni) ni.href = target ? '../samasa-indexes.html#tp-' + encodeURIComponent(target) : '../samasa-indexes.html';
+  if (nk) nk.href = (h.startsWith('p-') || h.startsWith('export-')) ? '../konspekt/#' + h : '../konspekt/';
+}}
+function onRoute() {{
+  let h = location.hash || '';
+  try {{ h = decodeURIComponent(h); }} catch (_) {{ /* ignore malformed escape */ }}
+  if (h.startsWith('#k=')) {{
+    const mapped = ROUTE_MAP.targetToPara[h.slice(3)];
+    if (mapped) {{
+      history.replaceState(null, '', '#' + mapped);
+      const dest = document.getElementById(mapped);
+      if (dest) dest.scrollIntoView();
+      syncNav(mapped);
+      return;
+    }}
+  }}
+  syncNav(h);
+}}
+window.addEventListener('hashchange', onRoute);
+onRoute();
 // progressive enhancement only: every row is fully readable without it
 const q = document.getElementById('q');
-q.addEventListener('input', () => {
+q.addEventListener('input', () => {{
   const v = q.value.trim().toLowerCase();
-  document.querySelectorAll('.idx > li').forEach(li => {
+  document.querySelectorAll('.idx > li').forEach(li => {{
     li.style.display = !v || li.textContent.toLowerCase().includes(v) ? '' : 'none';
-  });
-});
+  }});
+}});
 </script>
 """
     out = os.path.join(DOCS, "paragrafy")

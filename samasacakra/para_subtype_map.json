@@ -1,0 +1,394 @@
+{
+  "_meta": {
+    "created": "24-12-2026",
+    "issue": 37,
+    "authority": "docs/SAMASA_Leitan_COMPLETE.docx",
+    "export_witness": "leitan/leitan-samasa-konspekt-export-15-07-2026.txt",
+    "note": "Единственный источник двусторонней связки параграфов (§) конспекта и ключей таксономии (4 класса / 9 семейств / 58 подтипов + kevala). Обзорные и справочные § без примера одного подтипа помечены явно. Шесть подтипов без собственного § в COMPLETE.docx привязаны к точным строкам экспорта leitan/ без придумывания номеров § (ADR 0001)."
+  },
+  "sections": {
+    "1": {
+      "kind": "overview",
+      "leaves": [],
+      "status_label": "обзорный § — примера одного подтипа нет",
+      "note": "Введение: пять типов словообразования (vṛtti) в санскрите."
+    },
+    "2": {
+      "kind": "overview",
+      "leaves": [],
+      "status_label": "обзорный § — примера одного подтипа нет",
+      "note": "Определение samāsa как единой словоформы (pūrvapada : uttarapada)."
+    },
+    "3": {
+      "kind": "overview",
+      "leaves": [],
+      "status_label": "обзорный § — примера одного подтипа нет",
+      "note": "Верхнеуровневое дерево решений по основным классам самас."
+    },
+    "4.1.1": {
+      "kind": "subtype",
+      "leaves": ["tatpurusa--vibhakti--prathama"],
+      "note": "Объединённый лепесток prathamā / ekadeśin (pūrvakāyaḥ, ardhapippalī, rājadantaḥ)."
+    },
+    "4.1.2": {
+      "kind": "subtype",
+      "leaves": ["tatpurusa--vibhakti--dvitiya"]
+    },
+    "4.1.3": {
+      "kind": "subtype",
+      "leaves": ["tatpurusa--vibhakti--trtiya"]
+    },
+    "4.1.4": {
+      "kind": "subtype",
+      "leaves": ["tatpurusa--vibhakti--caturthi"]
+    },
+    "4.1.5": {
+      "kind": "subtype",
+      "leaves": ["tatpurusa--vibhakti--pancami"]
+    },
+    "4.1.6": {
+      "kind": "subtype",
+      "leaves": ["tatpurusa--vibhakti--sasthi"]
+    },
+    "4.1.7": {
+      "kind": "subtype",
+      "leaves": ["tatpurusa--vibhakti--saptami"]
+    },
+    "4.1.8": {
+      "kind": "subtype",
+      "leaves": ["tatpurusa--tp-special--nan-tp"]
+    },
+    "4.1.9": {
+      "kind": "subtype",
+      "leaves": ["tatpurusa--tp-special--pradi-tp"]
+    },
+    "4.1.10": {
+      "kind": "subtype",
+      "leaves": ["tatpurusa--tp-special--gati"]
+    },
+    "4.1.11": {
+      "kind": "subtype",
+      "leaves": ["tatpurusa--tp-special--upapada"]
+    },
+    "4.1.12": {
+      "kind": "subtype",
+      "leaves": ["tatpurusa--tp-special--aluk"]
+    },
+    "4.1.13": {
+      "kind": "subtype",
+      "leaves": ["tatpurusa--tp-special--madhyamapadalopin"]
+    },
+    "4.2.1": {
+      "kind": "subtype",
+      "leaves": ["tatpurusa--karmadharaya--visesanapurvapada"]
+    },
+    "4.2.2": {
+      "kind": "subtype",
+      "leaves": ["tatpurusa--karmadharaya--appositional"]
+    },
+    "4.2.3": {
+      "kind": "subtype",
+      "leaves": ["tatpurusa--karmadharaya--visesyapurvapada"]
+    },
+    "4.2.4": {
+      "kind": "subtype",
+      "leaves": ["tatpurusa--karmadharaya--ubhayapada"]
+    },
+    "4.2.5": {
+      "kind": "subtype",
+      "leaves": ["tatpurusa--karmadharaya--upamanapurvapada"]
+    },
+    "4.2.6": {
+      "kind": "subtype",
+      "leaves": ["tatpurusa--karmadharaya--upamita"]
+    },
+    "4.2.7": {
+      "kind": "subtype",
+      "leaves": ["tatpurusa--karmadharaya--rupaka"]
+    },
+    "4.2.8": {
+      "kind": "subtype",
+      "leaves": ["tatpurusa--karmadharaya--sambhavana"]
+    },
+    "4.3": {
+      "kind": "subtype",
+      "leaves": [
+        "tatpurusa--dvigu--taddhitarthe",
+        "tatpurusa--dvigu--uttarapade",
+        "tatpurusa--dvigu--samahare-dvigu"
+      ],
+      "note": "Три условия двигу (taddhitārthe, uttarapade, samāhāre) объединены внутри § 4.3; по D1 на колесе двигу вынесен в отдельное семейство tatpurusa--dvigu."
+    },
+    "5.1": {
+      "kind": "overview",
+      "leaves": [],
+      "family": "bahuvrihi--samanadhikarana",
+      "status_label": "обзорный § — примера одного подтипа нет",
+      "note": "Заголовок-родитель согласованных (аппозиционных) бахуврихи; примеры даны в §§ 5.1.1–5.1.9."
+    },
+    "5.1.1": {
+      "kind": "subtype",
+      "leaves": ["bahuvrihi--samanadhikarana--dvitiyartha"]
+    },
+    "5.1.2": {
+      "kind": "subtype",
+      "leaves": ["bahuvrihi--samanadhikarana--trtiyartha"]
+    },
+    "5.1.3": {
+      "kind": "subtype",
+      "leaves": ["bahuvrihi--samanadhikarana--caturthyartha"]
+    },
+    "5.1.4": {
+      "kind": "subtype",
+      "leaves": ["bahuvrihi--samanadhikarana--pancamyartha"]
+    },
+    "5.1.5": {
+      "kind": "subtype",
+      "leaves": ["bahuvrihi--samanadhikarana--sasthyartha"]
+    },
+    "5.1.6": {
+      "kind": "subtype",
+      "leaves": ["bahuvrihi--samanadhikarana--saptamyartha"]
+    },
+    "5.1.7": {
+      "kind": "subtype",
+      "leaves": ["bahuvrihi--bv-special--nan-bv"]
+    },
+    "5.1.8": {
+      "kind": "subtype",
+      "leaves": ["bahuvrihi--bv-special--pradi-bv"]
+    },
+    "5.1.9": {
+      "kind": "subtype",
+      "leaves": ["bahuvrihi--bv-special--saha"]
+    },
+    "5.2": {
+      "kind": "subtype",
+      "leaves": [
+        "bahuvrihi--vyadhikarana--loc-bv",
+        "bahuvrihi--vyadhikarana--gen-bv"
+      ],
+      "note": "Оба подтипа несогласованных бахуврихи даны внутри § 5.2: п. 2.1 (локатив справа) и п. 2.2 (генетив слева)."
+    },
+    "5.3": {
+      "kind": "overview",
+      "leaves": [],
+      "class": "bahuvrihi",
+      "status_label": "обзорный § — примера одного подтипа нет",
+      "note": "Семантическая ось бахуврихи (tadguṇasaṃvijñāna / atadguṇasaṃvijñāna); отдельного лепестка на колесе нет."
+    },
+    "5.4": {
+      "kind": "subtype",
+      "leaves": ["bahuvrihi--bv-special--adi"]
+    },
+    "5.5": {
+      "kind": "subtype",
+      "leaves": ["bahuvrihi--bv-special--para"]
+    },
+    "5.6": {
+      "kind": "subtype",
+      "leaves": ["bahuvrihi--bv-special--matra"]
+    },
+    "5.7": {
+      "kind": "subtype",
+      "leaves": ["bahuvrihi--bv-special--kim"]
+    },
+    "6.1": {
+      "kind": "subtype",
+      "leaves": ["dvandva--dv--itaretara"]
+    },
+    "6.2": {
+      "kind": "subtype",
+      "leaves": ["dvandva--dv--samahara-dv"]
+    },
+    "7.1": {
+      "kind": "subtype",
+      "leaves": ["avyayibhava--av--vibhakti-av"]
+    },
+    "7.2": {
+      "kind": "subtype",
+      "leaves": ["avyayibhava--av--samipa"]
+    },
+    "7.3": {
+      "kind": "subtype",
+      "leaves": ["avyayibhava--av--samrddhi"]
+    },
+    "7.4": {
+      "kind": "subtype",
+      "leaves": ["avyayibhava--av--vyrddhi"]
+    },
+    "7.5": {
+      "kind": "subtype",
+      "leaves": ["avyayibhava--av--arthabhava"]
+    },
+    "7.6": {
+      "kind": "subtype",
+      "leaves": ["avyayibhava--av--atyaya"]
+    },
+    "7.7": {
+      "kind": "subtype",
+      "leaves": ["avyayibhava--av--asamprati"]
+    },
+    "7.8": {
+      "kind": "subtype",
+      "leaves": ["avyayibhava--av--sabda"]
+    },
+    "7.9": {
+      "kind": "subtype",
+      "leaves": ["avyayibhava--av--pascat"]
+    },
+    "7.10": {
+      "kind": "subtype",
+      "leaves": ["avyayibhava--av--yatha"]
+    },
+    "7.11": {
+      "kind": "subtype",
+      "leaves": ["avyayibhava--av--vipsa"]
+    },
+    "8": {
+      "kind": "subtype",
+      "leaves": ["kevala"],
+      "note": "Отдельный вход вне четырёх классов прадхана-схемы."
+    },
+    "9": {
+      "kind": "polysemy",
+      "leaves": [],
+      "related_leaves": [
+        "tatpurusa--karmadharaya--visesanapurvapada",
+        "tatpurusa--vibhakti--sasthi",
+        "bahuvrihi--samanadhikarana--trtiyartha"
+      ],
+      "status_label": "обзорный § (полисемия) — сопоставлены несколько подтипов",
+      "note": "Разбор hatadvipaḥ kesarī сопоставляет кармадхараю, ṣaṣṭhī-tatpuruṣa и tṛtīyārtha-bahuvrīhi. В пилоте § 9 также цитируется в уроке 3 (rāmeśvaraḥ)."
+    },
+    "10": {
+      "kind": "overview",
+      "leaves": [],
+      "status_label": "обзорный § — примера одного подтипа нет",
+      "note": "Введение к многочленным (многоуровневым) композитам."
+    },
+    "10.1": {
+      "kind": "overview",
+      "leaves": [],
+      "status_label": "обзорный § — примера одного подтипа нет",
+      "note": "Правила пошагового разбора многочленных композитов."
+    },
+    "10.2": {
+      "kind": "multi-compound",
+      "leaves": [],
+      "status_label": "обзорный § — многочленные примеры вне одного подтипа",
+      "note": "Примеры многоуровневых самас в COMPLETE.docx не соответствуют одному лепестку колеса."
+    },
+    "11": {
+      "kind": "reference",
+      "leaves": [],
+      "status_label": "справочный § — примера одного подтипа нет (таблица терминов)",
+      "note": "Соответствия санскритской и западной терминологии."
+    },
+    "12": {
+      "kind": "reference",
+      "leaves": [],
+      "status_label": "справочный § — примера одного подтипа нет (вводный к таблицам)",
+      "note": "Введение к таблицам формальных признаков §§ 12.1–12.4."
+    },
+    "12.1": {
+      "kind": "reference",
+      "leaves": [],
+      "status_label": "справочный § — примера одного подтипа нет (таблица признаков)",
+      "note": "Таблица «от признака → к типу самасы»."
+    },
+    "12.2": {
+      "kind": "reference",
+      "leaves": [],
+      "status_label": "справочный § — примера одного подтипа нет (таблица признаков)",
+      "note": "Таблица «от типа → к формальным признакам»."
+    },
+    "12.3": {
+      "kind": "reference",
+      "leaves": [],
+      "related_leaves": ["tatpurusa--tp-special--upapada"],
+      "status_label": "справочный § — примера одного подтипа нет (таблица kṛt-суффиксов)",
+      "note": "Перечень kṛt-суффиксов как диагностического маркера upapada-tatpuruṣa (см. § 4.1.11)."
+    },
+    "12.4": {
+      "kind": "reference",
+      "leaves": [],
+      "status_label": "справочный § — примера одного подтипа нет (матрица частей речи)",
+      "note": "Матрица частей речи по классам самас."
+    },
+    "13": {
+      "kind": "reference",
+      "leaves": [],
+      "external_page": "drumam/",
+      "status_label": "справочный § — примера одного подтипа нет (визуальная схема)",
+      "note": "Дерево решений (интерактивная версия — Drumam)."
+    },
+    "14": {
+      "kind": "reference",
+      "leaves": [],
+      "external_page": "chastotnosti/",
+      "status_label": "справочный § — примера одного подтипа нет (матрица частотности)",
+      "note": "Оценки таблицы § 14 не окрашиваются на колесе и отделены от измеренных долей (ADR 0002)."
+    }
+  },
+  "export_only_leaves": {
+    "tatpurusa--tp-special--mayura": {
+      "source_file": "leitan/leitan-samasa-konspekt-export-15-07-2026.txt",
+      "lines": "287–294",
+      "heading": "Татпуруши с семантически главной первой частью и татпуруши-идиомы",
+      "note": "Собственного § в COMPLETE.docx нет (Tm mayūravyaṃsakādi-tp упомянут в таблице § 14); в экспорте leitan/ разобраны vanāntaram, rājāntaram, deśāntaram."
+    },
+    "bahuvrihi--bv-special--sankhya": {
+      "source_file": "leitan/leitan-samasa-konspekt-export-15-07-2026.txt",
+      "lines": "539–548",
+      "heading": "Бахуврихи с числительными (saṃkhyā-bahuvrīhi)",
+      "note": "Собственного § в COMPLETE.docx нет (таблица терминов ссылается на § 5.4, где стоит X-ādi-); в экспорте leitan/ разобран dvitrāḥ."
+    },
+    "bahuvrihi--bv-special--dig": {
+      "source_file": "leitan/leitan-samasa-konspekt-export-15-07-2026.txt",
+      "lines": "555–557",
+      "heading": "Бахуврихи направлений (dig-bahuvrīhi)",
+      "note": "Собственного § в COMPLETE.docx нет; в экспорте leitan/ разобран dakṣiṇapūrvā."
+    },
+    "bahuvrihi--bv-special--adverbial": {
+      "source_file": "leitan/leitan-samasa-konspekt-export-15-07-2026.txt",
+      "lines": "560–562",
+      "heading": "Бахуврихи-наречия со значением взаимности",
+      "note": "Собственного § в COMPLETE.docx нет; в экспорте leitan/ разобраны keśākeśi и daṇḍādaṇḍi."
+    },
+    "bahuvrihi--bv-special--ahitagni": {
+      "source_file": "leitan/leitan-samasa-konspekt-export-15-07-2026.txt",
+      "lines": "571–578",
+      "heading": "Нерегулярные (нетипичные) бахуврихи-исключения (āhitāgnyādi)",
+      "note": "Собственного § в COMPLETE.docx нет (āhitāgnyādi упомянута в таблице терминов); в экспорте leitan/ разобраны āhitāgniḥ и ūḍhabhāryaḥ."
+    },
+    "bahuvrihi--bv-special--vibhakti-bv": {
+      "source_file": "leitan/leitan-samasa-konspekt-export-15-07-2026.txt",
+      "lines": "582–588",
+      "heading": "vibhakti-bahuvrīhiḥ",
+      "note": "Собственного § в COMPLETE.docx нет; в экспорте leitan/ разобран bhavanetrajanmā."
+    }
+  },
+  "discrepancies": [
+    {
+      "id": "canonical-db-dvandva-example-nums",
+      "summary": "В CANONICAL_DB (Drumam) номера примеров (6.1.1), (6.1.3), (6.1.4), (6.2.2), (6.2.3) указаны как § 6.1.1 и т. д., хотя в COMPLETE.docx это пункты внутри § 6.1 и § 6.2."
+    },
+    {
+      "id": "canonical-db-bv-subnums",
+      "summary": "В CANONICAL_DB (Drumam) ссылки § 5.2.1 / § 5.2.2 соответствуют пунктам 2.1 / 2.2 внутри § 5.2 COMPLETE.docx (а praparṇaḥ в COMPLETE.docx стоит в § 5.1.8, не в § 5.2.2)."
+    },
+    {
+      "id": "table-sankhya-crossref",
+      "summary": "В таблице терминов COMPLETE.docx указана ссылка «saṃkhyā-bahuvrīhi → § 5.4», тогда как § 5.4 в основном тексте озаглавлен «X-ādi-»."
+    },
+    {
+      "id": "six-export-only-leaves",
+      "summary": "Шесть лепестков колеса (mayura, sankhya, dig, adverbial, ahitagni, vibhakti-bv) не имеют отдельного § в COMPLETE.docx, но засвидетельствованы в исходном экспорте leitan/leitan-samasa-konspekt-export-15-07-2026.txt; номера § для них не придумываются (ADR 0001)."
+    },
+    {
+      "id": "dvigu-d1",
+      "summary": "По D1 в конспекте двигу (§ 4.3) входит в главу кармадхараи (I.3), а на колесе выделен в отдельное семейство tatpurusa--dvigu."
+    }
+  ]
+}

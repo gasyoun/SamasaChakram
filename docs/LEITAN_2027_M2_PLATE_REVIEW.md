@@ -9,11 +9,49 @@ _Created: 24-12-2026 · Связано с `W2.2` / `D-7` и [ROADMAP_2026_2027.m
 1. **Опечатки исходного экспорта (`leitan/leitan-samasa-konspekt-export-15-07-2026.txt`):**
    - `krsnasarpa-m2b1` (L322): в экспорте `kraṣṇasarpaḥ` (нормализовано к `kṛṣṇa-sarpaḥ`).
    - `uddhrtaudana-m2b2` (L449): в экспорте `uddhṛtaudanāḥ` (нормализовано к `uddhṛta-odanā`).
-2. **Конвенция `yasya saḥ` против `yasya` в *bahuvrīhi*:**
-   - В `pancagavadhana` (`uttarapade`, `approved`) и в `Drumam` используется полный коррелятив `pañca gāvo dhanaṃ yasya saḥ` (МГ подтвердил сохранение `saḥ` 24-12-2026).
-   - В карточках `M2-B1`/`M2-B2` ниже встречается краткая запись без `saḥ` (`yasya` / `yena` / `yasyāḥ`). Стоит утвердить единую редакционную норму.
+2. **Конвенция `yasya saḥ` против краткой формы `yasya` в *bahuvrīhi*:**
+   - На данный момент в репозитории сосуществуют две нормы (точный срез `origin/main` `ddb8aa7`, только записи с относительными местоимениями `yam/yena/yasmai/yasya/yasyāḥ/yasmin/yasmāt/yayoḥ/yeṣām`):
+     - `samasacakra/samasacakra-taxonomy.json` (*bahuvrīhi*): **`0` с `saḥ/sā/tat` · `15` без демонстратива**.
+     - `teaching-pack/example_pack_manifest.json`: **`2` с `saḥ` (`pancagavadhana`, `janmarogamaranadi`) · `15` без демонстратива**.
+     - `docs/drumam/index.html` (строки `key:'r_*'`): **`15` с `saḥ/sā/tat` · `1` без (`puraḥphalaḥ`)**.
+   - Подробные аргументы за **краткую форму без `saḥ`** и расширенный корпус примеров — в разделе ниже. МГ оставил `saḥ` в `pancagavadhana` (решение 24-12-2026); единую редакционную норму рекомендуется утвердить при внешней сверке 2027 г.
 3. **Пластина `yatha` (`yathasaktidattannapanadanapunyaphalabhagi`, `approved`):**
    - По решению МГ 24-12-2026 существующий 9-членный пример сохранён как единственная пластина лепестка `yatha`.
+
+## Аргументы в пользу краткой *bahuvrīhi*-виграхи (без `saḥ`)
+
+Традиционная *laukika-vigraha* (бытовое развёртывание в грамматиках и комментариях) часто завершается относительным местоимением (`yasya`, `yena`, `yasyāḥ`, `yasmai`, `yasmin`, `yam`) **без** коррелятива `saḥ`/`sā`/`tat`. Аргументы в пользу такой краткой записи:
+
+1. **Традиционная комментаторская экономия (*lāghava*):** в классических *vṛtti* и *ṭīkā* демонстратив `saḥ` опускается как избыточный — само падежно-родовое окончание композита в тексте уже указывает на внешний референт (*anyapadārtha*).
+2. **Не фиксирует лишнюю форму им. п. ед. ч. м. р.:** добавление `saḥ` неявно закрепляет форму `mas. nom. sg.`, хотя сам *bahuvrīhi* склоняется в контексте (например, *pītāmbaram* в вин. п., *cakrapāṇeḥ* в род. п., *abhāryāḥ* во мн. ч., *dharma-parām* в ж. р.). Краткая формула `pītam ambaraṃ yasya` нейтральнее при переносе из словаря в фразу.
+3. **Работает с любым родом и одушевлённостью без подстановки `[grāmaḥ]`/`[sthālī]`:** для неодушевлённых и женских референтов (`dharmapara-m2b1`, `uddhrtaudana-m2b2`, `virapurusa-m2b2`, `praptodaka-m2b2`) в `saḥ`-записи приходится либо менять `saḥ` → `sā`/`tat`, либо искусственно вводить конкретное определяемое слово в квадратных скобках (`[sthālī]`, `[grāmaḥ]`). Остановка на `yasyāḥ` / `yasmin` / `yam` не смешивает лексическую схему композита с единичным контекстным существительным.
+4. **Единообразие с уже опубликованной таксономией и пакетом пластин:** краткая форма уже доминирует в `samasacakra-taxonomy.json` (`15/15`) и в `example_pack_manifest.json` (`15/17`), а также внутри вложенных разборов (ср. `cakrapanicaranakamalasevaphalam`: `cakraṃ pāṇau yasya` — без `saḥ`, потому что внутри более длинного слова внешний референт ещё не стоит в им. п.).
+5. **Меньше визуального шума в схемах *Klammerdiagramm* и карточках колеса:** на компактных SVG-пластинах и в узком боковом окне колеса дополнительное `saḥ` не несёт новой морфологической информации о внутренней связи членов, но удлиняет строку виграхи.
+
+> **Контраргумент (почему `Drumam` сейчас держит `saḥ`):** в тренажёре для русскоязычных учеников `yasya saḥ` («**тот**, чьё…») нагляднее маркирует экзоцентричность (*anyapadārtha*) и сдвиг рода (напр., *dhana-* ср. р. vs. *pañca-gava-dhanaḥ* м. р., *bāhu-* м. р. vs. *dīrghabāhuḥ*). Компромисс для сверки 2027 г.: краткая форма `yasya` как словарно-таксономическая норма (`taxonomy`, `EXAMPLE_PACK`, SVG) и опциональное `(saḥ)` в скобках в учебных подсказках.
+
+### Сравнительная таблица примеров из репозитория
+
+| Подтип / падеж | Композит | Краткая форма (без `saḥ`) | Полная форма (с `saḥ`/`sā`) | Где в репо |
+|---|---|---|---|---|
+| `dvitīyārtha` (`yam`) | *prāpta-udakaḥ* | `prāptam udakaṃ yam` | `prāptam udakaṃ yaṃ [sa grāmaḥ]` | `praptodaka-m2b2` (L440) |
+| `tṛtīyārtha` (`yena`) | *ūḍha-rathaḥ* | `ūḍho ratho yena` | `ūḍho ratho yena saḥ` | `udharatha-m2b2` (L442) |
+| `caturthyartha` (`yasmai`) | *upahata-paśuḥ* | `upahataḥ paśur yasmai` | `upahataḥ paśur yasmai saḥ` | `upahatapasu-m2b2` (L446) |
+| `pañcamyartha` (`yasyāḥ`, ж. р.) | *uddhṛta-odanā* | `uddhṛta odano yasyāḥ` | `uddhṛta odano yasyāḥ sā [sthālī]` | `uddhrtaudana-m2b2` (L449) |
+| `ṣaṣṭhyartha` (`yasya`) | *pīta-ambaraḥ* | `pītam ambaraṃ yasya` | `pītam ambaraṃ yasya saḥ` | `pitambara-pr95` / `Drumam` |
+| `saptamyartha` (`yasmin`) | *vīra-puruṣaḥ* | `vīrāḥ puruṣā yasmin` | `vīrāḥ puruṣā yasmin sa [grāmaḥ]` | `virapurusa-m2b2` (L455) |
+| `vyadhikaraṇa` loc. (`yasya`) | *cakra-pāṇiḥ* | `cakraṃ pāṇau yasya` | `cakraṃ pāṇau yasya saḥ` | `cakrapani-pr95` / `Drumam` |
+| `vyadhikaraṇa` gen. (`yasya`) | *candra-kāntiḥ* | `candrasyeva kāntir yasya` | `candrasyeva kāntir yasya saḥ` | `candrakanti-m2b2` (L496) |
+| `nañ-bahuvrīhi` (`yasya`) | *a-bhāryaḥ* | `avidyamānā bhāryā yasya` | `avidyamānā bhāryā yasya saḥ` | `abharya-m2b1` (L461) |
+| `prādi-bahuvrīhi` (`yena`) | *pra-añjaliḥ* | `prabaddho ñjalir yena` | `prabaddho ñjalir yena saḥ` | `pranjali-m2b2` (L471) |
+| `X-para` (ж. р., `yasyāḥ`) | *dharma-parā* | `dharmaḥ paraṃ yasyāḥ` | `dharmaḥ paraṃ yasyāḥ sā` | `dharmapara-m2b1` (L612) |
+| `āhitāgnyādi` (`yena`) | *āhita-agniḥ* | `āhito gnir yena` | `āhito gnir yena saḥ` | `ahitagni-m2b2` (L577) |
+| `vibhakti-bahuvrīhi` (`yasya`) | *bhava-netra-janmā* | `bhavasya netrāj janma yasya` | `bhavasya netrāj janma yasya saḥ` | `bhavanetrajanma-m2b2` (L585) |
+| `kiṃ-bahuvrīhi` (`yasya`) | *kiṃ-lakṣaṇaḥ* | `kiṃ lakṣaṇaṃ yasya` | `kiṃ lakṣaṇaṃ yasya saḥ` | `kimlaksana-m2b2` (L596) |
+| `uttarapade` (`yasya`) | *pañca-gava-dhanaḥ* | `pañca gāvo dhanaṃ yasya` | `pañca gāvo dhanaṃ yasya saḥ` | `pancagavadhana` (`approved`, сохранено `saḥ`) |
+| `ādi`-вложение (`yasya`) | *janma-roga-maraṇa-ādiḥ* | `janma ca rogaś ca maraṇaṃ ca ādayaḥ yasya` | `... yasya sa bhāvaḥ` | `janmarogamaranadi` (`approved`) |
+| вложенный `bv` внутри длинного слова | *cakra-pāṇi-caraṇa-…* | `cakraṃ pāṇau yasya` (внутри `caraṇa-kamala-…`) | *(в составе не употребляется с `saḥ`)* | `cakrapanicaranakamalasevaphalam` |
+| `puraḥphalaḥ` (`Drumam` исключение) | *puraḥ-phalaḥ* | `pratyāsannāni phalāni yasya` | `pratyāsannāni phalāni yasya saḥ` | `docs/drumam/index.html` |
 
 ## Batch `M2-B1` (17 пластин)
 

@@ -1,13 +1,13 @@
 item_id	source_kind	ref_id	compound	ntok	route_seq	control_seq
-H9-01	route_pilot	adhita-vedaka	adhīta-vedakaḥ		1	2
-H9-02	route_pilot	sitosna-nested	śīta-uṣṇa-sukha-duḥkha-dāḥ		2	11
-H9-03	route_pilot	nan-reconstruction	aputraḥ		3	3
-H9-04	unseen_target	yatpadambhojasevarucisucimanasam	yat-pāda-ambhoja-sevā-ruci-śuci-manasām	7	4	10
-H9-05	unseen_target	sitosnasukhaduhkhadah	śīta-uṣṇa-sukha-duḥkha-dāḥ	5	5	12
-H9-06	unseen_target	abharya-m2b1	a-bhāryaḥ	2	6	1
+H9-01	route_pilot	adhita-vedaka	adhīta-vedakaḥ		1	1
+H9-02	route_pilot	sitosna-nested	śīta-uṣṇa-sukha-duḥkha-dāḥ		2	10
+H9-03	route_pilot	nan-reconstruction	aputraḥ		3	2
+H9-04	unseen_target	sankhabherinadahastyasvaghosapurnanagaram	śaṅkha-bherī-nāda-hasti-aśva-ghoṣa-pūrṇa-nagaram	8	4	8
+H9-05	unseen_target	sankhacakragadapanicaranakamalaseva	śaṅkha-cakra-gadā-pāṇi-caraṇa-kamala-sevā	7	5	9
+H9-06	unseen_target	atihimam-m2b1	ati-himam	2	6	3
 H9-07	unseen_target	cakrapani-pr95	cakra-pāṇiḥ	2	7	4
-H9-08	unseen_target	dvitra-m2b2	dvi-trāḥ	2	8	5
-H9-09	unseen_target	gramagata-a4	grāma-gataḥ	2	9	6
-H9-10	unseen_target	pratigramam-m2b1	prati-grāmam	2	10	7
-H9-11	unseen_target	ramakrsnau-pr95	rāma-kṛṣṇau	2	11	8
-H9-12	unseen_target	virapurusa-m2b2	vīra-puruṣaḥ	2	12	9
+H9-08	unseen_target	prapitamaha-m2b1	pra-pitāmahaḥ	2	8	5
+H9-09	unseen_target	purvakaya-pr95	pūrva-kāyaḥ	2	9	6
+H9-10	unseen_target	sitosna	śīta-uṣṇam	2	10	11
+H9-11	unseen_target	udharatha-m2b2	ūḍha-rathaḥ	2	11	12
+H9-12	unseen_target	vanantara	vana-antaram	2	12	7

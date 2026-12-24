@@ -100,7 +100,7 @@ _Created: 11-07-2026 · Last updated: 23-12-2026_
   (267 проверок), [samasacakra/check_quiz.py](https://github.com/gasyoun/SamasaChakram/blob/main/samasacakra/check_quiz.py)
   (7 маркеров в двух страницах, 58+ ответов),
   [scripts/check_example_pack.py](https://github.com/gasyoun/SamasaChakram/blob/main/scripts/check_example_pack.py)
-  (70 примеров: 37 approved / 33 withheld, 0 жёстких ошибок) и
+  (70 примеров: 69 approved / 1 withheld, 0 жёстких ошибок) и
   [scripts/check_repo_truth.py](https://github.com/gasyoun/SamasaChakram/blob/main/scripts/check_repo_truth.py)
   (сверка ручных чисел и локальных ссылок).
 
@@ -163,7 +163,7 @@ Pages H1036 → пилот H8573 → встроенный квиз #40 → ре�
 сверка §§ Лейтана `51+16+8=75`, MW-лексикон W1.2 с `71.0%` покрытием и `0` вреда, truth pass
 `W4.2`, черновик статьи — позже вынесен в приватный карантин `#234`) → релиз **`v1.1.0`** (`#231`) и фиксы
 OOD/CodeQL/Scorecard (`#232`) → пакет **M2-B2** (`58/58` точных пластин, `70` примеров:
-`37 approved / 33 withheld`, `24` одобренных якоря атласа / `72` выбора). Дорожная карта
+`69 approved / 1 withheld`, `24` одобренных якоря атласа / `72` выбора). Дорожная карта
 обновлена 23-12-2026 ([ROADMAP_2026_2027.md](https://github.com/gasyoun/SamasaChakram/blob/main/docs/ROADMAP_2026_2027.md)):
 следующие шаги — ревью МГ по `32` пластинам `M2-B1`/`M2-B2` и расширение атласа M2
 (`24 → 58` якорей + `#37`, релиз **`v2.0.0`**) → тренажёр Drumam M3 (**`v2.1.0`**); параллельно

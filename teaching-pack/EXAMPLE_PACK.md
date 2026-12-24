@@ -56,74 +56,42 @@ _Generated from `example_pack_manifest.json` — do not hand-edit; run `python s
 | `cakrapani-pr95` | ✅ approved | loc-bv | ru: с диском в руке (Вишну)… | klammerdiagramm-cakrapani.json | MG @DECIDE-D approved 21-12-2026 (consolidated review sheet, PR #95 ba |
 | `ragadayah-pr95` | ✅ approved | adi | ru: страсть и так далее… | klammerdiagramm-ragadayah.json | MG @DECIDE-D approved 21-12-2026 (consolidated review sheet, PR #95 ba |
 | `ramakrsnau-pr95` | ✅ approved | itaretara | ru: Рама и Кришна… | klammerdiagramm-ramakrsnau.json | MG @DECIDE-D approved 21-12-2026 (consolidated review sheet, PR #95 ba |
-| `prapitamaha-m2b1` | 🚫 withheld | pradi-tp | ru: прадед… | klammerdiagramm-prapitamaha.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
-| `krsnasarpa-m2b1` | 🚫 withheld | visesanapurvapada | ru: чёрная змея… | klammerdiagramm-krsnasarpa.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
-| `gunabuddhi-m2b1` | 🚫 withheld | sambhavana | ru: представление «качество»… | klammerdiagramm-gunabuddhi.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
-| `abharya-m2b1` | 🚫 withheld | nan-bv | ru: неженатый… | klammerdiagramm-abharya.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
-| `saputra-m2b1` | 🚫 withheld | saha | ru: вместе с сыном… | klammerdiagramm-saputra.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
-| `dharmapara-m2b1` | 🚫 withheld | para | ru: преданная Дхарме… | klammerdiagramm-dharmapara.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
-| `dehamatram-m2b1` | 🚫 withheld | matra | ru: всего лишь тело… | klammerdiagramm-dehamatram.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
-| `adhihari-m2b1` | 🚫 withheld | vibhakti-av | ru: касательно Хари… | klammerdiagramm-adhihari.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
-| `upagangam-m2b1` | 🚫 withheld | samipa | ru: близ Ганги… | klammerdiagramm-upagangam.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
-| `sumagadham-m2b1` | 🚫 withheld | samrddhi | ru: процветание Магадхи… | klammerdiagramm-sumagadham.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
-| `duryavanam-m2b1` | 🚫 withheld | vyrddhi | ru: нужда варваров… | klammerdiagramm-duryavanam.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
-| `nirmaksikam-m2b1` | 🚫 withheld | arthabhava | ru: безмушно… | klammerdiagramm-nirmaksikam.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
-| `atihimam-m2b1` | 🚫 withheld | atyaya | ru: конец мороза… | klammerdiagramm-atihimam.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
-| `atinidram-m2b1` | 🚫 withheld | asamprati | ru: не ко сну… | klammerdiagramm-atinidram.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
-| `itihari-m2b1` | 🚫 withheld | sabda | ru: выговаривание «Хари»… | klammerdiagramm-itihari.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
-| `anuratham-m2b1` | 🚫 withheld | pascat | ru: вслед за повозкой… | klammerdiagramm-anuratham.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
-| `pratigramam-m2b1` | 🚫 withheld | vipsa | ru: в каждой деревне… | klammerdiagramm-pratigramam.json | pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026) |
-| `puraskara-m2b2` | 🚫 withheld | gati | ru: почитание, поставление вперёд… | klammerdiagramm-puraskara.json | pending MG pack review (Month-2 Atlas M2-B2, 23-12-2026) |
-| `gopalabala-m2b2` | 🚫 withheld | visesyapurvapada | ru: мальчик-пастушок… | klammerdiagramm-gopalabala.json | pending MG pack review (Month-2 Atlas M2-B2, 23-12-2026) |
-| `praptodaka-m2b2` | 🚫 withheld | dvitiyartha | ru: деревня, до которой дошла вода… | klammerdiagramm-praptodaka.json | pending MG pack review (Month-2 Atlas M2-B2, 23-12-2026) |
-| `udharatha-m2b2` | 🚫 withheld | trtiyartha | ru: бык, тянущий повозку… | klammerdiagramm-udharatha.json | pending MG pack review (Month-2 Atlas M2-B2, 23-12-2026) |
-| `upahatapasu-m2b2` | 🚫 withheld | caturthyartha | ru: Рудра, которому забивают скот… | klammerdiagramm-upahatapasu.json | pending MG pack review (Month-2 Atlas M2-B2, 23-12-2026) |
-| `uddhrtaudana-m2b2` | 🚫 withheld | pancamyartha | ru: кастрюля, из которой вычерпана каша… | klammerdiagramm-uddhrtaudana.json | pending MG pack review (Month-2 Atlas M2-B2, 23-12-2026) |
-| `virapurusa-m2b2` | 🚫 withheld | saptamyartha | ru: деревня героев… | klammerdiagramm-virapurusa.json | pending MG pack review (Month-2 Atlas M2-B2, 23-12-2026) |
-| `candrakanti-m2b2` | 🚫 withheld | gen-bv | ru: лунной красоты (Рама)… | klammerdiagramm-candrakanti.json | pending MG pack review (Month-2 Atlas M2-B2, 23-12-2026) |
-| `pranjali-m2b2` | 🚫 withheld | pradi-bv | ru: со сложенными ладонями… | klammerdiagramm-pranjali.json | pending MG pack review (Month-2 Atlas M2-B2, 23-12-2026) |
-| `dvitra-m2b2` | 🚫 withheld | sankhya | ru: два-три… | klammerdiagramm-dvitra.json | pending MG pack review (Month-2 Atlas M2-B2, 23-12-2026) |
-| `daksinapurva-m2b2` | 🚫 withheld | dig | ru: юго-восток… | klammerdiagramm-daksinapurva.json | pending MG pack review (Month-2 Atlas M2-B2, 23-12-2026) |
-| `kesakesi-m2b2` | 🚫 withheld | adverbial | ru: волос-к-волосу… | klammerdiagramm-kesakesi.json | pending MG pack review (Month-2 Atlas M2-B2, 23-12-2026) |
-| `ahitagni-m2b2` | 🚫 withheld | ahitagni | ru: разложивший [ритуальный] огонь… | klammerdiagramm-ahitagni.json | pending MG pack review (Month-2 Atlas M2-B2, 23-12-2026) |
-| `bhavanetrajanma-m2b2` | 🚫 withheld | vibhakti-bv | ru: рождённый из ока Бхавы… | klammerdiagramm-bhavanetrajanma.json | pending MG pack review (Month-2 Atlas M2-B2, 23-12-2026) |
-| `kimlaksana-m2b2` | 🚫 withheld | kim | ru: какова характеристика?… | klammerdiagramm-kimlaksana.json | pending MG pack review (Month-2 Atlas M2-B2, 23-12-2026) |
+| `prapitamaha-m2b1` | ✅ approved | pradi-tp | ru: прадед… | klammerdiagramm-prapitamaha.json | MG approved 24-12-2026 (pilot approval, M2-B1; queued for external E.  |
+| `krsnasarpa-m2b1` | ✅ approved | visesanapurvapada | ru: чёрная змея… | klammerdiagramm-krsnasarpa.json | MG approved 24-12-2026 (pilot approval, M2-B1; queued for external E.  |
+| `gunabuddhi-m2b1` | ✅ approved | sambhavana | ru: представление «качество»… | klammerdiagramm-gunabuddhi.json | MG approved 24-12-2026 (pilot approval, M2-B1; queued for external E.  |
+| `abharya-m2b1` | ✅ approved | nan-bv | ru: неженатый… | klammerdiagramm-abharya.json | MG approved 24-12-2026 (pilot approval, M2-B1; queued for external E.  |
+| `saputra-m2b1` | ✅ approved | saha | ru: вместе с сыном… | klammerdiagramm-saputra.json | MG approved 24-12-2026 (pilot approval, M2-B1; queued for external E.  |
+| `dharmapara-m2b1` | ✅ approved | para | ru: преданная Дхарме… | klammerdiagramm-dharmapara.json | MG approved 24-12-2026 (pilot approval, M2-B1; queued for external E.  |
+| `dehamatram-m2b1` | ✅ approved | matra | ru: всего лишь тело… | klammerdiagramm-dehamatram.json | MG approved 24-12-2026 (pilot approval, M2-B1; queued for external E.  |
+| `adhihari-m2b1` | ✅ approved | vibhakti-av | ru: касательно Хари… | klammerdiagramm-adhihari.json | MG approved 24-12-2026 (pilot approval, M2-B1; queued for external E.  |
+| `upagangam-m2b1` | ✅ approved | samipa | ru: близ Ганги… | klammerdiagramm-upagangam.json | MG approved 24-12-2026 (pilot approval, M2-B1; queued for external E.  |
+| `sumagadham-m2b1` | ✅ approved | samrddhi | ru: процветание Магадхи… | klammerdiagramm-sumagadham.json | MG approved 24-12-2026 (pilot approval, M2-B1; queued for external E.  |
+| `duryavanam-m2b1` | ✅ approved | vyrddhi | ru: нужда варваров… | klammerdiagramm-duryavanam.json | MG approved 24-12-2026 (pilot approval, M2-B1; queued for external E.  |
+| `nirmaksikam-m2b1` | ✅ approved | arthabhava | ru: безмушно… | klammerdiagramm-nirmaksikam.json | MG approved 24-12-2026 (pilot approval, M2-B1; queued for external E.  |
+| `atihimam-m2b1` | ✅ approved | atyaya | ru: конец мороза… | klammerdiagramm-atihimam.json | MG approved 24-12-2026 (pilot approval, M2-B1; queued for external E.  |
+| `atinidram-m2b1` | ✅ approved | asamprati | ru: не ко сну… | klammerdiagramm-atinidram.json | MG approved 24-12-2026 (pilot approval, M2-B1; queued for external E.  |
+| `itihari-m2b1` | ✅ approved | sabda | ru: выговаривание «Хари»… | klammerdiagramm-itihari.json | MG approved 24-12-2026 (pilot approval, M2-B1; queued for external E.  |
+| `anuratham-m2b1` | ✅ approved | pascat | ru: вслед за повозкой… | klammerdiagramm-anuratham.json | MG approved 24-12-2026 (pilot approval, M2-B1; queued for external E.  |
+| `pratigramam-m2b1` | ✅ approved | vipsa | ru: в каждой деревне… | klammerdiagramm-pratigramam.json | MG approved 24-12-2026 (pilot approval, M2-B1; queued for external E.  |
+| `puraskara-m2b2` | ✅ approved | gati | ru: почитание, поставление вперёд… | klammerdiagramm-puraskara.json | MG approved 24-12-2026 (pilot approval, M2-B2; queued for external E.  |
+| `gopalabala-m2b2` | ✅ approved | visesyapurvapada | ru: мальчик-пастушок… | klammerdiagramm-gopalabala.json | MG approved 24-12-2026 (pilot approval, M2-B2; queued for external E.  |
+| `praptodaka-m2b2` | ✅ approved | dvitiyartha | ru: деревня, до которой дошла вода… | klammerdiagramm-praptodaka.json | MG approved 24-12-2026 (pilot approval, M2-B2; queued for external E.  |
+| `udharatha-m2b2` | ✅ approved | trtiyartha | ru: бык, тянущий повозку… | klammerdiagramm-udharatha.json | MG approved 24-12-2026 (pilot approval, M2-B2; queued for external E.  |
+| `upahatapasu-m2b2` | ✅ approved | caturthyartha | ru: Рудра, которому забивают скот… | klammerdiagramm-upahatapasu.json | MG approved 24-12-2026 (pilot approval, M2-B2; queued for external E.  |
+| `uddhrtaudana-m2b2` | ✅ approved | pancamyartha | ru: кастрюля, из которой вычерпана каша… | klammerdiagramm-uddhrtaudana.json | MG approved 24-12-2026 (pilot approval, M2-B2; queued for external E.  |
+| `virapurusa-m2b2` | ✅ approved | saptamyartha | ru: деревня героев… | klammerdiagramm-virapurusa.json | MG approved 24-12-2026 (pilot approval, M2-B2; queued for external E.  |
+| `candrakanti-m2b2` | ✅ approved | gen-bv | ru: лунной красоты (Рама)… | klammerdiagramm-candrakanti.json | MG approved 24-12-2026 (pilot approval, M2-B2; queued for external E.  |
+| `pranjali-m2b2` | ✅ approved | pradi-bv | ru: со сложенными ладонями… | klammerdiagramm-pranjali.json | MG approved 24-12-2026 (pilot approval, M2-B2; queued for external E.  |
+| `dvitra-m2b2` | ✅ approved | sankhya | ru: два-три… | klammerdiagramm-dvitra.json | MG approved 24-12-2026 (pilot approval, M2-B2; queued for external E.  |
+| `daksinapurva-m2b2` | ✅ approved | dig | ru: юго-восток… | klammerdiagramm-daksinapurva.json | MG approved 24-12-2026 (pilot approval, M2-B2; queued for external E.  |
+| `kesakesi-m2b2` | ✅ approved | adverbial | ru: волос-к-волосу… | klammerdiagramm-kesakesi.json | MG approved 24-12-2026 (pilot approval, M2-B2; queued for external E.  |
+| `ahitagni-m2b2` | ✅ approved | ahitagni | ru: разложивший [ритуальный] огонь… | klammerdiagramm-ahitagni.json | MG approved 24-12-2026 (pilot approval, M2-B2; queued for external E.  |
+| `bhavanetrajanma-m2b2` | ✅ approved | vibhakti-bv | ru: рождённый из ока Бхавы… | klammerdiagramm-bhavanetrajanma.json | MG approved 24-12-2026 (pilot approval, M2-B2; queued for external E.  |
+| `kimlaksana-m2b2` | ✅ approved | kim | ru: какова характеристика?… | klammerdiagramm-kimlaksana.json | MG approved 24-12-2026 (pilot approval, M2-B2; queued for external E.  |
 
 ### Withheld
 
 - **`uddama-plate-historical`** — superseded constituency (D5) — geometry reference only, not an approved lesson example (reviewer: plate reading signed off 15-07-2026; historical render is an editable scan-fitted reconstruction (not pixel-exact — H8424 18-11-2026); superseded by MG vote D5, 16-07-2026 (H997))
-- **`prapitamaha-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
-- **`krsnasarpa-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
-- **`gunabuddhi-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
-- **`abharya-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
-- **`saputra-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
-- **`dharmapara-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
-- **`dehamatram-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
-- **`adhihari-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
-- **`upagangam-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
-- **`sumagadham-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
-- **`duryavanam-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
-- **`nirmaksikam-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
-- **`atihimam-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
-- **`atinidram-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
-- **`itihari-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
-- **`anuratham-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
-- **`pratigramam-m2b1`** — Month-2 Atlas batch M2-B1 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B1, 23-12-2026))
-- **`puraskara-m2b2`** — Month-2 Atlas batch M2-B2 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B2, 23-12-2026))
-- **`gopalabala-m2b2`** — Month-2 Atlas batch M2-B2 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B2, 23-12-2026))
-- **`praptodaka-m2b2`** — Month-2 Atlas batch M2-B2 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B2, 23-12-2026))
-- **`udharatha-m2b2`** — Month-2 Atlas batch M2-B2 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B2, 23-12-2026))
-- **`upahatapasu-m2b2`** — Month-2 Atlas batch M2-B2 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B2, 23-12-2026))
-- **`uddhrtaudana-m2b2`** — Month-2 Atlas batch M2-B2 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B2, 23-12-2026))
-- **`virapurusa-m2b2`** — Month-2 Atlas batch M2-B2 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B2, 23-12-2026))
-- **`candrakanti-m2b2`** — Month-2 Atlas batch M2-B2 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B2, 23-12-2026))
-- **`pranjali-m2b2`** — Month-2 Atlas batch M2-B2 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B2, 23-12-2026))
-- **`dvitra-m2b2`** — Month-2 Atlas batch M2-B2 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B2, 23-12-2026))
-- **`daksinapurva-m2b2`** — Month-2 Atlas batch M2-B2 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B2, 23-12-2026))
-- **`kesakesi-m2b2`** — Month-2 Atlas batch M2-B2 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B2, 23-12-2026))
-- **`ahitagni-m2b2`** — Month-2 Atlas batch M2-B2 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B2, 23-12-2026))
-- **`bhavanetrajanma-m2b2`** — Month-2 Atlas batch M2-B2 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B2, 23-12-2026))
-- **`kimlaksana-m2b2`** — Month-2 Atlas batch M2-B2 — awaiting MG pack review (exact-word plate grounded in Leitan conspectus; MG decides approve/withhold per entry) (reviewer: pending MG pack review (Month-2 Atlas M2-B2, 23-12-2026))
 
 ## Correction canaries
 

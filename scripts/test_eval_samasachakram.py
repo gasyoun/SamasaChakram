@@ -109,7 +109,7 @@ def test_committed_evaluate_and_bracket_spans() -> None:
     assert mc["hits"] == sum(cm[c][c] for c in MACRO_CLASSES)
 
     spans = evaluate_bracket_spans()
-    assert spans["n_approved"] == 37
+    assert spans["n_approved"] == 69
     rb = spans["baselines"]["right_branching"]
     lb = spans["baselines"]["left_branching"]
     assert rb["n_eq_2"]["all_spans"]["em"] == 1.0

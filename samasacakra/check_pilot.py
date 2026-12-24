@@ -340,9 +340,20 @@ def check_wheel_html():
     check("wheel: dvandva absent from class row, present in family row",
           h.count('class="lbl lbl1"') == 3 and "dvan" in h and "-dva" in h)
     wheel = read(os.path.join(HERE, "samasacakra-wheel.html"))
-    face = "font-style: italic; src: url(data:font/woff2;base64,"
+    face_inline = "font-style: italic; src: url(data:font/woff2;base64,"
+    face_static = "src: url(fonts/charis-klammer-italic-subset.woff2) format('woff2')"
+    static_fonts_ok = all(
+        os.path.isfile(os.path.join(HERE, "..", "docs", "fonts", fn))
+        for fn in (
+            "charis-klammer-subset.woff2",
+            "charis-klammer-italic-subset.woff2",
+            "noto-deva-klammer-subset.woff2",
+        )
+    )
     check("wheel: a real Italic face is embedded in both artifacts",
-          all(face in x and "__B64I__" not in x for x in (h, wheel)))
+          face_inline in wheel and "__B64I__" not in wheel and "__FONTFACES__" not in wheel
+          and (face_inline in h or (face_static in h and static_fonts_ok))
+          and "__B64I__" not in h and "__FONTFACES__" not in h)
     # Cards show IAST example + vigraha + RU translation first; Devanagari
     # comes after the translation in its own block, never interleaved.
     card_tpl = ('<div class="ex">${m.ex}</div><div class="vig">${m.vigraha}</div>'

@@ -545,10 +545,7 @@ html = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>samāsa-cakra — колесо санскритских композитов</title>
 <style>
-@font-face { font-family: 'Klammer Serif'; font-style: normal; src: url(data:font/woff2;base64,__B64__) format('woff2'); }
-/* a real Italic face: <em>/<i> and font-style:italic must not be a synthesised slant */
-@font-face { font-family: 'Klammer Serif'; font-style: italic; src: url(data:font/woff2;base64,__B64I__) format('woff2'); }
-@font-face { font-family: 'Klammer Deva'; src: url(data:font/woff2;base64,__B64D__) format('woff2'); }
+__FONTFACES__
 :root { --surface:#fcfcfb; --ink:#20201d; --ink2:#5d5c55; --line:#ddd8cc; --panel:#ffffff; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme=light]) { --surface:#1a1a19; --ink:#f2efe6; --ink2:#b5b2a5; --line:#3c3a33; --panel:#232320;
@@ -720,9 +717,17 @@ body.deva .atlas-deva { display:block; }
 #quiz .qnext button { font:inherit; font-size:.9rem; padding:6px 14px; border:1px solid var(--line);
   background:transparent; color:var(--ink); border-radius:4px; cursor:pointer; }
 #quiz .qnext button.primary { background:var(--ink); color:var(--surface); }
+.topnav { max-width:1500px; margin:0 auto; padding:10px 16px 0; display:flex; flex-wrap:wrap;
+  gap:6px 10px; align-items:center; font-size:.86rem; border-bottom:1px solid var(--line); padding-bottom:8px; }
+.topnav a { color:var(--ink2); text-decoration:none; padding:2px 8px; border-radius:999px;
+  border:1px solid transparent; white-space:nowrap; }
+.topnav a:hover { color:var(--ink); border-color:var(--line); }
+.topnav a[aria-current="page"] { color:var(--ink); border-color:var(--c-tatpurusa); font-weight:600; }
+@media print { .topnav { display:none; } }
 </style>
 </head>
 <body>
+__TOPNAV__
 <main>
 <div id="wheelbox">__SVG__</div>
 <aside id="panel">
@@ -782,7 +787,7 @@ body.deva .atlas-deva { display:block; }
 </main>
 <div id="quiz" hidden role="dialog" aria-modal="true" aria-labelledby="quiz-title">
   <div class="qcard">
-    <h2 id="quiz-title">Квиз по samaсам</h2>
+    <h2 id="quiz-title">Квиз по самасам</h2>
     <div class="qsub">Вопросы из таксономии колеса · <span id="qscore">0 / 0</span></div>
     <div class="qmodes" role="group" aria-label="режим квиза">
       <button type="button" data-qmode="type" class="on">определи класс</button>
@@ -1126,20 +1131,47 @@ route();  // initial deep-link dispatch: LAST, after every control above is boun
 BANDLEGEND = "".join(
     f'<span><i data-band="{b["id"]}"></i>{b["label"].replace("<", "&lt;")}</span>'
     for b in FREQ["bands"])
-html = (html.replace("__B64__", b64).replace("__B64I__", b64i).replace("__B64D__", b64d)
-        .replace("__GAL__", GALLERY_URL).replace("__META__", meta_json)
+html = (html.replace("__GAL__", GALLERY_URL).replace("__META__", meta_json)
         .replace("__ATLAS__", atlas_json).replace("__ATLAS_ANCHOR__", atlas["default_anchor"])
         .replace("__ATLAS_COUNT__", str(len(atlas["comparisons"])))
         .replace("__SVG__", svg_inline).replace("__ALIAS__", json.dumps(ALIAS, ensure_ascii=False))
         .replace("__BANDNOTE__", FREQ["band_note"]).replace("__BANDLEGEND__", BANDLEGEND))
-# The wheel in the repo keeps the canonical absolute Pages href; the Pages copy
-# below gets a sibling-relative href so a local `docs/` preview resolves it too.
-wheel_html = (html.replace("__INDEXHREF__", PAGES + "samasa-indexes.html")
+FONTFACES_INLINE = (
+    f"@font-face {{ font-family: 'Klammer Serif'; font-style: normal; src: url(data:font/woff2;base64,{b64}) format('woff2'); }}\n"
+    "/* a real Italic face: <em>/<i> and font-style:italic must not be a synthesised slant */\n"
+    f"@font-face {{ font-family: 'Klammer Serif'; font-style: italic; src: url(data:font/woff2;base64,{b64i}) format('woff2'); }}\n"
+    f"@font-face {{ font-family: 'Klammer Deva'; src: url(data:font/woff2;base64,{b64d}) format('woff2'); }}"
+)
+FONTFACES_STATIC = (
+    "@font-face { font-family: 'Klammer Serif'; font-style: normal; font-display: swap; src: url(fonts/charis-klammer-subset.woff2) format('woff2'); }\n"
+    "/* a real Italic face: <em>/<i> and font-style:italic must not be a synthesised slant */\n"
+    "@font-face { font-family: 'Klammer Serif'; font-style: italic; font-display: swap; src: url(fonts/charis-klammer-italic-subset.woff2) format('woff2'); }\n"
+    "@font-face { font-family: 'Klammer Deva'; font-display: swap; src: url(fonts/noto-deva-klammer-subset.woff2) format('woff2'); }"
+)
+TOPNAV_PAGES = (
+    '<nav class="topnav" aria-label="Разделы SamasaChakram">'
+    '<a href="./" aria-current="page">Колесо</a>'
+    '<a href="drumam/">Дерево</a>'
+    '<a href="drumam/samasa_trainer.html">Тренажёр</a>'
+    '<a href="didactics-proto/">Прототип Core 8</a>'
+    '<a href="konspekt/">Конспект</a>'
+    '<a href="paragrafy/">Параграфы</a>'
+    '<a href="samasa-indexes.html">Индексы</a>'
+    '<a href="chastotnosti/">Частоты</a>'
+    '<a href="ocenka/">Оценка</a>'
+    '</nav>'
+)
+# The wheel in the repo keeps the canonical absolute Pages href and inlined fonts
+# so single-file local previews stay self-contained; the Pages copy below serves
+# static woff2 fonts from docs/fonts/ and sibling-relative nav links.
+wheel_html = (html.replace("__FONTFACES__", FONTFACES_INLINE)
+              .replace("__TOPNAV__", "")
+              .replace("__INDEXHREF__", PAGES + "samasa-indexes.html")
               .replace("__PARAHREF__", PAGES + "paragrafy/")
               .replace("__KONSPEKTHREF__", PAGES + "konspekt/"))
 with open(os.path.join(HERE, "samasacakra-wheel.html"), "w", encoding="utf-8", newline="\n") as fh:
     fh.write(wheel_html)
-print("wrote samasacakra-wheel.html", len(html) // 1024, "KB;", total_leaves, "leaves")
+print("wrote samasacakra-wheel.html", len(wheel_html) // 1024, "KB;", total_leaves, "leaves")
 
 # GitHub Pages copy (H1031): same page + SEO head, served from /docs
 SEO = """<meta name="description" content="samāsa-cakra — интерактивное колесо санскритских композитов: 4 класса, 9 семейств, 58 подтипов с примерами и виграхами; IAST и деванагари; скобочные схемы Klammerdiagramm.">
@@ -1150,23 +1182,28 @@ SEO = """<meta name="description" content="samāsa-cakra — интеракти�
 <meta property="og:site_name" content="SamasaChakram">
 <link rel="canonical" href="https://gasyoun.github.io/SamasaChakram/">
 """
+import shutil
 docs = os.path.join(HERE, "..", "docs")
-os.makedirs(docs, exist_ok=True)
-pages_html = (html.replace("__INDEXHREF__", "samasa-indexes.html")
+docs_fonts = os.path.join(docs, "fonts")
+os.makedirs(docs_fonts, exist_ok=True)
+for font_src in (WOFF2, WOFF2_ITA, WOFF2_DEVA):
+    shutil.copy2(font_src, os.path.join(docs_fonts, os.path.basename(font_src)))
+pages_html = (html.replace("__FONTFACES__", FONTFACES_STATIC)
+              .replace("__TOPNAV__", TOPNAV_PAGES)
+              .replace("__INDEXHREF__", "samasa-indexes.html")
               .replace("__PARAHREF__", "paragrafy/")
               .replace("__KONSPEKTHREF__", "konspekt/"))
 pages_html = pages_html.replace('<meta name="viewport"', SEO + '<meta name="viewport"', 1)
-# H8620 review: ONE generated navigation link from the Pages start into the route
-# pilot -- injected into the /docs copy only (the wheel page, its frequency layer
-# and its geometry stay byte-identical).
+# Route pilot navigation: keep exactly one href="route/" on the Pages start
+# (check_route_pilot.py pages-nav), using learner-facing label without tracker ID.
 NAVROUTE = ('<a class="navroute" href="route/" style="display:flex;align-items:center;gap:8px;'
             'font-size:.92rem;text-decoration:none;border:1px solid var(--line);border-radius:999px;'
-            'padding:6px 14px;color:var(--ink2)">Маршрут H8620'
+            'padding:6px 14px;color:var(--ink2)">Маршрут чтения'
             '<span style="margin-left:auto">пример → признак → vigraha →</span></a>')
 pages_html = pages_html.replace('<a class="kevalachip"', NAVROUTE + '\n    <a class="kevalachip"', 1)
 with open(os.path.join(docs, "index.html"), "w", encoding="utf-8", newline="\n") as fh:
     fh.write(pages_html)
 open(os.path.join(docs, ".nojekyll"), "w").close()
-print("wrote docs/index.html (GitHub Pages)")
+print("wrote docs/index.html", len(pages_html) // 1024, "KB (GitHub Pages)")
 
 

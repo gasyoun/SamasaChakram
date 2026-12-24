@@ -58,9 +58,10 @@ CLASS_LEVEL_MATERIALS = [
      "колесо и есть каноническая классификационная поверхность; карточка "
      "каждого типа открывается по #k=<id>"),
     ("paragrafy", "Указатель параграфов — 67 §§ конспекта", PAGES + "paragrafy/",
-     "docs/paragrafy/index.html (Pages)",
-     "все параграфы конспекта Лейтана с якорями #p-<n>; вход в первоисточник "
-     "по номеру §"),
+     "docs/paragrafy/index.html + docs/konspekt/index.html (Pages)",
+     "все параграфы конспекта Лейтана с якорями #p-<n> (и полный справочный "
+     "текст в konspekt/); двусторонняя связка § ↔ подтипы из "
+     "samasacakra/para_subtype_map.json"),
     ("drumam-tree", "Дерево решений Drumam", PAGES + "drumam/",
      "drumam/ + docs/drumam/ (Pages)",
      "пошаговый разбор композита справа-налево по четырём классам "
@@ -127,13 +128,14 @@ def load_json(name):
         return json.load(fh)
 
 
-def build_edges(tax, pilot):
+def build_edges(tax, pilot, pmap=None):
     """Every type<->material edge exactly once; both projections derive.
 
     Edge: {tp, mat, kind: example|family, detail, href}. `detail` is shown in
     both projections; `href` is the published target the material card cites.
     """
     edges = []
+    seen_para = set()
 
     for l in sorted(pilot["lessons"], key=lambda x: x["slug"]):
         num = l["slug"].split("-")[0]
@@ -143,9 +145,23 @@ def build_edges(tax, pilot):
         edges.append({"tp": tp, "mat": mid, "kind": "example",
                       "detail": "урок " + num, "href": url})
         for p in l["paras"]:
+            seen_para.add((tp, p))
             edges.append({"tp": tp, "mat": "paragrafy", "kind": "example",
                           "detail": "§ " + p,
                           "href": PAGES + "paragrafy/#p-" + p.replace(".", "-")})
+
+    # Bidirectional § <-> subtype links (Issue #37, samasacakra/para_subtype_map.json)
+    if pmap:
+        for p, pinfo in pmap["sections"].items():
+            if pinfo.get("kind") != "subtype":
+                continue
+            href = PAGES + "paragrafy/#p-" + p.replace(".", "-")
+            for tp in pinfo.get("leaves", []):
+                if (tp, p) in seen_para:
+                    continue
+                seen_para.add((tp, p))
+                edges.append({"tp": tp, "mat": "paragrafy", "kind": "example",
+                              "detail": "§ " + p, "href": href})
 
     # Gallery plates: the taxonomy JSON itself names the plate per leaf —
     # the most direct proven-subtype-example evidence there is.
@@ -176,6 +192,7 @@ def build_edges(tax, pilot):
 def build_model():
     tax = load_json("samasacakra-taxonomy.json")
     pilot = load_json("pilot_data.json")
+    pmap = load_json("para_subtype_map.json")
     with open(os.path.join(ROOT, "teaching-pack", "example_pack_manifest.json"), encoding="utf-8") as fh:
         manifest = json.load(fh)
     cov = manifest.get("scope", {}).get("coverage", {})
@@ -184,7 +201,7 @@ def build_model():
         len(audit_links) if isinstance(audit_links, list) else 0,
         int(cov.get("family_illustration_links", 0) or 0),
     )
-    edges = build_edges(tax, pilot)
+    edges = build_edges(tax, pilot, pmap)
     leaves = []
     for c in tax["classes"]:
         for f in c["families"]:
@@ -408,6 +425,8 @@ def render(model):
     w('<nav class="switch" aria-label="переход между указателями">')
     w('<a href="#classification">Указатель классификации</a>')
     w('<a href="#materials">Указатель материалов</a>')
+    w('<a href="' + e(PAGES + "paragrafy/") + '">Указатель §§ ↗</a>')
+    w('<a href="' + e(PAGES + "konspekt/") + '">Конспект Лейтан ↗</a>')
     w('<a href="' + e(PAGES) + '">Колесо samāsa-cakra ↗</a>')
     w('</nav>')
     w('</header>')

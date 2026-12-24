@@ -44,9 +44,11 @@ _Created: 11-07-2026 · Last updated: 23-12-2026_
   вложенный dvandva, rāmeśvaraḥ, prathamā / ekadeśin, kevala-samāsa. Каждый сразу
   показывает виграху и учебную схему, формальные диаграммы свёрнуты и подписаны
   моделью и источником, а в конце — упражнение в Drumam с обратной связью.
-- **[Указатель параграфов](https://gasyoun.github.io/SamasaChakram/paragrafy/)** —
-  67 §§ конспекта Лейтан с постоянными якорями (`#p-4-1-1`) и ссылками на разбор
-  (или честной пометкой «разбора в пилоте нет»).
+- **[Указатель параграфов](https://gasyoun.github.io/SamasaChakram/paragrafy/)** и
+  **[справочный конспект](https://gasyoun.github.io/SamasaChakram/konspekt/)** —
+  67 §§ конспекта Лейтан с постоянными якорями (`#p-4-1-1`), двусторонними ссылками
+  `§ ↔ подтипы колеса/индекса` и явной пометкой обзорных/справочных разделов без примера
+  одного подтипа (6 подтипов без `§` в `COMPLETE.docx` привязаны к строкам экспорта `leitan/`).
 - **[Дерево решений Drumam](https://gasyoun.github.io/SamasaChakram/drumam/) и
   [тренажёр](https://gasyoun.github.io/SamasaChakram/drumam/samasa_trainer.html)** —
   классификация по шагам и тренировка.

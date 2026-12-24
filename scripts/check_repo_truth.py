@@ -150,7 +150,6 @@ def main() -> int:
     if "Kalammerdiagramm" in roadmap_txt:
         errors.append("docs/ROADMAP_2026_2027.md: typo 'Kalammerdiagramm' (use 'Klammerdiagramm')")
     check_contains("docs/SAMASACHAKRAM_RESEARCH_AGENDA.md", rf"{linked}/{leaves}", f"wheel coverage ({linked}/{leaves})", errors)
-    check_contains("papers/samasachakram.tex", rf"\b{gates}\b.*(?:CI gates|unified offline CI)", f"papers CI gate count ({gates})", errors)
     if not (ROOT / "docs/didactics-proto/index.html").is_file():
         errors.append("docs/didactics-proto/index.html: missing")
 
@@ -163,7 +162,7 @@ def main() -> int:
     docs_llms = (ROOT / "docs/llms.txt").read_text(encoding="utf-8")
     if root_llms != docs_llms:
         errors.append("llms.txt != docs/llms.txt (keep both byte-identical)")
-    for token in ("/chastotnosti/", "/ocenka/", "/route/", "papers/"):
+    for token in ("/chastotnosti/", "/ocenka/", "/route/"):
         if token not in root_llms:
             errors.append(f"llms.txt: missing entry {token}")
 

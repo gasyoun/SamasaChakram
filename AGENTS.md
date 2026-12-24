@@ -32,7 +32,7 @@ _Created: 13-09-2026 · Last updated: 23-12-2026_
 - `drumam/src/samasa_trainer.template.html` + `drumam/src/trainer_data.js` → `node scripts/build_drumam.mjs` (TARGETS[1]; the separate `scripts/build_trainer.mjs` was retired, GTD ZLP) → `docs/drumam/samasa_trainer.html` (do not hand-edit `docs/drumam/samasa_trainer.html`).
 - `samasacakra/build_samasa_indexes.py` → `docs/samasa-indexes.html` (do not hand-edit `docs/samasa-indexes.html`).
 - `scripts/check_repo_truth.py` — parity/truth gate across core docs, `llms.txt` / `docs/llms.txt`, `AGENTS.md`, and `docs/adr/` (`0001`–`0008`).
-- `papers/` — two-column XeLaTeX + BibTeX ACL/EMNLP manuscript draft (`PR #224`); see `papers/README.md` for build command.
+- `papers/` — removed from this public repo per `STANDING_POLICY_PAPER_WORK_PRIVATE_REPOS_ONLY` (`#234`); quarantined privately in `Uprava/papers/_quarantine/gasyoun__SamasaChakram/papers/`.
 - `samasacakra/top1000/data` provenance: [samasacakra/top1000/PROVENANCE.md](samasacakra/top1000/PROVENANCE.md) (input homes + hashes + recipe); offline probe `scripts/verify_top1000_provenance.py` re-derives the ranking prefix vs the published TSV (inputs live outside this repo, by design).
 - `samasacakra/DATASHEET.md` — ACL Datasheet & Eval Card (verified counts, two-gates separation, baseline eval metrics); run `python samasacakra/check_pilot.py --metrics` for taxonomy/frequency counts.
 - `..\MWderivations` → `just mw-cache` → `.cache/mwderivations.sqlite` (gitignored) → `just mine-candidates`.

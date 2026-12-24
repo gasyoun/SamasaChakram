@@ -91,7 +91,7 @@ After **"Показать полный разбор"**, the card unlocks up to `
 | Phase | Deliverable | Gate / Proof |
 |---|---|---|
 | **Now (this PR)** | Unified spec (this file) + standalone Core 8 prototype [`docs/didactics-proto/index.html`](../didactics-proto/index.html) | Offline-clean HTML (zero CDNs), visual check (light/dark, IAST/Deva, print), all `16` repo CI gates green. |
-| **Month 2 (`atlas`)** | Extend layered SVG contract + `atlas_comparisons.json` from `14` → `58` anchors (incl. `yatha`, `vipsa` plates + exact standalone `yathāśakti` plate). | `58/58` cards verified, `174` directed choices, `test_atlas_comparisons.py` green. |
+| **Month 2 (`atlas`)** | Extend layered SVG contract + `atlas_comparisons.json` from `24` → `58` anchors (incl. `yatha`, `vipsa` pairs; MG ruled 24-12-2026 to keep the existing 9-token compound as the sole `yatha` plate). | `58/58` cards verified, `174` directed choices, `test_atlas_comparisons.py` green. |
 | **Month 3 (`drumam`)** | Add `?hints=socratic\|yesno` flag (default `socratic`) in `drumam/src/drumam.js`, wire 4-step *vigraha* assembly + Day 0/1/7 queue for Core 8 (`64` items). | `clickthrough.test.mjs` (`0` harmful in `yesno` mode), `trainer.test.mjs`, `hint_coverage_dashboard.mjs --check`, `run_all_checks.py`. |
 | **Sitting B (`SC-H4/H9`)** | Evaluate Socratic layered-SVG vs. static linear reading on learners (`N >= 20`). | Pre-registered protocol in [`SAMASACHAKRAM_RESEARCH_AGENDA.md`](../SAMASACHAKRAM_RESEARCH_AGENDA.md) §3B (no efficacy claims before trial!). |
 
@@ -100,8 +100,8 @@ After **"Показать полный разбор"**, the card unlocks up to `
 ## 6. Deferred Research Visualisations (Separate Scope)
 
 Keep diagnostic/paper visualisations separate from the learner loop so learner screens stay uncluttered:
-- `SC-H1`/`SC-H11` depth-decay & ECE bar chart (already rendered as vector TikZ in [`papers/samasachakram.tex`](../../papers/samasachakram.tex) Fig. 1).
-- `SC-H5` Lorenz step curve (already live in `docs/chastotnosti/index.html` `#lorenz-58` and `papers/` Fig. 2).
+- `SC-H1`/`SC-H11` depth-decay & ECE bar chart (rendered as vector TikZ in `samasachakram.tex` Fig. 1, moved to private quarantine `Uprava/papers/_quarantine/gasyoun__SamasaChakram/papers/` per `#234`).
+- `SC-H5` Lorenz step curve (live in `docs/chastotnosti/index.html` `#lorenz-58` and Fig. 2 in the quarantined manuscript).
 - Optional future `docs/reports/` interactive 4×4 cross-family confusion matrix (`SC-H1`/`SC-H6`).
 
 _Dr. Mārcis Gasūns_

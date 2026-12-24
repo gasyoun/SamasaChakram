@@ -15,6 +15,5 @@
 - [Корпусные частоты и кривая Лоренца](https://gasyoun.github.io/SamasaChakram/chastotnosti/) — certified Table-5 shares, `#lorenz-58` SVG
 - [Оценка пилота](https://gasyoun.github.io/SamasaChakram/ocenka/) — learner pilot readout & CSV template
 - [Маршрут в контексте (H8620)](https://gasyoun.github.io/SamasaChakram/route/) — three context-reading examples with separate vigraha check
-- [ACL/EMNLP manuscript draft (`papers/`)](https://github.com/gasyoun/SamasaChakram/tree/main/papers) — XeLaTeX + BibTeX system & evaluation paper
 
 Source: https://github.com/gasyoun/SamasaChakram

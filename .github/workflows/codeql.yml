@@ -5,6 +5,10 @@ name: CodeQL
 # (drumam/src/*.js, scripts/*.mjs, docs/didactics-proto/index.html). Actions
 # are pinned by full commit SHA and all permissions are read-only at top level,
 # with the one required write scoped to the analysis job.
+#
+# No paths-ignore here: both "Analyze (python)" and "Analyze (javascript-typescript)"
+# are required status checks on main (strict: true), so path-skipping would stall
+# docs-only PRs unless branch protection is updated in lockstep.
 
 on:
   push:
@@ -16,6 +20,10 @@ on:
 
 permissions:
   contents: read
+
+concurrency:
+  group: codeql-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   analyze:

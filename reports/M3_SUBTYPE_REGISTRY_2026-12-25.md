@@ -31,11 +31,12 @@ Russian analogies (`маслозавод`, `хлеб-соль`, `купля-пр
 ## 3. Notes & Disputed Cases for Advanced Mode (Decision #5)
 
 - **`gṛhajātaḥ` (`dvitiya`):** `trainer_data.js` explicitly notes the `acc.` vs. `loc.` ambiguity (*Zaliznyak §193* lists *dvitīyā* while *gṛhe jātaḥ* reads as *loc.*). Candidate for advanced mode rather than primary 64-task pool.
-- **`yatha` (`yathāśakti`):** coordinate with the withheld/reconciled `yatha` 9-member gallery compound noted in `.ai_state.md` before locking primary vs. advanced items.
+- **`yatha` (`yathāśakti`):** the 9-member gallery compound (`yathasaktidattannapanadanapunyaphalabhagi`) was **approved by MG on 24-12-2026** as the sole `yatha` plate in `example_pack_manifest.json` (`69 approved / 1 withheld`). It is no longer withheld; keep the shorter `yathāśakti` form for beginner main-mode drills while citing the approved 9-member plate where relevant.
+- **`bahuvrīhi` *vigraha* norm (`/grillme` 25-12-2026):** use the short form `yasya` as canonical (`taxonomy`/`manifest`/SVG) with an optional `(saḥ)` hint in Drumam learner UI ([`ROADMAP_2027_GRILLME_RULINGS_2026-12-25.md`](ROADMAP_2027_GRILLME_RULINGS_2026-12-25.md), Ruling #4).
 - **Provenance requirement:** none of the 16 existing `trainer_data.js` entries carry full M3 citation metadata yet (edition, exact locus, URL, quotation scope, sandhi boundaries, and reviewer sign-off date). Every entry promoted into the M3 bank must follow [`drumam/src/m3_workflow_schema.json`](../drumam/src/m3_workflow_schema.json).
 
 ## 4. Next Steps (Days 4–10)
 
-1. Source and verify **48 additional Sanskrit items** (prioritizing `vipsa` (8), `sasthyartha` (7), `loc-bv` (7), `yatha` (7), `dvitiya` (6), `samahara-dv` (6), `itaretara` (4), `sasthi` (3)).
+1. Source and verify **48 additional Sanskrit items** — **starting from existing attested estate golds** (`Gita` 759, `Sangram P4` 120, `Scharf` 32, `MW`/`PW`) and shipping with an explicit deficit badge if any subtype lacks verified loci (prioritizing `vipsa` (8), `sasthyartha` (7), `loc-bv` (7), `yatha` (7), `dvitiya` (6), `samahara-dv` (6), `itaretara` (4), `sasthi` (3)).
 2. Partition each subtype into `train` (4), `next_day_review` (2), and `held_out_control` (2).
 3. Wire the 4-step workflow UI into `drumam/src/samasa_trainer.template.html` backed by the new `M3_WORKFLOW_TASKS` schema, keeping existing `TYPE_QUESTIONS` and `drumam/tests/trainer.test.mjs` green.

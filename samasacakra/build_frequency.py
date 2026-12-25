@@ -20,6 +20,7 @@ import json
 import os
 import re
 import sys
+from topnav import TOPNAV_CSS, render_topnav
 
 sys.stdout.reconfigure(encoding="utf-8")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -377,9 +378,10 @@ def render_page():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(CFG["title"])} — SamasaChakram</title>
 <meta name="description" content="Отдельная страница по частотности сложных слов: измеренные доли таблицы 5, полосы ADR 0003, оценки § 14 и честный перечень лакун.">
-<style>{CSS}{EXTRA_CSS}</style>
+<style>{CSS}{EXTRA_CSS}{TOPNAV_CSS}</style>
 </head>
 <body>
+{render_topnav("../", "chastotnosti")}
 <main>
 {nav}
 <h1>{esc(CFG["title"])}</h1>

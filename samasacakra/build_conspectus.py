@@ -23,6 +23,7 @@ import json
 import os
 import re
 import sys
+from topnav import TOPNAV_CSS, render_topnav
 
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -407,6 +408,7 @@ border-radius:8px;padding:10px 14px}}
 .exp-head{{margin:0 0 .45em;display:flex;gap:8px;flex-wrap:wrap;align-items:center}}
 .disc-list{{font-size:.88rem;padding-left:1.25em}}
 .foot{{margin-top:2.4em;border-top:1px solid var(--line);padding-top:12px;color:var(--ink2);font-size:.82rem}}
+{TOPNAV_CSS}
 @media print{{
   nav.top,.filter,details.toc-wrap{{display:none}}
   .para-block,.appendix-list > li{{break-inside:avoid;border-color:#999}}
@@ -415,6 +417,7 @@ border-radius:8px;padding:10px 14px}}
 </style>
 </head>
 <body>
+{render_topnav("../", "konspekt")}
 <main>
 <nav class="top" aria-label="Основные разделы SamasaChakram">
   <a id="nav-wheel" href="../">← колесо (подтипы)</a>

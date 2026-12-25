@@ -100,8 +100,8 @@ After **"Показать полный разбор"**, the card unlocks up to `
 ## 6. Deferred Research Visualisations (Separate Scope)
 
 Keep diagnostic/paper visualisations separate from the learner loop so learner screens stay uncluttered:
-- `SC-H1`/`SC-H11` depth-decay & ECE bar chart (rendered as vector TikZ in `samasachakram.tex` Fig. 1, moved to private quarantine `Uprava/papers/_quarantine/gasyoun__SamasaChakram/papers/` per `#234`).
-- `SC-H5` Lorenz step curve (live in `docs/chastotnosti/index.html` `#lorenz-58` and Fig. 2 in the quarantined manuscript).
+- `SC-H1`/`SC-H11` depth-decay & ECE bar chart (rendered as vector TikZ in `samasachakram.tex` Fig. 1, moved to private `Uprava/papers/A75_samasachakram/` as `A75` per `#234` and `Uprava PR #10022`).
+- `SC-H5` Lorenz step curve (live in `docs/chastotnosti/index.html` `#lorenz-58` and Fig. 2 in the private `A75` manuscript).
 - Optional future `docs/reports/` interactive 4×4 cross-family confusion matrix (`SC-H1`/`SC-H6`).
 
 _Dr. Mārcis Gasūns_

@@ -137,6 +137,7 @@ main { max-width: 820px; margin: 0 auto; padding: 28px 16px 60px; }
   <button class="tab" onclick="showTab('t3')">3. Длинные самасы</button>
   <button class="tab" onclick="showTab('t4')">4. Контекст решает</button>
   <button class="tab" onclick="showTab('t5')">Прогресс</button>
+  <button class="tab" onclick="showTab('t6')">4 шага (M3)</button>
 </nav>
 
 <main>
@@ -190,6 +191,11 @@ main { max-width: 820px; margin: 0 auto; padding: 28px 16px 60px; }
   <div style="margin-top:16px">
     <button class="btn-check" style="background:#888" onclick="resetProgress()">Сбросить прогресс</button>
   </div>
+</div>
+
+<!-- ══════════════════ TAB 6: M3 4-step workflow prototype ══════════════════ -->
+<div class="panel" id="t6">
+  <div id="q6-area"></div>
 </div>
 
 </main>
@@ -594,7 +600,7 @@ if (lang === 'en') {
   const rst = document.querySelector('#t5 .btn-check');
   if (rst) rst.textContent = I18N.reset;
 }
-if (typeof location !== 'undefined' && /^#t[1-5]$/.test(location.hash)) {
+if (typeof location !== 'undefined' && /^#t[1-6]$/.test(location.hash)) {
   showTab(location.hash.slice(1));
 }
 document.getElementById('score-badge').textContent = `${score.correct} / ${score.total}`;
@@ -605,6 +611,127 @@ t2pool = shuffle(VIGRAHA_QUESTIONS);
 renderQ2();
 renderQ3();
 renderQ4();
+renderM3();
+
+// ── M3 4-STEP WORKFLOW PROTOTYPE (drumam/src/m3_workflow_schema.json) ────────
+function renderM3() {
+  const area = document.getElementById('q6-area');
+  if (!area) return;
+  const task = {
+    id: 'm3-sasthi-001',
+    surface: 'rājaputraḥ',
+    devan: 'राजपुत्रः',
+    splitExpected: ['rāja-', 'putraḥ'],
+    relationOpts: [
+      { key: 'possessive_genitive', label: 'Первая часть указывает, чей это сын.' },
+      { key: 'agent_instrumental', label: 'Первая часть указывает, кем совершено действие.' },
+      { key: 'adjective_agreement', label: 'Обе части описывают один предмет.' }
+    ],
+    relationExpected: 'possessive_genitive',
+    tokenBank: ['rājā', 'putram', 'rājñaḥ', 'putraḥ'],
+    vigrahaExpected: ['rājñaḥ', 'putraḥ'],
+    distractorHint: {
+      'rājā': 'Какой формой вы ответите на вопрос «чей сын?»',
+      'putram': 'Второй компонент — главное слово в именительном падеже.'
+    },
+    classExpected: 'tatpuruṣa · ṣaṣṭhī',
+    classOpts: ['tatpuruṣa · ṣaṣṭhī', 'tatpuruṣa · dvitīyā', 'bahuvrīhi · ṣaṣṭhyartha', 'dvandva · itaretara']
+  };
+  let chosenTokens = [];
+  let state = { s1: false, s2: false, s3: false, s4: false, msg1: '', msg2: '', msg3: '', msg4: '' };
+
+  function paint() {
+    area.innerHTML = `
+      <div class="card">
+        <div class="card-title">M3 прототип · ${task.id} · режим primary / train</div>
+        <div class="compound">${task.surface}</div>
+        <div class="compound-devan">${task.devan}</div>
+        <div class="step-panel">
+          <div class="step-num">Шаг 1 · Разделить компоненты</div>
+          <div class="step-content">
+            <input id="m3-s1-in" class="vigraha-input" style="max-width:320px;margin:6px 0" placeholder="напр. rāja- + putraḥ" />
+            <button class="btn-check" id="m3-s1-btn">Проверить</button>
+            ${state.msg1 ? `<div class="feedback ${state.s1 ? 'correct' : 'wrong'}">${state.msg1}</div>` : ''}
+          </div>
+        </div>
+        <div class="step-panel">
+          <div class="step-num">Шаг 2 · Объяснить связь</div>
+          <div class="step-content">
+            <div class="options">
+              ${task.relationOpts.map(o => `<button class="opt-btn m3-s2-btn" data-k="${o.key}">${o.label}</button>`).join('')}
+            </div>
+            ${state.msg2 ? `<div class="feedback ${state.s2 ? 'correct' : 'wrong'}">${state.msg2}</div>` : ''}
+          </div>
+        </div>
+        <div class="step-panel">
+          <div class="step-num">Шаг 3 · Собрать виграху</div>
+          <div class="step-content">
+            <div style="margin:6px 0;font-style:italic;min-height:24px">${chosenTokens.length ? chosenTokens.join(' ') : 'Выберите словоформы…'}</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+              ${task.tokenBank.map(t => `<button class="mode-btn m3-tok" data-t="${t}">${t}</button>`).join('')}
+              <button class="btn-check" style="background:#888" id="m3-tok-reset">Сбросить</button>
+              <button class="btn-check" id="m3-s3-btn">Проверить</button>
+            </div>
+            ${state.msg3 ? `<div class="feedback ${state.s3 ? 'correct' : 'wrong'}">${state.msg3}</div>` : ''}
+          </div>
+        </div>
+        <div class="step-panel">
+          <div class="step-num">Шаг 4 · Класс и подтип</div>
+          <div class="step-content">
+            <div class="options">
+              ${task.classOpts.map(c => `<button class="opt-btn m3-s4-btn" data-c="${c}">${c}</button>`).join('')}
+            </div>
+            ${state.msg4 ? `<div class="feedback ${state.s4 ? 'correct' : 'wrong'}">${state.msg4}</div>` : ''}
+          </div>
+        </div>
+        ${(state.s1 && state.s2 && state.s3 && state.s4) ? `
+          <div class="answer-reveal">
+            <div class="canon">① rājñaḥ (род. ед. ч.) ② putraḥ (им. ед. ч.)</div>
+            <div class="trans">«сын царя» — все 4 шага выполнены.</div>
+          </div>` : ''}
+      </div>`;
+
+    document.getElementById('m3-s1-btn').onclick = () => {
+      const val = (document.getElementById('m3-s1-in').value || '').toLowerCase().replace(/\s+/g, '');
+      if (val.includes('rāja') && val.includes('putra')) {
+        state.s1 = true; state.msg1 = 'Верно: rāja- + putraḥ.';
+      } else {
+        state.s1 = false; state.msg1 = 'Наводящий вопрос: где проходит граница между первым и вторым корнем?';
+      }
+      paint();
+    };
+    area.querySelectorAll('.m3-s2-btn').forEach(b => b.onclick = () => {
+      if (b.dataset.k === task.relationExpected) {
+        state.s2 = true; state.msg2 = 'Верно: генитивное отношение («чей сын?»).';
+      } else {
+        state.s2 = false; state.msg2 = 'Наводящий вопрос: на какой падежный вопрос отвечает rāja- по отношению к putraḥ?';
+      }
+      paint();
+    });
+    area.querySelectorAll('.m3-tok').forEach(b => b.onclick = () => {
+      chosenTokens.push(b.dataset.t);
+      const hint = task.distractorHint[b.dataset.t];
+      if (hint) state.msg3 = hint;
+      paint();
+    });
+    document.getElementById('m3-tok-reset').onclick = () => { chosenTokens = []; state.msg3 = ''; state.s3 = false; paint(); };
+    document.getElementById('m3-s3-btn').onclick = () => {
+      const ok = chosenTokens.length === 2 && chosenTokens[0] === task.vigrahaExpected[0] && chosenTokens[1] === task.vigrahaExpected[1];
+      state.s3 = ok;
+      state.msg3 = ok ? 'Верно: rājñaḥ putraḥ.' : 'Проверьте падеж первого и второго слова.';
+      paint();
+    };
+    area.querySelectorAll('.m3-s4-btn').forEach(b => b.onclick = () => {
+      if (b.dataset.c === task.classExpected) {
+        state.s4 = true; state.msg4 = 'Верно: tatpuruṣa · ṣaṣṭhī.';
+      } else {
+        state.s4 = false; state.msg4 = 'Наводящий вопрос: какой падеж стоит в первом слове собранной виграхи?';
+      }
+      paint();
+    });
+  }
+  paint();
+}
 </script>
 </body>
 </html>

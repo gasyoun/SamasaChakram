@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "M3 Drumam Trainer 4-Step Task Schema",
+  "version": "0.1.0",
+  "description": "Schema and worked prototype for the 4-step M3 samasa workflow (split -> relation -> vigraha assembly -> class/subtype) defined in docs/plans/2026-12-18-drumam-month-2.md.",
+  "required_fields": [
+    "id",
+    "mode",
+    "split_role",
+    "taxonomy_key",
+    "compound_class",
+    "surface_form",
+    "lemma_iast",
+    "devanagari",
+    "citation",
+    "steps",
+    "full_analysis",
+    "scientific_commentary",
+    "review"
+  ],
+  "enums": {
+    "mode": ["primary", "advanced"],
+    "split_role": ["train", "next_day_review", "held_out_control"],
+    "taxonomy_key": [
+      "dvitiya",
+      "sasthi",
+      "sasthyartha",
+      "loc-bv",
+      "itaretara",
+      "samahara-dv",
+      "yatha",
+      "vipsa"
+    ],
+    "help_level": ["none", "guiding_question", "bracket_hint", "full_reveal"]
+  },
+  "prototype_task": {
+    "id": "m3-sasthi-001",
+    "mode": "primary",
+    "split_role": "train",
+    "taxonomy_key": "sasthi",
+    "compound_class": "tatpurusa",
+    "surface_form": "rājaputraḥ",
+    "lemma_iast": "rājaputra",
+    "devanagari": "राजपुत्रः",
+    "citation": {
+      "status": "pending_source_selection",
+      "edition": null,
+      "locus": null,
+      "url": null,
+      "quote_scope": null,
+      "ru_translation_with_blank": null
+    },
+    "steps": {
+      "1_split": {
+        "prompt_ru": "Выделите компоненты самасы rājaputraḥ.",
+        "expected": ["rāja-", "putraḥ"],
+        "guiding_question_ru": "Где проходит граница между первым и вторым корнем?"
+      },
+      "2_relation": {
+        "prompt_ru": "Объясните связь между компонентами.",
+        "expected_key": "possessive_genitive",
+        "options": [
+          { "key": "possessive_genitive", "label_ru": "Первая часть указывает, чей это сын." },
+          { "key": "agent_instrumental", "label_ru": "Первая часть указывает, кем совершено действие." },
+          { "key": "adjective_agreement", "label_ru": "Обе части описывают один предмет." }
+        ],
+        "guiding_question_ru": "На какой падежный вопрос отвечает rāja- по отношению к putraḥ?"
+      },
+      "3_vigraha": {
+        "prompt_ru": "Соберите виграху из предложенных словоформ.",
+        "token_bank": ["rājā", "putram", "rājñaḥ", "putraḥ"],
+        "accepted_sequences": [["rājñaḥ", "putraḥ"]],
+        "distractor_feedback": {
+          "rājā": "Какой формой вы ответите на вопрос «чей сын?»",
+          "putram": "Второй компонент — главное слово в именительном падеже."
+        }
+      },
+      "4_classify": {
+        "prompt_ru": "Определите класс и подтип самасы.",
+        "expected_class": "tatpurusa",
+        "expected_subtype": "sasthi",
+        "guiding_question_ru": "Какой падеж стоит в первом слове собранной виграхи?"
+      }
+    },
+    "full_analysis": {
+      "brackets": [
+        { "index": 1, "surface": "rāja-", "vigraha": "rājñaḥ", "gloss_ru": "родительный ед. ч." },
+        { "index": 2, "surface": "putraḥ", "vigraha": "putraḥ", "gloss_ru": "именительный ед. ч." }
+      ],
+      "translation_ru": "сын царя"
+    },
+    "scientific_commentary": {
+      "text_evidence": null,
+      "pedagogical_note_ru": "Классический учебный пример ṣaṣṭhī-tatpuruṣa.",
+      "panini_sutras": [],
+      "alternatives": []
+    },
+    "review": {
+      "status": "draft_prototype",
+      "reviewer": null,
+      "reviewed_at": null
+    }
+  }
+}

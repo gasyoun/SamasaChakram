@@ -4,7 +4,7 @@ _Created: 25-12-2026 · Last updated: 25-12-2026 · Author: Claude Opus 5.6 (`cl
 
 Measured on `origin/main` at `92ea122`; defects 1, 3, 4 and 6 were rechecked in the files at `a476e4f`. CI was green and all 21 local gates passed. The defects below are what those checks do not catch.
 
-**Status, 25-12-2026:** defect 5 was fixed in [#249](https://github.com/gasyoun/SamasaChakram/pull/249). Defects 1, 2 and 4 were fixed in [#250](https://github.com/gasyoun/SamasaChakram/pull/250). Defect 3 is **verified enabled** (`gh api` 25-12-2026: `strict: true`, 6 required checks incl. CodeQL Python/JS, `scan`, and both changelog checks; `Hub Frequency Gate` excluded). Defect 6 is open in [Uprava PR #10056](https://github.com/gasyoun/Uprava/pull/10056). The table and briefs below describe the state before the fixes.
+**Status, 25-12-2026:** defect 5 was fixed in [#249](https://github.com/gasyoun/SamasaChakram/pull/249). Defects 1, 2 and 4 were fixed in [#250](https://github.com/gasyoun/SamasaChakram/pull/250). Defect 3 is **verified enabled** (`gh api` 25-12-2026: `strict: true`, 6 required checks incl. CodeQL Python/JS, `scan`, and both changelog checks; `Hub Frequency Gate` excluded). Defect 6 was fixed in [Uprava PR #10056](https://github.com/gasyoun/Uprava/pull/10056) and [#254](https://github.com/gasyoun/SamasaChakram/pull/254), which installs the updated template here. The table and briefs below describe the state before the fixes.
 
 ## Defects, in fix order
 

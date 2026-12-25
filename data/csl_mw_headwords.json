@@ -1,6 +1,6 @@
 {
-  "total": 92,
-  "matched": 40,
+  "total": 94,
+  "matched": 41,
   "entries": [
     {
       "compound": "rājasevakaḥ",
@@ -93,10 +93,16 @@
       "mw_L": "1085"
     },
     {
-      "compound": "atharvāṅgirasaḥ",
-      "slp1": "aTarvANgirasaH",
-      "mw_k1": "aTarvANgirasa",
-      "mw_L": "3564"
+      "compound": "trilokaḥ",
+      "slp1": "trilokaH",
+      "mw_k1": "triloka",
+      "mw_L": "88175"
+    },
+    {
+      "compound": "saptarṣayaḥ",
+      "slp1": "saptarzayaH",
+      "mw_k1": "",
+      "mw_L": ""
     },
     {
       "compound": "meghaśyāmaḥ",
@@ -195,8 +201,8 @@
       "mw_L": ""
     },
     {
-      "compound": "sūryacandrou",
-      "slp1": "sUryacandrou",
+      "compound": "sūryacandrau",
+      "slp1": "sUryacandrO",
       "mw_k1": "",
       "mw_L": ""
     },
@@ -205,6 +211,12 @@
       "slp1": "candratArakam",
       "mw_k1": "candratAraka",
       "mw_L": "71690"
+    },
+    {
+      "compound": "atharvāṅgirasaḥ",
+      "slp1": "aTarvANgirasaH",
+      "mw_k1": "aTarvANgirasa",
+      "mw_L": "3564"
     },
     {
       "compound": "upagaṅgam",

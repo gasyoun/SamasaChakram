@@ -804,7 +804,7 @@ CURATED_PRIMARY: list[dict] = [
         blank_ru="Сияют ___ (солнце и луна).",
         source_pool="MW+PW/Zaliznyak", source_ref="Zaliznyak §192; Ruppel p.141",
         gita_verse=None, sangram_id=None, scharf_id=None,
-        note_ru="Внимание: в текущем trainer_data.js зафиксирована опечатка «sūryacandrou» (нужно исправить на sūryacandrau в M3.2).",
+        note_ru="Классический учебный пример itaretara-dvandva в двойственном числе (Zaliznyak §192; Ruppel p.141).",
         sutras=["Pāṇ. 2.2.29"], alts=[],
     ),
     dict(

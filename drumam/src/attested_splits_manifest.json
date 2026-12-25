@@ -1,21 +1,21 @@
 {
   "counts": {
     "candidate_words": 1065,
-    "emitted": 1032,
+    "emitted": 1031,
     "skipped_conflicting_splits": 0,
-    "skipped_known_splits": 33,
+    "skipped_known_splits": 34,
     "top1000_candidates": 1000,
     "top1000_rows": 1000,
     "trainer_candidates": 70
   },
   "generated_by": "scripts/build_attested_splits.py",
   "inputs": {
-    "drumam/src/drumam.js": "39763081f3ad5d459613b4f143fe8832bc6737ad811778df9dedc5cb53ae05ad",
+    "drumam/src/drumam.js": "d1be33b9ed5a1d3663cc7fdb45d30f5246199a95f9e93d412d584a4d7bdbbc9b",
     "drumam/src/trainer_data.js": "6e28ee430497156d23454e93f09aa568c1012bb72d002ddd98b49f1eb27dffb4",
     "samasacakra/top1000/data/top1000_typed.tsv": "d34cfbd3ac1d9016d80ab9beef2f4b90405d5bb69ca22c8fa82889dc2e17dc09"
   },
   "license": "top1000_typed.tsv is CC BY 4.0 (per-row license column); trainer_data.js is in-repo. Derived table carries this attribution.",
   "outputs": {
-    "drumam/src/attested_splits.js": "63a9f57e6fc25aa5f8a4d42aa7b8d266c17654c4786a9cb91686a655b9042192"
+    "drumam/src/attested_splits.js": "1b5c260920325b4d0ec38428beb4f32d1b155bb50394a7cf8f5b6975c5f099f2"
   }
 }

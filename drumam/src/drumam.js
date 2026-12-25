@@ -469,7 +469,7 @@ var KNOWN_SPLITS = {
   'sureśaḥ':['sura','īśa'],
   'svargagataḥ':['svarga','gata'],
   'svargapatitaḥ':['svarga','patita'],
-  'sūryacandrou':['sūrya','candra'],
+  'sūryacandrau':['sūrya','candra'],
   'trilokaḥ':['tri','loka'],
   'upagaṅgam':['upa','gaṅgā'],
   'upaviṣṭaḥ':['upa','viṣṭa'],
@@ -528,7 +528,7 @@ var CANONICAL_DB = {
   'adhihari':         {key:'r_avyayibhava', src:'Leitan §7.1'},
   // DVANDVA — itaretara
   'rāmakṛṣṇau': {key:'r_dv_itaretara', src:'Leitan §6.1.1', trans:'rāmaś ca kṛṣṇaś ca — Рама и Кришна'},
-  'sūryacandrou':     {key:'r_dv_itaretara', src:'Zaliznyak §192'},
+  'sūryacandrau':     {key:'r_dv_itaretara', src:'Zaliznyak §192'},
   'hastyaśvāḥ':       {key:'r_dv_itaretara', src:'Zaliznyak §192'},
   'mātāpitarau':      {key:'r_dv_itaretara', src:'Ruppel p.141'},
   'rāmalakṣmaṇau':    {key:'r_dv_itaretara', src:'Sandhan 2019'},
@@ -1465,7 +1465,7 @@ var RESULTS = {
     fdiff:'fm',
     examples:[
       {iast:'rāmakṛṣṇau',comp:function(){return L('rāma + kṛṣṇa (два имени)','rāma + kṛṣṇa (two names)')},v:'rāmaś ca kṛṣṇaś ca',t:function(){return L('Рама и Кришна (du.)','Rāma and Kṛṣṇa (du.)')},src:'§6.1.1'},
-      {iast:'sūryacandrou',comp:function(){return L('sūrya (солнце) + candra (луна)','sūrya (sun) + candra (moon)')},v:'sūryaś ca candraś ca',t:function(){return L('Солнце и Луна (Зализняк §192)','sun and moon (Zaliznyak §192)')},src:'Zal.§192'},
+      {iast:'sūryacandrau',comp:function(){return L('sūrya (солнце) + candra (луна)','sūrya (sun) + candra (moon)')},v:'sūryaś ca candraś ca',t:function(){return L('Солнце и Луна (Зализняк §192)','sun and moon (Zaliznyak §192)')},src:'Zal.§192'},
     ],
     pairs:[],refs:{ru:['<a href="https://ashtadhyayi.com/sutraani/2/2/29" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Пан. 2.2.29</a>','Лейтан §6.1','Зализняк §192','Ruppel p.141'],en:['<a href="https://ashtadhyayi.com/sutraani/2/2/29" target="_blank" rel="noopener" onclick="window.open(this.href);return false;" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor" title="ashtadhyayi.com">Pāṇ. 2.2.29</a>','Leitan §6.1','Zaliznyak §192','Ruppel p.141']}},
 

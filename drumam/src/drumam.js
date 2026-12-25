@@ -52,8 +52,21 @@ function setLang(l) {
   renderWordLog();
   if (adminMode) renderAdmin();
 }
+var hintMode = 'socratic'; // 'socratic' (default learner UI) | 'yesno' (CI/teacher ADR 0007 mode)
+var yesnoRevealed = false;
+function setHintMode(m) {
+  hintMode = m === 'yesno' ? 'yesno' : 'socratic';
+  yesnoRevealed = false;
+  try { var u = new URL(location.href); u.searchParams.set('hints', hintMode); history.replaceState(null, '', u); } catch (e) {}
+  render();
+}
+function revealYesNoHint() { yesnoRevealed = true; hintRevealed = true; usedHintThisWord = true; render(); }
 (function(){
-  try { var p=new URLSearchParams(location.search).get('lang'); if(p==='en') lang='en'; } catch(e) {}
+  try {
+    var sp = new URLSearchParams(location.search);
+    if (sp.get('lang') === 'en') lang = 'en';
+    if (sp.get('hints') === 'yesno') hintMode = 'yesno';
+  } catch(e) {}
 })();
 
 function L(ru, en) { return lang === 'en' ? (en || ru) : ru; }
@@ -2773,23 +2786,37 @@ function render() {
     : (currentWord ? '' : '<div style="margin:6px 0 8px;padding:6px 10px;background:#f5f3ee;border-left:3px solid #e0ddd4;border-radius:4px;font-size:.76rem;color:#aaa;font-style:italic">'
       + L('Введите слово выше для автоматического разбиения и подсказок','Enter a word above for automatic splitting and hints') + '</div>');
 
-  // Auto-suggestion for the current step (two-stage: nudge first, full suggestion on click)
+  // Auto-suggestion for the current step (?hints=socratic|yesno; spec 23-12 Decision #8)
+  // Default 'socratic' shows diagnostic question only — zero Yes/No spoilers until explicit reveal.
   var autoSug = getAutoSuggestion(current, currentWord);
   var autoSugHtml = '';
   if (autoSug) {
-    if (!hintRevealed) {
-      var nudge = STEP_NUDGES[current] ? STEP_NUDGES[current]() : L('Проверьте форму и роль первого члена сложного слова.', 'Check the form and role of the first member.');
-      autoSugHtml = '<div style="margin:6px 0 8px;padding:7px 11px;background:#f7f5ef;border-left:3px solid #c9b98b;border-radius:4px;font-size:.84rem;color:#5c4d26;display:flex;align-items:center;justify-content:space-between;gap:8px">'
+    var modeSwitch = '<span style="display:inline-flex;gap:4px;font-size:.7rem;flex-shrink:0">'
+      + '<button type="button" onclick="setHintMode(\'socratic\')" style="padding:1px 6px;border-radius:3px;border:1px solid #c9b98b;cursor:pointer;background:' + (hintMode === 'socratic' ? '#5c4d26' : '#fff') + ';color:' + (hintMode === 'socratic' ? '#fff' : '#5c4d26') + '">' + L('Вопрос','Socratic') + '</button>'
+      + '<button type="button" onclick="setHintMode(\'yesno\')" style="padding:1px 6px;border-radius:3px;border:1px solid #c9b98b;cursor:pointer;background:' + (hintMode === 'yesno' ? '#5c4d26' : '#fff') + ';color:' + (hintMode === 'yesno' ? '#fff' : '#5c4d26') + '">' + L('Да/Нет','Yes/No') + '</button>'
+      + '</span>';
+    var nudge = STEP_NUDGES[current] ? STEP_NUDGES[current]() : L('Проверьте форму и роль первого члена сложного слова.', 'Check the form and role of the first member.');
+    if (hintMode === 'socratic' && !yesnoRevealed) {
+      autoSugHtml = '<div class="hint-socratic" style="margin:6px 0 8px;padding:7px 11px;background:#f7f5ef;border-left:3px solid #9aa8b8;border-radius:4px;font-size:.84rem;color:#334155;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">'
+        + '<span>? ' + nudge + '</span>'
+        + '<span style="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap">'
+        + '<button type="button" onclick="revealYesNoHint()" style="flex-shrink:0;padding:3px 9px;font-size:.76rem;border:1px solid #9aa8b8;border-radius:4px;background:#fff;color:#334155;cursor:pointer">'
+        + L('Показать подсказку Да/Нет','Reveal Yes/No hint') + '</button>'
+        + modeSwitch + '</span></div>';
+    } else if (hintMode === 'yesno' && !hintRevealed) {
+      autoSugHtml = '<div class="hint-nudge" style="margin:6px 0 8px;padding:7px 11px;background:#f7f5ef;border-left:3px solid #c9b98b;border-radius:4px;font-size:.84rem;color:#5c4d26;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">'
         + '<span>💡 ' + nudge + '</span>'
-        + '<button onclick="revealHint()" style="flex-shrink:0;padding:3px 9px;font-size:.78rem;border:1px solid #c9b98b;border-radius:4px;background:#fff;color:#5c4d26;cursor:pointer">'
-        + L('Показать ответ','Show hint') + '</button></div>';
+        + '<span style="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap">'
+        + '<button type="button" onclick="revealHint()" style="flex-shrink:0;padding:3px 9px;font-size:.78rem;border:1px solid #c9b98b;border-radius:4px;background:#fff;color:#5c4d26;cursor:pointer">'
+        + L('Показать ответ','Show hint') + '</button>'
+        + modeSwitch + '</span></div>';
     } else {
       var sugColor = autoSug.suggest === 'yes' ? '#d4f0e0' : autoSug.suggest === 'no' ? '#fde8e8' : '#fef3cd';
       var sugBorder = autoSug.suggest === 'yes' ? '#a8d5b8' : autoSug.suggest === 'no' ? '#e0b898' : '#e0c97a';
       var sugTextColor = autoSug.suggest === 'yes' ? '#1a6b3a' : autoSug.suggest === 'no' ? '#7b3f20' : '#7a5a00';
-      autoSugHtml = '<div style="margin:6px 0 8px;padding:7px 11px;background:' + sugColor
-        + ';border-left:3px solid ' + sugBorder + ';border-radius:4px;font-size:.86rem;color:' + sugTextColor + '">'
-        + '⚡ ' + autoSug.msg + '</div>';
+      autoSugHtml = '<div class="hint-yesno" style="margin:6px 0 8px;padding:7px 11px;background:' + sugColor
+        + ';border-left:3px solid ' + sugBorder + ';border-radius:4px;font-size:.86rem;color:' + sugTextColor + ';display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">'
+        + '<span>⚡ ' + autoSug.msg + '</span>' + modeSwitch + '</div>';
     }
   } else if (!currentWord) {
     if (current === 'ask_dvandva') {
@@ -2905,8 +2932,18 @@ var STEP_NUDGES = {
 };
 function revealHint() { hintRevealed = true; usedHintThisWord = true; render(); }
 
+var CONTRAST_VIGRAHA = {
+  r_tp_acc: function() { return L('vs. saptamī-tp: grāme gataḥ («в деревне», место) ≠ grāmam gataḥ («в деревню», цель при √gam).', 'vs. saptamī-tp: grāme gataḥ ("in the village", place) ≠ grāmam gataḥ ("to the village", goal with √gam).'); },
+  r_tp_gen: function() { return L('vs. bahuvrīhi: lokānāṃ nāthaḥ («защитник людей», ts) ≠ lokāḥ nāthāḥ yasya («тот, чьи защитники — люди», bv).', 'vs. bahuvrīhi: lokānāṃ nāthaḥ ("protector of people", tp) ≠ lokāḥ nāthāḥ yasya ("whose protectors are people", bv).'); },
+  r_bahuvrishi: function() { return L('vs. karmadhāraya / ṣaṣṭhī-tp: pītam ambaram («жёлтая одежда», km) ≠ pītam ambaram yasya (опц. saḥ) («одетый в жёлтое», bv).', 'vs. karmadhāraya / ṣaṣṭhī-tp: pītam ambaram ("yellow garment", km) ≠ pītam ambaram yasya (opt. saḥ) ("wearing yellow", bv).'); },
+  r_dvandva_itaretara: function() { return L('vs. samāhāra-dvandva: rāmaḥ ca kṛṣṇaḥ ca → du. (-au) ≠ pāṇipādamukham → sg. n. (совокупность).', 'vs. samāhāra-dvandva: rāmaḥ ca kṛṣṇaḥ ca → du. (-au) ≠ pāṇipādamukham → sg. n. (collective).'); },
+  r_dvandva_samahara: function() { return L('vs. itaretara-dvandva: pāṇī ca pādau ca mukham ca → sg. n. ≠ hastinaḥ ca aśvāḥ ca → pl. m.', 'vs. itaretara-dvandva: pāṇī ca pādau ca mukham ca → sg. n. ≠ hastinaḥ ca aśvāḥ ca → pl. m.'); },
+  r_avyayi: function() { return L('vs. ṣaṣṭhī-tp / bv: yathāśakti = śaktim anatikramya (неизм. наречие), а не имя предмета.', 'vs. ṣaṣṭhī-tp / bv: yathāśakti = śaktim anatikramya (indeclinable adverb), not a noun referent.'); },
+  r_tp_nan: function() { return L('vs. nañ-bahuvrīhi: na brāhmaṇaḥ («не-брахман», nañ-tp) ≠ avidyamānā bhāryā yasya («безженец», nañ-bv).', 'vs. nañ-bahuvrīhi: na brāhmaṇaḥ ("non-brāhmaṇa", nañ-tp) ≠ avidyamānā bhāryā yasya ("wifeless", nañ-bv).'); }
+};
 function goNode(nextId, label, isYes) {
   hintRevealed = false;
+  yesnoRevealed = false;
   recordStep(nextId, label, isYes);
   if (nextId.startsWith('r_')) { renderResult(nextId); }
   else if (NODES[nextId]) { current = nextId; render(); }
@@ -3117,6 +3154,7 @@ function drawResult(entry) {
     +'<div class="freq-row"><span class="freq-badge '+r.fdiff+'">'+r.freq()+'</span></div>'
     +'<div class="form-lbl">'+L('Формула виграхи','Vigraha formula')+':</div>'
     +'<div class="formula">'+r.formula()+'</div>'
+    +(CONTRAST_VIGRAHA[id] ? '<div class="contrast-vigraha" style="margin:6px 0 10px;padding:6px 10px;border-left:3px solid #9aa8b8;background:rgba(154,168,184,.12);border-radius:4px;font-size:.79rem;color:#475569"><strong>'+L('Сравните (соседний класс): ','Contrast (near-miss rival): ')+'</strong>'+CONTRAST_VIGRAHA[id]()+'</div>' : '')
     +'<div class="ex-block"><div class="ex-title">'+L('Примеры','Examples')+'</div>'+exRows+'</div>'
     +pairRows
     +'<div class="ref-chips" style="margin-top:9px">'+refs.map(function(s){return'<span class="ref-chip">'+s+'</span>'}).join('')+'</div>'

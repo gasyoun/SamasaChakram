@@ -54,6 +54,7 @@ GATES: list[list[str]] = [
     ["node", "scripts/hint_coverage_dashboard.mjs", "--check"],  # retro 16-12-2026 candidate 3: W1.4 report parity with the committed page
     ["node", "drumam/tests/clickthrough.test.mjs"],
     ["node", "drumam/tests/trainer.test.mjs"],
+    ["node", "drumam/tests/m3_workflow.test.mjs"],
     ["node", "drumam/tests/attested_splits.test.mjs"],
     [PY, "scripts/check_route_pilot.py"],
     [PY, "samasacakra/top1000/check_scharf_receipt.py"],

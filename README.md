@@ -183,7 +183,7 @@ OOD/CodeQL/Scorecard (`#232`) → пакет **M2** (`58/58` точных пла
 - `drumam/src/attested_splits.js` (генерируется `scripts/build_attested_splits.py`) и `drumam/src/w12_mw_lexicon.js` (генерируется `scripts/build_w12_mw_lexicon.py` из `csl-orig/v02/mw/mw.txt`) → встраиваются `build_drumam.mjs` в `docs/drumam/index.html`.
 - `samasacakra/build_frequency.py` → `docs/chastotnosti/index.html` (включая `#lorenz-58` SVG).
 - `samasacakra/build_samasa_indexes.py` → `docs/samasa-indexes.html` (не редактировать вручную).
-- Локальная проверка всех 21 ворот CI: `just check` (`scripts/run_all_checks.py` — единый список ворот локально и в CI).
+- Локальная проверка всех 22 ворот CI: `just check` (`scripts/run_all_checks.py` — единый список ворот локально и в CI).
 
 ## Лицензия
 

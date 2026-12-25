@@ -9,7 +9,7 @@ _Created: 13-09-2026 · Last updated: 23-12-2026_
 - Harnesses: Claude Code / Codex / OpenCode / Grok (this AGENTS.md) — org
   default all four.
 - CI: [pytest.yml](https://github.com/gasyoun/SamasaChakram/blob/main/.github/workflows/pytest.yml)
-  ("Run Python tests" — runs `scripts/run_all_checks.py`, the same 21 gates as
+  ("Run Python tests" — runs `scripts/run_all_checks.py`, the same 22 gates as
   local `just check`), [codeql.yml](https://github.com/gasyoun/SamasaChakram/blob/main/.github/workflows/codeql.yml),
   [secret-scan.yml](https://github.com/gasyoun/SamasaChakram/blob/main/.github/workflows/secret-scan.yml),
   [changelog-lint.yml](https://github.com/gasyoun/SamasaChakram/blob/main/.github/workflows/changelog-lint.yml),

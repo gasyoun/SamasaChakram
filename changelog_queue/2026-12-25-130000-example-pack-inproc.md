@@ -1,0 +1,1 @@
+- SamasaChakram (faster example-pack gate, 25-12-2026): `scripts/check_example_pack.py` now renders all `70` plates in one process instead of one Python process per plate (`~75-105 s` → `~7-9 s` locally, same output); `build_klammerdiagramm.main()` takes an optional `argv` (CLI unchanged); added `scripts/test_check_example_pack.py` to Gate 1 (`21` gates kept).

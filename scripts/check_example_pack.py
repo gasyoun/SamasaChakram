@@ -28,11 +28,15 @@ Run: python scripts/check_example_pack.py            (repo root)
 from __future__ import annotations
 
 import argparse
+import contextlib
+import functools
+import importlib.util
+import io
 import json
 import re
-import subprocess
 import sys
 import tempfile
+import traceback
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -117,17 +121,38 @@ def check_schema(m: dict) -> None:
        f"{len(m['correction_canaries'])} canaries declared")
 
 
+@functools.lru_cache(maxsize=None)
+def load_builder():
+    """Import the committed builder once per run; a process per plate re-paid its imports 70 times."""
+    spec = importlib.util.spec_from_file_location("build_klammerdiagramm", BUILD)
+    mod = importlib.util.module_from_spec(spec)
+    keep, sys.dont_write_bytecode = sys.dont_write_bytecode, True  # gates never write into the tree
+    try:
+        spec.loader.exec_module(mod)
+    finally:
+        sys.dont_write_bytecode = keep
+    return mod
+
+
 def regen(config: Path) -> tuple[str, str] | None:
     """Render config to (svg_text, html_text) via the committed builder. None on builder error."""
     with tempfile.TemporaryDirectory() as td:
         out_base = str(Path(td) / "regen")  # --out is a BASE path: writes <base>.svg + <base>.html
-        r = subprocess.run(
-            [sys.executable, str(BUILD), "--config", str(config), "--out", out_base],
-            capture_output=True, text=True, encoding="utf-8", errors="replace",
-            cwd=str(ROOT), timeout=120,
-        )
-        if r.returncode != 0:
-            print(r.stdout[-2000:], r.stderr[-2000:])
+        out, err = io.StringIO(), io.StringIO()
+        try:
+            builder = load_builder()  # outside the redirect: the builder reconfigures sys.stdout
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                builder.main(["--config", str(config), "--out", out_base])
+            failed = False
+        except SystemExit as e:  # argparse / sys.exit: only 0 and None are success
+            failed = e.code not in (None, 0)
+            if failed:
+                print(f"SystemExit: {e.code}", file=err)
+        except Exception:  # one bad plate fails that plate, not the run
+            failed = True
+            traceback.print_exc(file=err)
+        if failed:
+            print(out.getvalue()[-2000:], err.getvalue()[-2000:])
             return None
         svg = Path(out_base + ".svg")
         if not svg.is_file():

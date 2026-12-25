@@ -508,6 +508,13 @@ atlas_pages = atlas_pilot_payload(atlas_config, atlas_pack, meta, load_diagram, 
 # JSON is embedded in <script>; do not let a literal markup delimiter break out.
 atlas_json = json.dumps(atlas, ensure_ascii=False).replace("<", r"\u003c")
 atlas_pages_json = json.dumps(atlas_pages, ensure_ascii=False).replace("<", r"\u003c")
+with open(os.path.join(HERE, "atlas_lexicon.json"), encoding="utf-8") as fh:
+    atlas_lex = json.load(fh)
+# Compact payload for client rendering (only entries + policy note).
+atlas_lex_json = json.dumps(
+    {"policy_note": atlas_lex["policy_note"], "entries": atlas_lex["entries"]},
+    ensure_ascii=False,
+).replace("<", r"\u003c")
 
 STYLE_LIGHT = """
 .seg { stroke: var(--surface); stroke-width: 2; cursor: pointer; }
@@ -687,6 +694,13 @@ body[data-freq=outline] #bandlegend i[data-band=none]   { border:1px dashed #2a7
 /* The pilot changes the layout only while the comparison anchor is open. */
 .atlas-active #panel { flex:1 1 450px; min-width:0; }
 .atlas { border-top:1px dashed var(--line); margin-top:14px; padding-top:12px; }
+.lexblock { border-top:1px dashed var(--line); margin-top:12px; padding-top:10px; font-size:.86rem; }
+.lexblock h3 { margin:0 0 .45em; font-size:.96rem; font-weight:600; }
+.lex-list { margin:0 0 .45em; padding-left:1.1em; }
+.lex-list li { margin:.22em 0; overflow-wrap:anywhere; }
+.lex-list a { color:var(--c-tatpurusa); text-decoration:none; border-bottom:1px dotted var(--c-tatpurusa); }
+.lex-diff { margin:.4em 0; padding:6px 8px; border-left:3px solid #b8543f; background:rgba(184,84,63,.08); }
+.lex-note { margin:.35em 0 0; color:var(--ink2); font-size:.8rem; }
 .atlas h3,.atlas p { margin:0 0 .55em; }
 .atlas-status { font-size:.9rem; color:var(--ink2); }
 .atlas-options { display:grid; gap:.4em; margin:0 0 .8em; }
@@ -830,6 +844,7 @@ __TOPNAV__
 const META = __META__;
 const GAL = '__GAL__';
 const STUDENT_ATLAS = __ATLAS__;
+const ATLAS_LEX = __ATLAS_LEX__;
 const svg = document.getElementById('cakra');
 const wheel = document.getElementById('wheel');
 const panel = document.getElementById('panel-content');
@@ -951,8 +966,56 @@ function openCard(rawId, seg) {
   panel.innerHTML = h;
   hydratePlates(panel);
   updateRouteEntries(id, m);
+  mountLexicon(id);
   mountAtlas(id);
   return true;
+}
+const LEX_TAG_LABELS = { ind: 'ind.', mfn: 'mfn.', m: 'm.', f: 'f.', n: 'n.' };
+function fmtLexPos(pos) {
+  return (pos && pos.length) ? pos.map(t => LEX_TAG_LABELS[t] || t).join('/') : 'без пометы';
+}
+function mountLexicon(id) {
+  const entry = ATLAS_LEX.entries && ATLAS_LEX.entries[id];
+  if (!entry) return;
+  const sec = atlasElement('section', '', 'lexblock');
+  sec.setAttribute('aria-label', 'Словарные статьи');
+  sec.append(atlasElement('h3', 'Словари (Cologne CDSL)'));
+  const ul = atlasElement('ul', '', 'lex-list');
+  if (entry.status === 'whole-word') {
+    Object.values(entry.dicts || {}).forEach(hit => {
+      const li = atlasElement('li');
+      li.append(atlasElement('b', hit.dict + ' '));
+      const a = atlasElement('a', hit.lemma);
+      a.href = hit.url; a.target = '_blank'; a.rel = 'noopener';
+      li.append(a, document.createTextNode(' · ' + fmtLexPos(hit.pos) + ' (L' + hit.L + ')'));
+      if (hit.n_records > 1) li.append(document.createTextNode(' · ' + hit.n_records + ' ст.'));
+      ul.append(li);
+    });
+    sec.append(ul);
+    if (entry.dispute_flag && entry.disagreement_note) {
+      const diff = atlasElement('p', '', 'lex-diff');
+      diff.append(atlasElement('b', 'Варианты / омонимы источников: '), document.createTextNode(entry.disagreement_note));
+      sec.append(diff);
+    }
+  } else {
+    sec.append(atlasElement('p', 'Целого слова нет в заголовках MW/PW/PWG/AP90 — составные основы:', 'lex-note'));
+    (entry.constituents || []).forEach(part => {
+      const li = atlasElement('li');
+      li.append(atlasElement('em', part.stem), document.createTextNode(': '));
+      const hits = Object.values(part.dicts || {});
+      hits.forEach((hit, idx) => {
+        if (idx > 0) li.append(document.createTextNode(' · '));
+        const a = atlasElement('a', hit.dict);
+        a.href = hit.url; a.target = '_blank'; a.rel = 'noopener';
+        li.append(a);
+      });
+      if (!hits.length) li.append(document.createTextNode('нет статьи'));
+      ul.append(li);
+    });
+    sec.append(ul);
+  }
+  sec.append(atlasElement('p', ATLAS_LEX.policy_note, 'lex-note'));
+  panel.append(sec);
 }
 const SVG_CACHE = new Map();
 let kdSeq = 0;
@@ -1225,6 +1288,7 @@ BANDLEGEND = "".join(
     f'<span><i data-band="{b["id"]}"></i>{b["label"].replace("<", "&lt;")}</span>'
     for b in FREQ["bands"])
 html = (html.replace("__GAL__", GALLERY_URL)
+        .replace("__ATLAS_LEX__", atlas_lex_json)
         .replace("__ATLAS_ANCHOR__", atlas["default_anchor"])
         .replace("__ATLAS_COUNT__", str(len(atlas["comparisons"])))
         .replace("__SVG__", svg_inline).replace("__ALIAS__", json.dumps(ALIAS, ensure_ascii=False))

@@ -200,4 +200,46 @@ for (const ck of ['r_tp_acc', 'r_tp_gen', 'r_bahuvrishi', 'r_dvandva_itaretara',
   assert.ok(contrastKeys.includes(ck), `missing CONTRAST_VIGRAHA entry for ${ck}`);
 }
 
-console.log(`M3.2 workflow & hints: OK (64 tasks, ${stepsChecked} steps, SRS Day 0/1/7, socratic/yesno, ${contrastKeys.length} contrast vigrahas)`);
+// 5. M3.3: Edition & locus on all 64 fill-in-the-blank cards + isolated Advanced mode
+for (const t of tasks) {
+  assert.ok(t.citation.edition && t.citation.edition.trim().length > 0, `missing citation.edition on ${t.id}`);
+  assert.ok(t.citation.locus && t.citation.locus.trim().length > 0, `missing citation.locus on ${t.id}`);
+  assert.ok(t.citation.ru_translation_with_blank && t.citation.ru_translation_with_blank.trim().length > 0, `missing ru_translation_with_blank on ${t.id}`);
+}
+assert.match(els['q6-area'].innerHTML, /Издание и место:/, 'primary card must display edition and locus next to blank translation');
+assert.match(els['q6-area'].innerHTML, /data-m3-role="advanced"/, 'role bar must include advanced mode chip');
+
+const primaryIds = new Set(tasks.map((t) => t.id));
+const advDeferred = vm.runInNewContext('M3_ADVANCED_DEFERRED', trainerCtx);
+for (const a of advDeferred) {
+  assert.ok(!primaryIds.has(a.id), `quarantined advanced id collides with primary pool: ${a.id}`);
+}
+const advItems = trainerCtx.m3BuildAdvancedItems();
+const quarantined = advItems.filter((a) => a.kind === 'quarantined');
+const disputed = advItems.filter((a) => a.kind === 'disputed_alternative');
+assert.equal(quarantined.length, 1, 'expected 1 quarantined candidate');
+assert.equal(quarantined[0].id, 'm3-adv-dvitiya-001');
+assert.equal(disputed.length, 6, `expected 6 disputed-alternative comparison cards, got ${disputed.length}`);
+assert.ok(disputed.some((d) => d.surface_form === 'agnivarṇaḥ'), 'agnivarṇaḥ alternative missing from advanced mode');
+assert.ok(disputed.some((d) => d.surface_form === 'gajānīkam'), 'gajānīkam alternative missing from advanced mode');
+assert.ok(disputed.some((d) => d.surface_form === 'hastyaśvāḥ'), 'hastyaśvāḥ alternative missing from advanced mode');
+
+// Verify advanced mode renders safely and never writes to primary SRS
+const beforeSrs = storage['samasa_m3_srs_v1'] || null;
+const advTemplateSrc = fs.readFileSync(path.join(root, 'drumam/src/samasa_trainer.template.html'), 'utf8');
+const advBlock = advTemplateSrc.slice(
+  advTemplateSrc.indexOf("if (role === 'advanced') {"),
+  advTemplateSrc.indexOf("const dictLinks = m3DictLinksHtml"),
+);
+assert.doesNotMatch(advBlock, /m3ScheduleReview|m3SaveSrs/, 'advanced mode must never mutate primary SRS');
+assert.equal(storage['samasa_m3_srs_v1'] || null, beforeSrs, 'building advanced items must not touch SRS');
+assert.equal(trainerCtx.m3FilterAdvanced('dvitiya').length, 2, 'dvitiya advanced filter should return gṛhajātaḥ + aśvārūḍhaḥ');
+assert.equal(trainerCtx.m3FilterAdvanced('sasthi').length, 2, 'sasthi advanced filter should return agnivarṇaḥ + gajānīkam');
+
+// Check Cologne URLs inside advanced items stay strictly allowlisted
+for (const a of advItems) {
+  if (a.mw_url) assert.ok(trainerCtx.m3SafeHref(a.mw_url).length > 0, `unsafe mw_url on ${a.id}`);
+  if (a.pw_url) assert.ok(trainerCtx.m3SafeHref(a.pw_url).length > 0, `unsafe pw_url on ${a.id}`);
+}
+
+console.log(`M3.2/M3.3 workflow & hints: OK (64 tasks, ${stepsChecked} steps, ${advItems.length} advanced [1 quarantined + 6 comparison], 64/64 edition+locus, SRS Day 0/1/7, socratic/yesno, ${contrastKeys.length} contrast vigrahas)`);

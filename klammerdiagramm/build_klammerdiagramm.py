@@ -683,12 +683,12 @@ svg {{ display: block; width: 100%; height: auto; }}
 """
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser(description="Klammerdiagramm SVG/HTML generator (canonical tool of /klammerdiagramm)")
     ap.add_argument("--config", help="JSON config (tokens, II_START, nodes, optional cx/title/desc/style); default = the committed uddāma plate")
     ap.add_argument("--out", help="output base path (writes <out>.svg and <out>.html); default = the committed example")
     ap.add_argument("--no-html", action="store_true", help="emit only the bare SVG (references the font by name, needs Charis installed)")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
 
     if args.config:
         with open(args.config, encoding="utf-8") as f:

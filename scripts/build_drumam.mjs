@@ -31,7 +31,10 @@ function compactM3Bank(bankPath) {
     devanagari: t.devanagari,
     citation: {
       source_pool: t.citation.source_pool,
+      edition: t.citation.edition,
       locus: t.citation.locus,
+      quote_scope: t.citation.quote_scope,
+      url: t.citation.url,
       mw_url: t.citation.mw_url,
       pw_url: t.citation.pw_url,
       mw_l: t.citation.mw_l,

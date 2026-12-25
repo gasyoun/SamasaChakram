@@ -129,6 +129,12 @@ main { max-width: 820px; margin: 0 auto; padding: 28px 16px 60px; }
 .m3-vig-slots{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:4px 0 8px;font-size:.86rem;color:#334155;font-style:italic}
 .m3-sci{margin-top:10px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:6px;background:#f8fafc;font-size:.82rem;line-height:1.55;color:#334155}
 .m3-badge-draft{display:inline-block;padding:1px 7px;border-radius:10px;background:#fef3c7;color:#92400e;font-size:.7rem;font-weight:600;margin-left:6px}
+.m3-badge-adv{display:inline-block;padding:1px 7px;border-radius:10px;background:#e0e7ff;color:#3730a3;font-size:.7rem;font-weight:600;margin-left:6px}
+.m3-cite-line{text-align:center;font-size:.78rem;color:#475569;margin:0 0 8px;line-height:1.45}
+.m3-cite-line a{color:#2563eb;text-decoration:none}
+.m3-cite-line a:hover{text-decoration:underline}
+.m3-adv-box{border:1px dashed #6366f1;border-radius:8px;padding:12px 14px;background:#eef2ff;margin:10px 0;font-size:.88rem;line-height:1.55;color:#1e293b}
+.m3-adv-note{font-size:.78rem;color:#475569;margin-top:8px;font-style:italic}
 </style>
 </head>
 <body>
@@ -671,6 +677,57 @@ function m3DueTasks(srs, role, nowMs) {
 function m3FilterTasks(role, subtype) {
   return M3_CORE8_TASKS.filter(t => t.split_role === role && (subtype === 'all' || t.taxonomy_key === subtype));
 }
+function m3BuildAdvancedItems() {
+  const quarantined = (typeof M3_ADVANCED_DEFERRED !== 'undefined' ? M3_ADVANCED_DEFERRED : []).map(a => ({
+    kind: 'quarantined',
+    id: a.id,
+    taxonomy_key: a.taxonomy_key,
+    compound_class: a.compound_class,
+    surface_form: a.surface_form,
+    devanagari: a.devanagari,
+    edition: 'MW+PW / Zaliznyak',
+    locus: a.source_ref || '',
+    mw_l: a.mw_l || '',
+    pw_l: a.pw_l || '',
+    mw_url: a.slp1_key ? `https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=${encodeURIComponent(a.slp1_key)}` : '',
+    pw_url: a.slp1_key ? `https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=${encodeURIComponent(a.slp1_key)}` : '',
+    reason_ru: a.reason_deferred || '',
+    primary_summary_ru: 'Исключено из основного пула 64 заданий до редакторского решения.',
+    alternatives: [],
+  }));
+  const disputed = M3_CORE8_TASKS
+    .filter(t => t.scientific_commentary && Array.isArray(t.scientific_commentary.alternatives) && t.scientific_commentary.alternatives.length > 0)
+    .map(t => ({
+      kind: 'disputed_alternative',
+      id: t.id,
+      taxonomy_key: t.taxonomy_key,
+      compound_class: t.compound_class,
+      surface_form: t.surface_form,
+      devanagari: t.devanagari,
+      edition: t.citation.edition || t.citation.source_pool || '',
+      locus: t.citation.locus || '',
+      mw_l: t.citation.mw_l || '',
+      pw_l: t.citation.pw_l || '',
+      mw_url: t.citation.mw_url || '',
+      pw_url: t.citation.pw_url || '',
+      reason_ru: t.scientific_commentary.pedagogical_note_ru || '',
+      primary_summary_ru: `${M3_SUBTYPE_LABELS[t.taxonomy_key] || t.taxonomy_key}: ${t.full_analysis.vigraha_canonical} («${t.full_analysis.translation_ru}»)`,
+      alternatives: t.scientific_commentary.alternatives,
+    }));
+  return [...quarantined, ...disputed];
+}
+function m3FilterAdvanced(subtype) {
+  return m3BuildAdvancedItems().filter(a => subtype === 'all' || a.taxonomy_key === subtype);
+}
+function m3DictLinksHtml(mwUrl, mwL, pwUrl, pwL) {
+  const mwHref = m3SafeHref(mwUrl);
+  const pwHref = m3SafeHref(pwUrl);
+  if (!mwHref && !pwHref) return '';
+  const parts = [];
+  if (mwHref) parts.push(`<a href="${mwHref}" target="_blank" rel="noopener noreferrer">MW${mwL ? ' L' + m3Esc(mwL) : ''}</a>`);
+  if (pwHref) parts.push(`<a href="${pwHref}" target="_blank" rel="noopener noreferrer">PW${pwL ? ' L' + m3Esc(pwL) : ''}</a>`);
+  return parts.join(' · ');
+}
 function m3NormSplit(s) {
   return String(s || '').toLowerCase().replace(/[\s+,\-।|/]+/g, '').replace(/ṁ/g, 'ṃ');
 }
@@ -702,7 +759,7 @@ function renderM3() {
       selClass: ''
     };
   }
-  function currentPool() { return m3FilterTasks(role, subtype); }
+  function currentPool() { return role === 'advanced' ? m3FilterAdvanced(subtype) : m3FilterTasks(role, subtype); }
   function ensureTask() {
     const pool = currentPool();
     if (!pool.length) return null;
@@ -719,12 +776,14 @@ function renderM3() {
     const dueToday = m3DueTasks(srs, 'train').length;
     const dueReview = m3DueTasks(srs, 'next_day_review').length;
     const ctrlCount = M3_CORE8_TASKS.filter(t => t.split_role === 'held_out_control').length;
+    const advCount = m3BuildAdvancedItems().length;
 
     const roleBar = `
       <div class="m3-bar">
         <button class="m3-chip ${role === 'train' ? 'active' : ''}" data-m3-role="train">Сегодня · train (${dueToday}/32)</button>
         <button class="m3-chip ${role === 'next_day_review' ? 'active' : ''}" data-m3-role="next_day_review">Завтра · review (${dueReview}/16)</button>
         <button class="m3-chip ${role === 'held_out_control' ? 'active' : ''}" data-m3-role="held_out_control">Контроль · held-out (${ctrlCount})</button>
+        <button class="m3-chip ${role === 'advanced' ? 'active' : ''}" data-m3-role="advanced">Продвинутый · спорные (${advCount})</button>
         <button class="m3-chip" id="m3-script-btn">${script === 'iast' ? 'IAST → देवन' : 'देवन → IAST'}</button>
         <button class="m3-chip" id="m3-srs-reset">Сбросить прогресс M3</button>
       </div>
@@ -739,6 +798,40 @@ function renderM3() {
       return;
     }
 
+    if (role === 'advanced') {
+      const headWord = script === 'iast' ? task.surface_form : task.devanagari;
+      const subWord = script === 'iast' ? task.devanagari : task.surface_form;
+      const dictHtml = m3DictLinksHtml(task.mw_url, task.mw_l, task.pw_url, task.pw_l);
+      const badge = task.kind === 'quarantined'
+        ? '<span class="m3-badge-adv">карантин · вне 64</span>'
+        : '<span class="m3-badge-adv">альтернативная трактовка</span>';
+      area.innerHTML = `
+        <div class="card">
+          ${roleBar}
+          <div class="card-title">${m3Esc(task.id)} · advanced · ${idx + 1}/${pool.length}${badge}</div>
+          <div class="compound">${m3Esc(headWord)}</div>
+          <div class="compound-devan">${m3Esc(subWord)}</div>
+          <div class="m3-cite-line"><strong>Издание и место:</strong> ${m3Esc(task.edition)} · ${m3Esc(task.locus)}${dictHtml ? ` (${dictHtml})` : ''}</div>
+          <div class="m3-adv-box">
+            <div><strong>Основной разбор / статус:</strong> ${m3Esc(task.primary_summary_ru)}</div>
+            ${task.reason_ru ? `<div style="margin-top:6px"><strong>Комментарий:</strong> ${m3Esc(task.reason_ru)}</div>` : ''}
+            ${task.alternatives.length ? `<div style="margin-top:6px"><strong>Альтернативы:</strong><ul style="margin:4px 0 0 18px">${task.alternatives.map(a => `<li>${m3Esc(a)}</li>`).join('')}</ul></div>` : ''}
+            <div class="m3-adv-note">Продвинутый режим не изменяет статистику и очередь повторений основного режима (64 задания).</div>
+          </div>
+          <div class="m3-bar" style="margin-top:12px">
+            <button class="mode-btn" id="m3-prev-btn">← Назад</button>
+            <button class="mode-btn" id="m3-next-btn">Следующее →</button>
+            <button class="mode-btn" id="m3-back-primary">К основному режиму</button>
+          </div>
+        </div>`;
+      wireChrome();
+      document.getElementById('m3-prev-btn').onclick = () => { idx -= 1; paint(); };
+      document.getElementById('m3-next-btn').onclick = () => { idx += 1; paint(); };
+      const bp = document.getElementById('m3-back-primary');
+      if (bp) bp.onclick = () => { role = 'train'; idx = 0; state = freshState(); paint(); };
+      return;
+    }
+
     const doneAll = state.s1 && state.s2 && state.s3 && state.s4;
     const showBrackets = state.s1 || state.revealFull || doneAll;
     const showVigSlots = state.s3 || state.revealFull || doneAll;
@@ -748,8 +841,9 @@ function renderM3() {
     const s4 = task.steps['4_classify'];
     const headWord = script === 'iast' ? task.surface_form : task.devanagari;
     const subWord = script === 'iast' ? task.devanagari : task.surface_form;
-    const mwHref = m3SafeHref(task.citation.mw_url);
-    const pwHref = m3SafeHref(task.citation.pw_url);
+    const dictLinks = m3DictLinksHtml(task.citation.mw_url, task.citation.mw_l, task.citation.pw_url, task.citation.pw_l);
+    const editionLabel = task.citation.edition || task.citation.source_pool;
+    const hasAlts = task.scientific_commentary.alternatives.length > 0;
     const draftBadge = task.review.status === 'mined_awaiting_review'
       ? '<span class="m3-badge-draft">ожидает ревью</span>' : '';
     const dueMeta = srs.due[task.id]
@@ -766,11 +860,11 @@ function renderM3() {
       : '';
     const sciHtml = state.showSci ? `
       <div class="m3-sci">
-        <div><strong>Источник:</strong> ${m3Esc(task.citation.source_pool)} · ${m3Esc(task.citation.locus)}</div>
-        ${mwHref || pwHref ? `<div><strong>Словари:</strong> ${mwHref ? `<a href="${mwHref}" target="_blank" rel="noopener noreferrer">MW L${m3Esc(task.citation.mw_l)}</a>` : ''}${mwHref && pwHref ? ' · ' : ''}${pwHref ? `<a href="${pwHref}" target="_blank" rel="noopener noreferrer">PW L${m3Esc(task.citation.pw_l)}</a>` : ''}</div>` : ''}
+        <div><strong>Издание и место:</strong> ${m3Esc(editionLabel)} · ${m3Esc(task.citation.locus)}${task.citation.quote_scope ? ` (${m3Esc(task.citation.quote_scope)})` : ''}</div>
+        ${dictLinks ? `<div><strong>Словари:</strong> ${dictLinks}</div>` : ''}
         ${task.scientific_commentary.panini_sutras.length ? `<div><strong>Панини:</strong> ${m3Esc(task.scientific_commentary.panini_sutras.join(', '))}</div>` : ''}
         <div><strong>Заметка:</strong> ${m3Esc(task.scientific_commentary.pedagogical_note_ru)}</div>
-        ${task.scientific_commentary.alternatives.length ? `<div><strong>Альтернативы:</strong> ${m3Esc(task.scientific_commentary.alternatives.join(' '))}</div>` : ''}
+        ${hasAlts ? `<div><strong>Альтернативы:</strong> ${m3Esc(task.scientific_commentary.alternatives.join(' '))} <button class="m3-chip" id="m3-open-adv" style="margin-left:6px">Сравнить в Продвинутом режиме</button></div>` : ''}
       </div>` : '';
 
     area.innerHTML = `
@@ -779,8 +873,11 @@ function renderM3() {
         <div class="card-title">${m3Esc(task.id)} · ${m3Esc(role)} · ${idx + 1}/${pool.length}${draftBadge}${m3Esc(dueMeta)}</div>
         <div class="compound">${m3Esc(headWord)}</div>
         <div class="compound-devan">${m3Esc(subWord)}</div>
-        <div style="text-align:center;font-size:.82rem;color:#64748b;margin-bottom:8px">
+        <div style="text-align:center;font-size:.82rem;color:#64748b;margin-bottom:4px">
           Перевод с пропуском: <em>${m3Esc(task.citation.ru_translation_with_blank)}</em>
+        </div>
+        <div class="m3-cite-line">
+          <strong>Издание и место:</strong> ${m3Esc(editionLabel)} · ${m3Esc(task.citation.locus)}${dictLinks ? ` (${dictLinks})` : ''}
         </div>
         ${bracketHtml}
         ${vigSlotHtml}
@@ -915,6 +1012,15 @@ function renderM3() {
       paint();
     };
     document.getElementById('m3-sci-btn').onclick = () => { state.showSci = !state.showSci; paint(); };
+    const openAdvBtn = document.getElementById('m3-open-adv');
+    if (openAdvBtn) openAdvBtn.onclick = () => {
+      role = 'advanced';
+      subtype = 'all';
+      const targetIdx = m3FilterAdvanced('all').findIndex(a => a.id === task.id);
+      idx = targetIdx >= 0 ? targetIdx : 0;
+      state = freshState();
+      paint();
+    };
   }
 
   function wireChrome() {

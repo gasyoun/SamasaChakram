@@ -1,0 +1,3995 @@
+{
+  "schema_version": 1,
+  "generated_by": "scripts/build_atlas_lexicon.py",
+  "source_hashes_sha256_12": {
+    "mw": "e4641dc4384d",
+    "pw": "f46715853cd3",
+    "pwg": "39ba1f78493f",
+    "ap90": "b051d08c08cb"
+  },
+  "policy_note": "Словарные признаки не определяют класс самасы сами по себе.",
+  "stats": {
+    "total_leaves": 58,
+    "whole_word": 47,
+    "constituents_only": 11,
+    "with_disagreement": 20,
+    "by_dict": {
+      "mw": 46,
+      "pw": 43,
+      "pwg": 37,
+      "ap90": 5
+    }
+  },
+  "entries": {
+    "tatpurusa--vibhakti--prathama": {
+      "example": "pūrvakāyaḥ",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "pUrvakAya",
+          "lemma": "pūrvakāya",
+          "L": "127844",
+          "pc": "643,1",
+          "n_records": 1,
+          "pos": [
+            "m"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=pUrvakAya"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "pUrvakAya",
+          "lemma": "pūrvakāya",
+          "L": "69025",
+          "pc": "4-112-b",
+          "n_records": 1,
+          "pos": [
+            "m"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=pUrvakAya"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "pUrvakAya",
+          "lemma": "pūrvakāya",
+          "L": "46760",
+          "pc": "4-0845",
+          "n_records": 1,
+          "pos": [],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=pUrvakAya"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "tatpurusa--vibhakti--dvitiya": {
+      "example": "grāmagataḥ",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "grAmagata",
+          "lemma": "grāmagata",
+          "L": "68844",
+          "pc": "373,2",
+          "n_records": 1,
+          "pos": [
+            "m",
+            "f",
+            "n"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=grAmagata"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "tatpurusa--vibhakti--trtiya": {
+      "example": "vākkalahaḥ",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "vAkkalaha",
+          "lemma": "vākkalaha",
+          "L": "189769",
+          "pc": "935,3",
+          "n_records": 2,
+          "pos": [
+            "m"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=vAkkalaha"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "vAkkalaha",
+          "lemma": "vākkalaha",
+          "L": "99787",
+          "pc": "6-052-c",
+          "n_records": 1,
+          "pos": [
+            "m"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=vAkkalaha"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "vAkkalaha",
+          "lemma": "vākkalaha",
+          "L": "89296",
+          "pc": "6-0880",
+          "n_records": 1,
+          "pos": [],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=vAkkalaha"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "tatpurusa--vibhakti--caturthi": {
+      "example": "yūpadāruḥ",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "yUpadAru",
+          "lemma": "yūpadāru",
+          "L": "172276",
+          "pc": "856,1",
+          "n_records": 1,
+          "pos": [
+            "n"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=yUpadAru"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "yUpadAru",
+          "lemma": "yūpadāru",
+          "L": "91270",
+          "pc": "5-149-b",
+          "n_records": 1,
+          "pos": [
+            "n"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=yUpadAru"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "tatpurusa--vibhakti--pancami": {
+      "example": "caurabhayam",
+      "status": "constituents-only",
+      "dicts": {},
+      "constituents": [
+        {
+          "stem": "caura",
+          "dicts": {
+            "mw": {
+              "dict": "MW",
+              "k1": "cOra",
+              "lemma": "caura",
+              "L": "75191",
+              "pc": "403,1",
+              "n_records": 7,
+              "pos": [
+                "m",
+                "f",
+                "n"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=cOra"
+            },
+            "pw": {
+              "dict": "PW",
+              "k1": "cOra",
+              "lemma": "caura",
+              "L": "40774",
+              "pc": "2-239-a",
+              "n_records": 3,
+              "pos": [
+                "mfn",
+                "m",
+                "f"
+              ],
+              "homonym_pos": [
+                [
+                  "m",
+                  "f"
+                ],
+                [
+                  "mfn"
+                ]
+              ],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=cOra"
+            },
+            "pwg": {
+              "dict": "PWG",
+              "k1": "cOra",
+              "lemma": "caura",
+              "L": "26005",
+              "pc": "2-1063",
+              "n_records": 2,
+              "pos": [
+                "m",
+                "f"
+              ],
+              "homonym_pos": [
+                [
+                  "m"
+                ],
+                [
+                  "f"
+                ]
+              ],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=cOra"
+            }
+          }
+        },
+        {
+          "stem": "bhaya",
+          "dicts": {
+            "mw": {
+              "dict": "MW",
+              "k1": "Baya",
+              "lemma": "bhaya",
+              "L": "148577",
+              "pc": "747,1",
+              "n_records": 7,
+              "pos": [
+                "m",
+                "f",
+                "n"
+              ],
+              "homonym_pos": [
+                [
+                  "n"
+                ],
+                [
+                  "m"
+                ],
+                [
+                  "m",
+                  "f",
+                  "n"
+                ]
+              ],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=Baya"
+            },
+            "pw": {
+              "dict": "PW",
+              "k1": "Baya",
+              "lemma": "bhaya",
+              "L": "78830",
+              "pc": "4-250-b",
+              "n_records": 1,
+              "pos": [
+                "m",
+                "f",
+                "n"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=Baya"
+            },
+            "pwg": {
+              "dict": "PWG",
+              "k1": "Baya",
+              "lemma": "bhaya",
+              "L": "54117",
+              "pc": "5-0201",
+              "n_records": 2,
+              "pos": [
+                "m",
+                "f",
+                "n"
+              ],
+              "homonym_pos": [
+                [
+                  "m",
+                  "n"
+                ],
+                [
+                  "f"
+                ]
+              ],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=Baya"
+            }
+          }
+        }
+      ],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "tatpurusa--vibhakti--sasthi": {
+      "example": "rājaputraḥ",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "rAjaputra",
+          "lemma": "rājaputra",
+          "L": "176434",
+          "pc": "873,2",
+          "n_records": 6,
+          "pos": [
+            "m"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=rAjaputra"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "rAjaputra",
+          "lemma": "rājaputra",
+          "L": "93393",
+          "pc": "5-179-c",
+          "n_records": 3,
+          "pos": [
+            "mfn",
+            "m",
+            "f"
+          ],
+          "homonym_pos": [
+            [
+              "m",
+              "f"
+            ],
+            [
+              "mfn",
+              "f"
+            ]
+          ],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=rAjaputra"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "rAjaputra",
+          "lemma": "rājaputra",
+          "L": "84094",
+          "pc": "6-0320",
+          "n_records": 1,
+          "pos": [
+            "m",
+            "f"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=rAjaputra"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": true,
+      "dispute_kinds": [
+        "homonym_split",
+        "cross_dict_pos"
+      ],
+      "disagreement_note": "омонимы/двойная разметка внутри словаря: PW (m./f. | mfn./f.) · расхождение помет между словарями: MW: m.; PW: mfn./m./f.; PWG: m./f."
+    },
+    "tatpurusa--vibhakti--saptami": {
+      "example": "vanavāsaḥ",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "vanavAsa",
+          "lemma": "vanavāsa",
+          "L": "185936",
+          "pc": "918,1",
+          "n_records": 3,
+          "pos": [
+            "m",
+            "f",
+            "n"
+          ],
+          "homonym_pos": [
+            [
+              "m"
+            ],
+            [
+              "m",
+              "f",
+              "n"
+            ]
+          ],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=vanavAsa"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "vanavAsa",
+          "lemma": "vanavāsa",
+          "L": "98032",
+          "pc": "6-015-b",
+          "n_records": 2,
+          "pos": [
+            "mfn",
+            "m"
+          ],
+          "homonym_pos": [
+            [
+              "m"
+            ],
+            [
+              "mfn",
+              "m"
+            ]
+          ],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=vanavAsa"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "vanavAsa",
+          "lemma": "vanavāsa",
+          "L": "87853",
+          "pc": "6-0672",
+          "n_records": 2,
+          "pos": [
+            "mfn",
+            "m"
+          ],
+          "homonym_pos": [
+            [
+              "m"
+            ],
+            [
+              "mfn",
+              "m"
+            ]
+          ],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=vanavAsa"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": true,
+      "dispute_kinds": [
+        "homonym_split",
+        "cross_dict_pos"
+      ],
+      "disagreement_note": "омонимы/двойная разметка внутри словаря: MW (m. | mfn.); PW (m. | mfn./m.); PWG (m. | mfn./m.) · расхождение помет между словарями: MW: mfn.; PW: mfn./m.; PWG: mfn./m."
+    },
+    "tatpurusa--tp-special--nan-tp": {
+      "example": "abrāhmaṇaḥ",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "abrAhmaRa",
+          "lemma": "abrāhmaṇa",
+          "L": "11096",
+          "pc": "60,3",
+          "n_records": 2,
+          "pos": [
+            "m",
+            "f",
+            "n"
+          ],
+          "homonym_pos": [
+            [
+              "m"
+            ],
+            [
+              "m",
+              "f",
+              "n"
+            ]
+          ],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=abrAhmaRa"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "abrAhmaRa",
+          "lemma": "abrāhmaṇa",
+          "L": "7197",
+          "pc": "1-084-a",
+          "n_records": 4,
+          "pos": [
+            "mfn",
+            "m",
+            "f"
+          ],
+          "homonym_pos": [
+            [
+              "m",
+              "f"
+            ],
+            [
+              "mfn"
+            ]
+          ],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=abrAhmaRa"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "abrAhmaRa",
+          "lemma": "abrāhmaṇa",
+          "L": "4446",
+          "pc": "1-0326",
+          "n_records": 2,
+          "pos": [
+            "mfn"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=abrAhmaRa"
+        },
+        "ap90": {
+          "dict": "AP90",
+          "k1": "abrAhmaRa",
+          "lemma": "abrāhmaṇa",
+          "L": "2964",
+          "pc": "0125-c",
+          "n_records": 1,
+          "pos": [],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/AP90Scan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=abrAhmaRa"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": true,
+      "dispute_kinds": [
+        "homonym_split",
+        "cross_dict_pos"
+      ],
+      "disagreement_note": "омонимы/двойная разметка внутри словаря: MW (m. | mfn.); PW (m./f. | mfn.) · расхождение помет между словарями: MW: mfn.; PW: mfn./m./f.; PWG: mfn."
+    },
+    "tatpurusa--tp-special--pradi-tp": {
+      "example": "prapitāmahaḥ",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "prapitAmaha",
+          "lemma": "prapitāmaha",
+          "L": "135186",
+          "pc": "682,2",
+          "n_records": 4,
+          "pos": [
+            "m"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=prapitAmaha"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "prapitAmaha",
+          "lemma": "prapitāmaha",
+          "L": "72488",
+          "pc": "4-159-c",
+          "n_records": 2,
+          "pos": [
+            "m",
+            "f"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=prapitAmaha"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "prapitAmaha",
+          "lemma": "prapitāmaha",
+          "L": "49305",
+          "pc": "4-1032",
+          "n_records": 2,
+          "pos": [],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=prapitAmaha"
+        },
+        "ap90": {
+          "dict": "AP90",
+          "k1": "prapitAmahaH",
+          "lemma": "prapitāmahaḥ",
+          "L": "20423",
+          "pc": "0751-c",
+          "n_records": 1,
+          "pos": [],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/AP90Scan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=prapitAmahaH"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": true,
+      "dispute_kinds": [
+        "cross_dict_pos"
+      ],
+      "disagreement_note": "расхождение помет между словарями: MW: m.; PW: m./f."
+    },
+    "tatpurusa--tp-special--gati": {
+      "example": "puraskāraḥ",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "puraskAra",
+          "lemma": "puraskāra",
+          "L": "125908",
+          "pc": "634,2",
+          "n_records": 4,
+          "pos": [
+            "m"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=puraskAra"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "puraskAra",
+          "lemma": "puraskāra",
+          "L": "68021",
+          "pc": "4-098-a",
+          "n_records": 1,
+          "pos": [
+            "m"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=puraskAra"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "puraskAra",
+          "lemma": "puraskāra",
+          "L": "46010",
+          "pc": "4-0781",
+          "n_records": 1,
+          "pos": [
+            "m"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=puraskAra"
+        },
+        "ap90": {
+          "dict": "AP90",
+          "k1": "puraskAraH",
+          "lemma": "puraskāraḥ",
+          "L": "19133",
+          "pc": "0710-a",
+          "n_records": 1,
+          "pos": [],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/AP90Scan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=puraskAraH"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "tatpurusa--tp-special--upapada": {
+      "example": "kumbhakāraḥ",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "kumBakAra",
+          "lemma": "kumbhakāra",
+          "L": "52519",
+          "pc": "293,1",
+          "n_records": 3,
+          "pos": [
+            "m"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=kumBakAra"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "kumBakAra",
+          "lemma": "kumbhakāra",
+          "L": "28894",
+          "pc": "2-078-c",
+          "n_records": 1,
+          "pos": [
+            "m",
+            "f"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=kumBakAra"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "kumBakAra",
+          "lemma": "kumbhakāra",
+          "L": "17894",
+          "pc": "2-0342",
+          "n_records": 1,
+          "pos": [
+            "m",
+            "f"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=kumBakAra"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": true,
+      "dispute_kinds": [
+        "cross_dict_pos"
+      ],
+      "disagreement_note": "расхождение помет между словарями: MW: m.; PW: m./f.; PWG: m./f."
+    },
+    "tatpurusa--tp-special--aluk": {
+      "example": "yudhiṣṭhiraḥ",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "yuDizWira",
+          "lemma": "yudhiṣṭhira",
+          "L": "172105",
+          "pc": "855,1",
+          "n_records": 6,
+          "pos": [
+            "m"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=yuDizWira"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "yuDizWira",
+          "lemma": "yudhiṣṭhira",
+          "L": "91156",
+          "pc": "5-148-a",
+          "n_records": 1,
+          "pos": [
+            "m"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=yuDizWira"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "yuDizWira",
+          "lemma": "yudhiṣṭhira",
+          "L": "82245",
+          "pc": "6-0174",
+          "n_records": 1,
+          "pos": [
+            "m"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=yuDizWira"
+        },
+        "ap90": {
+          "dict": "AP90",
+          "k1": "yuDizWiraH",
+          "lemma": "yudhiṣṭhiraḥ",
+          "L": "23845",
+          "pc": "0895-c",
+          "n_records": 1,
+          "pos": [],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/AP90Scan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=yuDizWiraH"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "tatpurusa--tp-special--madhyamapadalopin": {
+      "example": "śāka-[priya]-pārthivaḥ",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "SAkapArTiva",
+          "lemma": "śākapārthiva",
+          "L": "214690",
+          "pc": "1061,2",
+          "n_records": 2,
+          "pos": [
+            "m"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=SAkapArTiva"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "SAkapArTiva",
+          "lemma": "śākapārthiva",
+          "L": "111192",
+          "pc": "6-218-a",
+          "n_records": 1,
+          "pos": [
+            "m"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=SAkapArTiva"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "SAkapArTiva",
+          "lemma": "śākapārthiva",
+          "L": "98541",
+          "pc": "7-0126",
+          "n_records": 2,
+          "pos": [
+            "m"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=SAkapArTiva"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "tatpurusa--tp-special--mayura": {
+      "example": "vanāntaram",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "vanAntara",
+          "lemma": "vanāntara",
+          "L": "186014",
+          "pc": "918,2",
+          "n_records": 2,
+          "pos": [
+            "n"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=vanAntara"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "vanAntara",
+          "lemma": "vanāntara",
+          "L": "98091",
+          "pc": "6-016-a",
+          "n_records": 1,
+          "pos": [
+            "mfn",
+            "n"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=vanAntara"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "vanAntara",
+          "lemma": "vanāntara",
+          "L": "87900",
+          "pc": "6-0674",
+          "n_records": 1,
+          "pos": [
+            "n"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=vanAntara"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": true,
+      "dispute_kinds": [
+        "cross_dict_pos"
+      ],
+      "disagreement_note": "расхождение помет между словарями: MW: n.; PW: mfn./n.; PWG: n."
+    },
+    "tatpurusa--karmadharaya--visesanapurvapada": {
+      "example": "kṛṣṇasarpaḥ",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "kfzRasarpa",
+          "lemma": "kṛṣṇasarpa",
+          "L": "55455",
+          "pc": "307,3",
+          "n_records": 1,
+          "pos": [
+            "m"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=kfzRasarpa"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "kfzRasarpa",
+          "lemma": "kṛṣṇasarpa",
+          "L": "30507",
+          "pc": "2-097-b",
+          "n_records": 1,
+          "pos": [
+            "f"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=kfzRasarpa"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "kfzRasarpa",
+          "lemma": "kṛṣṇasarpa",
+          "L": "18950",
+          "pc": "2-0420",
+          "n_records": 1,
+          "pos": [
+            "m",
+            "f"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=kfzRasarpa"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": true,
+      "dispute_kinds": [
+        "cross_dict_pos"
+      ],
+      "disagreement_note": "расхождение помет между словарями: MW: m.; PW: f.; PWG: m./f."
+    },
+    "tatpurusa--karmadharaya--appositional": {
+      "example": "rājarṣiḥ",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "rAjarzi",
+          "lemma": "rājarṣi",
+          "L": "176591",
+          "pc": "874,1",
+          "n_records": 2,
+          "pos": [
+            "m"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=rAjarzi"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "rAjarzi",
+          "lemma": "rājarṣi",
+          "L": "93479",
+          "pc": "5-180-c",
+          "n_records": 1,
+          "pos": [
+            "m"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=rAjarzi"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "rAjarzi",
+          "lemma": "rājarṣi",
+          "L": "84166",
+          "pc": "6-0323",
+          "n_records": 1,
+          "pos": [
+            "m"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=rAjarzi"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "tatpurusa--karmadharaya--visesyapurvapada": {
+      "example": "gopālabālaḥ",
+      "status": "constituents-only",
+      "dicts": {},
+      "constituents": [
+        {
+          "stem": "gopāla",
+          "dicts": {
+            "mw": {
+              "dict": "MW",
+              "k1": "gopAla",
+              "lemma": "gopāla",
+              "L": "67231",
+              "pc": "365,2",
+              "n_records": 11,
+              "pos": [
+                "m",
+                "f"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=gopAla"
+            },
+            "pw": {
+              "dict": "PW",
+              "k1": "gopAla",
+              "lemma": "gopāla",
+              "L": "36684",
+              "pc": "2-181-c",
+              "n_records": 2,
+              "pos": [
+                "m",
+                "f"
+              ],
+              "homonym_pos": [
+                [
+                  "m",
+                  "f"
+                ],
+                [
+                  "f"
+                ]
+              ],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=gopAla"
+            },
+            "pwg": {
+              "dict": "PWG",
+              "k1": "gopAla",
+              "lemma": "gopāla",
+              "L": "23199",
+              "pc": "2-0805",
+              "n_records": 2,
+              "pos": [
+                "m",
+                "f"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=gopAla"
+            }
+          }
+        },
+        {
+          "stem": "bāla",
+          "dicts": {
+            "mw": {
+              "dict": "MW",
+              "k1": "bAla",
+              "lemma": "bāla",
+              "L": "144474",
+              "pc": "728,3",
+              "n_records": 16,
+              "pos": [
+                "m",
+                "f",
+                "n"
+              ],
+              "homonym_pos": [
+                [
+                  "m",
+                  "f",
+                  "n"
+                ],
+                [
+                  "m"
+                ],
+                [
+                  "n"
+                ]
+              ],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=bAla"
+            },
+            "pw": {
+              "dict": "PW",
+              "k1": "bAla",
+              "lemma": "bāla",
+              "L": "76721",
+              "pc": "4-221-b",
+              "n_records": 3,
+              "pos": [
+                "mfn",
+                "m",
+                "f",
+                "n"
+              ],
+              "homonym_pos": [
+                [
+                  "mfn",
+                  "m",
+                  "f"
+                ],
+                [
+                  "n"
+                ],
+                [
+                  "m"
+                ]
+              ],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=bAla"
+            },
+            "pwg": {
+              "dict": "PWG",
+              "k1": "bAla",
+              "lemma": "bāla",
+              "L": "52456",
+              "pc": "5-0071",
+              "n_records": 2,
+              "pos": [
+                "mfn",
+                "m",
+                "f",
+                "n"
+              ],
+              "homonym_pos": [
+                [
+                  "mfn",
+                  "m",
+                  "f"
+                ],
+                [
+                  "n"
+                ]
+              ],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=bAla"
+            },
+            "ap90": {
+              "dict": "AP90",
+              "k1": "bAla",
+              "lemma": "bāla",
+              "L": "21698",
+              "pc": "0794-b",
+              "n_records": 1,
+              "pos": [],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/AP90Scan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=bAla"
+            }
+          }
+        }
+      ],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "tatpurusa--karmadharaya--ubhayapada": {
+      "example": "śītoṣṇam",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "SItozRa",
+          "lemma": "śītoṣṇa",
+          "L": "218417",
+          "pc": "1078,1",
+          "n_records": 2,
+          "pos": [
+            "m",
+            "f",
+            "n"
+          ],
+          "homonym_pos": [
+            [
+              "m",
+              "f",
+              "n"
+            ],
+            [
+              "n"
+            ]
+          ],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=SItozRa"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "SItozRa",
+          "lemma": "śītoṣṇa",
+          "L": "113029",
+          "pc": "6-243-c",
+          "n_records": 1,
+          "pos": [
+            "mfn",
+            "f",
+            "n"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=SItozRa"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "SItozRa",
+          "lemma": "śītoṣṇa",
+          "L": "99962",
+          "pc": "7-0228",
+          "n_records": 1,
+          "pos": [
+            "mfn",
+            "f",
+            "n"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=SItozRa"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": true,
+      "dispute_kinds": [
+        "homonym_split",
+        "cross_dict_pos"
+      ],
+      "disagreement_note": "омонимы/двойная разметка внутри словаря: MW (mfn. | n.) · расхождение помет между словарями: MW: mfn.; PW: mfn./f./n.; PWG: mfn./f./n."
+    },
+    "tatpurusa--karmadharaya--upamanapurvapada": {
+      "example": "meghaśyāmaḥ",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "meGaSyAma",
+          "lemma": "meghaśyāma",
+          "L": "167668",
+          "pc": "832,1",
+          "n_records": 1,
+          "pos": [
+            "m",
+            "f",
+            "n"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=meGaSyAma"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "tatpurusa--karmadharaya--upamita": {
+      "example": "puruṣavyāghraḥ",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "puruzavyAGra",
+          "lemma": "puruṣavyāghra",
+          "L": "126544",
+          "pc": "637,2",
+          "n_records": 3,
+          "pos": [
+            "m"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=puruzavyAGra"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "puruzavyAGra",
+          "lemma": "puruṣavyāghra",
+          "L": "68284",
+          "pc": "4-101-b",
+          "n_records": 1,
+          "pos": [
+            "m"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=puruzavyAGra"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "puruzavyAGra",
+          "lemma": "puruṣavyāghra",
+          "L": "46200",
+          "pc": "4-0797",
+          "n_records": 1,
+          "pos": [],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=puruzavyAGra"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "tatpurusa--karmadharaya--rupaka": {
+      "example": "saṃsārārṇavaḥ",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "saMsArArRava",
+          "lemma": "saṃsārārṇava",
+          "L": "226904",
+          "pc": "1119,3",
+          "n_records": 1,
+          "pos": [],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=saMsArArRava"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "tatpurusa--karmadharaya--sambhavana": {
+      "example": "guṇabuddhiḥ",
+      "status": "constituents-only",
+      "dicts": {},
+      "constituents": [
+        {
+          "stem": "guṇa",
+          "dicts": {
+            "mw": {
+              "dict": "MW",
+              "k1": "guRa",
+              "lemma": "guṇa",
+              "L": "65497",
+              "pc": "357,1",
+              "n_records": 28,
+              "pos": [
+                "m",
+                "f"
+              ],
+              "homonym_pos": [
+                [
+                  "m"
+                ],
+                [
+                  "f"
+                ]
+              ],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=guRa"
+            },
+            "pw": {
+              "dict": "PW",
+              "k1": "guRa",
+              "lemma": "guṇa",
+              "L": "35674",
+              "pc": "2-169-a",
+              "n_records": 2,
+              "pos": [
+                "m",
+                "f"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=guRa"
+            },
+            "pwg": {
+              "dict": "PWG",
+              "k1": "guRa",
+              "lemma": "guṇa",
+              "L": "22561",
+              "pc": "2-0755",
+              "n_records": 3,
+              "pos": [
+                "ind",
+                "mfn",
+                "m",
+                "f"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=guRa"
+            }
+          }
+        },
+        {
+          "stem": "buddhi",
+          "dicts": {
+            "mw": {
+              "dict": "MW",
+              "k1": "budDi",
+              "lemma": "buddhi",
+              "L": "145643",
+              "pc": "733,3",
+              "n_records": 14,
+              "pos": [
+                "f"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=budDi"
+            },
+            "pw": {
+              "dict": "PW",
+              "k1": "budDi",
+              "lemma": "buddhi",
+              "L": "77279",
+              "pc": "4-228-a",
+              "n_records": 1,
+              "pos": [
+                "f"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=budDi"
+            },
+            "pwg": {
+              "dict": "PWG",
+              "k1": "budDi",
+              "lemma": "buddhi",
+              "L": "52900",
+              "pc": "5-0099",
+              "n_records": 3,
+              "pos": [
+                "mfn",
+                "f"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=budDi"
+            }
+          }
+        }
+      ],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "tatpurusa--dvigu--taddhitarthe": {
+      "example": "pañcakapālaḥ",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "paYcakapAla",
+          "lemma": "pañcakapāla",
+          "L": "113537",
+          "pc": "575,3",
+          "n_records": 2,
+          "pos": [
+            "m",
+            "f",
+            "n"
+          ],
+          "homonym_pos": [
+            [
+              "m",
+              "f",
+              "n"
+            ],
+            [
+              "m"
+            ]
+          ],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=paYcakapAla"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "paYcakapAla",
+          "lemma": "pañcakapāla",
+          "L": "61796",
+          "pc": "4-004-c",
+          "n_records": 1,
+          "pos": [
+            "mfn",
+            "m",
+            "f"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=paYcakapAla"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "paYcakapAla",
+          "lemma": "pañcakapāla",
+          "L": "41344",
+          "pc": "4-0359",
+          "n_records": 1,
+          "pos": [
+            "f"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=paYcakapAla"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": true,
+      "dispute_kinds": [
+        "homonym_split",
+        "cross_dict_pos"
+      ],
+      "disagreement_note": "омонимы/двойная разметка внутри словаря: MW (mfn. | m.) · расхождение помет между словарями: MW: mfn.; PW: mfn./m./f.; PWG: f."
+    },
+    "tatpurusa--dvigu--uttarapade": {
+      "example": "pañcagavadhanaḥ",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "paYcagavaDana",
+          "lemma": "pañcagavadhana",
+          "L": "113586",
+          "pc": "575,3",
+          "n_records": 1,
+          "pos": [
+            "m",
+            "f",
+            "n"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=paYcagavaDana"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "tatpurusa--dvigu--samahare-dvigu": {
+      "example": "tribhuvanam",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "triBuvana",
+          "lemma": "tribhuvana",
+          "L": "88082",
+          "pc": "459,3",
+          "n_records": 3,
+          "pos": [
+            "m",
+            "n"
+          ],
+          "homonym_pos": [
+            [
+              "n"
+            ],
+            [
+              "m"
+            ]
+          ],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=triBuvana"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "triBuvana",
+          "lemma": "tribhuvana",
+          "L": "47651",
+          "pc": "3-052-b",
+          "n_records": 1,
+          "pos": [
+            "m",
+            "n"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=triBuvana"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "triBuvana",
+          "lemma": "tribhuvana",
+          "L": "31066",
+          "pc": "3-0439",
+          "n_records": 2,
+          "pos": [
+            "m",
+            "n"
+          ],
+          "homonym_pos": [
+            [
+              "m",
+              "n"
+            ],
+            [
+              "n"
+            ]
+          ],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=triBuvana"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": true,
+      "dispute_kinds": [
+        "homonym_split"
+      ],
+      "disagreement_note": "омонимы/двойная разметка внутри словаря: MW (n. | m.); PWG (m./n. | n.)"
+    },
+    "bahuvrihi--samanadhikarana--dvitiyartha": {
+      "example": "prāptodakaḥ",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "prAptodaka",
+          "lemma": "prāptodaka",
+          "L": "140084",
+          "pc": "707,3",
+          "n_records": 1,
+          "pos": [
+            "m",
+            "f",
+            "n"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=prAptodaka"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "prAptodaka",
+          "lemma": "prāptodaka",
+          "L": "74437",
+          "pc": "4-188-b",
+          "n_records": 1,
+          "pos": [
+            "mfn"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=prAptodaka"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "bahuvrihi--samanadhikarana--trtiyartha": {
+      "example": "ūḍharathaḥ",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "UQaraTa",
+          "lemma": "ūḍharatha",
+          "L": "189249",
+          "pc": "933,3",
+          "n_records": 2,
+          "pos": [
+            "m",
+            "f",
+            "n"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=UQaraTa"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "UQaraTa",
+          "lemma": "ūḍharatha",
+          "L": "20975",
+          "pc": "1-256-a",
+          "n_records": 1,
+          "pos": [
+            "mfn"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=UQaraTa"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "bahuvrihi--samanadhikarana--caturthyartha": {
+      "example": "upahatapaśuḥ",
+      "status": "constituents-only",
+      "dicts": {},
+      "constituents": [
+        {
+          "stem": "upahata",
+          "dicts": {
+            "mw": {
+              "dict": "MW",
+              "k1": "upahata",
+              "lemma": "upahata",
+              "L": "36449",
+              "pc": "211,3",
+              "n_records": 6,
+              "pos": [
+                "m",
+                "f",
+                "n"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=upahata"
+            },
+            "pw": {
+              "dict": "PW",
+              "k1": "upahata",
+              "lemma": "upahata",
+              "L": "20221",
+              "pc": "1-247-a",
+              "n_records": 1,
+              "pos": [
+                "n"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=upahata"
+            },
+            "ap90": {
+              "dict": "AP90",
+              "k1": "upahata",
+              "lemma": "upahata",
+              "L": "9036",
+              "pc": "0335-a",
+              "n_records": 1,
+              "pos": [],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/AP90Scan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=upahata"
+            }
+          }
+        },
+        {
+          "stem": "paśu",
+          "dicts": {
+            "mw": {
+              "dict": "MW",
+              "k1": "paSu",
+              "lemma": "paśu",
+              "L": "120518",
+              "pc": "611,2",
+              "n_records": 13,
+              "pos": [
+                "ind",
+                "m"
+              ],
+              "homonym_pos": [
+                [
+                  "ind"
+                ],
+                [
+                  "m"
+                ]
+              ],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=paSu"
+            },
+            "pw": {
+              "dict": "PW",
+              "k1": "paSu",
+              "lemma": "paśu",
+              "L": "65141",
+              "pc": "4-057-c",
+              "n_records": 4,
+              "pos": [
+                "ind",
+                "m",
+                "n"
+              ],
+              "homonym_pos": [
+                [
+                  "m",
+                  "n"
+                ],
+                [
+                  "ind"
+                ]
+              ],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=paSu"
+            },
+            "pwg": {
+              "dict": "PWG",
+              "k1": "paSu",
+              "lemma": "paśu",
+              "L": "43806",
+              "pc": "4-0606",
+              "n_records": 4,
+              "pos": [
+                "ind",
+                "m",
+                "n"
+              ],
+              "homonym_pos": [
+                [
+                  "m",
+                  "n"
+                ],
+                [
+                  "ind"
+                ]
+              ],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=paSu"
+            }
+          }
+        }
+      ],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "bahuvrihi--samanadhikarana--pancamyartha": {
+      "example": "uddhṛtaudanā",
+      "status": "constituents-only",
+      "dicts": {},
+      "constituents": [
+        {
+          "stem": "uddhṛta",
+          "dicts": {
+            "mw": {
+              "dict": "MW",
+              "k1": "udDfta",
+              "lemma": "uddhṛta",
+              "L": "33217",
+              "pc": "189,3",
+              "n_records": 12,
+              "pos": [
+                "m",
+                "f",
+                "n"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=udDfta"
+            },
+            "pw": {
+              "dict": "PW",
+              "k1": "udDfta",
+              "lemma": "uddhṛta",
+              "L": "19091",
+              "pc": "1-233-b",
+              "n_records": 1,
+              "pos": [],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=udDfta"
+            },
+            "ap90": {
+              "dict": "AP90",
+              "k1": "udDfta",
+              "lemma": "uddhṛta",
+              "L": "8204",
+              "pc": "0309-a",
+              "n_records": 1,
+              "pos": [],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/AP90Scan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=udDfta"
+            }
+          }
+        },
+        {
+          "stem": "odana",
+          "dicts": {
+            "mw": {
+              "dict": "MW",
+              "k1": "odana",
+              "lemma": "odana",
+              "L": "40678",
+              "pc": "235,3",
+              "n_records": 2,
+              "pos": [
+                "m",
+                "n"
+              ],
+              "homonym_pos": [
+                [
+                  "m",
+                  "n"
+                ],
+                [
+                  "m"
+                ]
+              ],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=odana"
+            },
+            "pw": {
+              "dict": "PW",
+              "k1": "odana",
+              "lemma": "odana",
+              "L": "22670",
+              "pc": "1-277-a",
+              "n_records": 1,
+              "pos": [
+                "m",
+                "f",
+                "n"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=odana"
+            },
+            "pwg": {
+              "dict": "PWG",
+              "k1": "odana",
+              "lemma": "odana",
+              "L": "13796",
+              "pc": "1-1121",
+              "n_records": 2,
+              "pos": [
+                "m",
+                "f"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=odana"
+            }
+          }
+        }
+      ],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "bahuvrihi--samanadhikarana--sasthyartha": {
+      "example": "pītāmbaraḥ",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "pItAmbara",
+          "lemma": "pītāmbara",
+          "L": "124842",
+          "pc": "630,1",
+          "n_records": 5,
+          "pos": [
+            "m",
+            "f",
+            "n"
+          ],
+          "homonym_pos": [
+            [
+              "m",
+              "f",
+              "n"
+            ],
+            [
+              "m"
+            ]
+          ],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=pItAmbara"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "pItAmbara",
+          "lemma": "pītāmbara",
+          "L": "67376",
+          "pc": "4-089-c",
+          "n_records": 1,
+          "pos": [
+            "mfn",
+            "m"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=pItAmbara"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "pItAmbara",
+          "lemma": "pītāmbara",
+          "L": "45538",
+          "pc": "4-0745",
+          "n_records": 1,
+          "pos": [
+            "mfn",
+            "m"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=pItAmbara"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": true,
+      "dispute_kinds": [
+        "homonym_split",
+        "cross_dict_pos"
+      ],
+      "disagreement_note": "омонимы/двойная разметка внутри словаря: MW (mfn. | m.) · расхождение помет между словарями: MW: mfn.; PW: mfn./m.; PWG: mfn./m."
+    },
+    "bahuvrihi--samanadhikarana--saptamyartha": {
+      "example": "vīrapuruṣaḥ",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "vIrapuruza",
+          "lemma": "vīrapuruṣa",
+          "L": "203671",
+          "pc": "1005,3",
+          "n_records": 1,
+          "pos": [
+            "m",
+            "f"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=vIrapuruza"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "vIrapuruza",
+          "lemma": "vīrapuruṣa",
+          "L": "106065",
+          "pc": "6-145-a",
+          "n_records": 1,
+          "pos": [
+            "m",
+            "f"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=vIrapuruza"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "vIrapuruza",
+          "lemma": "vīrapuruṣa",
+          "L": "94504",
+          "pc": "6-1300",
+          "n_records": 1,
+          "pos": [
+            "m",
+            "f"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=vIrapuruza"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "bahuvrihi--vyadhikarana--loc-bv": {
+      "example": "cakrapāṇiḥ",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "cakrapARi",
+          "lemma": "cakrapāṇi",
+          "L": "70427",
+          "pc": "381,1",
+          "n_records": 3,
+          "pos": [
+            "m"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=cakrapARi"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "cakrapARi",
+          "lemma": "cakrapāṇi",
+          "L": "38242",
+          "pc": "2-204-a",
+          "n_records": 1,
+          "pos": [
+            "m"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=cakrapARi"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "cakrapARi",
+          "lemma": "cakrapāṇi",
+          "L": "24308",
+          "pc": "2-0909",
+          "n_records": 1,
+          "pos": [
+            "m"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=cakrapARi"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "bahuvrihi--vyadhikarana--gen-bv": {
+      "example": "candrakāntiḥ",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "candrakAnti",
+          "lemma": "candrakānti",
+          "L": "71633",
+          "pc": "386,3",
+          "n_records": 3,
+          "pos": [
+            "m",
+            "f"
+          ],
+          "homonym_pos": [
+            [
+              "f"
+            ],
+            [
+              "m"
+            ]
+          ],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=candrakAnti"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "candrakAnti",
+          "lemma": "candrakānti",
+          "L": "38930",
+          "pc": "2-212-c",
+          "n_records": 1,
+          "pos": [
+            "m",
+            "f"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=candrakAnti"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "candrakAnti",
+          "lemma": "candrakānti",
+          "L": "73524",
+          "pc": "5-1409",
+          "n_records": 1,
+          "pos": [
+            "f"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=candrakAnti"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": true,
+      "dispute_kinds": [
+        "homonym_split",
+        "cross_dict_pos"
+      ],
+      "disagreement_note": "омонимы/двойная разметка внутри словаря: MW (f. | m.) · расхождение помет между словарями: MW: m./f.; PW: m./f.; PWG: f."
+    },
+    "bahuvrihi--bv-special--nan-bv": {
+      "example": "abhāryaḥ",
+      "status": "whole-word",
+      "dicts": {
+        "pw": {
+          "dict": "PW",
+          "k1": "aBArya",
+          "lemma": "abhārya",
+          "L": "7244",
+          "pc": "1-084-c",
+          "n_records": 1,
+          "pos": [
+            "mfn"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=aBArya"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "aBArya",
+          "lemma": "abhārya",
+          "L": "64380",
+          "pc": "5-1016",
+          "n_records": 1,
+          "pos": [
+            "mfn"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=aBArya"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "bahuvrihi--bv-special--pradi-bv": {
+      "example": "prāñjaliḥ",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "prAYjali",
+          "lemma": "prāñjali",
+          "L": "139489",
+          "pc": "705,1",
+          "n_records": 2,
+          "pos": [
+            "m",
+            "f",
+            "n"
+          ],
+          "homonym_pos": [
+            [
+              "m",
+              "f",
+              "n"
+            ],
+            [
+              "m"
+            ]
+          ],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=prAYjali"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "prAYjali",
+          "lemma": "prāñjali",
+          "L": "74064",
+          "pc": "4-183-b",
+          "n_records": 1,
+          "pos": [
+            "mfn",
+            "m",
+            "f"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=prAYjali"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "prAYjali",
+          "lemma": "prāñjali",
+          "L": "50529",
+          "pc": "4-1129",
+          "n_records": 1,
+          "pos": [
+            "mfn",
+            "m"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=prAYjali"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": true,
+      "dispute_kinds": [
+        "homonym_split",
+        "cross_dict_pos"
+      ],
+      "disagreement_note": "омонимы/двойная разметка внутри словаря: MW (mfn. | m.) · расхождение помет между словарями: MW: mfn.; PW: mfn./m./f.; PWG: mfn./m."
+    },
+    "bahuvrihi--bv-special--saha": {
+      "example": "saputraḥ",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "saputra",
+          "lemma": "saputra",
+          "L": "232302",
+          "pc": "1148,3",
+          "n_records": 2,
+          "pos": [
+            "m",
+            "f",
+            "n"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=saputra"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "saputra",
+          "lemma": "saputra",
+          "L": "119356",
+          "pc": "7-047-b",
+          "n_records": 1,
+          "pos": [
+            "mfn",
+            "f"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=saputra"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "saputra",
+          "lemma": "saputra",
+          "L": "104952",
+          "pc": "7-0659",
+          "n_records": 1,
+          "pos": [
+            "mfn"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=saputra"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": true,
+      "dispute_kinds": [
+        "cross_dict_pos"
+      ],
+      "disagreement_note": "расхождение помет между словарями: MW: mfn.; PW: mfn./f.; PWG: mfn."
+    },
+    "bahuvrihi--bv-special--sankhya": {
+      "example": "dvitrāḥ",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "dvitra",
+          "lemma": "dvitra",
+          "L": "98463",
+          "pc": "504,3",
+          "n_records": 1,
+          "pos": [
+            "m",
+            "f",
+            "n"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=dvitra"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "dvitra",
+          "lemma": "dvitra",
+          "L": "53916",
+          "pc": "3-135-b",
+          "n_records": 1,
+          "pos": [
+            "mfn",
+            "f"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=dvitra"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "dvitra",
+          "lemma": "dvitra",
+          "L": "35708",
+          "pc": "3-0833",
+          "n_records": 2,
+          "pos": [
+            "m",
+            "f"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=dvitra"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": true,
+      "dispute_kinds": [
+        "cross_dict_pos"
+      ],
+      "disagreement_note": "расхождение помет между словарями: MW: mfn.; PW: mfn./f.; PWG: m./f."
+    },
+    "bahuvrihi--bv-special--dig": {
+      "example": "dakṣiṇapūrvā",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "dakziRapUrvA",
+          "lemma": "dakṣiṇapūrvā",
+          "L": "89406",
+          "pc": "465,3",
+          "n_records": 1,
+          "pos": [
+            "f"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=dakziRapUrvA"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "dakziRapUrva",
+          "lemma": "dakṣiṇapūrva",
+          "L": "48444",
+          "pc": "3-062-b",
+          "n_records": 1,
+          "pos": [
+            "mfn",
+            "f"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=dakziRapUrva"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "dakziRapUrva",
+          "lemma": "dakṣiṇapūrva",
+          "L": "31631",
+          "pc": "3-0486",
+          "n_records": 1,
+          "pos": [
+            "f"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=dakziRapUrva"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": true,
+      "dispute_kinds": [
+        "cross_dict_pos"
+      ],
+      "disagreement_note": "расхождение помет между словарями: MW: f.; PW: mfn./f.; PWG: f."
+    },
+    "bahuvrihi--bv-special--adverbial": {
+      "example": "keśākeśi",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "keSAkeSi",
+          "lemma": "keśākeśi",
+          "L": "56007",
+          "pc": "310,2",
+          "n_records": 1,
+          "pos": [
+            "ind"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=keSAkeSi"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "keSAkeSi",
+          "lemma": "keśākeśi",
+          "L": "30826",
+          "pc": "2-100-c",
+          "n_records": 1,
+          "pos": [
+            "ind"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=keSAkeSi"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "keSAkeSi",
+          "lemma": "keśākeśi",
+          "L": "19152",
+          "pc": "2-0434",
+          "n_records": 1,
+          "pos": [
+            "ind"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=keSAkeSi"
+        },
+        "ap90": {
+          "dict": "AP90",
+          "k1": "keSAkeSi",
+          "lemma": "keśākeśi",
+          "L": "11498",
+          "pc": "0424-a",
+          "n_records": 1,
+          "pos": [],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/AP90Scan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=keSAkeSi"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "bahuvrihi--bv-special--ahitagni": {
+      "example": "āhitāgniḥ",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "AhitAgni",
+          "lemma": "āhitāgni",
+          "L": "24160",
+          "pc": "138,3",
+          "n_records": 2,
+          "pos": [
+            "m",
+            "f",
+            "n"
+          ],
+          "homonym_pos": [
+            [
+              "m",
+              "f",
+              "n"
+            ],
+            [
+              "m"
+            ]
+          ],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=AhitAgni"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "AhitAgni",
+          "lemma": "āhitāgni",
+          "L": "16564",
+          "pc": "1-197-a",
+          "n_records": 1,
+          "pos": [
+            "mfn"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=AhitAgni"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "AhitAgni",
+          "lemma": "āhitāgni",
+          "L": "9896",
+          "pc": "1-0749",
+          "n_records": 3,
+          "pos": [
+            "m"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=AhitAgni"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": true,
+      "dispute_kinds": [
+        "homonym_split",
+        "cross_dict_pos"
+      ],
+      "disagreement_note": "омонимы/двойная разметка внутри словаря: MW (mfn. | m.) · расхождение помет между словарями: MW: mfn.; PW: mfn.; PWG: m."
+    },
+    "bahuvrihi--bv-special--vibhakti-bv": {
+      "example": "bhavanetrajanmā",
+      "status": "constituents-only",
+      "dicts": {},
+      "constituents": [
+        {
+          "stem": "bhava",
+          "dicts": {
+            "mw": {
+              "dict": "MW",
+              "k1": "Bava",
+              "lemma": "bhava",
+              "L": "148983",
+              "pc": "748,3",
+              "n_records": 20,
+              "pos": [
+                "m",
+                "f",
+                "n"
+              ],
+              "homonym_pos": [
+                [
+                  "m",
+                  "f"
+                ],
+                [
+                  "n"
+                ]
+              ],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=Bava"
+            },
+            "pw": {
+              "dict": "PW",
+              "k1": "Bava",
+              "lemma": "bhava",
+              "L": "79022",
+              "pc": "4-253-c",
+              "n_records": 1,
+              "pos": [
+                "mfn",
+                "m",
+                "f",
+                "n"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=Bava"
+            },
+            "pwg": {
+              "dict": "PWG",
+              "k1": "Bava",
+              "lemma": "bhava",
+              "L": "54266",
+              "pc": "5-0220",
+              "n_records": 2,
+              "pos": [
+                "mfn",
+                "m",
+                "f",
+                "n"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=Bava"
+            },
+            "ap90": {
+              "dict": "AP90",
+              "k1": "Bava",
+              "lemma": "bhava",
+              "L": "22013",
+              "pc": "0810-a",
+              "n_records": 1,
+              "pos": [],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/AP90Scan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=Bava"
+            }
+          }
+        },
+        {
+          "stem": "netra",
+          "dicts": {
+            "mw": {
+              "dict": "MW",
+              "k1": "netra",
+              "lemma": "netra",
+              "L": "112092",
+              "pc": "568,3",
+              "n_records": 14,
+              "pos": [
+                "m",
+                "f",
+                "n"
+              ],
+              "homonym_pos": [
+                [
+                  "m",
+                  "f"
+                ],
+                [
+                  "m",
+                  "n"
+                ],
+                [
+                  "f"
+                ]
+              ],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=netra"
+            },
+            "pw": {
+              "dict": "PW",
+              "k1": "netra",
+              "lemma": "netra",
+              "L": "61045",
+              "pc": "3-240-a",
+              "n_records": 3,
+              "pos": [
+                "mfn",
+                "m",
+                "f",
+                "n"
+              ],
+              "homonym_pos": [
+                [
+                  "mfn",
+                  "m",
+                  "f",
+                  "n"
+                ],
+                [
+                  "n"
+                ],
+                [
+                  "m"
+                ]
+              ],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=netra"
+            },
+            "pwg": {
+              "dict": "PWG",
+              "k1": "netra",
+              "lemma": "netra",
+              "L": "40779",
+              "pc": "4-0313",
+              "n_records": 2,
+              "pos": [
+                "m",
+                "f",
+                "n"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=netra"
+            }
+          }
+        },
+        {
+          "stem": "janman",
+          "dicts": {
+            "mw": {
+              "dict": "MW",
+              "k1": "janman",
+              "lemma": "janman",
+              "L": "77105",
+              "pc": "411,3",
+              "n_records": 14,
+              "pos": [
+                "n"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=janman"
+            },
+            "pw": {
+              "dict": "PW",
+              "k1": "janman",
+              "lemma": "janman",
+              "L": "41636",
+              "pc": "2-252-c",
+              "n_records": 3,
+              "pos": [
+                "mfn",
+                "m",
+                "n"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=janman"
+            },
+            "pwg": {
+              "dict": "PWG",
+              "k1": "janman",
+              "lemma": "janman",
+              "L": "26607",
+              "pc": "3-0033",
+              "n_records": 2,
+              "pos": [
+                "mfn",
+                "n"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=janman"
+            },
+            "ap90": {
+              "dict": "AP90",
+              "k1": "janman",
+              "lemma": "janman",
+              "L": "13750",
+              "pc": "0506-a",
+              "n_records": 1,
+              "pos": [],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/AP90Scan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=janman"
+            }
+          }
+        }
+      ],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "bahuvrihi--bv-special--kim": {
+      "example": "kiṃlakṣaṇaḥ",
+      "status": "constituents-only",
+      "dicts": {},
+      "constituents": [
+        {
+          "stem": "kim",
+          "dicts": {
+            "mw": {
+              "dict": "MW",
+              "k1": "kim",
+              "lemma": "kim",
+              "L": "50293",
+              "pc": "282,2",
+              "n_records": 28,
+              "pos": [
+                "ind"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=kim"
+            },
+            "pw": {
+              "dict": "PW",
+              "k1": "kim",
+              "lemma": "kim",
+              "L": "27870",
+              "pc": "2-065-b",
+              "n_records": 1,
+              "pos": [
+                "ind",
+                "n"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=kim"
+            },
+            "pwg": {
+              "dict": "PWG",
+              "k1": "kim",
+              "lemma": "kim",
+              "L": "17236",
+              "pc": "2-0285",
+              "n_records": 3,
+              "pos": [
+                "ind",
+                "n"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=kim"
+            },
+            "ap90": {
+              "dict": "AP90",
+              "k1": "kim",
+              "lemma": "kim",
+              "L": "10918",
+              "pc": "0402-c",
+              "n_records": 2,
+              "pos": [],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/AP90Scan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=kim"
+            }
+          }
+        },
+        {
+          "stem": "lakṣaṇa",
+          "dicts": {
+            "mw": {
+              "dict": "MW",
+              "k1": "lakzaRa",
+              "lemma": "lakṣaṇa",
+              "L": "180381",
+              "pc": "892,1",
+              "n_records": 18,
+              "pos": [
+                "m",
+                "f",
+                "n"
+              ],
+              "homonym_pos": [
+                [
+                  "m",
+                  "f",
+                  "n"
+                ],
+                [
+                  "m"
+                ],
+                [
+                  "f",
+                  "n"
+                ],
+                [
+                  "n"
+                ]
+              ],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=lakzaRa"
+            },
+            "pw": {
+              "dict": "PW",
+              "k1": "lakzaRa",
+              "lemma": "lakṣaṇa",
+              "L": "95279",
+              "pc": "5-209-a",
+              "n_records": 1,
+              "pos": [
+                "mfn",
+                "m",
+                "f",
+                "n"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=lakzaRa"
+            },
+            "pwg": {
+              "dict": "PWG",
+              "k1": "lakzaRa",
+              "lemma": "lakṣaṇa",
+              "L": "85625",
+              "pc": "6-0463",
+              "n_records": 2,
+              "pos": [
+                "mfn",
+                "m",
+                "f",
+                "n"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=lakzaRa"
+            }
+          }
+        }
+      ],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "bahuvrihi--bv-special--adi": {
+      "example": "rāgādayaḥ",
+      "status": "constituents-only",
+      "dicts": {},
+      "constituents": [
+        {
+          "stem": "rāga",
+          "dicts": {
+            "mw": {
+              "dict": "MW",
+              "k1": "rAga",
+              "lemma": "rāga",
+              "L": "176089",
+              "pc": "872,1",
+              "n_records": 12,
+              "pos": [
+                "m"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=rAga"
+            },
+            "pw": {
+              "dict": "PW",
+              "k1": "rAga",
+              "lemma": "rāga",
+              "L": "93172",
+              "pc": "5-176-c",
+              "n_records": 1,
+              "pos": [
+                "m",
+                "f"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=rAga"
+            },
+            "pwg": {
+              "dict": "PWG",
+              "k1": "rAga",
+              "lemma": "rāga",
+              "L": "83920",
+              "pc": "6-0306",
+              "n_records": 1,
+              "pos": [
+                "m",
+                "f"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=rAga"
+            }
+          }
+        },
+        {
+          "stem": "ādi",
+          "dicts": {
+            "mw": {
+              "dict": "MW",
+              "k1": "Adi",
+              "lemma": "ādi",
+              "L": "23810",
+              "pc": "136,3",
+              "n_records": 5,
+              "pos": [
+                "m",
+                "f",
+                "n"
+              ],
+              "homonym_pos": [
+                [
+                  "m"
+                ],
+                [
+                  "m",
+                  "f",
+                  "n"
+                ]
+              ],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=Adi"
+            },
+            "pw": {
+              "dict": "PW",
+              "k1": "Adi",
+              "lemma": "ādi",
+              "L": "14363",
+              "pc": "1-170-a",
+              "n_records": 4,
+              "pos": [
+                "mfn",
+                "m",
+                "f"
+              ],
+              "homonym_pos": [
+                [
+                  "m",
+                  "f"
+                ],
+                [
+                  "mfn"
+                ]
+              ],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=Adi"
+            },
+            "pwg": {
+              "dict": "PWG",
+              "k1": "Adi",
+              "lemma": "ādi",
+              "L": "8404",
+              "pc": "1-0629",
+              "n_records": 3,
+              "pos": [
+                "mfn",
+                "m",
+                "f"
+              ],
+              "homonym_pos": [
+                [
+                  "mfn",
+                  "m",
+                  "f"
+                ],
+                [
+                  "mfn"
+                ]
+              ],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=Adi"
+            },
+            "ap90": {
+              "dict": "AP90",
+              "k1": "Adi",
+              "lemma": "ādi",
+              "L": "6155",
+              "pc": "0236-c",
+              "n_records": 1,
+              "pos": [],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/AP90Scan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=Adi"
+            }
+          }
+        }
+      ],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "bahuvrihi--bv-special--para": {
+      "example": "dharmaparā",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "Darmapara",
+          "lemma": "dharmapara",
+          "L": "100119",
+          "pc": "511,2",
+          "n_records": 1,
+          "pos": [
+            "m",
+            "f",
+            "n"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=Darmapara"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "Darmapara",
+          "lemma": "dharmapara",
+          "L": "54778",
+          "pc": "3-147-c",
+          "n_records": 1,
+          "pos": [
+            "mfn"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=Darmapara"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "Darmapara",
+          "lemma": "dharmapara",
+          "L": "36319",
+          "pc": "3-0889",
+          "n_records": 1,
+          "pos": [
+            "mfn"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=Darmapara"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "bahuvrihi--bv-special--matra": {
+      "example": "dehamātram",
+      "status": "constituents-only",
+      "dicts": {},
+      "constituents": [
+        {
+          "stem": "deha",
+          "dicts": {
+            "mw": {
+              "dict": "MW",
+              "k1": "deha",
+              "lemma": "deha",
+              "L": "96630",
+              "pc": "496,3",
+              "n_records": 7,
+              "pos": [
+                "m",
+                "f",
+                "n"
+              ],
+              "homonym_pos": [
+                [
+                  "m",
+                  "n"
+                ],
+                [
+                  "f"
+                ]
+              ],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=deha"
+            },
+            "pw": {
+              "dict": "PW",
+              "k1": "deha",
+              "lemma": "deha",
+              "L": "52780",
+              "pc": "3-121-a",
+              "n_records": 2,
+              "pos": [
+                "m",
+                "f",
+                "n"
+              ],
+              "homonym_pos": [
+                [
+                  "m",
+                  "f",
+                  "n"
+                ],
+                [
+                  "m"
+                ]
+              ],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=deha"
+            },
+            "pwg": {
+              "dict": "PWG",
+              "k1": "deha",
+              "lemma": "deha",
+              "L": "34856",
+              "pc": "3-0768",
+              "n_records": 2,
+              "pos": [
+                "m",
+                "f"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=deha"
+            }
+          }
+        },
+        {
+          "stem": "mātra",
+          "dicts": {
+            "mw": {
+              "dict": "MW",
+              "k1": "mAtra",
+              "lemma": "mātra",
+              "L": "161708",
+              "pc": "804,2",
+              "n_records": 9,
+              "pos": [
+                "m",
+                "f",
+                "n"
+              ],
+              "homonym_pos": [
+                [
+                  "m"
+                ],
+                [
+                  "n"
+                ],
+                [
+                  "m",
+                  "f",
+                  "n"
+                ]
+              ],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=mAtra"
+            },
+            "pw": {
+              "dict": "PW",
+              "k1": "mAtra",
+              "lemma": "mātra",
+              "L": "85901",
+              "pc": "5-064-c",
+              "n_records": 1,
+              "pos": [
+                "m",
+                "f",
+                "n"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=mAtra"
+            },
+            "pwg": {
+              "dict": "PWG",
+              "k1": "mAtra",
+              "lemma": "mātra",
+              "L": "59685",
+              "pc": "5-0707",
+              "n_records": 2,
+              "pos": [
+                "f",
+                "n"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=mAtra"
+            },
+            "ap90": {
+              "dict": "AP90",
+              "k1": "mAtra",
+              "lemma": "mātra",
+              "L": "22943",
+              "pc": "0858-a",
+              "n_records": 1,
+              "pos": [],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/AP90Scan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=mAtra"
+            }
+          }
+        }
+      ],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "dvandva--dv--itaretara": {
+      "example": "rāmakṛṣṇau",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "rAmakfzRa",
+          "lemma": "rāmakṛṣṇa",
+          "L": "177317",
+          "pc": "877,1",
+          "n_records": 1,
+          "pos": [
+            "m"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=rAmakfzRa"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "rAmakfzRa",
+          "lemma": "rāmakṛṣṇa",
+          "L": "93864",
+          "pc": "5-185-c",
+          "n_records": 1,
+          "pos": [
+            "m"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=rAmakfzRa"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "rAmakfzRa",
+          "lemma": "rāmakṛṣṇa",
+          "L": "84480",
+          "pc": "6-0344",
+          "n_records": 1,
+          "pos": [
+            "m"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=rAmakfzRa"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "dvandva--dv--samahara-dv": {
+      "example": "pāṇipādamukham",
+      "status": "constituents-only",
+      "dicts": {},
+      "constituents": [
+        {
+          "stem": "pāṇi",
+          "dicts": {
+            "mw": {
+              "dict": "MW",
+              "k1": "pARi",
+              "lemma": "pāṇi",
+              "L": "121429",
+              "pc": "615,2",
+              "n_records": 5,
+              "pos": [
+                "m"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=pARi"
+            },
+            "pw": {
+              "dict": "PW",
+              "k1": "pARi",
+              "lemma": "pāṇi",
+              "L": "65552",
+              "pc": "4-063-c",
+              "n_records": 2,
+              "pos": [
+                "m",
+                "f"
+              ],
+              "homonym_pos": [
+                [
+                  "m"
+                ],
+                [
+                  "f"
+                ]
+              ],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=pARi"
+            },
+            "pwg": {
+              "dict": "PWG",
+              "k1": "pARi",
+              "lemma": "pāṇi",
+              "L": "44116",
+              "pc": "4-0633",
+              "n_records": 2,
+              "pos": [
+                "mfn",
+                "m",
+                "f"
+              ],
+              "homonym_pos": [
+                [
+                  "mfn",
+                  "m",
+                  "f"
+                ],
+                [
+                  "m"
+                ]
+              ],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=pARi"
+            }
+          }
+        },
+        {
+          "stem": "pāda",
+          "dicts": {
+            "mw": {
+              "dict": "MW",
+              "k1": "pAda",
+              "lemma": "pāda",
+              "L": "121865",
+              "pc": "617,1",
+              "n_records": 12,
+              "pos": [
+                "m",
+                "f"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=pAda"
+            },
+            "pw": {
+              "dict": "PW",
+              "k1": "pAda",
+              "lemma": "pāda",
+              "L": "65807",
+              "pc": "4-067-a",
+              "n_records": 3,
+              "pos": [
+                "ind",
+                "m",
+                "f"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=pAda"
+            },
+            "pwg": {
+              "dict": "PWG",
+              "k1": "pAda",
+              "lemma": "pāda",
+              "L": "44311",
+              "pc": "4-0648",
+              "n_records": 3,
+              "pos": [
+                "mfn",
+                "m",
+                "f"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=pAda"
+            }
+          }
+        },
+        {
+          "stem": "mukha",
+          "dicts": {
+            "mw": {
+              "dict": "MW",
+              "k1": "muKa",
+              "lemma": "mukha",
+              "L": "164836",
+              "pc": "819,3",
+              "n_records": 22,
+              "pos": [
+                "m",
+                "f",
+                "n"
+              ],
+              "homonym_pos": [
+                [
+                  "m",
+                  "f",
+                  "n"
+                ],
+                [
+                  "m"
+                ]
+              ],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=muKa"
+            },
+            "pw": {
+              "dict": "PW",
+              "k1": "muKa",
+              "lemma": "mukha",
+              "L": "87262",
+              "pc": "5-084-b",
+              "n_records": 2,
+              "pos": [
+                "mfn",
+                "m",
+                "f",
+                "n"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=muKa"
+            },
+            "pwg": {
+              "dict": "PWG",
+              "k1": "muKa",
+              "lemma": "mukha",
+              "L": "60771",
+              "pc": "5-0802",
+              "n_records": 3,
+              "pos": [
+                "mfn",
+                "m",
+                "f",
+                "n"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=muKa"
+            }
+          }
+        }
+      ],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "avyayibhava--av--vibhakti-av": {
+      "example": "adhihari",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "aDihari",
+          "lemma": "adhihari",
+          "L": "4475",
+          "pc": "22,2",
+          "n_records": 1,
+          "pos": [
+            "ind"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=aDihari"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "aDihari",
+          "lemma": "adhihari",
+          "L": "2959",
+          "pc": "1-035-b",
+          "n_records": 1,
+          "pos": [
+            "ind"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=aDihari"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "aDihari",
+          "lemma": "adhihari",
+          "L": "2040",
+          "pc": "1-0154",
+          "n_records": 1,
+          "pos": [
+            "ind"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=aDihari"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "avyayibhava--av--samipa": {
+      "example": "upagaṅgam",
+      "status": "constituents-only",
+      "dicts": {},
+      "constituents": [
+        {
+          "stem": "upa",
+          "dicts": {
+            "mw": {
+              "dict": "MW",
+              "k1": "upa",
+              "lemma": "upa",
+              "L": "34067",
+              "pc": "194,3",
+              "n_records": 7,
+              "pos": [
+                "ind"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=upa"
+            },
+            "pw": {
+              "dict": "PW",
+              "k1": "upa",
+              "lemma": "upa",
+              "L": "19373",
+              "pc": "1-236-c",
+              "n_records": 1,
+              "pos": [
+                "ind"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=upa"
+            },
+            "pwg": {
+              "dict": "PWG",
+              "k1": "upa",
+              "lemma": "upa",
+              "L": "11634",
+              "pc": "1-0940",
+              "n_records": 2,
+              "pos": [
+                "ind"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=upa"
+            },
+            "ap90": {
+              "dict": "AP90",
+              "k1": "upa",
+              "lemma": "upa",
+              "L": "8420",
+              "pc": "0315-b",
+              "n_records": 1,
+              "pos": [],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/AP90Scan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=upa"
+            }
+          }
+        },
+        {
+          "stem": "gaṅgā",
+          "dicts": {
+            "mw": {
+              "dict": "MW",
+              "k1": "gaNgA",
+              "lemma": "gaṅgā",
+              "L": "62220",
+              "pc": "341,2",
+              "n_records": 3,
+              "pos": [
+                "f"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=gaNgA"
+            },
+            "pw": {
+              "dict": "PW",
+              "k1": "gaNgA",
+              "lemma": "gaṅgā",
+              "L": "34001",
+              "pc": "2-143-c",
+              "n_records": 1,
+              "pos": [
+                "f"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=gaNgA"
+            },
+            "pwg": {
+              "dict": "PWG",
+              "k1": "gaNgA",
+              "lemma": "gaṅgā",
+              "L": "21341",
+              "pc": "2-0629",
+              "n_records": 2,
+              "pos": [
+                "f",
+                "n"
+              ],
+              "homonym_pos": [],
+              "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=gaNgA"
+            }
+          }
+        }
+      ],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "avyayibhava--av--samrddhi": {
+      "example": "sumagadham",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "sumagaDam",
+          "lemma": "sumagadham",
+          "L": "248186.1",
+          "pc": "1230,2",
+          "n_records": 1,
+          "pos": [
+            "ind"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=sumagaDam"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "sumagaDa",
+          "lemma": "sumagadha",
+          "L": "127138",
+          "pc": "7-157-c",
+          "n_records": 1,
+          "pos": [
+            "m",
+            "f"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=sumagaDa"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "sumagaDa",
+          "lemma": "sumagadha",
+          "L": "110893",
+          "pc": "7-1093",
+          "n_records": 1,
+          "pos": [
+            "m",
+            "f"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=sumagaDa"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": true,
+      "dispute_kinds": [
+        "cross_dict_pos"
+      ],
+      "disagreement_note": "расхождение помет между словарями: MW: ind.; PW: m./f.; PWG: m./f."
+    },
+    "avyayibhava--av--vyrddhi": {
+      "example": "duryavanam",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "duryavanam",
+          "lemma": "duryavanam",
+          "L": "94236",
+          "pc": "486,2",
+          "n_records": 1,
+          "pos": [
+            "ind"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=duryavanam"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "duryavanam",
+          "lemma": "duryavanam",
+          "L": "51338",
+          "pc": "3-104-a",
+          "n_records": 1,
+          "pos": [
+            "ind"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=duryavanam"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "avyayibhava--av--arthabhava": {
+      "example": "nirmakṣikam",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "nirmakzikam",
+          "lemma": "nirmakṣikam",
+          "L": "107139.1",
+          "pc": "541,3",
+          "n_records": 1,
+          "pos": [
+            "ind"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=nirmakzikam"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "nirmakzika",
+          "lemma": "nirmakṣika",
+          "L": "59424",
+          "pc": "3-216-c",
+          "n_records": 1,
+          "pos": [
+            "n"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=nirmakzika"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "nirmakzika",
+          "lemma": "nirmakṣika",
+          "L": "39534",
+          "pc": "4-0199",
+          "n_records": 1,
+          "pos": [
+            "ind",
+            "mfn"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=nirmakzika"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": true,
+      "dispute_kinds": [
+        "cross_dict_pos"
+      ],
+      "disagreement_note": "расхождение помет между словарями: MW: ind.; PW: n.; PWG: ind./mfn."
+    },
+    "avyayibhava--av--atyaya": {
+      "example": "atihimam",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "atihimam",
+          "lemma": "atihimam",
+          "L": "3313",
+          "pc": "16,2",
+          "n_records": 2,
+          "pos": [
+            "ind"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=atihimam"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "atihimam",
+          "lemma": "atihimam",
+          "L": "200352",
+          "pc": "1-285-b",
+          "n_records": 2,
+          "pos": [
+            "ind"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=atihimam"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "avyayibhava--av--asamprati": {
+      "example": "atinidram",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "atinidram",
+          "lemma": "atinidram",
+          "L": "2668",
+          "pc": "12,3",
+          "n_records": 2,
+          "pos": [
+            "ind"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=atinidram"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "atinidram",
+          "lemma": "atinidram",
+          "L": "1807",
+          "pc": "1-022-a",
+          "n_records": 1,
+          "pos": [
+            "ind"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=atinidram"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "atinidram",
+          "lemma": "atinidram",
+          "L": "1313",
+          "pc": "1-0097",
+          "n_records": 1,
+          "pos": [
+            "ind"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=atinidram"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "avyayibhava--av--sabda": {
+      "example": "itihari",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "itihari",
+          "lemma": "itihari",
+          "L": "28773",
+          "pc": "165,1",
+          "n_records": 1,
+          "pos": [
+            "ind"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=itihari"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "itihari",
+          "lemma": "itihari",
+          "L": "16782",
+          "pc": "1-203-a",
+          "n_records": 1,
+          "pos": [
+            "ind"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=itihari"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "avyayibhava--av--pascat": {
+      "example": "anuratham",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "anuraTam",
+          "lemma": "anuratham",
+          "L": "7093",
+          "pc": "37,2",
+          "n_records": 1,
+          "pos": [
+            "ind"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=anuraTam"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "anuraTam",
+          "lemma": "anuratham",
+          "L": "4747",
+          "pc": "1-056-a",
+          "n_records": 1,
+          "pos": [
+            "ind"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=anuraTam"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "anuraTa",
+          "lemma": "anuratha",
+          "L": "2953",
+          "pc": "1-0215",
+          "n_records": 1,
+          "pos": [
+            "m"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=anuraTa"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": true,
+      "dispute_kinds": [
+        "cross_dict_pos"
+      ],
+      "disagreement_note": "расхождение помет между словарями: MW: ind.; PW: ind.; PWG: m."
+    },
+    "avyayibhava--av--yatha": {
+      "example": "yathāśakti",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "yaTASakti",
+          "lemma": "yathāśakti",
+          "L": "169977",
+          "pc": "843,2",
+          "n_records": 1,
+          "pos": [
+            "ind"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=yaTASakti"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "yaTASakti",
+          "lemma": "yathāśakti",
+          "L": "90039",
+          "pc": "5-124-b",
+          "n_records": 1,
+          "pos": [
+            "ind"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=yaTASakti"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "yaTASakti",
+          "lemma": "yathāśakti",
+          "L": "81374",
+          "pc": "6-0048",
+          "n_records": 1,
+          "pos": [],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=yaTASakti"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    },
+    "avyayibhava--av--vipsa": {
+      "example": "pratigrāmam",
+      "status": "whole-word",
+      "dicts": {
+        "mw": {
+          "dict": "MW",
+          "k1": "pratigrAmam",
+          "lemma": "pratigrāmam",
+          "L": "131476",
+          "pc": "662,1",
+          "n_records": 1,
+          "pos": [
+            "ind"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=pratigrAmam"
+        },
+        "pw": {
+          "dict": "PW",
+          "k1": "pratigrAmam",
+          "lemma": "pratigrāmam",
+          "L": "70970",
+          "pc": "4-138-c",
+          "n_records": 1,
+          "pos": [
+            "ind"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=pratigrAmam"
+        },
+        "pwg": {
+          "dict": "PWG",
+          "k1": "pratigrAmam",
+          "lemma": "pratigrāmam",
+          "L": "48204",
+          "pc": "4-0951",
+          "n_records": 1,
+          "pos": [
+            "ind"
+          ],
+          "homonym_pos": [],
+          "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=pratigrAmam"
+        }
+      },
+      "constituents": [],
+      "dispute_flag": false,
+      "dispute_kinds": [],
+      "disagreement_note": ""
+    }
+  }
+}

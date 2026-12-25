@@ -1,4 +1,4 @@
-"""Offline contract for the wheel's comparative atlas (Month-2 batch 1)."""
+"""Offline contract for the wheel's comparative atlas (Month-2 complete: 58/174)."""
 import ast
 import copy
 import json
@@ -45,10 +45,10 @@ class AtlasComparisonsTest(unittest.TestCase):
 
     def test_both_public_entry_points_keep_the_same_atlas_and_quiz(self):
         expected = self.build(self.config, self.pack, self.meta, self.read_diagram)
-        self.assertEqual(expected["stage"], "month2-batch2")
-        self.assertEqual(len(expected["comparisons"]), 24)
-        self.assertEqual(len(expected["cards"]), 24)
-        self.assertEqual(sum(len(v) for v in expected["comparisons"].values()), 72)
+        self.assertEqual(expected["stage"], "month2-complete")
+        self.assertEqual(len(expected["comparisons"]), 58)
+        self.assertEqual(len(expected["cards"]), 58)
+        self.assertEqual(sum(len(v) for v in expected["comparisons"].values()), 174)
         default_anchor = expected["default_anchor"]
         self.assertIn(default_anchor, expected["comparisons"])
         for anchor_id, choices in expected["comparisons"].items():
@@ -99,6 +99,9 @@ class AtlasComparisonsTest(unittest.TestCase):
         self.assertEqual(restored["restored"], "priya")
         self.assertIn("śākapārthivaḥ", restored["diagram"])
         self.assertNotIn("abhijñānaśākuntalam", restored["diagram"])
+        self.assertIn("source_expansion", result["cards"]["tatpurusa--dvigu--uttarapade"])
+        self.assertIn("saḥ", result["cards"]["tatpurusa--dvigu--uttarapade"]["source_expansion"])
+        self.assertIn("source_expansion", result["cards"]["avyayibhava--av--yatha"])
 
     def test_missing_duplicate_self_and_duplicate_anchor_fail(self):
         for change in ("missing", "duplicate", "self", "dup-anchor"):

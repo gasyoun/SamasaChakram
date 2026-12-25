@@ -65,7 +65,7 @@ def atlas_pilot_payload(config, pack, meta, diagram_for):
             "choices": config["choices"],
         }]
     stage = config["stage"]
-    if stage not in ("editorial-pilot", "month2-batch1", "month2-batch2") or not entries:
+    if stage not in ("editorial-pilot", "month2-batch1", "month2-batch2", "month2-complete") or not entries:
         raise ValueError("atlas: expected a recognised stage and at least one comparison")
     default_revision = config.get("source_revision", "")
     default_anchor = config.get("default_anchor") or entries[0]["anchor"]["id"]
@@ -85,11 +85,19 @@ def atlas_pilot_payload(config, pack, meta, diagram_for):
         record = matches[0]
         expansion = record["analytical_expansion"]
         vigraha = card["vigraha"]
+        source_expansion = row.get("source_expansion", "")
+        expansion_note = row.get("expansion_note", "").strip()
+        if source_expansion:
+            if expansion != source_expansion or not expansion_note:
+                raise ValueError(f"atlas: source_expansion mismatch or missing expansion_note for {lid}")
+            expansion_ok = True
+        else:
+            expansion_ok = (expansion == vigraha
+                            or expansion.startswith(vigraha + " (")
+                            or expansion.endswith(f"({vigraha})"))
         if (card["ex"] != row["example"] or vigraha != row["vigraha"]
                 or record["aligned_translation"]["text"] != card["ru"]
-                or not (expansion == vigraha
-                        or expansion.startswith(vigraha + " (")
-                        or expansion.endswith(f"({vigraha})"))):
+                or not expansion_ok):
             raise ValueError(f"atlas: example, vigraha or translation changed for {lid}")
 
         diagram = row["diagram"]
@@ -129,6 +137,9 @@ def atlas_pilot_payload(config, pack, meta, diagram_for):
             "restored": restored, "restored_deva": restored_deva,
             "source": f"https://github.com/gasyoun/SamasaChakram/blob/{revision}/teaching-pack/EXAMPLE_PACK.md#L{line}",
         }
+        if source_expansion:
+            built["source_expansion"] = source_expansion
+            built["expansion_note"] = expansion_note
         if lid in cards and cards[lid] != built:
             raise ValueError(f"atlas: conflicting card definitions for {lid}")
         cards[lid] = built
@@ -966,6 +977,15 @@ function atlasPair(left, right) {
     row(card => {
       const note = atlasElement('span', card.restored ? 'Восстановлено только для разбора: ' : '');
       if (card.restored) note.append(atlasScripts('[' + card.restored + ']', '[' + card.restored_deva + ']'));
+      return note;
+    });
+  }
+  if (left.expansion_note || right.expansion_note) {
+    row(card => {
+      const note = atlasElement('span', card.expansion_note || '');
+      if (card.source_expansion) {
+        note.append(document.createTextNode(' '), atlasElement('em', card.source_expansion));
+      }
       return note;
     });
   }

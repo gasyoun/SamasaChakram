@@ -21,9 +21,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from secret_rules import scan_line
+from secret_rules import scan_line  # noqa: E402 - sibling module, same directory
 
-GATE_VERSION = "1.12.0"
+GATE_VERSION = "1.13.0"
 _QUIET = False
 MARKER = "secret_gate.py"
 
@@ -46,7 +46,7 @@ IGNORE_FILE = ".secret-gate-ignore"
 def ignore_changed(text: str) -> bool:
     """The judged diff touches the exception list: a secret plus its own exemption in
     one push defeats the model, so that range is cannot-judge without an explicit ack."""
-    return bool(re.search(rf"^diff --git .*? b/{re.escape(IGNORE_FILE)}$", text, re.MULTILINE))
+    return bool(re.search(rf"^diff --git .*? b/{re.escape(IGNORE_FILE)}$", text, re.M))
 
 def load_ignore(root: Path) -> list[str]:
     """`.secret-gate-ignore`, one glob per line (`#` comments). SECRET_GATE_IGNORE
@@ -238,6 +238,19 @@ def diff_for_range(repo: Path, spec: str) -> str:
         raise RuntimeError(f"git log/diff {spec}: {out.stderr.strip()[:200]}")
     return out.stdout
 
+def ensure_local_sha(repo: Path, sha: str) -> bool:
+    """The pre-push reconstruction derives the scan range from the LIVE remote tip
+    (ls-remote). Under multi-window contention that tip is routinely a commit this
+    clone has not fetched yet, and `git log <remote>..<local>` dies with
+    'Invalid revision range' — every push on the box fail-closed at once (25-12:
+    three mint pushes + two direct pushes refused in one hour). Fetch the unknown
+    tip once; a sha that stays unknown keeps the natural fail-closed verdict."""
+    if git("cat-file", "-e", f"{sha}^{{commit}}", cwd=repo).returncode == 0:
+        return True
+    git("fetch", "--quiet", "origin", sha, cwd=repo)
+    return git("cat-file", "-e", f"{sha}^{{commit}}", cwd=repo).returncode == 0
+
+
 def pushed_ranges(repo: Path, stdin_text: str) -> tuple[list[tuple[str, str]], int]:
     """(label, diff-spec) per pushed ref + ref-line count. Zero refs = mis-wired hook
     (2); all deletions = CLEAN."""
@@ -252,6 +265,7 @@ def pushed_ranges(repo: Path, stdin_text: str) -> tuple[list[tuple[str, str]], i
         if is_zero_sha(local_sha):
             continue  # deleting a branch pushes nothing
         if not is_zero_sha(remote_sha):
+            ensure_local_sha(repo, remote_sha)
             ranges.append((local_ref, f"{remote_sha}..{local_sha}"))
             continue
         base = git("merge-base", local_sha, "origin/HEAD", cwd=repo)

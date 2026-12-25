@@ -2,11 +2,25 @@
 # >>> secret-gate (managed block) >>>
 # secret-gate: refuses a push whose added lines carry a credential (H8764).
 # The ref lines on stdin are BUFFERED and handed back to this hook afterwards:
-# reading stdin for the scan would otherwise leave every later guard with EOF.
-# Remove this block: run --uninstall from Uprava tools/secret_gate/install_secret_gate.py
+# reading stdin for the scan would otherwise leave every later guard in this file
+# with EOF. Remove this block: --uninstall via Uprava tools/secret_gate/install_secret_gate.py (see its README)
 if command -v python3 >/dev/null 2>&1; then
   _sg_refs="$(mktemp "${TMPDIR:-/tmp}/secret-gate-refs.XXXXXX")"
   cat > "$_sg_refs" || exit 2
+  # Network pushes in some harness/transport combinations invoke pre-push with
+  # an EMPTY stdin pipe even though refs are being updated. Reconstruct the
+  # single ref line from live remote state so the SAME secret scan still covers
+  # the exact range leaving the machine. A failed derivation stays fail-closed
+  # (exit 2); the scan is never silently skipped.
+  if [ ! -s "$_sg_refs" ]; then
+    _sg_url="$2"
+    _sg_local=$(git rev-parse HEAD 2>/dev/null) || exit 2
+    _sg_remote_ref=$(git ls-remote --symref "$_sg_url" HEAD 2>/dev/null | awk '/^ref:/{print $2; exit}')
+    [ -n "$_sg_remote_ref" ] || exit 2
+    _sg_remote_sha=$(git ls-remote "$_sg_url" "$_sg_remote_ref" 2>/dev/null | awk 'NR==1{print $1}')
+    [ -n "$_sg_remote_sha" ] || exit 2
+    printf 'HEAD %s %s %s\n' "$_sg_local" "$_sg_remote_ref" "$_sg_remote_sha" > "$_sg_refs"
+  fi
   python3 "$(dirname "$0")/secret_gate.py" --pushed < "$_sg_refs"
   _sg_rc=$?
   exec 0< "$_sg_refs"

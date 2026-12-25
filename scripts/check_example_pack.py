@@ -4,10 +4,10 @@
 Contract (Uprava H8028, class: data):
   1. manifest schema     — every example carries every required field, status vocabulary enforced,
                            provenance paths exist on disk.
-  2. data/render parity  — for every config: regen SVG/HTML via build_klammerdiagramm.py and compare
-                           to the committed render (CRLF->LF normalised, builder writes CRLF, repo
-                           stores LF per .gitattributes). Any drift = FAIL (recorded finding for
-                           configs we refuse to silently rewrite).
+  2. data/render parity  — for every config: regen SVG+HTML via build_klammerdiagramm.py and compare
+                           BOTH to the committed renders (CRLF->LF normalised, builder writes CRLF,
+                           repo stores LF per .gitattributes). Any drift = FAIL (recorded finding
+                           for configs we refuse to silently rewrite).
   3. canary C-D4         — ghost [priya] exists in config ghosts[] AND in the committed SVG word line
                            with no arrow bar / no node index on the ghost run.
   4. canary C-D5         — leitan config II_START == 7 and joins Q+D; historical config II_START == 4;
@@ -163,15 +163,16 @@ def regen(config: Path) -> tuple[str, str] | None:
 
 
 def check_parity(m: dict) -> None:
-    """Data/render parity for every config reachable from the manifest."""
-    pairs_seen = 0
+    """Data/render parity for every config reachable from the manifest (SVG and HTML plates)."""
+    svg_pairs = html_pairs = 0
     for ex in m["examples"]:
         prov = ex.get("provenance") or {}
         cfg_rel = prov.get("config")
         if not cfg_rel:
             continue
         cfg = ROOT / cfg_rel
-        svg_rel = (prov.get("renders") or {}).get("svg")
+        renders = prov.get("renders") or {}
+        svg_rel = renders.get("svg")
         if not cfg.is_file() or not svg_rel:
             continue
         svg_path = ROOT / svg_rel
@@ -181,9 +182,9 @@ def check_parity(m: dict) -> None:
         if got is None:
             fail(f"{ex['id']}: builder failed on {cfg_rel}")
             continue
-        regen_svg, _ = got
+        regen_svg, regen_html = got
         committed = norm(svg_path.read_text(encoding="utf-8"))
-        pairs_seen += 1
+        svg_pairs += 1
         if regen_svg != committed:
             # decide: desc/title-only drift vs geometry drift
             strip = lambda t: re.sub(r"<desc>.*?</desc>|<title>.*?</title>", "", t, flags=re.DOTALL)
@@ -192,7 +193,14 @@ def check_parity(m: dict) -> None:
                      f"{svg_rel} only in <desc>/<title> (rerun builder, commit the fresh render)")
             else:
                 fail(f"{ex['id']}: GEOMETRY drift — regen differs from committed {svg_rel} beyond metadata")
-    ok(f"parity: {pairs_seen} config->committed-SVG pairs compared (LF-normalised)")
+        html_rel = renders.get("html")
+        if html_rel and (ROOT / html_rel).is_file():
+            committed_html = norm((ROOT / html_rel).read_text(encoding="utf-8"))
+            html_pairs += 1
+            if regen_html != committed_html:
+                fail(f"{ex['id']}: HTML drift — regen differs from committed {html_rel} "
+                     f"(rerun builder, commit the fresh render)")
+    ok(f"parity: {svg_pairs} config->committed-SVG pairs + {html_pairs} HTML pairs compared (LF-normalised)")
 
 
 def check_d4(m: dict) -> None:

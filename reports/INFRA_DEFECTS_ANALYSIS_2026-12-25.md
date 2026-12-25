@@ -59,10 +59,10 @@ Every fix needs a test that fails before the change and passes after it. Work in
 
 ## Lower priority
 
-- 29 of the 70 plate HTML files in `klammerdiagramm/` differ from a fresh render by one blank line. `check_example_pack.py` compares only the SVGs.
-- `.pre-commit-config.yaml` never runs: `core.hooksPath` is `.githooks`, and CI does not call it.
-- 40 remote branches besides `main` remain. Ten have no commits missing from `main`; the other 30 need review before any deletion.
-- The open code-scanning alerts need triage.
+- ~~29 of the 70 plate HTML files in `klammerdiagramm/` differ from a fresh render by one blank line. `check_example_pack.py` compares only the SVGs.~~ — **fixed 25-12-2026:** all 70 plates regenerated through the builder (29 changed by the missing blank line), and `check_example_pack.py` now compares both the SVG and the HTML render (70 + 70 pairs; negative control in `test_check_example_pack.py`). See [TECH_DEBT_SWEEP_2026-12-25.md](TECH_DEBT_SWEEP_2026-12-25.md) §2.1.
+- `.pre-commit-config.yaml` never runs: `core.hooksPath` is `.githooks`, and CI does not call it. — **accepted 25-12-2026:** org-wide baseline deployed by Uprava `cologne_batch_deploy.py` / `cologne_repo_hygiene.py` (deleting it is undone by the next deploy); the enforced surface is `.githooks/pre-commit` + `.githooks/pre-push` and `scripts/run_all_checks.py`.
+- 40 remote branches besides `main` remain. Ten have no commits missing from `main`; the other 30 need review before any deletion. — **re-measured 25-12-2026:** the 10 merged branches were already gone on origin; origin had 18 heads (main + 1 open-PR branch `feat/acl-uplift-power-cluster-fertility` (#260) + 17 unmerged branches: 5 pre-consolidation with no common ancestor, 7 recent single-commit, 5 older Nov). No bulk delete (contributor work / archive verdict belongs to MG); residual GTD `@DO` row minted. Note: the local clone's `remote.origin.fetch` is single-branch, so `git branch -r` shows stale refs.
+- ~~The open code-scanning alerts need triage.~~ — **done 25-12-2026:** 8 open → 0 open, per-alert justification recorded on the alert; see [TECH_DEBT_SWEEP_2026-12-25.md](TECH_DEBT_SWEEP_2026-12-25.md) §2.2.
 
 ## Suggested delivery
 

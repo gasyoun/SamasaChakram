@@ -1,3 +1,4 @@
+import argparse
 import base64
 import json
 import math
@@ -43,6 +44,12 @@ def deva(t):
 # ---------------------------------------------------------------------------
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--out-root", default=os.path.join(HERE, ".."),
+                 help="write outputs under this root instead of the repository")
+OUT_ROOT = _ap.parse_args().out_root
+OUT_WHEEL = os.path.join(OUT_ROOT, "samasacakra")
+os.makedirs(OUT_WHEEL, exist_ok=True)
 WOFF2 = os.path.join(HERE, "..", "klammerdiagramm", "charis-klammer-subset.woff2")
 WOFF2_ITA = os.path.join(HERE, "..", "klammerdiagramm", "charis-klammer-italic-subset.woff2")
 WOFF2_DEVA = os.path.join(HERE, "noto-deva-klammer-subset.woff2")
@@ -543,7 +550,7 @@ svg_doc = (f'<svg viewBox="0 0 {2*CX} {2*CY}" xmlns="http://www.w3.org/2000/svg"
            f'<rect width="100%" height="100%" fill="#fcfcfb"/>'
            + "".join(svg) + "</svg>")
 
-with open(os.path.join(HERE, "samasacakra-wheel.svg"), "w", encoding="utf-8", newline="\n") as fh:
+with open(os.path.join(OUT_WHEEL, "samasacakra-wheel.svg"), "w", encoding="utf-8", newline="\n") as fh:
     fh.write(svg_doc)
 print("wrote samasacakra-wheel.svg", len(svg_doc) // 1024, "KB")
 
@@ -1317,7 +1324,7 @@ wheel_html = (html.replace("__FONTFACES__", FONTFACES_INLINE)
               .replace("__INDEXHREF__", PAGES + "samasa-indexes.html")
               .replace("__PARAHREF__", PAGES + "paragrafy/")
               .replace("__KONSPEKTHREF__", PAGES + "konspekt/"))
-with open(os.path.join(HERE, "samasacakra-wheel.html"), "w", encoding="utf-8", newline="\n") as fh:
+with open(os.path.join(OUT_WHEEL, "samasacakra-wheel.html"), "w", encoding="utf-8", newline="\n") as fh:
     fh.write(wheel_html)
 print("wrote samasacakra-wheel.html", len(wheel_html) // 1024, "KB;", total_leaves, "leaves")
 
@@ -1331,7 +1338,7 @@ SEO = """<meta name="description" content="samāsa-cakra — интеракти�
 <link rel="canonical" href="https://gasyoun.github.io/SamasaChakram/">
 """
 import shutil
-docs = os.path.join(HERE, "..", "docs")
+docs = os.path.join(OUT_ROOT, "docs")
 docs_fonts = os.path.join(docs, "fonts")
 os.makedirs(docs_fonts, exist_ok=True)
 for font_src in (WOFF2, WOFF2_ITA, WOFF2_DEVA):

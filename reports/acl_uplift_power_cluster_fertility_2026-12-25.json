@@ -1,0 +1,704 @@
+{
+  "date": "2026-12-25",
+  "repo": "gasyoun/SamasaChakram",
+  "metric_signature": "norm=NFC(non_nfc=0)|script=IAST+SLP1+Deva|zwj=0|zwnj=0|virama=preserved|tok=cl100k_base+o200k_base|stats=wilson95+miller2024_cse+card2020_mde",
+  "inputs": [
+    {
+      "path": "samasacakra/samasacakra-taxonomy.json",
+      "sha256": "04f756b014b46b6d6d437296f663d6bc1266580c70fdfea26237f5f798ea60d1",
+      "bytes": 22439
+    },
+    {
+      "path": "teaching-pack/example_pack_manifest.json",
+      "sha256": "7bd9bc4aa147f82c344b903a23398002d9ac68ed14a2e1d8828560e35b3f8ee1",
+      "bytes": 100586
+    },
+    {
+      "path": "docs/drumam/index.html",
+      "sha256": "921505251c8487dd26b1a416942e6c4f99558b0d696c7db52ef4d52e7fe736e0",
+      "bytes": 467948
+    },
+    {
+      "path": "samasacakra/top1000/data/sc_h2_frozen_gold.tsv",
+      "sha256": "d5913365b5f8f7e626f97ec501de29d7a0401f83c2d692f32b7bd4a587aa8b8d",
+      "bytes": 14136
+    },
+    {
+      "path": "samasacakra/top1000/data/sc_h7_dcs_sandhi_bench.tsv",
+      "sha256": "e8a7944433e17464cf6066d38ff0125ee2d0f3e81ceb537f2f4f5bb49b8b7781",
+      "bytes": 26627
+    },
+    {
+      "path": "samasacakra/top1000/data/sc_h7_dharmamitra_snapshot.json",
+      "sha256": "ae30ef22a83561712fbc276fe497c0d04ff9413e08561f092d6f82e4e6f00081",
+      "bytes": 30296
+    },
+    {
+      "path": "samasacakra/top1000/data/sc_h7_dharmamitra_context_snapshot.json",
+      "sha256": "c44d307ad2d8986a00bc843ab60ea1565189ab4fdb71b4253539812792d7b03e",
+      "bytes": 116809
+    },
+    {
+      "path": "samasacakra/top1000/data/top1000_typed.tsv",
+      "sha256": "d34cfbd3ac1d9016d80ab9beef2f4b90405d5bb69ca22c8fa82889dc2e17dc09",
+      "bytes": 226020
+    },
+    {
+      "path": "samasacakra/jev-subtype-choice-results.json",
+      "sha256": "295d3e95647c55a1d36307aa3c33ccc955c465524a294d5309b1ee8e0189ba57",
+      "bytes": 27755
+    },
+    {
+      "path": "samasacakra/sc_h6_deepseek_flash_results.json",
+      "sha256": "90499e48076001b7ddfaa73723c3142e3b4db90c2a2d4b3431ea39816c374ad3",
+      "bytes": 9190
+    },
+    {
+      "path": "samasacakra/sc_h6_qwen4_35b_results.json",
+      "sha256": "23de69ddcf34675e879bc845c21cf190694eebafba40baf225249771d5c29664",
+      "bytes": 7907
+    },
+    {
+      "path": "samasacakra/sc_h6_nemotron_3_5_results.json",
+      "sha256": "a72074617f36d16ab91d17fbb16b7891f47116125f7edde89291303e86a144f3",
+      "bytes": 8261
+    }
+  ],
+  "power_mde": [
+    {
+      "slice": "SC-H1 probe (all matched)",
+      "kind": "existing",
+      "n": 18,
+      "test": "1-prop vs 0.50",
+      "mde_prop_delta": 0.309,
+      "mde_spearman_rho": 0.632,
+      "mde_paired_d": null,
+      "note": "Underpowered for modest deltas; strong depth effect only"
+    },
+    {
+      "slice": "SC-H1 probe (d=1 stratum)",
+      "kind": "existing",
+      "n": 5,
+      "test": "1-prop vs 0.50",
+      "mde_prop_delta": 0.4846,
+      "mde_spearman_rho": null,
+      "mde_paired_d": null,
+      "note": "Ceiling/tiny stratum (Wilson CI spans ~0.57–1.00 at 5/5)"
+    },
+    {
+      "slice": "SC-H1 probe (d=2 stratum)",
+      "kind": "existing",
+      "n": 2,
+      "test": "1-prop vs 0.50",
+      "mde_prop_delta": null,
+      "mde_spearman_rho": null,
+      "mde_paired_d": null,
+      "note": "Descriptive only (N=2)"
+    },
+    {
+      "slice": "SC-H1 probe (d>=3 stratum)",
+      "kind": "existing",
+      "n": 11,
+      "test": "1-prop vs 0.50",
+      "mde_prop_delta": 0.3784,
+      "mde_spearman_rho": 0.7698,
+      "mde_paired_d": null,
+      "note": "Can only reliably detect ~38+ pp shift"
+    },
+    {
+      "slice": "SC-H6 non-tatpurusa",
+      "kind": "existing",
+      "n": 6,
+      "test": "1-prop vs 0.50",
+      "mde_prop_delta": 0.464,
+      "mde_spearman_rho": null,
+      "mde_paired_d": null,
+      "note": "Wide bootstrap CIs; motivator for Sitting A N>=50"
+    },
+    {
+      "slice": "SC-H7 bare->context EM",
+      "kind": "existing",
+      "n": 200,
+      "test": "paired McNemar (p_disc=0.270)",
+      "mde_prop_delta": 0.1029,
+      "mde_spearman_rho": null,
+      "mde_paired_d": null,
+      "note": "Observed delta=+0.210 (6 vs 48)"
+    },
+    {
+      "slice": "SC-H7 bare->context Harm",
+      "kind": "existing",
+      "n": 200,
+      "test": "paired McNemar (p_disc=0.030)",
+      "mde_prop_delta": 0.0343,
+      "mde_spearman_rho": null,
+      "mde_paired_d": null,
+      "note": "Observed delta=-0.030 (6 vs 0)"
+    },
+    {
+      "slice": "Drumam OOD hints (compounds)",
+      "kind": "existing",
+      "n": 100,
+      "test": "1-prop vs 0.50",
+      "mde_prop_delta": 0.1384,
+      "mde_spearman_rho": 0.2848,
+      "mde_paired_d": null,
+      "note": "N=100 independent compounds (NOT 300 independent checks)"
+    },
+    {
+      "slice": "SC-H2 OOD (Gita->Non-Gita)",
+      "kind": "existing",
+      "n": 151,
+      "test": "1-prop vs 0.70 bar",
+      "mde_prop_delta": 0.1067,
+      "mde_spearman_rho": null,
+      "mde_paired_d": null,
+      "note": "Non-Gita test slice (111+23+17)"
+    },
+    {
+      "slice": "Top-1000 vs SC-H12 (all)",
+      "kind": "existing",
+      "n": 1000,
+      "test": "1-prop vs 0.65",
+      "mde_prop_delta": 0.0426,
+      "mde_spearman_rho": null,
+      "mde_paired_d": null,
+      "note": "Well-powered for >=4.3 pp threshold margins"
+    },
+    {
+      "slice": "Sitting A: SC-H8 (prospective)",
+      "kind": "prospective",
+      "n": 20,
+      "test": "1-prop vs 0.80",
+      "mde_prop_delta": 0.2692,
+      "mde_spearman_rho": 0.6041,
+      "mde_paired_d": null,
+      "note": "PENDING_HUMAN_DATA; target kappa >= 0.80"
+    },
+    {
+      "slice": "Sitting A: SC-H10 (prospective)",
+      "kind": "prospective",
+      "n": 15,
+      "test": "1-prop vs 0.80",
+      "mde_prop_delta": 0.3111,
+      "mde_spearman_rho": 0.6819,
+      "mde_paired_d": null,
+      "note": "PENDING_HUMAN_DATA; binary brackets vs ghost/II_START"
+    },
+    {
+      "slice": "Sitting A: HxH (prospective)",
+      "kind": "prospective",
+      "n": 50,
+      "test": "1-prop vs 0.70",
+      "mde_prop_delta": 0.1865,
+      "mde_spearman_rho": 0.3975,
+      "mde_paired_d": null,
+      "note": "PENDING_HUMAN_DATA; 2-arm N=50 vs N=50 MDE=0.275"
+    },
+    {
+      "slice": "Sitting B: SC-H4/H9 (prospective)",
+      "kind": "prospective",
+      "n": 20,
+      "test": "paired t (N=20 learners)",
+      "mde_prop_delta": null,
+      "mde_spearman_rho": null,
+      "mde_paired_d": 0.6436,
+      "note": "PENDING_HUMAN_DATA; detects medium-large paired d only (0.644); N=34 for d~0.50"
+    },
+    {
+      "slice": "Sitting B alt (N=34 learners)",
+      "kind": "prospective",
+      "n": 34,
+      "test": "paired t (N=34 learners)",
+      "mde_prop_delta": null,
+      "mde_spearman_rho": null,
+      "mde_paired_d": 0.4879,
+      "note": "Reference sample size for 80% power near d=0.49"
+    }
+  ],
+  "clustering": {
+    "drumam_ood_hints": {
+      "n_checks": 300,
+      "n_compounds": 100,
+      "checks_per_compound": 3,
+      "note": "Each compound contributes 3 binary checks (ask_bv_role, check_avyayi, ask_dvandva). Because ask_dvandva always fires while check_avyayi never fires, within-compound correlation is negative (deff < 1) for coverage/agreement — proving why treating the 300 checks as i.i.d. Bernoulli trials misstates uncertainty.",
+      "metrics": {
+        "hinted": {
+          "mean": 0.34,
+          "n": 300,
+          "n_clusters": 100,
+          "naive_se": 0.0274,
+          "clustered_se": 0.0047,
+          "deff": 0.029,
+          "ci95_naive": [
+            0.2863,
+            0.3937
+          ],
+          "ci95_clustered": [
+            0.3308,
+            0.3492
+          ],
+          "k": 102,
+          "wilson_ci95_naive": [
+            0.2887,
+            0.3953
+          ],
+          "cluster_boot_ci95": [
+            0.3333,
+            0.35
+          ]
+        },
+        "agree_of_total": {
+          "mean": 0.3033,
+          "n": 300,
+          "n_clusters": 100,
+          "naive_se": 0.0266,
+          "clustered_se": 0.0117,
+          "deff": 0.194,
+          "ci95_naive": [
+            0.2512,
+            0.3554
+          ],
+          "ci95_clustered": [
+            0.2804,
+            0.3263
+          ],
+          "k": 91,
+          "wilson_ci95_naive": [
+            0.2541,
+            0.3576
+          ],
+          "cluster_boot_ci95": [
+            0.28,
+            0.3267
+          ]
+        },
+        "ambig_of_total": {
+          "mean": 0.0367,
+          "n": 300,
+          "n_clusters": 100,
+          "naive_se": 0.0109,
+          "clustered_se": 0.0105,
+          "deff": 0.93,
+          "ci95_naive": [
+            0.0154,
+            0.058
+          ],
+          "ci95_clustered": [
+            0.0161,
+            0.0572
+          ],
+          "k": 11,
+          "wilson_ci95_naive": [
+            0.0206,
+            0.0645
+          ],
+          "cluster_boot_ci95": [
+            0.0167,
+            0.0567
+          ]
+        },
+        "harm_of_total": {
+          "mean": 0.0,
+          "n": 300,
+          "n_clusters": 100,
+          "naive_se": 0.0,
+          "clustered_se": 0.0,
+          "deff": 1.0,
+          "ci95_naive": [
+            0.0,
+            0.0
+          ],
+          "ci95_clustered": [
+            0.0,
+            0.0
+          ],
+          "k": 0,
+          "wilson_ci95_naive": [
+            0.0,
+            0.0126
+          ],
+          "cluster_boot_ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "sc_h7_dcs_sandhi": {
+      "n_total": 200,
+      "n_files": 160,
+      "max_per_file": 4,
+      "multi_item_files": 31,
+      "discordant": {
+        "em": {
+          "n": 200,
+          "bare_only": 6,
+          "ctx_only": 48
+        },
+        "harm": {
+          "n": 200,
+          "bare_only": 6,
+          "ctx_only": 0
+        }
+      },
+      "file_clustered": {
+        "ctx_em": {
+          "mean": 0.865,
+          "n": 200,
+          "n_clusters": 160,
+          "naive_se": 0.0242,
+          "clustered_se": 0.0242,
+          "deff": 0.995,
+          "ci95_naive": [
+            0.8175,
+            0.9125
+          ],
+          "ci95_clustered": [
+            0.8176,
+            0.9124
+          ],
+          "cluster_boot_ci95": [
+            0.8159,
+            0.9113
+          ]
+        },
+        "ctx_first_acc": {
+          "mean": 0.91,
+          "n": 200,
+          "n_clusters": 160,
+          "naive_se": 0.0203,
+          "clustered_se": 0.0196,
+          "deff": 0.932,
+          "ci95_naive": [
+            0.8702,
+            0.9498
+          ],
+          "ci95_clustered": [
+            0.8716,
+            0.9484
+          ],
+          "cluster_boot_ci95": [
+            0.8691,
+            0.9479
+          ]
+        },
+        "ctx_harm": {
+          "mean": 0.005,
+          "n": 200,
+          "n_clusters": 160,
+          "naive_se": 0.005,
+          "clustered_se": 0.005,
+          "deff": 1.004,
+          "ci95_naive": [
+            -0.0048,
+            0.0148
+          ],
+          "ci95_clustered": [
+            -0.0048,
+            0.0148
+          ],
+          "cluster_boot_ci95": [
+            0.0,
+            0.016
+          ]
+        },
+        "paired_delta_em": {
+          "mean": 0.21,
+          "n": 200,
+          "n_clusters": 160,
+          "naive_se": 0.0337,
+          "clustered_se": 0.0337,
+          "deff": 1.003,
+          "ci95_naive": [
+            0.144,
+            0.276
+          ],
+          "ci95_clustered": [
+            0.1439,
+            0.2761
+          ],
+          "cluster_boot_ci95": [
+            0.1435,
+            0.2772
+          ]
+        },
+        "paired_delta_harm": {
+          "mean": -0.03,
+          "n": 200,
+          "n_clusters": 160,
+          "naive_se": 0.0121,
+          "clustered_se": 0.012,
+          "deff": 0.986,
+          "ci95_naive": [
+            -0.0537,
+            -0.0063
+          ],
+          "ci95_clustered": [
+            -0.0535,
+            -0.0065
+          ],
+          "cluster_boot_ci95": [
+            -0.0573,
+            -0.0096
+          ]
+        }
+      },
+      "epic_strata": {
+        "Mahābhārata": {
+          "n": 122,
+          "n_files": 93,
+          "bare_em": 0.6393,
+          "ctx_em": 0.8443,
+          "ctx_em_ci95": [
+            0.7695,
+            0.898
+          ],
+          "delta_em": 0.2049,
+          "ctx_harm": 0.0082
+        },
+        "Rāmāyaṇa": {
+          "n": 78,
+          "n_files": 67,
+          "bare_em": 0.6795,
+          "ctx_em": 0.8974,
+          "ctx_em_ci95": [
+            0.8105,
+            0.9471
+          ],
+          "delta_em": 0.2179,
+          "ctx_harm": 0.0
+        }
+      }
+    },
+    "sc_h2_frozen_gold": {
+      "n_total": 100,
+      "n_sources": 4,
+      "by_source": {
+        "gita": {
+          "n": 50,
+          "bv": 25,
+          "tp_kd": 25,
+          "bv_share": 0.5
+        },
+        "sangram_bv": {
+          "n": 10,
+          "bv": 10,
+          "tp_kd": 0,
+          "bv_share": 1.0
+        },
+        "sangram_p4": {
+          "n": 26,
+          "bv": 8,
+          "tp_kd": 18,
+          "bv_share": 0.3077
+        },
+        "scharf": {
+          "n": 14,
+          "bv": 4,
+          "tp_kd": 10,
+          "bv_share": 0.2857
+        }
+      },
+      "bv_share_clustered": {
+        "mean": 0.47,
+        "n": 100,
+        "n_clusters": 4,
+        "naive_se": 0.0502,
+        "clustered_se": 0.0855,
+        "deff": 2.904,
+        "ci95_naive": [
+          0.3717,
+          0.5683
+        ],
+        "ci95_clustered": [
+          0.3025,
+          0.6375
+        ]
+      },
+      "note": "With only G=4 source clusters, finite-cluster SE is heavily dominated by cross-genre BV share skew (gita vs sangram_p4/scharf/sangram_bv)."
+    }
+  },
+  "script_and_fertility": {
+    "metric_signature": "norm=NFC(non_nfc=0)|script=IAST+SLP1+Deva|zwj=0|zwnj=0|virama=preserved|tok=cl100k_base+o200k_base|stats=wilson95+miller2024_cse+card2020_mde",
+    "transliteration_available": true,
+    "tokenizers_available": [
+      "cl100k_base",
+      "o200k_base"
+    ],
+    "unicode_audit": {
+      "taxonomy_ex_iast": {
+        "n_strings": 58,
+        "non_nfc": 0,
+        "non_nfd": 49,
+        "virama_count": 0,
+        "zwj_count": 0,
+        "zwnj_count": 0,
+        "devanagari_chars": 0,
+        "non_ascii_chars": 123
+      },
+      "taxonomy_ru_gloss": {
+        "n_strings": 58,
+        "non_nfc": 0,
+        "non_nfd": 19,
+        "virama_count": 0,
+        "zwj_count": 0,
+        "zwnj_count": 0,
+        "devanagari_chars": 0,
+        "non_ascii_chars": 881
+      },
+      "sc_h7_surface_iast": {
+        "n_strings": 200,
+        "non_nfc": 0,
+        "non_nfd": 197,
+        "virama_count": 0,
+        "zwj_count": 0,
+        "zwnj_count": 0,
+        "devanagari_chars": 0,
+        "non_ascii_chars": 650
+      },
+      "sc_h7_gold_members_iast": {
+        "n_strings": 619,
+        "non_nfc": 0,
+        "non_nfd": 399,
+        "virama_count": 0,
+        "zwj_count": 0,
+        "zwnj_count": 0,
+        "devanagari_chars": 0,
+        "non_ascii_chars": 624
+      },
+      "sc_h2_compound_iast": {
+        "n_strings": 100,
+        "non_nfc": 0,
+        "non_nfd": 87,
+        "virama_count": 0,
+        "zwj_count": 0,
+        "zwnj_count": 0,
+        "devanagari_chars": 0,
+        "non_ascii_chars": 165
+      },
+      "top1000_compound_iast": {
+        "n_strings": 1000,
+        "non_nfc": 0,
+        "non_nfd": 861,
+        "virama_count": 0,
+        "zwj_count": 0,
+        "zwnj_count": 0,
+        "devanagari_chars": 0,
+        "non_ascii_chars": 1814
+      },
+      "sc_h7_derived_deva": {
+        "n_strings": 200,
+        "non_nfc": 0,
+        "non_nfd": 0,
+        "virama_count": 404,
+        "zwj_count": 0,
+        "zwnj_count": 0,
+        "devanagari_chars": 2998,
+        "non_ascii_chars": 2998
+      }
+    },
+    "fertility": {
+      "taxonomy_58_iast": {
+        "n_items": 58,
+        "n_words": 58,
+        "bytes_per_word": 13.741,
+        "bytes_per_char": 1.304,
+        "chars_per_word": 10.534,
+        "cl100k_base_tokens_per_word": 8.224,
+        "o200k_base_tokens_per_word": 5.517
+      },
+      "taxonomy_58_ru_gloss": {
+        "n_items": 58,
+        "n_words": 146,
+        "bytes_per_word": 12.315,
+        "bytes_per_char": 1.965,
+        "chars_per_word": 6.267,
+        "cl100k_base_tokens_per_word": 3.904,
+        "o200k_base_tokens_per_word": 2.815
+      },
+      "sc_h7_200_iast": {
+        "n_items": 200,
+        "n_words": 200,
+        "bytes_per_word": 21.71,
+        "bytes_per_char": 1.261,
+        "chars_per_word": 17.215,
+        "cl100k_base_tokens_per_word": 12.315,
+        "o200k_base_tokens_per_word": 8.765
+      },
+      "taxonomy_58_deva": {
+        "n_items": 58,
+        "n_words": 58,
+        "bytes_per_word": 27.534,
+        "bytes_per_char": 2.985,
+        "chars_per_word": 9.224,
+        "cl100k_base_tokens_per_word": 10.879,
+        "o200k_base_tokens_per_word": 5.172
+      },
+      "taxonomy_58_slp1": {
+        "n_items": 58,
+        "n_words": 58,
+        "bytes_per_word": 10.121,
+        "bytes_per_char": 1.0,
+        "chars_per_word": 10.121,
+        "cl100k_base_tokens_per_word": 5.379,
+        "o200k_base_tokens_per_word": 4.948
+      },
+      "sc_h7_200_deva": {
+        "n_items": 200,
+        "n_words": 200,
+        "bytes_per_word": 44.97,
+        "bytes_per_char": 3.0,
+        "chars_per_word": 14.99,
+        "cl100k_base_tokens_per_word": 17.255,
+        "o200k_base_tokens_per_word": 8.325
+      },
+      "sc_h7_200_slp1": {
+        "n_items": 200,
+        "n_words": 200,
+        "bytes_per_word": 16.32,
+        "bytes_per_char": 1.0,
+        "chars_per_word": 16.32,
+        "cl100k_base_tokens_per_word": 8.135,
+        "o200k_base_tokens_per_word": 7.535
+      }
+    },
+    "ratios": {
+      "sc_h7_cl100k_base_deva_over_slp1": 2.121,
+      "sc_h7_cl100k_base_deva_over_iast": 1.401,
+      "tax_cl100k_base_deva_over_ru": 2.787,
+      "sc_h7_o200k_base_deva_over_slp1": 1.105,
+      "sc_h7_o200k_base_deva_over_iast": 0.95,
+      "tax_o200k_base_deva_over_ru": 1.837
+    }
+  },
+  "citations": [
+    {
+      "id": "Card et al., EMNLP 2020",
+      "anthology_or_arxiv": "2020.emnlp-main.745",
+      "title": "With Little Power Comes Great Responsibility",
+      "url": "https://aclanthology.org/2020.emnlp-main.745/",
+      "check_date": "2026-12-25",
+      "method": "Web/ACL Anthology metadata corroboration",
+      "status": "PASS"
+    },
+    {
+      "id": "Miller, 2024",
+      "anthology_or_arxiv": "arXiv:2411.00640",
+      "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations",
+      "url": "https://arxiv.org/abs/2411.00640",
+      "check_date": "2026-12-25",
+      "method": "Web/arXiv metadata corroboration",
+      "status": "PASS"
+    },
+    {
+      "id": "Post, WMT 2018",
+      "anthology_or_arxiv": "W18-6319",
+      "title": "A Call for Clarity in Reporting BLEU Scores",
+      "url": "https://aclanthology.org/W18-6319/",
+      "check_date": "2026-12-25",
+      "method": "Web/ACL Anthology metadata corroboration",
+      "status": "PASS"
+    }
+  ]
+}

@@ -37,6 +37,8 @@ Russian analogies (`маслозавод`, `хлеб-соль`, `купля-пр
 
 ## 4. Next Steps (Days 4–10)
 
+> **Update (25-12-2026, M3.1):** Steps 1–2 below are now drafted and live-verified in [`drumam/src/m3_core8_bank.json`](../drumam/src/m3_core8_bank.json) and [`samasacakra/top1000/data/m3_core8_mined_candidates.tsv`](../samasacakra/top1000/data/m3_core8_mined_candidates.tsv) (`64/64` primary: `15` existing clean + `49` mined fresh, `0` remaining deficit, `gṛhajātaḥ` moved to `advanced_candidates`, `0/16` held-out leakage, `16/16` canonical short `yasya` norm; `review.status = mined_awaiting_review`). See [`M3_1_CORE8_MINING_2026-12-25.md`](M3_1_CORE8_MINING_2026-12-25.md).
+
 1. Source and verify **48 additional Sanskrit items** — **starting from existing attested estate golds** (`Gita` 759, `Sangram P4` 120, `Scharf` 32, `MW`/`PW`) and shipping with an explicit deficit badge if any subtype lacks verified loci (prioritizing `vipsa` (8), `sasthyartha` (7), `loc-bv` (7), `yatha` (7), `dvitiya` (6), `samahara-dv` (6), `itaretara` (4), `sasthi` (3)).
 2. Partition each subtype into `train` (4), `next_day_review` (2), and `held_out_control` (2).
 3. Wire the 4-step workflow UI into `drumam/src/samasa_trainer.template.html` backed by the new `M3_WORKFLOW_TASKS` schema, keeping existing `TYPE_QUESTIONS` and `drumam/tests/trainer.test.mjs` green.

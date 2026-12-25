@@ -1,8 +1,8 @@
 """Freshness gates for generated pages that had none (infra defect 2).
 
 Each generator renders into a temporary folder (never into the tree: gates run
-concurrently) and the committed page must equal that render. Newlines are
-normalised by text-mode reading, so CRLF checkouts compare equal.
+concurrently) and every file it writes must equal the committed one. CRLF is
+normalised to LF, so CRLF checkouts compare equal.
 """
 
 import subprocess
@@ -17,14 +17,17 @@ sys.path.insert(0, str(REPO / "samasacakra"))
 import build_pilot
 
 
+def lf_bytes(path):
+    return path.read_bytes().replace(b"\r\n", b"\n") if path.is_file() else None
 
-def assert_fresh(out_root, rel, generator):
-    committed = (REPO / rel).read_text(encoding="utf-8")
-    rendered = (out_root / rel).read_text(encoding="utf-8")
-    # compare a bool: pytest's diff of two half-megabyte pages takes minutes
-    fresh = committed == rendered
-    assert fresh, (f"{rel} diverged from the generator - rerun "
-                   f"`python samasacakra/{generator}` instead of hand-editing")
+
+def assert_fresh(out_root, required, generator):
+    rendered = {p.relative_to(out_root).as_posix(): p for p in out_root.rglob("*") if p.is_file()}
+    assert required <= rendered.keys(), f"{generator} no longer writes {required - rendered.keys()}"
+    # report names only: pytest's diff of two half-megabyte pages takes minutes
+    stale = sorted(rel for rel, p in rendered.items() if lf_bytes(p) != lf_bytes(REPO / rel))
+    assert not stale, (f"{stale} diverged from the generator - rerun "
+                       f"`python samasacakra/{generator}` instead of hand-editing")
 
 
 @pytest.fixture(scope="module")
@@ -48,11 +51,10 @@ def pilot_out(tmp_path_factory):
     return out
 
 
-@pytest.mark.parametrize("rel", ["docs/index.html", "samasacakra/samasacakra-wheel.html"])
-def test_wheel_page_is_generator_output(wheel_out, rel):
-    assert_fresh(wheel_out, rel, "build_samasacakra.py")
+def test_wheel_outputs_are_generator_output(wheel_out):
+    assert_fresh(wheel_out, {"docs/index.html", "samasacakra/samasacakra-wheel.html",
+                             "samasacakra/samasacakra-wheel.svg"}, "build_samasacakra.py")
 
 
-@pytest.mark.parametrize("rel", ["docs/uroki/index.html", "docs/paragrafy/index.html"])
-def test_pilot_page_is_generator_output(pilot_out, rel):
-    assert_fresh(pilot_out, rel, "build_pilot.py")
+def test_pilot_outputs_are_generator_output(pilot_out):
+    assert_fresh(pilot_out, {"docs/uroki/index.html", "docs/paragrafy/index.html"}, "build_pilot.py")

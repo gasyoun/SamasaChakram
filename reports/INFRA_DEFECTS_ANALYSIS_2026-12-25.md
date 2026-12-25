@@ -2,7 +2,9 @@
 
 _Created: 25-12-2026 · Last updated: 25-12-2026 · Author: Claude Opus 5.6 (`claude-opus-5-6`)_
 
-Measured on `origin/main` at `92ea122`; defects 1, 3, 4 and 6 were rechecked in the files at `a476e4f`. CI was green and all 21 local gates passed. The defects below are what those checks do not catch. Nothing in this document has been fixed yet.
+Measured on `origin/main` at `92ea122`; defects 1, 3, 4 and 6 were rechecked in the files at `a476e4f`. CI was green and all 21 local gates passed. The defects below are what those checks do not catch.
+
+**Status, 25-12-2026:** defect 5 was fixed in [#249](https://github.com/gasyoun/SamasaChakram/pull/249). Defects 1, 2 and 4 are fixed by the pull request that adds this file. Defects 3 and 6 are still open. The table and briefs below describe the state before the fixes.
 
 ## Defects, in fix order
 
@@ -57,6 +59,7 @@ Every fix needs a test that fails before the change and passes after it. Work in
 
 ## Lower priority
 
+- 29 of the 70 plate HTML files in `klammerdiagramm/` differ from a fresh render by one blank line. `check_example_pack.py` compares only the SVGs.
 - `.pre-commit-config.yaml` never runs: `core.hooksPath` is `.githooks`, and CI does not call it.
 - 40 remote branches besides `main` remain. Ten have no commits missing from `main`; the other 30 need review before any deletion.
 - The open code-scanning alerts need triage.

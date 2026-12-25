@@ -19,6 +19,42 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
 
+function compactM3Bank(bankPath) {
+  const raw = JSON.parse(fs.readFileSync(bankPath, 'utf8'));
+  const compactTasks = raw.tasks.map((t) => ({
+    id: t.id,
+    split_role: t.split_role,
+    taxonomy_key: t.taxonomy_key,
+    compound_class: t.compound_class,
+    surface_form: t.surface_form,
+    lemma_iast: t.lemma_iast,
+    devanagari: t.devanagari,
+    citation: {
+      source_pool: t.citation.source_pool,
+      locus: t.citation.locus,
+      mw_url: t.citation.mw_url,
+      pw_url: t.citation.pw_url,
+      mw_l: t.citation.mw_l,
+      pw_l: t.citation.pw_l,
+      ru_translation_with_blank: t.citation.ru_translation_with_blank,
+    },
+    steps: t.steps,
+    full_analysis: {
+      brackets: t.full_analysis.brackets,
+      vigraha_canonical: t.full_analysis.vigraha_canonical,
+      vigraha_optional_pronoun: t.full_analysis.vigraha_optional_pronoun,
+      translation_ru: t.full_analysis.translation_ru,
+    },
+    scientific_commentary: {
+      pedagogical_note_ru: t.scientific_commentary.pedagogical_note_ru,
+      panini_sutras: t.scientific_commentary.panini_sutras,
+      alternatives: t.scientific_commentary.alternatives,
+    },
+    review: { status: t.review.status },
+  }));
+  return `const M3_CORE8_TASKS = ${JSON.stringify(compactTasks)};\nconst M3_ADVANCED_DEFERRED = ${JSON.stringify(raw.advanced_candidates || [])};`;
+}
+
 const TARGETS = [
   {
     templatePath: path.join(root, 'drumam/src/index.template.html'),
@@ -36,6 +72,9 @@ const TARGETS = [
     jsPath: path.join(root, 'drumam/src/trainer_data.js'),
     outPath: path.join(root, 'docs/drumam/samasa_trainer.html'),
     marker: '// __TRAINER_DATA__',
+    extras: [
+      { marker: '// __M3_CORE8_BANK__', path: path.join(root, 'drumam/src/m3_core8_bank.json'), transform: compactM3Bank },
+    ],
   },
 ];
 
@@ -57,7 +96,7 @@ for (const { templatePath, jsPath, outPath, marker, extras = [] } of TARGETS) {
       console.error(`Missing ${extra.marker} in ${templatePath}`);
       process.exit(1);
     }
-    built = built.replace(extra.marker, () => fs.readFileSync(extra.path, 'utf8'));
+    built = built.replace(extra.marker, () => extra.transform ? extra.transform(extra.path) : fs.readFileSync(extra.path, 'utf8'));
   }
 
   const byteLen = Buffer.byteLength(built, 'utf8');

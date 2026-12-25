@@ -106,7 +106,7 @@ Shipping/publishing gates and research metrics serve distinct roles and are neve
 ## 8. Distribution & Reproducibility
 
 - **Canonical Repository:** [`gasyoun/SamasaChakram`](https://github.com/gasyoun/SamasaChakram).
-- **Full Local & CI Verification (21 gates):**
+- **Full Local & CI Verification (22 gates):**
   ```bash
   python scripts/run_all_checks.py
   ```

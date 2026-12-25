@@ -118,6 +118,17 @@ main { max-width: 820px; margin: 0 auto; padding: 28px 16px 60px; }
 .topnav a:hover{color:#20201d;border-color:#d4c9a8}
 .topnav a[aria-current="page"]{color:#20201d;border-color:#2a78d6;font-weight:600}
 @media print{.topnav{display:none}}
+/* M3.2 4-step workflow & progressive brackets */
+.m3-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.m3-chip{padding:4px 10px;border:1px solid #cbd5e1;border-radius:14px;background:#fff;color:#334155;font-size:.78rem;cursor:pointer}
+.m3-chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.m3-brackets{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 4px}
+.m3-brk{border-top:2px solid #334155;padding:4px 10px 2px;font-size:1.05rem;font-weight:600;text-align:center;min-width:68px;border-left:1px solid #94a3b8;border-right:1px solid #94a3b8}
+.m3-brk.dashed{border-top-style:dashed}
+.m3-bnum{display:inline-block;width:18px;height:18px;line-height:18px;border-radius:50%;background:#334155;color:#fff;font-size:.7rem;margin-right:4px;font-style:normal}
+.m3-vig-slots{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:4px 0 8px;font-size:.86rem;color:#334155;font-style:italic}
+.m3-sci{margin-top:10px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:6px;background:#f8fafc;font-size:.82rem;line-height:1.55;color:#334155}
+.m3-badge-draft{display:inline-block;padding:1px 7px;border-radius:10px;background:#fef3c7;color:#92400e;font-size:.7rem;font-weight:600;margin-left:6px}
 </style>
 </head>
 <body>
@@ -611,127 +622,317 @@ t2pool = shuffle(VIGRAHA_QUESTIONS);
 renderQ2();
 renderQ3();
 renderQ4();
-renderM3();
 
-// ── M3 4-STEP WORKFLOW PROTOTYPE (drumam/src/m3_workflow_schema.json) ────────
+// __M3_CORE8_BANK__
+
+// ── M3.2 4-STEP WORKFLOW TRAINER (64 Core-8 tasks + Day 0/1/7 SRS queue) ────
+const M3_SRS_KEY = 'samasa_m3_srs_v1';
+const M3_DAY_MS = 86400000;
+const M3_SUBTYPE_LABELS = {
+  'dvitiya': 'tatpuruṣa · dvitīyā',
+  'sasthi': 'tatpuruṣa · ṣaṣṭhī',
+  'sasthyartha': 'bahuvrīhi · ṣaṣṭhyartha',
+  'loc-bv': 'bahuvrīhi · loc-bv',
+  'itaretara': 'dvandva · itaretara',
+  'samahara-dv': 'dvandva · samāhāra',
+  'yatha': 'avyayībhāva · yathā',
+  'vipsa': 'avyayībhāva · vīpsā'
+};
+const M3_CLASS_OPTIONS = ['tatpurusa', 'bahuvrihi', 'dvandva', 'avyayibhava'];
+function m3Esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function m3SafeHref(u) {
+  return (typeof u === 'string' && /^https:\/\/www\.sanskrit-lexicon\.uni-koeln\.de\//.test(u)) ? u : '';
+}
+function m3NowDay(nowMs) { return Math.floor((nowMs == null ? Date.now() : nowMs) / M3_DAY_MS); }
+function m3LoadSrs() {
+  try {
+    const raw = localStorage.getItem(M3_SRS_KEY);
+    return raw ? JSON.parse(raw) : { log: [], due: {} };
+  } catch (e) { return { log: [], due: {} }; }
+}
+function m3SaveSrs(srs) {
+  try { localStorage.setItem(M3_SRS_KEY, JSON.stringify(srs)); } catch (e) {}
+}
+function m3ScheduleReview(srs, taskId, outcome, step, helpLevel, nowMs) {
+  const day = m3NowDay(nowMs);
+  const offset = outcome === 'miss' ? 0 : outcome === 'next_day' ? 1 : 7;
+  srs.due[taskId] = { dueDay: day + offset, stage: offset, lastOutcome: outcome };
+  srs.log.push({ taskId, step, attempt: srs.log.filter(x => x.taskId === taskId && x.step === step).length + 1, helpLevel, dueDay: day + offset, day });
+  return srs;
+}
+function m3DueTasks(srs, role, nowMs) {
+  const day = m3NowDay(nowMs);
+  return M3_CORE8_TASKS.filter(t => t.split_role === role && (!srs.due[t.id] || srs.due[t.id].dueDay <= day));
+}
+function m3FilterTasks(role, subtype) {
+  return M3_CORE8_TASKS.filter(t => t.split_role === role && (subtype === 'all' || t.taxonomy_key === subtype));
+}
+function m3NormSplit(s) {
+  return String(s || '').toLowerCase().replace(/[\s+,\-।|/]+/g, '').replace(/ṁ/g, 'ṃ');
+}
+function m3CheckSplit(task, input) {
+  const normIn = m3NormSplit(input);
+  const expected = task.steps['1_split'].expected;
+  const partsClean = expected.map(p => m3NormSplit(p));
+  const hasSep = /[\-+\s,|/]/.test(String(input || '').trim());
+  return hasSep && partsClean.every(p => p.length > 0 && normIn.includes(p));
+}
+
 function renderM3() {
   const area = document.getElementById('q6-area');
-  if (!area) return;
-  const task = {
-    id: 'm3-sasthi-001',
-    surface: 'rājaputraḥ',
-    devan: 'राजपुत्रः',
-    splitExpected: ['rāja-', 'putraḥ'],
-    relationOpts: [
-      { key: 'possessive_genitive', label: 'Первая часть указывает, чей это сын.' },
-      { key: 'agent_instrumental', label: 'Первая часть указывает, кем совершено действие.' },
-      { key: 'adjective_agreement', label: 'Обе части описывают один предмет.' }
-    ],
-    relationExpected: 'possessive_genitive',
-    tokenBank: ['rājā', 'putram', 'rājñaḥ', 'putraḥ'],
-    vigrahaExpected: ['rājñaḥ', 'putraḥ'],
-    distractorHint: {
-      'rājā': 'Какой формой вы ответите на вопрос «чей сын?»',
-      'putram': 'Второй компонент — главное слово в именительном падеже.'
-    },
-    classExpected: 'tatpuruṣa · ṣaṣṭhī',
-    classOpts: ['tatpuruṣa · ṣaṣṭhī', 'tatpuruṣa · dvitīyā', 'bahuvrīhi · ṣaṣṭhyartha', 'dvandva · itaretara']
-  };
-  let chosenTokens = [];
-  let state = { s1: false, s2: false, s3: false, s4: false, msg1: '', msg2: '', msg3: '', msg4: '' };
+  if (!area || typeof M3_CORE8_TASKS === 'undefined') return;
+  let role = 'train';
+  let subtype = 'all';
+  let idx = 0;
+  let script = 'iast';
+  let state = null;
+  let srs = m3LoadSrs();
+
+  function freshState() {
+    return {
+      s1: false, s2: false, s3: false, s4: false,
+      msg1: '', msg2: '', msg3: '', msg4: '',
+      hint1: false, hint2: false, hint3: false, hint4: false,
+      chosenTokens: [], splitDraft: '',
+      revealFull: false, showSci: false, helpLevel: 'none',
+      selClass: ''
+    };
+  }
+  function currentPool() { return m3FilterTasks(role, subtype); }
+  function ensureTask() {
+    const pool = currentPool();
+    if (!pool.length) return null;
+    if (idx >= pool.length) idx = 0;
+    if (idx < 0) idx = pool.length - 1;
+    if (!state) state = freshState();
+    return pool[idx];
+  }
+  function bNum(i) { return ['①','②','③','④','⑤'][i] || String(i + 1); }
 
   function paint() {
+    const pool = currentPool();
+    const task = ensureTask();
+    const dueToday = m3DueTasks(srs, 'train').length;
+    const dueReview = m3DueTasks(srs, 'next_day_review').length;
+    const ctrlCount = M3_CORE8_TASKS.filter(t => t.split_role === 'held_out_control').length;
+
+    const roleBar = `
+      <div class="m3-bar">
+        <button class="m3-chip ${role === 'train' ? 'active' : ''}" data-m3-role="train">Сегодня · train (${dueToday}/32)</button>
+        <button class="m3-chip ${role === 'next_day_review' ? 'active' : ''}" data-m3-role="next_day_review">Завтра · review (${dueReview}/16)</button>
+        <button class="m3-chip ${role === 'held_out_control' ? 'active' : ''}" data-m3-role="held_out_control">Контроль · held-out (${ctrlCount})</button>
+        <button class="m3-chip" id="m3-script-btn">${script === 'iast' ? 'IAST → देवन' : 'देवन → IAST'}</button>
+        <button class="m3-chip" id="m3-srs-reset">Сбросить прогресс M3</button>
+      </div>
+      <div class="m3-bar">
+        <button class="m3-chip ${subtype === 'all' ? 'active' : ''}" data-m3-sub="all">Все 8</button>
+        ${Object.keys(M3_SUBTYPE_LABELS).map(k => `<button class="m3-chip ${subtype === k ? 'active' : ''}" data-m3-sub="${k}">${k}</button>`).join('')}
+      </div>`;
+
+    if (!task) {
+      area.innerHTML = `<div class="card">${roleBar}<p>Нет заданий для выбранного фильтра.</p></div>`;
+      wireChrome();
+      return;
+    }
+
+    const doneAll = state.s1 && state.s2 && state.s3 && state.s4;
+    const showBrackets = state.s1 || state.revealFull || doneAll;
+    const showVigSlots = state.s3 || state.revealFull || doneAll;
+    const s1 = task.steps['1_split'];
+    const s2 = task.steps['2_relation'];
+    const s3 = task.steps['3_vigraha'];
+    const s4 = task.steps['4_classify'];
+    const headWord = script === 'iast' ? task.surface_form : task.devanagari;
+    const subWord = script === 'iast' ? task.devanagari : task.surface_form;
+    const mwHref = m3SafeHref(task.citation.mw_url);
+    const pwHref = m3SafeHref(task.citation.pw_url);
+    const draftBadge = task.review.status === 'mined_awaiting_review'
+      ? '<span class="m3-badge-draft">ожидает ревью</span>' : '';
+    const dueMeta = srs.due[task.id]
+      ? ` · повтор: день ${srs.due[task.id].dueDay} (+${srs.due[task.id].stage} д.)` : '';
+    const bracketHtml = showBrackets
+      ? `<div class="m3-brackets" aria-label="Поэтапные скобки">${s1.expected.map((p, i) =>
+          `<div class="m3-brk${task.compound_class === 'bahuvrihi' ? ' dashed' : ''}"><i class="m3-bnum">${bNum(i)}</i>${m3Esc(p)}</div>`
+        ).join('')}</div>`
+      : '';
+    const vigSlotHtml = showVigSlots
+      ? `<div class="m3-vig-slots">${s3.accepted_sequences[0].map((tok, i) =>
+          `<span>${bNum(i)} ${m3Esc(tok)}</span>`
+        ).join(' ')}${s3.vigraha_optional_pronoun ? ` <span style="opacity:.65">(${m3Esc(s3.vigraha_optional_pronoun.replace(/[()]/g, ''))})</span>` : ''}</div>`
+      : '';
+    const sciHtml = state.showSci ? `
+      <div class="m3-sci">
+        <div><strong>Источник:</strong> ${m3Esc(task.citation.source_pool)} · ${m3Esc(task.citation.locus)}</div>
+        ${mwHref || pwHref ? `<div><strong>Словари:</strong> ${mwHref ? `<a href="${mwHref}" target="_blank" rel="noopener noreferrer">MW L${m3Esc(task.citation.mw_l)}</a>` : ''}${mwHref && pwHref ? ' · ' : ''}${pwHref ? `<a href="${pwHref}" target="_blank" rel="noopener noreferrer">PW L${m3Esc(task.citation.pw_l)}</a>` : ''}</div>` : ''}
+        ${task.scientific_commentary.panini_sutras.length ? `<div><strong>Панини:</strong> ${m3Esc(task.scientific_commentary.panini_sutras.join(', '))}</div>` : ''}
+        <div><strong>Заметка:</strong> ${m3Esc(task.scientific_commentary.pedagogical_note_ru)}</div>
+        ${task.scientific_commentary.alternatives.length ? `<div><strong>Альтернативы:</strong> ${m3Esc(task.scientific_commentary.alternatives.join(' '))}</div>` : ''}
+      </div>` : '';
+
     area.innerHTML = `
       <div class="card">
-        <div class="card-title">M3 прототип · ${task.id} · режим primary / train</div>
-        <div class="compound">${task.surface}</div>
-        <div class="compound-devan">${task.devan}</div>
+        ${roleBar}
+        <div class="card-title">${m3Esc(task.id)} · ${m3Esc(role)} · ${idx + 1}/${pool.length}${draftBadge}${m3Esc(dueMeta)}</div>
+        <div class="compound">${m3Esc(headWord)}</div>
+        <div class="compound-devan">${m3Esc(subWord)}</div>
+        <div style="text-align:center;font-size:.82rem;color:#64748b;margin-bottom:8px">
+          Перевод с пропуском: <em>${m3Esc(task.citation.ru_translation_with_blank)}</em>
+        </div>
+        ${bracketHtml}
+        ${vigSlotHtml}
         <div class="step-panel">
           <div class="step-num">Шаг 1 · Разделить компоненты</div>
           <div class="step-content">
-            <input id="m3-s1-in" class="vigraha-input" style="max-width:320px;margin:6px 0" placeholder="напр. rāja- + putraḥ" />
+            <div style="font-size:.86rem">${m3Esc(s1.prompt_ru)}</div>
+            <input id="m3-s1-in" class="vigraha-input" style="max-width:320px;margin:6px 0" value="${m3Esc(state.splitDraft)}" placeholder="напр. основа1- + основа2" />
             <button class="btn-check" id="m3-s1-btn">Проверить</button>
-            ${state.msg1 ? `<div class="feedback ${state.s1 ? 'correct' : 'wrong'}">${state.msg1}</div>` : ''}
+            ${state.hint1 ? `<div style="font-size:.8rem;color:#5c4d26;margin-top:4px">? ${m3Esc(s1.guiding_question_ru)}</div>` : ''}
+            ${state.msg1 ? `<div class="feedback ${state.s1 ? 'correct' : 'wrong'}">${m3Esc(state.msg1)}</div>` : ''}
           </div>
         </div>
         <div class="step-panel">
           <div class="step-num">Шаг 2 · Объяснить связь</div>
           <div class="step-content">
             <div class="options">
-              ${task.relationOpts.map(o => `<button class="opt-btn m3-s2-btn" data-k="${o.key}">${o.label}</button>`).join('')}
+              ${s2.options.map(o => `<button class="opt-btn m3-s2-btn" data-k="${m3Esc(o.key)}">${m3Esc(o.label_ru)}</button>`).join('')}
             </div>
-            ${state.msg2 ? `<div class="feedback ${state.s2 ? 'correct' : 'wrong'}">${state.msg2}</div>` : ''}
+            ${state.hint2 ? `<div style="font-size:.8rem;color:#5c4d26;margin-top:4px">? ${m3Esc(s2.guiding_question_ru)}</div>` : ''}
+            ${state.msg2 ? `<div class="feedback ${state.s2 ? 'correct' : 'wrong'}">${m3Esc(state.msg2)}</div>` : ''}
           </div>
         </div>
         <div class="step-panel">
-          <div class="step-num">Шаг 3 · Собрать виграху</div>
+          <div class="step-num">Шаг 3 · Собрать виграху${task.compound_class === 'bahuvrihi' ? ' <span style="font-weight:400;color:#64748b">(норма: краткая yasya)</span>' : ''}</div>
           <div class="step-content">
-            <div style="margin:6px 0;font-style:italic;min-height:24px">${chosenTokens.length ? chosenTokens.join(' ') : 'Выберите словоформы…'}</div>
+            <div style="margin:6px 0;font-style:italic;min-height:24px">${state.chosenTokens.length ? state.chosenTokens.map(t => m3Esc(t)).join(' ') : 'Выберите словоформы…'}</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-              ${task.tokenBank.map(t => `<button class="mode-btn m3-tok" data-t="${t}">${t}</button>`).join('')}
+              ${s3.token_bank.map(t => `<button class="mode-btn m3-tok" data-t="${m3Esc(t)}">${m3Esc(t)}</button>`).join('')}
               <button class="btn-check" style="background:#888" id="m3-tok-reset">Сбросить</button>
               <button class="btn-check" id="m3-s3-btn">Проверить</button>
             </div>
-            ${state.msg3 ? `<div class="feedback ${state.s3 ? 'correct' : 'wrong'}">${state.msg3}</div>` : ''}
+            ${state.msg3 ? `<div class="feedback ${state.s3 ? 'correct' : 'wrong'}">${m3Esc(state.msg3)}</div>` : ''}
           </div>
         </div>
         <div class="step-panel">
           <div class="step-num">Шаг 4 · Класс и подтип</div>
           <div class="step-content">
-            <div class="options">
-              ${task.classOpts.map(c => `<button class="opt-btn m3-s4-btn" data-c="${c}">${c}</button>`).join('')}
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">
+              ${M3_CLASS_OPTIONS.map(c => `<button class="mode-btn m3-cls-btn ${state.selClass === c ? 'active' : ''}" data-c="${c}">${c}</button>`).join('')}
             </div>
-            ${state.msg4 ? `<div class="feedback ${state.s4 ? 'correct' : 'wrong'}">${state.msg4}</div>` : ''}
+            <div class="options">
+              ${Object.keys(M3_SUBTYPE_LABELS).map(k => `<button class="opt-btn m3-s4-btn" data-sub="${k}">${m3Esc(M3_SUBTYPE_LABELS[k])}</button>`).join('')}
+            </div>
+            ${state.hint4 ? `<div style="font-size:.8rem;color:#5c4d26;margin-top:4px">? ${m3Esc(s4.guiding_question_ru)}</div>` : ''}
+            ${state.msg4 ? `<div class="feedback ${state.s4 ? 'correct' : 'wrong'}">${m3Esc(state.msg4)}</div>` : ''}
           </div>
         </div>
-        ${(state.s1 && state.s2 && state.s3 && state.s4) ? `
+        <div class="m3-bar" style="margin-top:12px">
+          <button class="mode-btn" id="m3-prev-btn">← Назад</button>
+          <button class="mode-btn" id="m3-next-btn">Следующее →</button>
+          <button class="mode-btn" id="m3-reveal-btn">${state.revealFull ? 'Скрыть полный разбор' : 'Показать полный разбор'}</button>
+          <button class="mode-btn" id="m3-sci-btn">Научный комментарий</button>
+        </div>
+        ${(doneAll || state.revealFull) ? `
           <div class="answer-reveal">
-            <div class="canon">① rājñaḥ (род. ед. ч.) ② putraḥ (им. ед. ч.)</div>
-            <div class="trans">«сын царя» — все 4 шага выполнены.</div>
+            <div class="canon">${m3Esc(s3.vigraha_canonical)}${s3.vigraha_optional_pronoun ? ` <span style="opacity:.7">${m3Esc(s3.vigraha_optional_pronoun)}</span>` : ''} · <strong>${m3Esc(M3_SUBTYPE_LABELS[task.taxonomy_key])}</strong></div>
+            <div class="trans">«${m3Esc(task.full_analysis.translation_ru)}»</div>
           </div>` : ''}
+        ${sciHtml}
       </div>`;
 
+    wireChrome();
+    const s1In = document.getElementById('m3-s1-in');
+    if (s1In) s1In.oninput = () => { state.splitDraft = s1In.value; };
     document.getElementById('m3-s1-btn').onclick = () => {
-      const val = (document.getElementById('m3-s1-in').value || '').toLowerCase().replace(/\s+/g, '');
-      if (val.includes('rāja') && val.includes('putra')) {
-        state.s1 = true; state.msg1 = 'Верно: rāja- + putraḥ.';
+      state.splitDraft = s1In ? s1In.value : state.splitDraft;
+      if (m3CheckSplit(task, state.splitDraft)) {
+        state.s1 = true;
+        state.msg1 = `Верно: ${s1.expected.join(' + ')}.`;
       } else {
-        state.s1 = false; state.msg1 = 'Наводящий вопрос: где проходит граница между первым и вторым корнем?';
+        state.s1 = false; state.hint1 = true; state.helpLevel = 'guiding_question';
+        state.msg1 = `Наводящий вопрос: ${s1.guiding_question_ru}`;
+        m3ScheduleReview(srs, task.id, 'miss', '1_split', state.helpLevel); m3SaveSrs(srs);
       }
       paint();
     };
     area.querySelectorAll('.m3-s2-btn').forEach(b => b.onclick = () => {
-      if (b.dataset.k === task.relationExpected) {
-        state.s2 = true; state.msg2 = 'Верно: генитивное отношение («чей сын?»).';
+      if (b.dataset.k === s2.expected_key) {
+        state.s2 = true; state.msg2 = 'Верно: связь определена.';
       } else {
-        state.s2 = false; state.msg2 = 'Наводящий вопрос: на какой падежный вопрос отвечает rāja- по отношению к putraḥ?';
+        state.s2 = false; state.hint2 = true; state.helpLevel = 'guiding_question';
+        state.msg2 = `Наводящий вопрос: ${s2.guiding_question_ru}`;
+        m3ScheduleReview(srs, task.id, 'miss', '2_relation', state.helpLevel); m3SaveSrs(srs);
       }
       paint();
     });
     area.querySelectorAll('.m3-tok').forEach(b => b.onclick = () => {
-      chosenTokens.push(b.dataset.t);
-      const hint = task.distractorHint[b.dataset.t];
-      if (hint) state.msg3 = hint;
+      const tok = b.dataset.t;
+      state.chosenTokens.push(tok);
+      const hint = s3.distractor_feedback && s3.distractor_feedback[tok];
+      if (hint) { state.msg3 = hint; state.helpLevel = 'guiding_question'; }
       paint();
     });
-    document.getElementById('m3-tok-reset').onclick = () => { chosenTokens = []; state.msg3 = ''; state.s3 = false; paint(); };
+    document.getElementById('m3-tok-reset').onclick = () => { state.chosenTokens = []; state.msg3 = ''; state.s3 = false; paint(); };
     document.getElementById('m3-s3-btn').onclick = () => {
-      const ok = chosenTokens.length === 2 && chosenTokens[0] === task.vigrahaExpected[0] && chosenTokens[1] === task.vigrahaExpected[1];
+      const exp = s3.accepted_sequences[0];
+      const ok = state.chosenTokens.length === exp.length && exp.every((tok, i) => state.chosenTokens[i] === tok);
       state.s3 = ok;
-      state.msg3 = ok ? 'Верно: rājñaḥ putraḥ.' : 'Проверьте падеж первого и второго слова.';
+      if (ok) {
+        state.msg3 = `Верно: ${s3.vigraha_canonical}.`;
+      } else {
+        state.helpLevel = 'guiding_question';
+        state.msg3 = 'Проверьте порядок и падеж выбранных словоформ.';
+        m3ScheduleReview(srs, task.id, 'miss', '3_vigraha', state.helpLevel); m3SaveSrs(srs);
+      }
       paint();
     };
+    area.querySelectorAll('.m3-cls-btn').forEach(b => b.onclick = () => { state.selClass = b.dataset.c; paint(); });
     area.querySelectorAll('.m3-s4-btn').forEach(b => b.onclick = () => {
-      if (b.dataset.c === task.classExpected) {
-        state.s4 = true; state.msg4 = 'Верно: tatpuruṣa · ṣaṣṭhī.';
+      const ok = b.dataset.sub === task.taxonomy_key;
+      state.s4 = ok;
+      if (ok) {
+        state.selClass = task.compound_class;
+        state.msg4 = `Верно: ${M3_SUBTYPE_LABELS[task.taxonomy_key]}.`;
+        if (state.s1 && state.s2 && state.s3) {
+          m3ScheduleReview(srs, task.id, role === 'next_day_review' ? 'week' : 'next_day', '4_classify', state.helpLevel);
+          m3SaveSrs(srs);
+        }
       } else {
-        state.s4 = false; state.msg4 = 'Наводящий вопрос: какой падеж стоит в первом слове собранной виграхи?';
+        state.hint4 = true; state.helpLevel = 'guiding_question';
+        state.msg4 = `Наводящий вопрос: ${s4.guiding_question_ru}`;
+        m3ScheduleReview(srs, task.id, 'miss', '4_classify', state.helpLevel); m3SaveSrs(srs);
       }
       paint();
     });
+    document.getElementById('m3-prev-btn').onclick = () => { idx -= 1; state = freshState(); paint(); };
+    document.getElementById('m3-next-btn').onclick = () => { idx += 1; state = freshState(); paint(); };
+    document.getElementById('m3-reveal-btn').onclick = () => {
+      state.revealFull = !state.revealFull;
+      if (state.revealFull) state.helpLevel = 'full_reveal';
+      paint();
+    };
+    document.getElementById('m3-sci-btn').onclick = () => { state.showSci = !state.showSci; paint(); };
   }
+
+  function wireChrome() {
+    area.querySelectorAll('[data-m3-role]').forEach(b => b.onclick = () => {
+      role = b.dataset.m3Role; idx = 0; state = freshState(); paint();
+    });
+    area.querySelectorAll('[data-m3-sub]').forEach(b => b.onclick = () => {
+      subtype = b.dataset.m3Sub; idx = 0; state = freshState(); paint();
+    });
+    const scrBtn = document.getElementById('m3-script-btn');
+    if (scrBtn) scrBtn.onclick = () => { script = script === 'iast' ? 'devan' : 'iast'; paint(); };
+    const rstBtn = document.getElementById('m3-srs-reset');
+    if (rstBtn) rstBtn.onclick = () => { srs = { log: [], due: {} }; m3SaveSrs(srs); state = freshState(); paint(); };
+  }
+
   paint();
 }
+renderM3();
 </script>
 </body>
 </html>

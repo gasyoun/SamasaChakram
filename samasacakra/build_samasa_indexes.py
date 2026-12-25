@@ -33,6 +33,7 @@ Stdlib only; Python 3.11+: rerun with `python samasacakra/build_samasa_indexes.p
 import html
 import json
 import os
+from topnav import TOPNAV_CSS, render_topnav
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -398,9 +399,11 @@ def render(model):
     w('footer { max-width:1500px; margin:0 auto; padding:6px 16px 26px;'
       ' color:var(--ink2); font-size:.8rem; }')
     w('footer code { overflow-wrap:anywhere; }')
+    w(TOPNAV_CSS)
     w('</style>')
     w('</head>')
     w('<body>')
+    w(render_topnav('', 'indexes'))
     w('<header>')
     w('<h1>samāsa — указатели: классификация и материалы</h1>')
     n_leaves = model["n_leaves"]

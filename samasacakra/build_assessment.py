@@ -19,6 +19,7 @@ check_assessment.py re-renders both in memory and refuses a byte drift.
 import json
 import os
 import sys
+from topnav import TOPNAV_CSS, render_topnav
 
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -66,7 +67,8 @@ def head(title):
     return (
         "<!doctype html>\n<html lang=\"ru\">\n<head>\n<meta charset=\"utf-8\">\n"
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
-        f"<title>{esc(title)}</title>\n<style>{CSS}{EXTRA_CSS}</style>\n</head>\n<body>\n"
+        f"<title>{esc(title)}</title>\n<style>{CSS}{EXTRA_CSS}{TOPNAV_CSS}</style>\n</head>\n<body>\n"
+        f"{render_topnav('../', 'ocenka')}\n"
         "<nav class=\"crumb\"><a href=\"../index.html\">← колесо</a>"
         " · <a href=\"../uroki/index.html\">пять уроков</a>"
         " · <a href=\"../samasa-indexes.html\">указатели</a>"

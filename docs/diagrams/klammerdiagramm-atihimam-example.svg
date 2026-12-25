@@ -1,0 +1,33 @@
+<svg viewBox="0 0 266 290" xmlns="http://www.w3.org/2000/svg" role="img" font-family="'Klammer Serif', 'Charis SIL', Charis, 'Gentium Plus', Georgia, serif">
+<title>Klammerdiagramm — atihimam</title>
+<desc>Exact-word Klammerdiagramm for atihimam (himasya atyayaḥ, 'конец мороза') — avyayībhāva (atyaya) (Month-2 Atlas batch M2-B1). Analysis source: leitan/leitan-samasa-konspekt-export-15-07-2026.txt L756 and samasacakra-taxonomy.json leaf atyaya.</desc>
+<defs>
+<pattern id="hatch" width="5.5" height="5.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5.5" stroke="currentColor" stroke-width="0.8"/></pattern>
+</defs>
+<path d="M35 52 C 69 54 89 70 95 96" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2.5 4.5"/>
+<path d="M155 52 C 121 54 101 70 95 96" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2.5 4.5"/>
+<text x="40" y="59" font-size="21" text-anchor="middle" fill="currentColor">I часть</text>
+<text x="186" y="59" font-size="21" text-anchor="middle" fill="currentColor">II часть</text>
+<text y="126" font-size="39" fill="currentColor">
+<tspan x="44.0">ati-</tspan>
+<tspan x="101.4">himam</tspan>
+</text>
+<rect x="48" y="162" width="37" height="84" fill="url(#hatch)"/>
+<rect x="85" y="198" width="20" height="48" fill="url(#hatch)"/>
+<path d="M48 146 L44 157 L52 157 Z" fill="currentColor"/>
+<path d="M85 146 L80 157 L89 157 Z" fill="currentColor"/>
+<line x1="48" y1="155" x2="48" y2="246" stroke="currentColor" stroke-width="1.3"/>
+<line x1="85" y1="155" x2="85" y2="198" stroke="currentColor" stroke-width="1.3"/>
+<line x1="85" y1="198" x2="105" y2="198" stroke="currentColor" stroke-width="1.3"/>
+<line x1="48" y1="246" x2="105" y2="246" stroke="currentColor" stroke-width="1.3"/>
+<line x1="105" y1="198" x2="105" y2="246" stroke="currentColor" stroke-width="1.3"/>
+<rect x="116" y="162" width="92" height="36" fill="url(#hatch)"/>
+<rect x="139" y="198" width="69" height="48" fill="url(#hatch)"/>
+<path d="M116 146 L111 157 L120 157 Z" fill="currentColor"/>
+<path d="M208 146 L203 157 L212 157 Z" fill="currentColor"/>
+<line x1="116" y1="155" x2="116" y2="198" stroke="currentColor" stroke-width="1.3"/>
+<line x1="208" y1="155" x2="208" y2="246" stroke="currentColor" stroke-width="1.3"/>
+<line x1="139" y1="198" x2="139" y2="246" stroke="currentColor" stroke-width="1.3"/>
+<line x1="139" y1="246" x2="208" y2="246" stroke="currentColor" stroke-width="1.3"/>
+<text x="122" y="231" font-size="26" text-anchor="middle" fill="currentColor">A</text>
+</svg>

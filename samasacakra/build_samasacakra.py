@@ -9,6 +9,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from scripts._sanskrit_util import iast_to_devanagari as _iast_to_deva
+from topnav import TOPNAV_CSS, render_topnav
 
 
 def _has_cyr(t):
@@ -55,7 +56,7 @@ def load_diagram(fname):
         return fh.read()
 
 
-def atlas_pilot_payload(config, pack, meta, diagram_for):
+def atlas_pilot_payload(config, pack, meta, diagram_for, inline_diagrams=True):
     """Bind editorial comparisons to MG-approved teaching-pack records, never citations."""
     entries = config.get("comparisons")
     if entries is None:
@@ -133,10 +134,14 @@ def atlas_pilot_payload(config, pack, meta, diagram_for):
             "id": lid, "name": card["name"], "class": card["class"],
             "surface": surface, "surface_deva": surface_deva,
             "vigraha": vigraha, "vigraha_deva": card["vigraha_d"],
-            "translation": card["ru"], "diagram": plate,
+            "translation": card["ru"],
             "restored": restored, "restored_deva": restored_deva,
             "source": f"https://github.com/gasyoun/SamasaChakram/blob/{revision}/teaching-pack/EXAMPLE_PACK.md#L{line}",
         }
+        if inline_diagrams:
+            built["diagram"] = plate
+        else:
+            built["diagram_src"] = f"diagrams/{diagram}"
         if source_expansion:
             built["source_expansion"] = source_expansion
             built["expansion_note"] = expansion_note
@@ -444,6 +449,7 @@ for c in classes:
                 }
                 if exp_info else None
             )
+            leaf_diags = [leaf["diagram"]] if isinstance(leaf.get("diagram"), str) else leaf.get("diagram", [])
             meta[lid] = {"kind": "leaf", "name": leaf["term"], "class": c["name"], "cid": c["id"],
                          "family": fname, "pradhana": c["pradhana"],
                          "structure": leaf.get("structure", c["structure"]),
@@ -460,7 +466,8 @@ for c in classes:
                          "lesson": ({"title": lz["title"], "href": f'{PAGES}uroki/{lz["slug"]}.html'}
                                     if lz else None),
                          "route": leaf.get("route"),
-                         "diagram": "".join(f'<div class="dwrap">{load_diagram(dg)}</div>' for dg in ([leaf["diagram"]] if isinstance(leaf.get("diagram"), str) else leaf.get("diagram", [])))}
+                         "diagram_files": leaf_diags,
+                         "diagram": "".join(f'<div class="dwrap">{load_diagram(dg)}</div>' for dg in leaf_diags)}
             al += UNIT
         af += span_f
     a += span_c
@@ -496,9 +503,11 @@ with open(os.path.join(HERE, "atlas_comparisons.json"), encoding="utf-8") as fh:
     atlas_config = json.load(fh)
 with open(os.path.join(HERE, "..", "teaching-pack", "example_pack_manifest.json"), encoding="utf-8") as fh:
     atlas_pack = json.load(fh)
-atlas = atlas_pilot_payload(atlas_config, atlas_pack, meta, load_diagram)
+atlas = atlas_pilot_payload(atlas_config, atlas_pack, meta, load_diagram, inline_diagrams=True)
+atlas_pages = atlas_pilot_payload(atlas_config, atlas_pack, meta, load_diagram, inline_diagrams=False)
 # JSON is embedded in <script>; do not let a literal markup delimiter break out.
 atlas_json = json.dumps(atlas, ensure_ascii=False).replace("<", r"\u003c")
+atlas_pages_json = json.dumps(atlas_pages, ensure_ascii=False).replace("<", r"\u003c")
 
 STYLE_LIGHT = """
 .seg { stroke: var(--surface); stroke-width: 2; cursor: pointer; }
@@ -603,7 +612,10 @@ body.deva svg text.l-deva { display:block; }
 #panel .rule,#panel .note { font-size:.85rem; color:var(--ink2); border-top:1px dashed var(--line);
   margin-top:12px; padding-top:8px; overflow-wrap:anywhere; }
 #panel .diagram { margin:12px 0 0; padding-top:10px; border-top:1px dashed var(--line); color:var(--ink); }
-#panel .diagram svg { width:100%; height:auto; display:block; }
+#panel .diagram svg, #panel .diagram img.kd-plate, .atlas-pair img.kd-plate { width:100%; height:auto; display:block; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .kd-plate { filter:invert(0.92); } }
+:root[data-theme=dark] .kd-plate { filter:invert(0.92); }
+@media print { .kd-plate { filter:none !important; } }
 #panel .dwrap + .dwrap { margin-top:10px; border-top:1px dotted var(--line); padding-top:10px; }
 #panel .diagram figcaption { font-size:.78rem; color:var(--ink2); margin-top:6px; text-align:center; }
 #panel .glink { font-size:.85rem; margin-top:10px; }
@@ -927,12 +939,61 @@ function openCard(rawId, seg) {
   if (m.route) links.push(`<a href="${m.route.href}">${m.route.title}</a>`);
   if (m.kind === 'leaf') links.push(`<a href="${GAL}" target="_blank" rel="noopener">Галерея разобранных композитов</a>`);
   if (links.length) h += `<div class="glink">${links.join(' · ')}</div>`;
-  if (m.diagram) h += `<figure class="diagram">${m.diagram}<figcaption>Klammerdiagramm — скобочная схема (композит с этой конструкцией из галереи)</figcaption></figure>`;
+  if (m.diagram) {
+    h += `<figure class="diagram">${m.diagram}<figcaption>Klammerdiagramm — скобочная схема (композит с этой конструкцией из галереи)</figcaption></figure>`;
+  } else if (m.diagram_files && m.diagram_files.length) {
+    const plates = m.diagram_files.map(fn =>
+      `<div class="dwrap"><img class="kd-plate" data-kd-src="diagrams/${escWheel(fn)}" src="diagrams/${escWheel(fn)}" alt="Klammerdiagramm — ${escWheel(m.ex || m.name)}" loading="lazy" decoding="async"></div>`
+    ).join('');
+    h += `<figure class="diagram">${plates}<figcaption>Klammerdiagramm — скобочная схема (композит с этой конструкцией из галереи)</figcaption></figure>`;
+  }
   h += `<div class="meta">Ссылка на карточку: <code>#k=${escWheel(rawId)}</code>${rawId !== id ? ' → ' + escWheel(id) : ''}</div>`;
   panel.innerHTML = h;
+  hydratePlates(panel);
   updateRouteEntries(id, m);
   mountAtlas(id);
   return true;
+}
+const SVG_CACHE = new Map();
+let kdSeq = 0;
+function hydratePlates(scope) {
+  if (!/^https?:$/.test(location.protocol) || typeof fetch !== 'function' || typeof DOMParser !== 'function') return;
+  scope.querySelectorAll('img.kd-plate[data-kd-src]').forEach(img => {
+    const src = img.getAttribute('data-kd-src');
+    if (!src) return;
+    let p = SVG_CACHE.get(src);
+    if (!p) {
+      p = fetch(src).then(r => (r.ok ? r.text() : '')).catch(() => '');
+      SVG_CACHE.set(src, p);
+    }
+    p.then(text => {
+      if (!text || !img.parentNode) return;
+      const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
+      const root = doc.documentElement;
+      if (!root || root.nodeName.toLowerCase() !== 'svg') return;
+      root.querySelectorAll('script,foreignObject').forEach(n => n.remove());
+      root.querySelectorAll('*').forEach(el => {
+        for (const attr of Array.from(el.attributes)) {
+          if (/^on/i.test(attr.name)) el.removeAttribute(attr.name);
+        }
+      });
+      const prefix = 'kd-' + (++kdSeq) + '-';
+      const ids = [];
+      root.querySelectorAll('[id]').forEach(el => { ids.push(el.id); el.id = prefix + el.id; });
+      if (ids.length) {
+        root.querySelectorAll('*').forEach(el => {
+          for (const attr of Array.from(el.attributes)) {
+            if (attr.value.includes('url(#')) {
+              let v = attr.value;
+              ids.forEach(oid => { v = v.split('url(#' + oid + ')').join('url(#' + prefix + oid + ')'); });
+              el.setAttribute(attr.name, v);
+            }
+          }
+        });
+      }
+      if (img.parentNode) img.parentNode.replaceChild(document.importNode(root, true), img);
+    });
+  });
 }
 function atlasElement(tag, content, className) {
   const el = document.createElement(tag);
@@ -967,7 +1028,18 @@ function atlasPair(left, right) {
   }
   row(card => {
     const plate = atlasElement('div');
-    plate.innerHTML = card.diagram; // the exact local SVG, isolated IDs at build time
+    if (card.diagram) {
+      plate.innerHTML = card.diagram; // the exact local SVG, isolated IDs at build time
+    } else if (card.diagram_src) {
+      const img = document.createElement('img');
+      img.className = 'kd-plate';
+      img.src = card.diagram_src;
+      img.setAttribute('data-kd-src', card.diagram_src);
+      img.alt = 'Klammerdiagramm — ' + card.surface;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      plate.append(img);
+    }
     return plate;
   });
   row(card => atlasScripts(card.surface, card.surface_deva));
@@ -1034,6 +1106,7 @@ function mountAtlas(id) {
         nodes.push(jump);
       }
       result.replaceChildren(...nodes);
+      hydratePlates(result);
       status.textContent = 'Показано сравнение: ' + card.name + '.';
     });
     buttons.push(b); options.append(b);
@@ -1151,8 +1224,8 @@ route();  // initial deep-link dispatch: LAST, after every control above is boun
 BANDLEGEND = "".join(
     f'<span><i data-band="{b["id"]}"></i>{b["label"].replace("<", "&lt;")}</span>'
     for b in FREQ["bands"])
-html = (html.replace("__GAL__", GALLERY_URL).replace("__META__", meta_json)
-        .replace("__ATLAS__", atlas_json).replace("__ATLAS_ANCHOR__", atlas["default_anchor"])
+html = (html.replace("__GAL__", GALLERY_URL)
+        .replace("__ATLAS_ANCHOR__", atlas["default_anchor"])
         .replace("__ATLAS_COUNT__", str(len(atlas["comparisons"])))
         .replace("__SVG__", svg_inline).replace("__ALIAS__", json.dumps(ALIAS, ensure_ascii=False))
         .replace("__BANDNOTE__", FREQ["band_note"]).replace("__BANDLEGEND__", BANDLEGEND))
@@ -1168,23 +1241,14 @@ FONTFACES_STATIC = (
     "@font-face { font-family: 'Klammer Serif'; font-style: italic; font-display: swap; src: url(fonts/charis-klammer-italic-subset.woff2) format('woff2'); }\n"
     "@font-face { font-family: 'Klammer Deva'; font-display: swap; src: url(fonts/noto-deva-klammer-subset.woff2) format('woff2'); }"
 )
-TOPNAV_PAGES = (
-    '<nav class="topnav" aria-label="Разделы SamasaChakram">'
-    '<a href="./" aria-current="page">Колесо</a>'
-    '<a href="drumam/">Дерево</a>'
-    '<a href="drumam/samasa_trainer.html">Тренажёр</a>'
-    '<a href="didactics-proto/">Прототип Core 8</a>'
-    '<a href="konspekt/">Конспект</a>'
-    '<a href="paragrafy/">Параграфы</a>'
-    '<a href="samasa-indexes.html">Индексы</a>'
-    '<a href="chastotnosti/">Частоты</a>'
-    '<a href="ocenka/">Оценка</a>'
-    '</nav>'
-)
+TOPNAV_PAGES = render_topnav("", "wheel")
 # The wheel in the repo keeps the canonical absolute Pages href and inlined fonts
 # so single-file local previews stay self-contained; the Pages copy below serves
-# static woff2 fonts from docs/fonts/ and sibling-relative nav links.
+# static woff2 fonts from docs/fonts/, lazy SVG plates from docs/diagrams/, and
+# sibling-relative nav links.
 wheel_html = (html.replace("__FONTFACES__", FONTFACES_INLINE)
+              .replace("__META__", meta_json)
+              .replace("__ATLAS__", atlas_json)
               .replace("__TOPNAV__", "")
               .replace("__INDEXHREF__", PAGES + "samasa-indexes.html")
               .replace("__PARAHREF__", PAGES + "paragrafy/")
@@ -1208,7 +1272,20 @@ docs_fonts = os.path.join(docs, "fonts")
 os.makedirs(docs_fonts, exist_ok=True)
 for font_src in (WOFF2, WOFF2_ITA, WOFF2_DEVA):
     shutil.copy2(font_src, os.path.join(docs_fonts, os.path.basename(font_src)))
+docs_diagrams = os.path.join(docs, "diagrams")
+os.makedirs(docs_diagrams, exist_ok=True)
+meta_pages = {}
+for _mid, _mrow in meta.items():
+    _copy = dict(_mrow)
+    if _copy.get("diagram_files"):
+        for _fn in _copy["diagram_files"]:
+            shutil.copy2(os.path.join(HERE, "..", "klammerdiagramm", _fn), os.path.join(docs_diagrams, _fn))
+        _copy["diagram"] = ""
+    meta_pages[_mid] = _copy
+meta_pages_json = json.dumps(meta_pages, ensure_ascii=False).replace("<", r"\u003c")
 pages_html = (html.replace("__FONTFACES__", FONTFACES_STATIC)
+              .replace("__META__", meta_pages_json)
+              .replace("__ATLAS__", atlas_pages_json)
               .replace("__TOPNAV__", TOPNAV_PAGES)
               .replace("__INDEXHREF__", "samasa-indexes.html")
               .replace("__PARAHREF__", "paragrafy/")

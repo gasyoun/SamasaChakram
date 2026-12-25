@@ -41,6 +41,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "samasacakra"))
+from topnav import TOPNAV_CSS, render_topnav
 DATA = ROOT / "docs" / "route" / "h8620_route_data.json"
 PAGE = ROOT / "docs" / "route" / "index.html"
 WHEEL = ROOT / "docs" / "index.html"
@@ -471,7 +473,8 @@ def render(d: dict) -> str:
       "details.check .ans,details.check .open{border:0;border-radius:0}\n"
       ".diagram{margin:.8rem 0;background:#fff;border:1px solid var(--line);border-radius:6px;padding:.6rem}\n"
       ".diagram svg{display:block;max-width:100%;height:auto;margin:0 auto}\n"
-      ".diagram figcaption{font-size:.85rem;color:var(--mut);margin-top:.4rem}\n</style>\n</head>\n<body>")
+      ".diagram figcaption{font-size:.85rem;color:var(--mut);margin-top:.4rem}\n"
+      + TOPNAV_CSS + "\n</style>\n</head>\n<body>\n" + render_topnav("../", ""))
     a(f"<h1>{esc(d['title'])}</h1>")
     a(f'<p class="mut">Статический маршрут пилота H8620 · версия {esc(d["version"])} · '
       f'данные: <a href="h8620_route_data.json"><code>h8620_route_data.json</code></a> · '

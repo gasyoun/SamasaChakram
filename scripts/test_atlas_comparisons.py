@@ -44,23 +44,31 @@ class AtlasComparisonsTest(unittest.TestCase):
         return (ROOT / "klammerdiagramm" / name).read_text(encoding="utf-8")
 
     def test_both_public_entry_points_keep_the_same_atlas_and_quiz(self):
-        expected = self.build(self.config, self.pack, self.meta, self.read_diagram)
-        self.assertEqual(expected["stage"], "month2-complete")
-        self.assertEqual(len(expected["comparisons"]), 58)
-        self.assertEqual(len(expected["cards"]), 58)
-        self.assertEqual(sum(len(v) for v in expected["comparisons"].values()), 174)
-        default_anchor = expected["default_anchor"]
-        self.assertIn(default_anchor, expected["comparisons"])
-        for anchor_id, choices in expected["comparisons"].items():
-            keys = [anchor_id, *(item["id"] for item in choices)]
-            self.assertEqual(len(set(keys)), 4)
-            for key in keys:
-                self.assertIn(key, expected["cards"])
+        expected_inline = self.build(self.config, self.pack, self.meta, self.read_diagram, inline_diagrams=True)
+        expected_lazy = self.build(self.config, self.pack, self.meta, self.read_diagram, inline_diagrams=False)
+        for expected in (expected_inline, expected_lazy):
+            self.assertEqual(expected["stage"], "month2-complete")
+            self.assertEqual(len(expected["comparisons"]), 58)
+            self.assertEqual(len(expected["cards"]), 58)
+            self.assertEqual(sum(len(v) for v in expected["comparisons"].values()), 174)
+            default_anchor = expected["default_anchor"]
+            self.assertIn(default_anchor, expected["comparisons"])
+            for anchor_id, choices in expected["comparisons"].items():
+                keys = [anchor_id, *(item["id"] for item in choices)]
+                self.assertEqual(len(set(keys)), 4)
+                for key in keys:
+                    self.assertIn(key, expected["cards"])
+        # Self-contained wheel keeps inline SVGs; GitHub Pages copy lazy-loads docs/diagrams/*.svg.
+        self.assertEqual(json_declaration(self.pages[0], "STUDENT_ATLAS"), expected_inline)
+        self.assertEqual(json_declaration(self.pages[1], "STUDENT_ATLAS"), expected_lazy)
+        for card in expected_lazy["cards"].values():
+            self.assertNotIn("diagram", card)
+            self.assertTrue((ROOT / "docs" / card["diagram_src"]).is_file(), card["diagram_src"])
+        default_anchor = expected_inline["default_anchor"]
         for page in self.pages:
-            self.assertEqual(json_declaration(page, "STUDENT_ATLAS"), expected)
             self.assertEqual(len([row for row in json_declaration(page, "META").values()
                                   if row["kind"] == "leaf"]), 58)
-            for key in expected["cards"]:
+            for key in expected_inline["cards"]:
                 self.assertIn(f'data-id="{key}"', page)
             self.assertIn(f'href="#k={default_anchor}" id="atlas-entry"', page)
             self.assertIn('id="quizbtn"', page)
@@ -71,7 +79,10 @@ class AtlasComparisonsTest(unittest.TestCase):
         for page in self.pages:
             raw = re.search(r"const META = (\{.*?\});\nconst GAL", page, re.DOTALL)
             self.assertIsNotNone(raw)
-            self.assertEqual(json.loads(raw.group(1)), self.meta)
+            parsed = json.loads(raw.group(1))
+            self.assertEqual(set(parsed), set(self.meta))
+            if page is self.pages[0]:
+                self.assertEqual(parsed, self.meta)
 
     def test_only_own_diagrams_unique_svg_ids_and_editorial_restoration(self):
         result = self.build(self.config, self.pack, self.meta, self.read_diagram)

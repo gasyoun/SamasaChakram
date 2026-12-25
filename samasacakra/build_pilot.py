@@ -21,6 +21,7 @@ import json
 import os
 import re
 import sys
+from topnav import TOPNAV_CSS, render_topnav
 
 sys.stdout.reconfigure(encoding="utf-8")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -160,7 +161,7 @@ color:var(--ink2);font-size:.82rem}
 """
 
 
-def head(title, extra=""):
+def head(title, extra="", active=""):
     return f"""<!doctype html>
 <html lang="ru">
 <head>
@@ -168,9 +169,10 @@ def head(title, extra=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="Пилот SamasaChakram: пять сквозных уроков по санскритским композитам и веб-указатель параграфов конспекта Э. З. Лейтана.">
-<style>{CSS}</style>
+<style>{CSS}{TOPNAV_CSS}</style>
 {extra}</head>
 <body>
+{render_topnav("../", active)}
 <main>
 <nav>
   <a id="nav-wheel" href="../">← колесо (подтипы)</a>
@@ -322,7 +324,7 @@ def build_index():
         ensure_ascii=False,
     ).replace("<", r"\u003c")
 
-    html_out = head("Указатель параграфов — конспект Э. З. Лейтана") + f"""
+    html_out = head("Указатель параграфов — конспект Э. З. Лейтана", active="paragrafy") + f"""
 <h1>Указатель параграфов</h1>
 <p class="sub">Конспект Э. З. Лейтана, «Сложные слова в санскрите» — {total} параграфов.
 У каждого § постоянный якорь, связь с подтипом колеса и индексом, ссылка на полный текст конспекта,

@@ -1,0 +1,367 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "equivalentProperty": "cr:equivalentProperty",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileObject": "cr:fileObject",
+    "fileProperty": "cr:fileProperty",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "samplingRate": "cr:samplingRate",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "SamasaChakram",
+  "description": "Pedagogical framework, 58-leaf Sanskrit compound (samāsa) taxonomy, frozen cross-genre evaluation slices, and diagnostic probe snapshots for compound segmentation and typing. Canary: SAMASACHAKRAM_CANARY_2026_12_25:7f4c9a2e-3b1d-4e8a-9c5f-a1b2c3d4e5f6",
+  "url": "https://github.com/gasyoun/SamasaChakram",
+  "version": "2.1.0",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "datePublished": "2026-12-25",
+  "citeAs": "@misc{gasuns-2026-samasachakram, author = {Gasūns, Mārcis}, title = {SamasaChakram: A Fail-Closed Pedagogical Framework and Empirical Diagnostic Suite for Sanskrit Compound Analysis}, year = {2026}, howpublished = {\\url{https://github.com/gasyoun/SamasaChakram}}}",
+  "creator": {
+    "@type": "sc:Person",
+    "name": "Mārcis Gasūns",
+    "url": "https://github.com/gasyoun"
+  },
+  "keywords": [
+    "Sanskrit",
+    "samasa",
+    "compound analysis",
+    "pedagogy",
+    "computational linguistics",
+    "digital humanities"
+  ],
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "samasacakra-taxonomy",
+      "name": "samasacakra-taxonomy.json",
+      "description": "4-class / 9-family / 58-leaf Sanskrit compound (samāsa) taxonomy anchored to E. Z. Leitan.",
+      "contentUrl": "https://raw.githubusercontent.com/gasyoun/SamasaChakram/main/samasacakra/samasacakra-taxonomy.json",
+      "encodingFormat": "application/json",
+      "sha256": "04f756b014b46b6d6d437296f663d6bc1266580c70fdfea26237f5f798ea60d1",
+      "contentSize": "22439"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "pilot-data",
+      "name": "pilot_data.json",
+      "description": "5-lesson reading pilot, 2 legacy aliases, and 10 ADR 0002/0003 frequency entries.",
+      "contentUrl": "https://raw.githubusercontent.com/gasyoun/SamasaChakram/main/samasacakra/pilot_data.json",
+      "encodingFormat": "application/json",
+      "sha256": "c0aedb9200a4e7208e171ecb090966e2c36ef46c5c8f66ca4586875e997e5919",
+      "contentSize": "50781"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "assessment-data",
+      "name": "assessment_data.json",
+      "description": "4-item assessed learner pilot with 2-skill rubric and 3 readiness gates.",
+      "contentUrl": "https://raw.githubusercontent.com/gasyoun/SamasaChakram/main/samasacakra/assessment_data.json",
+      "encodingFormat": "application/json",
+      "sha256": "01222b8181f3047d8c39c2df1314192b72d9dc0505968fd47b3ea2aa39b4d8fe",
+      "contentSize": "24510"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "corpus-population",
+      "name": "corpus_population.json",
+      "description": "Offline summary of proper-name compound population (Kompozity names.csv, CC BY-SA 4.0).",
+      "contentUrl": "https://raw.githubusercontent.com/gasyoun/SamasaChakram/main/samasacakra/corpus_population.json",
+      "encodingFormat": "application/json",
+      "sha256": "c7c289a20810450850152968db63e599fee17a67ffe4e7c8bedf8e12fc9c02cd",
+      "contentSize": "1445"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "sc-h2-frozen-gold",
+      "name": "sc_h2_frozen_gold.tsv",
+      "description": "Frozen N=100 stratified cross-genre binary compound gold (53 TP/KD, 47 BV; seed 20261215).",
+      "contentUrl": "https://raw.githubusercontent.com/gasyoun/SamasaChakram/main/samasacakra/top1000/data/sc_h2_frozen_gold.tsv",
+      "encodingFormat": "text/tab-separated-values",
+      "sha256": "d5913365b5f8f7e626f97ec501de29d7a0401f83c2d692f32b7bd4a587aa8b8d",
+      "contentSize": "14136"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "sc-h7-dcs-sandhi-bench",
+      "name": "sc_h7_dcs_sandhi_bench.tsv",
+      "description": "Frozen N=200 pure sandhied DCS compound segmentation benchmark (MBh + Rām; seed 20261216).",
+      "contentUrl": "https://raw.githubusercontent.com/gasyoun/SamasaChakram/main/samasacakra/top1000/data/sc_h7_dcs_sandhi_bench.tsv",
+      "encodingFormat": "text/tab-separated-values",
+      "sha256": "e8a7944433e17464cf6066d38ff0125ee2d0f3e81ceb537f2f4f5bb49b8b7781",
+      "contentSize": "26627"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "sc-h7-dharmamitra-bare",
+      "name": "sc_h7_dharmamitra_snapshot.json",
+      "description": "Frozen 2026-12-16 bare-token DharmaMitra unsandhied API snapshot (N=200).",
+      "contentUrl": "https://raw.githubusercontent.com/gasyoun/SamasaChakram/main/samasacakra/top1000/data/sc_h7_dharmamitra_snapshot.json",
+      "encodingFormat": "application/json",
+      "sha256": "ae30ef22a83561712fbc276fe497c0d04ff9413e08561f092d6f82e4e6f00081",
+      "contentSize": "30296"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "sc-h7-dharmamitra-context",
+      "name": "sc_h7_dharmamitra_context_snapshot.json",
+      "description": "Frozen 2026-12-23 full-sentence DCS context DharmaMitra snapshot (chronbmm/sanskrit5-multitask, N=200).",
+      "contentUrl": "https://raw.githubusercontent.com/gasyoun/SamasaChakram/main/samasacakra/top1000/data/sc_h7_dharmamitra_context_snapshot.json",
+      "encodingFormat": "application/json",
+      "sha256": "c44d307ad2d8986a00bc843ab60ea1565189ab4fdb71b4253539812792d7b03e",
+      "contentSize": "116809"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "scharf-gold",
+      "name": "scharf_gold.tsv",
+      "description": "Cleared N=32 excerpt from Scharf (2003) Rāmopākhyāna glossary (pp. 38-59); rights receipt granted.",
+      "contentUrl": "https://raw.githubusercontent.com/gasyoun/SamasaChakram/main/samasacakra/top1000/data/scharf_gold.tsv",
+      "encodingFormat": "text/tab-separated-values",
+      "sha256": "68a00f367df61a52e511e9d7bb994e759de672289b13ee951a92c8c995aaabbb",
+      "contentSize": "8206"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "top1000-typed",
+      "name": "top1000_typed.tsv",
+      "description": "Legacy N=1000 DCS compound classifier outputs (mode=live; NOT human gold annotations).",
+      "contentUrl": "https://raw.githubusercontent.com/gasyoun/SamasaChakram/main/samasacakra/top1000/data/top1000_typed.tsv",
+      "encodingFormat": "text/tab-separated-values",
+      "sha256": "d34cfbd3ac1d9016d80ab9beef2f4b90405d5bb69ca22c8fa82889dc2e17dc09",
+      "contentSize": "226020"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "base-productivity",
+      "name": "base_productivity.tsv",
+      "description": "48,791 distinct-compound productivity rows across 99 bases (DCS CC BY 4.0 + MWderivations PD).",
+      "contentUrl": "https://raw.githubusercontent.com/gasyoun/SamasaChakram/main/samasacakra/top1000/data/base_productivity.tsv",
+      "encodingFormat": "text/tab-separated-values",
+      "sha256": "8324dd9bab2feeafa49fb1b49bb54ba8faae48e055446376b54f3b1f9430df30",
+      "contentSize": "4441567"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "probe-jev-1-13-0",
+      "name": "jev-subtype-choice-results.json",
+      "description": "H5278 58-way subtype choice probe outputs for jev-1.13.0 (N=18, human×model channel).",
+      "contentUrl": "https://raw.githubusercontent.com/gasyoun/SamasaChakram/main/samasacakra/jev-subtype-choice-results.json",
+      "encodingFormat": "application/json",
+      "sha256": "295d3e95647c55a1d36307aa3c33ccc955c465524a294d5309b1ee8e0189ba57",
+      "contentSize": "27755"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "probe-deepseek-flash",
+      "name": "sc_h6_deepseek_flash_results.json",
+      "description": "SC-H6 58-way subtype probe outputs for deepseek-flash (N=18, temp=0, prior OFF).",
+      "contentUrl": "https://raw.githubusercontent.com/gasyoun/SamasaChakram/main/samasacakra/sc_h6_deepseek_flash_results.json",
+      "encodingFormat": "application/json",
+      "sha256": "90499e48076001b7ddfaa73723c3142e3b4db90c2a2d4b3431ea39816c374ad3",
+      "contentSize": "9190"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "probe-qwen4-35b",
+      "name": "sc_h6_qwen4_35b_results.json",
+      "description": "SC-H6 58-way subtype probe outputs for qwen/qwen4-35b-a3b (N=18, temp=0, prior OFF).",
+      "contentUrl": "https://raw.githubusercontent.com/gasyoun/SamasaChakram/main/samasacakra/sc_h6_qwen4_35b_results.json",
+      "encodingFormat": "application/json",
+      "sha256": "23de69ddcf34675e879bc845c21cf190694eebafba40baf225249771d5c29664",
+      "contentSize": "7907"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "probe-nemotron-3-5",
+      "name": "sc_h6_nemotron_3_5_results.json",
+      "description": "SC-H6 58-way subtype probe outputs for nvidia/nemotron-3.5-lightning-30b-a3b (N=18, temp=0, prior OFF).",
+      "contentUrl": "https://raw.githubusercontent.com/gasyoun/SamasaChakram/main/samasacakra/sc_h6_nemotron_3_5_results.json",
+      "encodingFormat": "application/json",
+      "sha256": "a72074617f36d16ab91d17fbb16b7891f47116125f7edde89291303e86a144f3",
+      "contentSize": "8261"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "sc_h7_dcs_sandhi_bench_records",
+      "name": "sc_h7_dcs_sandhi_bench",
+      "description": "Frozen N=200 pure sandhied DCS compound segmentation benchmark.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "sc_h7/id",
+          "name": "id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sc-h7-dcs-sandhi-bench"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sc_h7/file",
+          "name": "file",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sc-h7-dcs-sandhi-bench"
+            },
+            "extract": {
+              "column": "file"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sc_h7/m_count",
+          "name": "m_count",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "sc-h7-dcs-sandhi-bench"
+            },
+            "extract": {
+              "column": "m_count"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sc_h7/surface",
+          "name": "surface",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sc-h7-dcs-sandhi-bench"
+            },
+            "extract": {
+              "column": "surface"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sc_h7/gold_members",
+          "name": "gold_members",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sc-h7-dcs-sandhi-bench"
+            },
+            "extract": {
+              "column": "gold_members"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "sc_h2_frozen_gold_records",
+      "name": "sc_h2_frozen_gold",
+      "description": "Frozen N=100 stratified cross-genre binary compound gold (TP/KD vs BV).",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "sc_h2/id",
+          "name": "id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sc-h2-frozen-gold"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sc_h2/source",
+          "name": "source",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sc-h2-frozen-gold"
+            },
+            "extract": {
+              "column": "source"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sc_h2/compound",
+          "name": "compound",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sc-h2-frozen-gold"
+            },
+            "extract": {
+              "column": "compound"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sc_h2/gold_class",
+          "name": "gold_class",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sc-h2-frozen-gold"
+            },
+            "extract": {
+              "column": "gold_class"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

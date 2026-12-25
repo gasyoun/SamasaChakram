@@ -80,6 +80,11 @@ Shipping/publishing gates and research metrics serve distinct roles and are neve
 7. **`SC-H7` DharmaMitra Full-Sentence Context & ID-Collision Fix (`PR #220`, `reports/SC_H7_DHARMAMITRA_CONTEXT_2026-12-23.md`, `N=200` frozen DCS sample):**
    - Keying `evaluate_bench()` by `(id, surface)` corrects bare-token `m >= 4` valid harm from `7/75 = 9.33%` to `3/74 = 4.05%` (`dharmamitra_valid` `all`, `N=169`: `F0.5 = 0.9528`, `Harm = 0.0414`).
    - Providing full DCS sentence context lifts valid API responses to `194/200 = 97.0%` (`191/200 = 95.5%` target-aligned). Paired `bare_e2e` → `context_e2e` (`N=200`): `Cov` `0.780 → 0.945`, `F0.5` `0.9241 → 0.9855`, `EM` `0.6550` (`131/200`) → `0.8650` (`173/200`), `FirstAcc` `0.7100 → 0.9100`, `Harm` `0.0350` (`7/200`) → `0.0050` (`1/200`, *sa-* granularity on `savṛṣṇibhojāndhakayodhamukhyā`).
+8. **ACL/ARR Power/MDE, Clustered SEs & Indic Script Signature (`25-12-2026`, `scripts/eval_acl_diagnostics.py`, `reports/ACL_UPLIFT_POWER_CLUSTER_FERTILITY_2026-12-25.md`):**
+   - **Metric signature (`sacrebleu`-style, Post 2018):** `norm=NFC(non_nfc=0)|script=IAST+SLP1+Deva|zwj=0|zwnj=0|virama=preserved|tok=cl100k_base+o200k_base|stats=wilson95+miller2024_cse+card2020_mde`.
+   - **Power / MDE (α=0.05, 80% power, Card et al. 2020):** `SC-H1` `N=18` (`Δp=0.309`, `|ρ|=0.632`), `SC-H6` non-TP `N=6` (`Δp=0.464`), `SC-H7` paired McNemar `N=200` EM (`Δp=0.103`, observed `+0.210`), `Sitting B` `N=20` learners (`d=0.644`; reference `N=34` for `d=0.488`).
+   - **Cluster-robust SEs (Miller 2024):** Drumam OOD `hinted` (`102/300`, `100` compound clusters): naive SE `0.0274` → compound-clustered SE `0.0047` (`DEFF=0.029`, cluster-boot CI `[0.3333, 0.3500]`). `SC-H7` file-clustered SEs (`160` files) track naive SEs (`DEFF=0.932–1.004`), replicating bare→context EM lift across `Mahābhārata` (`+0.2049`) and `Rāmāyaṇa` (`+0.2179`). `SC-H2` source-clustered BV share SE (`G=4`): `0.0502 → 0.0855` (`DEFF=2.904`).
+   - **Tokenization fertility (`sc_h7_200`):** `cl100k_base` Deva `17.255` tok/w vs SLP1 `8.135` (`2.121×`) & IAST `12.315` (`1.401×`); `o200k_base` Deva `8.325` tok/w vs IAST `8.765` (`0.950×`) & SLP1 `7.535` (`1.105×`); UTF-8 bytes/word Deva `44.970` vs SLP1 `16.320`.
 
 ## 6. Annotator Validity & Agreement Status (Shape 3)
 

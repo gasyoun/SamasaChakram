@@ -61,6 +61,19 @@ justification (comment on the alert itself):
 
 Verified after triage: `gh api repos/gasyoun/SamasaChakram/code-scanning/alerts?state=open` → `0`.
 
+### 2.3 `.test-manifest.json` missing the ACL diagnostics test (red gate on main after `#260`/`#266`)
+
+- **Finding:** after `#260` (`ad8a80c`) merged and `#266` (`a2145a3`) rolled out the
+  test-manifest gate, `python tools/test_manifest_gate.py --check` failed on
+  `main`: `UNREGISTERED test module not in .test-manifest.json:
+  scripts/test_eval_acl_diagnostics.py — run --bootstrap and review the new row`.
+- **Fix:** `python tools/test_manifest_gate.py --bootstrap` adds the reviewed
+  module `scripts/test_eval_acl_diagnostics.py` (`unreviewed`, 40 rows total;
+  it is the unit/parity test file for `scripts/eval_acl_diagnostics.py`) and
+  refreshes `generated_utc`.
+- **Evidence:** `python tools/test_manifest_gate.py --check` → `OK  40 test module(s), all registered`;
+  CI `test-manifest gate` → pass.
+
 ## 3. Accepted / documented (no repo change)
 
 - **`.pre-commit-config.yaml` never runs** (`core.hooksPath = .githooks`):
@@ -94,6 +107,7 @@ Verified after triage: `gh api repos/gasyoun/SamasaChakram/code-scanning/alerts?
 
 - `python scripts/run_all_checks.py` → **all 22 gates green** (Gate 1 `149 passed`).
 - `python scripts/check_example_pack.py` → `RESULT: PASS — 0 hard failures`.
+- `python tools/test_manifest_gate.py --check` → `OK  40 test module(s), all registered`.
 - `gh api repos/gasyoun/SamasaChakram/code-scanning/alerts?state=open` → `0`.
 - Committed plates: `git diff --stat` = 29 HTML plates (+1 line each),
   `scripts/check_example_pack.py`, `scripts/test_check_example_pack.py`, this

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_utc": "2026-12-25T17:17Z",
+  "generated_utc": "2026-12-25T17:29Z",
   "verdict": "tests",
   "discovery_globs": [
     "tests/**/test_*.py",
@@ -39,6 +39,7 @@
     "scripts/test_atlas_lexicon.py": "unreviewed",
     "scripts/test_attested_splits.py": "unreviewed",
     "scripts/test_check_example_pack.py": "unreviewed",
+    "scripts/test_eval_acl_diagnostics.py": "unreviewed",
     "scripts/test_eval_drumam_ood_hints.py": "unreviewed",
     "scripts/test_eval_iistart_reordering.py": "unreviewed",
     "scripts/test_eval_lexicon_density.py": "unreviewed",

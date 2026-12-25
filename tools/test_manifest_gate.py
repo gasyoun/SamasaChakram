@@ -47,10 +47,17 @@ SKIP_DIRS = {".git", ".hg", "node_modules", ".venv", "venv", "env", "build",
              "dist", "__pycache__", "_maintree_quarantine", "_stash_rescue"}
 
 
-def discover_tests(repo: Path) -> list[str]:
+def resolve_globs(manifest: dict | None) -> tuple[str, ...]:
+    """Per-repo `discovery_globs` from the manifest, or the estate default."""
+    if manifest and manifest.get("discovery_globs"):
+        return tuple(manifest["discovery_globs"])
+    return DISCOVERY_GLOBS
+
+
+def discover_tests(repo: Path, globs: tuple[str, ...] = DISCOVERY_GLOBS) -> list[str]:
     """Every test module on disk, repo-relative, POSIX separators, sorted."""
     found: set[str] = set()
-    for pattern in DISCOVERY_GLOBS:
+    for pattern in globs:
         for path in repo.glob(pattern):
             if not path.is_file() or path.name == "conftest.py":
                 continue
@@ -80,6 +87,12 @@ def load_manifest(repo: Path) -> tuple[dict | None, str]:
     tests = data.get("tests", {})
     if not isinstance(tests, dict):
         return None, f"{MANIFEST_NAME} 'tests' is not an object"
+    if "discovery_globs" in data:
+        globs = data["discovery_globs"]
+        if (not isinstance(globs, list) or not globs
+                or not all(isinstance(g, str) and g.strip() for g in globs)):
+            return None, (f"{MANIFEST_NAME} 'discovery_globs' must be a non-empty "
+                          "list of non-empty strings")
     if verdict == "no-tests" and not str(data.get("why", "")).strip():
         return None, f"{MANIFEST_NAME} verdict no-tests without a 'why' reason"
     return data, ""
@@ -87,10 +100,10 @@ def load_manifest(repo: Path) -> tuple[dict | None, str]:
 
 def check(repo: Path) -> tuple[int, list[str]]:
     """(exit_code, messages)."""
-    on_disk = discover_tests(repo)
     manifest, error = load_manifest(repo)
     if manifest is None:
         return 2, [f"CANNOT JUDGE: {error}"]
+    on_disk = discover_tests(repo, resolve_globs(manifest))
     listed = {str(k).replace("\\", "/"): v for k, v in manifest.get("tests", {}).items()}
     verdict = manifest.get("verdict", "tests")
 
@@ -115,8 +128,8 @@ def check(repo: Path) -> tuple[int, list[str]]:
     return 0, [f"OK  {len(on_disk)} test module(s), all registered"]
 
 
-def bootstrap(repo: Path) -> tuple[int, str]:
-    """Write/refresh the manifest from disk, keeping reviewed roles."""
+def bootstrap(repo: Path, discovery_globs: list[str] | None = None) -> tuple[int, str]:
+    """Write/refresh the manifest from disk, keeping reviewed roles and custom globs."""
     path = repo / MANIFEST_NAME
     existing: dict = {}
     if path.is_file():
@@ -125,18 +138,32 @@ def bootstrap(repo: Path) -> tuple[int, str]:
             existing = loaded
         elif error:
             print(f"note: {error} — regenerating", file=sys.stderr)
-    on_disk = discover_tests(repo)
+    custom_globs: list[str] | None = None
+    if discovery_globs is not None:
+        cleaned = [g.strip() for g in discovery_globs if g and g.strip()]
+        if not cleaned:
+            return 2, "CANNOT JUDGE: --glob requires at least one non-empty pattern"
+        custom_globs = list(dict.fromkeys(cleaned))
+    elif "discovery_globs" in existing:
+        custom_globs = list(existing["discovery_globs"])
+    globs = tuple(custom_globs) if custom_globs else DISCOVERY_GLOBS
+    on_disk = discover_tests(repo, globs)
     prior = {str(k).replace("\\", "/"): v for k, v in existing.get("tests", {}).items()}
     tests = {rel: prior.get(rel, "unreviewed") for rel in on_disk}
     stamp = time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime())
     if on_disk:
-        payload = {"version": MANIFEST_VERSION, "generated_utc": stamp,
-                   "verdict": "tests", "tests": tests}
+        payload: dict = {"version": MANIFEST_VERSION, "generated_utc": stamp,
+                         "verdict": "tests"}
+        if custom_globs:
+            payload["discovery_globs"] = custom_globs
+        payload["tests"] = tests
     else:
         why = str(existing.get("why", "")).strip()
         payload = {"version": MANIFEST_VERSION, "generated_utc": stamp,
                    "verdict": "no-tests",
                    "why": why or "no test modules on disk at bootstrap; fill in the real reason"}
+        if custom_globs:
+            payload["discovery_globs"] = custom_globs
     # Path.open(newline=) forwards to io.open and exists on every 3.x; only
     # read_text/write_text grew newline= in 3.13 (H3541). pyfloor cannot be
     # imported here: this file travels into every repo as one stdlib-only
@@ -182,6 +209,8 @@ def main(argv=None) -> int:
     ap.add_argument("--repo", default=".", help="repository root (default: cwd)")
     ap.add_argument("--check", action="store_true", help="verify (default action)")
     ap.add_argument("--bootstrap", action="store_true", help="write/refresh the manifest")
+    ap.add_argument("--glob", dest="globs", action="append", default=None,
+                    help="custom discovery glob for --bootstrap (repeatable; stored in manifest)")
     ap.add_argument("--json", action="store_true", help="machine-readable result")
     ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args(argv)
@@ -192,7 +221,7 @@ def main(argv=None) -> int:
         print(f"not a directory: {repo}", file=sys.stderr)
         return 2
     if args.bootstrap:
-        code, message = bootstrap(repo)
+        code, message = bootstrap(repo, discovery_globs=args.globs)
         print(message)
         return code
     code, messages = check(repo)

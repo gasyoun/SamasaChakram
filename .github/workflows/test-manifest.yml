@@ -3,6 +3,11 @@ name: test-manifest (H8766)
 # A test module that exists on disk but not in .test-manifest.json never runs
 # and never reddens CI — silent rot. This job is the one place that compares the
 # two sets. Exit 2 (cannot judge) is treated as a failure on purpose.
+#
+# Runner selection matches secret-scan.yml (H8839) and changelog-lint.yml:
+# public repos keep ubuntu-latest; private repos with no hosted minutes set the
+# TEST_MANIFEST_RUNNER repository variable to a JSON label array, e.g.
+#   gh variable set TEST_MANIFEST_RUNNER --body '["self-hosted","Windows","X64"]'
 
 on:
   push:
@@ -15,14 +20,23 @@ permissions:
   contents: read
 
 concurrency:
-  group: test-manifest-${{ github.ref }}
+  group: test-manifest-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   gate:
     name: test-manifest gate
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.TEST_MANIFEST_RUNNER || '["ubuntu-latest"]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Linux-only: on a self-hosted Windows runner setup-python uninstalls the
+      # user's per-user CPython (H8841); system Python runs the stdlib gate.
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: runner.os == 'Linux'
+        with:
+          python-version: "3.12"
       - name: Compare disk tests with .test-manifest.json
-        run: python3 tools/test_manifest_gate.py --check
+        shell: python
+        run: |
+          import subprocess, sys
+          raise SystemExit(subprocess.call([sys.executable, "tools/test_manifest_gate.py", "--check"]))

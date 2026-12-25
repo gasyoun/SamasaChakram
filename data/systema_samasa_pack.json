@@ -1,6 +1,6 @@
 {
   "source": "SamasaChakram",
-  "count": 83,
+  "count": 85,
   "items": [
     {
       "compound": "rājasevakaḥ",
@@ -153,14 +153,24 @@
       "group": "tp"
     },
     {
-      "compound": "atharvāṅgirasaḥ",
-      "devan": "अथर्वाङ्गिरसः",
-      "comp": "atharvan (Атхарван) + aṅgiras (Ангирас)",
-      "type": "ṣaṣṭhī-tatpuruṣa",
-      "label": "ṣaṣṭhī-tatpuruṣa",
-      "hint": "Из MWderivations + top1000_typed: atharvan + aṅgiras.",
-      "para": "§4.1.6",
-      "group": "tp"
+      "compound": "trilokaḥ",
+      "devan": "त्रिलोकः",
+      "comp": "tri (три) + loka (мир)",
+      "type": "dvigu",
+      "label": "dvigu",
+      "hint": "Виграха: trayāṇāṃ lokānām samāhāraḥ — совокупность трёх миров. Числительное в первой части — dvigu (Пан. 2.1.52).",
+      "para": "§I.3",
+      "group": "dv"
+    },
+    {
+      "compound": "saptarṣayaḥ",
+      "devan": "सप्तर्षयः",
+      "comp": "sapta (семь) + ṛṣi (риши)",
+      "type": "dvigu",
+      "label": "dvigu",
+      "hint": "Виграха: saptānāṃ ṛṣīnām samāhāraḥ — совокупность семи риши. Числительное в первой части — dvigu.",
+      "para": "§I.3",
+      "group": "dv"
     },
     {
       "compound": "meghaśyāmaḥ",
@@ -238,7 +248,7 @@
       "comp": "pīta (жёлтый) + ambara (одежда/ткань)",
       "type": "bahuvrīhi-ṣaṣṭhī",
       "label": "bahuvrīhi (ṣaṣṭhyartha)",
-      "hint": "Итог (м.р.) ≠ ambara- (ср.р.) → bahuvrīhi (Ruppel). Виграха: pītam ambaraṃ yasya saḥ.",
+      "hint": "Итог (м.р.) ≠ ambara- (ср.р.) → bahuvrīhi (Ruppel). Виграха: pītam ambaraṃ yasya (опц. saḥ).",
       "para": "§5.1.5",
       "group": "bv"
     },
@@ -248,7 +258,7 @@
       "comp": "a- (нет) + bhāryā (жена)",
       "type": "bahuvrīhi-nañ",
       "label": "nañ-bahuvrīhi",
-      "hint": "Виграха: avidyamānā bhāryā yasya saḥ. Не путать с nañ-tp: «na bhāryā».",
+      "hint": "Виграха: avidyamānā bhāryā yasya (опц. saḥ). Не путать с nañ-tp: «na bhāryā».",
       "para": "§5.1.7",
       "group": "bv"
     },
@@ -258,7 +268,7 @@
       "comp": "cakra (диск, метательное оружие) + pāṇi (рука/ладонь)",
       "type": "bahuvrīhi-vyadhikaraṇa",
       "label": "vyadhikaraṇa-bahuvrīhi (локатив)",
-      "hint": "Виграха: cakraṃ pāṇau yasya saḥ — чакра в (loc.) руке. Несогласованный bahuvrīhi.",
+      "hint": "Виграха: cakraṃ pāṇau yasya (опц. saḥ) — чакра в (loc.) руке. Несогласованный bahuvrīhi.",
       "para": "§5.2.1",
       "group": "bv"
     },
@@ -323,12 +333,12 @@
       "group": "dv"
     },
     {
-      "compound": "sūryacandrou",
+      "compound": "sūryacandrau",
       "devan": "सूर्यचन्द्रौ",
       "comp": "sūrya (солнце) + candra (луна) — два светила",
       "type": "dvandva-itaretara",
       "label": "itaretara-dvandva",
-      "hint": "Зализняк §192: сandu. Ruppel p.141: примечательный пример двандвы в du.",
+      "hint": "Зализняк §192: du. Ruppel p.141: примечательный пример двандвы в du.",
       "para": "Зал.§192",
       "group": "dv"
     },
@@ -340,6 +350,16 @@
       "label": "samāhāra-dvandva",
       "hint": "sg.nt. — совокупность небесных тел. Зализняк §192. Yogabhāṣya к YS 1.7.",
       "para": "Зал.§192",
+      "group": "dv"
+    },
+    {
+      "compound": "atharvāṅgirasaḥ",
+      "devan": "अथर्वाङ्गिरसः",
+      "comp": "atharvan (Атхарван) + aṅgiras (Ангирас) — два семейства риши",
+      "type": "dvandva-itaretara",
+      "label": "itaretara-dvandva",
+      "hint": "Виграха: atharvāṇaś ca aṅgirasaś ca — «Атхарваны и Ангирасы» (pl.). Источник: MWderivations. Пара имён, а не отношение «чей» — не tatpuruṣa.",
+      "para": "§6.1.1",
       "group": "dv"
     },
     {

@@ -20,6 +20,13 @@ def deva(t):
     # Devanagari twin of an IAST label; non-Sanskrit (RU/mixed) labels stay as-is
     if _has_cyr(t):
         return t
+    # 'X-' is a placeholder for an arbitrary member (X-antara-, X-ādi-, X-para-,
+    # X-mātra-). Fence it out: the sibling sanskrit-util backend maps X -> ऌ
+    # while the pip indic_transliteration backend (CI) leaves it as X, which
+    # made local and CI builds of the same generator differ (freshness gate
+    # failed locally). Keeping X on both keeps the committed pages canonical.
+    if "X" in t:
+        return _iast_to_deva(t.replace("X", "\ue000")).replace("\ue000", "X")
     return _iast_to_deva(t)
 
 # ---------------------------------------------------------------------------

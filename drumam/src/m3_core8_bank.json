@@ -4155,7 +4155,7 @@
       },
       "scientific_commentary": {
         "text_evidence": "MW L251506: sUrya—candra ¦ m. N. of a man, Kathās. | PW L128932: sUryacandra¦ m. N. pr. eines Mannes.",
-        "pedagogical_note_ru": "Внимание: в текущем trainer_data.js зафиксирована опечатка «sūryacandrou» (нужно исправить на sūryacandrau в M3.2).",
+        "pedagogical_note_ru": "Классический учебный пример itaretara-dvandva в двойственном числе (Zaliznyak §192; Ruppel p.141).",
         "panini_sutras": [
           "Pāṇ. 2.2.29"
         ],

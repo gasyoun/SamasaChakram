@@ -6,7 +6,7 @@
  *   - held_out_control isolation & Ruling #4 canonical short yasya norm
  *   - m3Esc XSS neutralization + m3SafeHref allowlist
  *   - No Step 1 placeholder spoiler
- *   - sūryacandrou typo removed from trainer_data.js & built page
+ *   - sūryacandrou typo removed from every live trainer/data surface
  *   - ?hints=socratic|yesno & CONTRAST_VIGRAHA in docs/drumam/index.html
  */
 import assert from 'node:assert/strict';
@@ -18,11 +18,25 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const trainerHtml = fs.readFileSync(path.join(root, 'docs/drumam/samasa_trainer.html'), 'utf8');
 const trainerSrc = fs.readFileSync(path.join(root, 'drumam/src/trainer_data.js'), 'utf8');
+const drumamSrc = fs.readFileSync(path.join(root, 'drumam/src/drumam.js'), 'utf8');
 const drumamHtml = fs.readFileSync(path.join(root, 'docs/drumam/index.html'), 'utf8');
+const dataSurfaces = [
+  ['drumam/src/drumam.js', drumamSrc],
+  ['drumam/src/trainer_data.js', trainerSrc],
+  ['docs/drumam/index.html', drumamHtml],
+  ['docs/drumam/samasa_trainer.html', trainerHtml],
+  ['data/csl_mw_headwords.json', fs.readFileSync(path.join(root, 'data/csl_mw_headwords.json'), 'utf8')],
+  ['data/systema_samasa_pack.json', fs.readFileSync(path.join(root, 'data/systema_samasa_pack.json'), 'utf8')],
+];
 
-// 1. Typo fixed in trainer_data.js & active TYPE_QUESTIONS (historical mention in M3 bank note is harmless)
+// 1. Typo fixed on every live trainer/data surface (historical reports and archive keep the old text)
 assert.ok(!trainerSrc.includes('sūryacandrou'), 'typo sūryacandrou still in trainer_data.js');
 assert.ok(trainerSrc.includes('sūryacandrau'), 'sūryacandrau missing from trainer_data.js');
+assert.ok(drumamSrc.includes("'sūryacandrau'"), 'sūryacandrau key missing from drumam.js');
+for (const [name, text] of dataSurfaces) {
+  assert.ok(!text.includes('sūryacandrou'), `typo sūryacandrou still in ${name}`);
+  assert.ok(text.includes('sūryacandrau'), `sūryacandrau missing from ${name}`);
+}
 
 // 2. No Step 1 spoiler in placeholder
 assert.ok(!trainerHtml.includes('placeholder="напр. ${m3Esc(s1.expected'), 'Step 1 placeholder leaks expected split');

@@ -1,7 +1,7 @@
 {
   "summary": {
-    "trainer_examples": 68,
-    "known_split_added": 137,
+    "trainer_examples": 70,
+    "known_split_added": 135,
     "total_examples": 205,
     "mapped_stems": 205,
     "unmapped_count": 0,
@@ -447,16 +447,93 @@
       "total_uttarapada_mates": 0
     },
     {
-      "compound": "atharvāṅgirasaḥ",
-      "comp": "atharvan (Атхарван) + aṅgiras (Ангирас)",
-      "type": "ṣaṣṭhī-tatpuruṣa",
-      "para": "§4.1.6",
-      "purvapada": "atharvan",
-      "uttarapada": "aṅgiras",
+      "compound": "trilokaḥ",
+      "comp": "tri (три) + loka (мир)",
+      "type": "dvigu",
+      "para": "§I.3",
+      "purvapada": "tri",
+      "uttarapada": "loka",
       "purvapada_mates": [],
-      "uttarapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "kakud",
+          "compound": "trikakud",
+          "reverse_classified": 1,
+          "dcs_attested": 1,
+          "dcs_count": 1
+        },
+        {
+          "stem": "vṛt",
+          "compound": "trivṛt",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "koṇa",
+          "compound": "trikoṇa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "kūṭa",
+          "compound": "trikūṭa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "veṇu",
+          "compound": "triveṇu",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "vṛtā",
+          "compound": "trivṛtā",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "yāma",
+          "compound": "triyāma",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        },
+        {
+          "stem": "śata",
+          "compound": "triśata",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
       "total_purvapada_mates": 0,
-      "total_uttarapada_mates": 0
+      "total_uttarapada_mates": 15
+    },
+    {
+      "compound": "saptarṣayaḥ",
+      "comp": "sapta (семь) + ṛṣi (риши)",
+      "type": "dvigu",
+      "para": "§I.3",
+      "purvapada": "sapta",
+      "uttarapada": "ṛṣi",
+      "purvapada_mates": [],
+      "uttarapada_mates": [
+        {
+          "stem": "daśa",
+          "compound": "saptadaśa",
+          "reverse_classified": 1,
+          "dcs_attested": 0,
+          "dcs_count": 0
+        }
+      ],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 1
     },
     {
       "compound": "meghaśyāmaḥ",
@@ -823,7 +900,7 @@
       "total_uttarapada_mates": 0
     },
     {
-      "compound": "sūryacandrou",
+      "compound": "sūryacandrau",
       "comp": "sūrya (солнце) + candra (луна) — два светила",
       "type": "dvandva-itaretara",
       "para": "Зал.§192",
@@ -860,6 +937,18 @@
       ],
       "total_purvapada_mates": 0,
       "total_uttarapada_mates": 2
+    },
+    {
+      "compound": "atharvāṅgirasaḥ",
+      "comp": "atharvan (Атхарван) + aṅgiras (Ангирас) — два семейства риши",
+      "type": "dvandva-itaretara",
+      "para": "§6.1.1",
+      "purvapada": "atharvan",
+      "uttarapada": "aṅgiras — два семейства риши",
+      "purvapada_mates": [],
+      "uttarapada_mates": [],
+      "total_purvapada_mates": 0,
+      "total_uttarapada_mates": 0
     },
     {
       "compound": "upagaṅgam",
@@ -3327,26 +3416,6 @@
       "total_uttarapada_mates": 0
     },
     {
-      "compound": "saptarṣayaḥ",
-      "comp": "sapta + ṛṣi",
-      "type": "known-split",
-      "para": "",
-      "purvapada": "sapta",
-      "uttarapada": "ṛṣi",
-      "purvapada_mates": [],
-      "uttarapada_mates": [
-        {
-          "stem": "daśa",
-          "compound": "saptadaśa",
-          "reverse_classified": 1,
-          "dcs_attested": 0,
-          "dcs_count": 0
-        }
-      ],
-      "total_purvapada_mates": 0,
-      "total_uttarapada_mates": 1
-    },
-    {
       "compound": "saputraḥ",
       "comp": "sa + putra",
       "type": "known-split",
@@ -3624,75 +3693,6 @@
       "uttarapada_mates": [],
       "total_purvapada_mates": 2,
       "total_uttarapada_mates": 0
-    },
-    {
-      "compound": "trilokaḥ",
-      "comp": "tri + loka",
-      "type": "known-split",
-      "para": "",
-      "purvapada": "tri",
-      "uttarapada": "loka",
-      "purvapada_mates": [],
-      "uttarapada_mates": [
-        {
-          "stem": "kakud",
-          "compound": "trikakud",
-          "reverse_classified": 1,
-          "dcs_attested": 1,
-          "dcs_count": 1
-        },
-        {
-          "stem": "vṛt",
-          "compound": "trivṛt",
-          "reverse_classified": 1,
-          "dcs_attested": 0,
-          "dcs_count": 0
-        },
-        {
-          "stem": "koṇa",
-          "compound": "trikoṇa",
-          "reverse_classified": 1,
-          "dcs_attested": 0,
-          "dcs_count": 0
-        },
-        {
-          "stem": "kūṭa",
-          "compound": "trikūṭa",
-          "reverse_classified": 1,
-          "dcs_attested": 0,
-          "dcs_count": 0
-        },
-        {
-          "stem": "veṇu",
-          "compound": "triveṇu",
-          "reverse_classified": 1,
-          "dcs_attested": 0,
-          "dcs_count": 0
-        },
-        {
-          "stem": "vṛtā",
-          "compound": "trivṛtā",
-          "reverse_classified": 1,
-          "dcs_attested": 0,
-          "dcs_count": 0
-        },
-        {
-          "stem": "yāma",
-          "compound": "triyāma",
-          "reverse_classified": 1,
-          "dcs_attested": 0,
-          "dcs_count": 0
-        },
-        {
-          "stem": "śata",
-          "compound": "triśata",
-          "reverse_classified": 1,
-          "dcs_attested": 0,
-          "dcs_count": 0
-        }
-      ],
-      "total_purvapada_mates": 0,
-      "total_uttarapada_mates": 15
     },
     {
       "compound": "upaviṣṭaḥ",

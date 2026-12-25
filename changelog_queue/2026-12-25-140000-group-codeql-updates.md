@@ -1,0 +1,1 @@
+- SamasaChakram (Dependabot, 25-12-2026): `github/codeql-action/*` updates now arrive as one PR; split `init`/`analyze` bumps failed CodeQL and were merged anyway (#90, #204).

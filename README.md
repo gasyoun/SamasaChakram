@@ -185,6 +185,10 @@ OOD/CodeQL/Scorecard (`#232`) → пакет **M2** (`58/58` точных пла
 - `samasacakra/build_samasa_indexes.py` → `docs/samasa-indexes.html` (не редактировать вручную).
 - Локальная проверка всех 22 ворот CI: `just check` (`scripts/run_all_checks.py` — единый список ворот локально и в CI).
 
+## ARR Responsible NLP Section E (Q E1) — AI-Use Disclosure
+
+AI assistants (Anthropic Claude, OpenAI Codex/GPT, and open-weight models routed via OpenCode/ZCode including GLM-5.3-Flash, plus evaluated probe models logged in `docs/REPRO_EVAL_CARD.md`) were used solely as software-engineering, verification, drafting, and experimental-probe tools — never as authors. No AI system invented citations, fabricated human annotations (`W5.1` Sitting A/B remain `PENDING_HUMAN_DATA`), or made final linguistic rulings; all claims and editorial decisions were reviewed by Dr. Mārcis Gasūns. Companion artifacts: [docs/REPRO_EVAL_CARD.md](https://github.com/gasyoun/SamasaChakram/blob/main/docs/REPRO_EVAL_CARD.md) · [samasacakra/croissant.json](https://github.com/gasyoun/SamasaChakram/blob/main/samasacakra/croissant.json) · [samasacakra/DATASHEET.md](https://github.com/gasyoun/SamasaChakram/blob/main/samasacakra/DATASHEET.md).
+
 ## Лицензия
 
 [Apache License 2.0](https://github.com/gasyoun/SamasaChakram/blob/main/LICENSE).

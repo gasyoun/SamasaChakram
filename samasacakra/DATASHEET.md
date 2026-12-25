@@ -125,3 +125,11 @@ Shipping/publishing gates and research metrics serve distinct roles and are neve
   python scripts/eval_prior_ablation.py --gold samasacakra/top1000/data/sc_h2_frozen_gold.tsv
   python scripts/eval_top1000_drumam_audit.py
   ```
+
+## 9. Companion Artifacts, Contamination Exposure & Canary String (Shape 4)
+
+- **Venue decision (locked 25-12-2026):** Full paper (`A75`) → **20th WSC 2027, Section 19** (deadline **1 February 2027**; no parallel full-paper submission to May 2027 ARR).
+- **ReproEvalCard & ARR Section E AI-Use Disclosure:** [`docs/REPRO_EVAL_CARD.md`](https://github.com/gasyoun/SamasaChakram/blob/main/docs/REPRO_EVAL_CARD.md) (served model IDs, decoding params, snapshot dates, prompt provenance, non-authorship AI disclosure).
+- **Croissant JSON-LD (MLCommons 1.0):** [`samasacakra/croissant.json`](https://github.com/gasyoun/SamasaChakram/blob/main/samasacakra/croissant.json) (`scripts/build_croissant.py --check`, `15` committed blobs with real SHA-256 digests, validated via `mlcroissant validate --jsonld`).
+- **Pretraining Contamination Status:** **`public-text exposure unverified`** for closed/frontier LLMs on public Sanskrit sources (*Mahābhārata*, *Rāmāyaṇa*, *Bhagavadgītā*, DCS, MW/PWG). DharmaMitra (`chronbmm/sanskrit5-multitask`) trains on DCS epics, so `SC-H7` absolute scores are in-domain; only the paired bare-vs-context delta is controlled.
+- **Unique Benchmark Canary String:** `SAMASACHAKRAM_CANARY_2026_12_25:7f4c9a2e-3b1d-4e8a-9c5f-a1b2c3d4e5f6`

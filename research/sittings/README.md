@@ -36,4 +36,8 @@ python scripts/score_sittings.py score-h9 --responses h9_filled.tsv
 
 Все коэффициенты κ/α считаются через `scripts/eval_cross_family_kappa.py`, доверительные интервалы — через `scripts/_stats.py` (`bootstrap_ci`, `wilson_ci`). Канал согласия явно маркируется как `human×human`.
 
+## Benchmark Canary String (anti-contamination)
+
+`SAMASACHAKRAM_CANARY_2026_12_25:7f4c9a2e-3b1d-4e8a-9c5f-a1b2c3d4e5f6`
+
 _Dr. Mārcis Gasūns_

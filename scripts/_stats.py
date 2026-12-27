@@ -227,13 +227,19 @@ def mde_paired_mcnemar(
     alpha: float = 0.05,
     power: float = 0.80,
 ) -> float | None:
-    """Two-sided normal-approx MDE in paired proportion difference given p_disc."""
+    """Two-sided normal-approx MDE in paired proportion difference given p_disc.
+
+    Returns None when no difference reaches the target power: the paired difference
+    cannot exceed the discordant proportion.
+    """
     if n <= 0 or not (0.0 < p_disc <= 1.0):
         return None
     z_a = norm_ppf(1.0 - alpha / 2.0)
     z_b = norm_ppf(power)
     val = (z_a + z_b) * math.sqrt(p_disc / n)
-    return round(min(1.0, val), 4)
+    if val > p_disc:
+        return None
+    return round(val, 4)
 
 
 def mde_spearman(

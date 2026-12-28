@@ -130,10 +130,10 @@
       "kind": "existing",
       "n": 200,
       "test": "paired McNemar (p_disc=0.030)",
-      "mde_prop_delta": 0.0343,
+      "mde_prop_delta": null,
       "mde_spearman_rho": null,
       "mde_paired_d": null,
-      "note": "Observed delta=-0.030 (6 vs 0)"
+      "note": "Observed delta=-0.030 (6 vs 0); no 80%-power MDE exists (difference cannot exceed p_disc)"
     },
     {
       "slice": "Drumam OOD hints (compounds)",

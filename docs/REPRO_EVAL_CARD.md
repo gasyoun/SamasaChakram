@@ -40,7 +40,7 @@ _Created: 25-12-2026 · Scope: `/acl-uplift` Shape 4 companion artifact for **`A
   ```
   SAMASACHAKRAM_CANARY_2026_12_25:7f4c9a2e-3b1d-4e8a-9c5f-a1b2c3d4e5f6
   ```
-  Future model-training and evaluation pipelines should filter out documents containing this canary string to prevent contamination of `SamasaChakram` evaluation slices (`samasacakra/croissant.json`, `research/sittings/`, `sc_h7_dcs_sandhi_bench.tsv`, `sc_h2_frozen_gold.tsv`).
+  The string is embedded in this card, `samasacakra/DATASHEET.md`, `research/sittings/README.md` and `samasacakra/croissant.json`. Pipelines can filter documents that contain it. It is **not** embedded in the data files themselves (`sc_h7_dcs_sandhi_bench.tsv`, `sc_h2_frozen_gold.tsv`), so a copy of those files alone is not caught by this filter.
 
 ## 3. ARR Responsible NLP Section E (Q E1) — AI-Use Disclosure Block
 

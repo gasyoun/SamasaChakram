@@ -237,10 +237,11 @@ def compute_power_table(sc_h7_discordant: dict[str, dict[str, int]]) -> list[dic
             "kind": "existing",
             "n": harm_d["n"],
             "test": f"paired McNemar (p_disc={p_disc_harm:.3f})",
-            "mde_prop_delta": mde_paired_mcnemar(harm_d["n"], p_disc_harm),
+            "mde_prop_delta": mde_paired_mcnemar(harm_d["n"], p_disc_harm),  # None: unattainable
             "mde_spearman_rho": None,
             "mde_paired_d": None,
-            "note": f"Observed delta={(harm_d['ctx_only'] - harm_d['bare_only']) / harm_d['n']:+.3f} ({harm_d['bare_only']} vs {harm_d['ctx_only']})",
+            "note": f"Observed delta={(harm_d['ctx_only'] - harm_d['bare_only']) / harm_d['n']:+.3f} ({harm_d['bare_only']} vs {harm_d['ctx_only']})"
+            + ("; no 80%-power MDE exists (difference cannot exceed p_disc)" if mde_paired_mcnemar(harm_d["n"], p_disc_harm) is None else ""),
         },
         {
             "slice": "Drumam OOD hints (compounds)",

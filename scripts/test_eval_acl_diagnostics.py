@@ -103,3 +103,10 @@ def test_committed_acl_report_parity() -> None:
     assert all(v["non_nfc"] == 0 for v in ua.values())
     assert all(v["zwj_count"] == 0 for v in ua.values())
     assert all(v["zwnj_count"] == 0 for v in ua.values())
+
+
+def test_mde_paired_mcnemar_never_exceeds_discordance() -> None:
+    # A paired difference cannot exceed p_disc: 6 discordant of 200 has no 80%-power MDE.
+    assert mde_paired_mcnemar(200, 0.03) is None
+    val = mde_paired_mcnemar(200, 0.27)
+    assert val is not None and val <= 0.27

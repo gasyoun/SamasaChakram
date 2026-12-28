@@ -17,7 +17,7 @@ All MDEs assume two-sided **α = 0.05** and **80% power**. Small gold slices (`N
 | SC-H1 probe (d>=3 stratum) | existing | 11 | 1-prop vs 0.50 | 0.378 | 0.770 | — | Can only reliably detect ~38+ pp shift |
 | SC-H6 non-tatpurusa | existing | 6 | 1-prop vs 0.50 | 0.464 | — | — | Wide bootstrap CIs; motivator for Sitting A N>=50 |
 | SC-H7 bare->context EM | existing | 200 | paired McNemar (p_disc=0.270) | 0.103 | — | — | Observed delta=+0.210 (6 vs 48) |
-| SC-H7 bare->context Harm | existing | 200 | paired McNemar (p_disc=0.030) | 0.034 | — | — | Observed delta=-0.030 (6 vs 0) |
+| SC-H7 bare->context Harm | existing | 200 | paired McNemar (p_disc=0.030) | — | — | — | Observed delta=-0.030 (6 vs 0); no 80%-power MDE exists (difference cannot exceed p_disc) |
 | Drumam OOD hints (compounds) | existing | 100 | 1-prop vs 0.50 | 0.138 | 0.285 | — | N=100 independent compounds (NOT 300 independent checks) |
 | SC-H2 OOD (Gita->Non-Gita) | existing | 151 | 1-prop vs 0.70 bar | 0.107 | — | — | Non-Gita test slice (111+23+17) |
 | Top-1000 vs SC-H12 (all) | existing | 1000 | 1-prop vs 0.65 | 0.043 | — | — | Well-powered for >=4.3 pp threshold margins |

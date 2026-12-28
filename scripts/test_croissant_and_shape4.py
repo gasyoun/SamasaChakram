@@ -31,7 +31,7 @@ def test_repro_eval_card_and_readme_disclosure() -> None:
     assert CANARY in card
     assert CANARY in sittings
     assert CANARY in datasheet
-    assert "WSC 2027, Section 19" in card
+    assert "primary = **EMNLP 2027**" in card
     assert "public-text exposure unverified" in card
     assert "ARR Responsible NLP Section E" in card
     assert "ARR Responsible NLP Section E" in readme

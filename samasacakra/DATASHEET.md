@@ -128,7 +128,7 @@ Shipping/publishing gates and research metrics serve distinct roles and are neve
 
 ## 9. Companion Artifacts, Contamination Exposure & Canary String (Shape 4)
 
-- **Venue decision (locked 25-12-2026):** Full paper (`A75`) → **20th WSC 2027, Section 19** (deadline **1 February 2027**; no parallel full-paper submission to May 2027 ARR).
+- **Venue (locked 25-12-2026, confirmed by MG 28-12-2026):** primary = **EMNLP 2027** via the May 2027 ARR cycle. **20th WSC 2027, Section 19** (*Computational Sanskrit & Digital Humanities*, IIT Bombay; deadline **1 February 2027**) is open in parallel only to a demo paper of at most 2 pages; no full paper goes there while the ARR submission stands.
 - **ReproEvalCard & ARR Section E AI-Use Disclosure:** [`docs/REPRO_EVAL_CARD.md`](https://github.com/gasyoun/SamasaChakram/blob/main/docs/REPRO_EVAL_CARD.md) (served model IDs, decoding params, snapshot dates, prompt provenance, non-authorship AI disclosure).
 - **Croissant JSON-LD (MLCommons 1.0):** [`samasacakra/croissant.json`](https://github.com/gasyoun/SamasaChakram/blob/main/samasacakra/croissant.json) (`scripts/build_croissant.py --check`, `15` committed blobs with real SHA-256 digests, validated via `mlcroissant validate --jsonld`).
 - **Pretraining Contamination Status:** **`public-text exposure unverified`** for closed/frontier LLMs on public Sanskrit sources (*Mahābhārata*, *Rāmāyaṇa*, *Bhagavadgītā*, DCS, MW/PWG). DharmaMitra (`chronbmm/sanskrit5-multitask`) trains on DCS epics, so `SC-H7` absolute scores are in-domain; only the paired bare-vs-context delta is controlled.

@@ -2,7 +2,7 @@
 
 _Created: 25-12-2026 · Scope: `/acl-uplift` Shape 4 companion artifact for **`A75`**_
 
-> **Venue decision (locked 25-12-2026):** **Full paper = 20th WSC 2027, Section 19** (*Computational Sanskrit & Digital Humanities*, IIT Bombay; submission deadline **1 February 2027**). No parallel full-paper submission to May 2027 ARR prior to the WSC decision.
+> **Venue (locked 25-12-2026, confirmed by MG 28-12-2026):** primary = **EMNLP 2027** via the May 2027 ARR cycle. **20th WSC 2027, Section 19** (*Computational Sanskrit & Digital Humanities*, IIT Bombay; deadline **1 February 2027**) is open in parallel only to a demo paper of at most 2 pages; no full paper goes there while the ARR submission stands.
 
 ## 1. ReproEvalCard
 

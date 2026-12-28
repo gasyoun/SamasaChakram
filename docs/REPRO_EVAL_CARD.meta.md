@@ -2,7 +2,7 @@ _Created: 27-12-2026 · Last updated: 27-12-2026_
 
 # Metadoc — REPRO_EVAL_CARD.md
 
-- **Subject:** [REPRO_EVAL_CARD.md](REPRO_EVAL_CARD.md) — reproducibility, contamination and AI-use record for `A75` (WSC 2027, deadline 01-02-2027).
+- **Subject:** [REPRO_EVAL_CARD.md](REPRO_EVAL_CARD.md) — reproducibility, contamination and AI-use record for `A75` (EMNLP 2027 via May ARR).
 - **Audience:** `A75` authors and reviewers.
 - **Sync rule:** update when a probe model, seed, prompt or dataset behind `A75` changes; digests live in [croissant.json](../samasacakra/croissant.json).
 

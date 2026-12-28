@@ -21,7 +21,10 @@ const root = path.resolve(__dirname, '..');
 
 function compactM3Bank(bankPath) {
   const raw = JSON.parse(fs.readFileSync(bankPath, 'utf8'));
-  const compactTasks = raw.tasks.map((t) => ({
+  // Publish only approved cards and labelled previews. All queues share this projection.
+  const eligible = raw.tasks.filter(t =>
+    t.review?.status === 'approved' || t.review?.status === 'mined_awaiting_review');
+  const compactTasks = eligible.map((t) => ({
     id: t.id,
     split_role: t.split_role,
     taxonomy_key: t.taxonomy_key,

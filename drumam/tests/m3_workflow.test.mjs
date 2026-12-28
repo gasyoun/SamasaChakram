@@ -10,6 +10,8 @@
  *   - ?hints=socratic|yesno & CONTRAST_VIGRAHA in docs/drumam/index.html
  */
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -60,37 +62,102 @@ function makeEl() {
     oninput: null,
   };
 }
-const els = {};
-const storage = {};
-const trainerCtx = {
-  window: {},
-  document: {
-    getElementById: (id) => (els[id] ||= makeEl()),
-    querySelector: () => makeEl(),
-    querySelectorAll: () => [],
-    createElement: () => makeEl(),
-    addEventListener() {},
-  },
-  localStorage: {
-    getItem: (k) => (k in storage ? storage[k] : null),
-    setItem: (k, v) => { storage[k] = String(v); },
-  },
-  location: { href: 'https://example.test/samasa_trainer.html', search: '' },
-  URLSearchParams,
-  Date,
-  Math,
-  JSON,
-  Set,
-  Object,
-  Array,
-  String,
-  Number,
-  Boolean,
-  RegExp,
-  console,
-};
-const trainerScripts = [...trainerHtml.matchAll(/<script>([\s\S]*?)<\/script>/gi)].map((m) => m[1]).join('\n');
-vm.runInNewContext(trainerScripts, trainerCtx);
+function loadTrainer(html) {
+  const els = {};
+  const storage = {};
+  const trainerCtx = {
+    window: {},
+    document: {
+      getElementById: (id) => (els[id] ||= makeEl()),
+      querySelector: () => makeEl(),
+      querySelectorAll: () => [],
+      createElement: () => makeEl(),
+      addEventListener() {},
+    },
+    localStorage: {
+      getItem: (k) => (k in storage ? storage[k] : null),
+      setItem: (k, v) => { storage[k] = String(v); },
+    },
+    location: { href: 'https://example.test/samasa_trainer.html', search: '' },
+    URLSearchParams,
+    Date,
+    Math,
+    JSON,
+    Set,
+    Object,
+    Array,
+    String,
+    Number,
+    Boolean,
+    RegExp,
+    console,
+  };
+  const trainerScripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/gi)].map((m) => m[1]).join('\n');
+  vm.runInNewContext(trainerScripts, trainerCtx);
+
+  return { trainerCtx, els, storage, cards: vm.runInNewContext('M3_CORE8_TASKS', trainerCtx) };
+}
+
+// Build isolated pages with the real compiler. Never modify editorial decisions in the source bank.
+const bank = JSON.parse(fs.readFileSync(path.join(root, 'drumam/src/m3_core8_bank.json'), 'utf8'));
+const ids = (rows) => Array.from(rows, (row) => row.id);
+const live = loadTrainer(trainerHtml);
+assert.deepEqual(ids(live.cards), ids(bank.tasks.filter(t =>
+  ['approved', 'mined_awaiting_review'].includes(t.review.status))));
+
+function buildFixture(tasks) {
+  const dir = fs.mkdtempSync(path.join(tmpdir(), 'm3-review-'));
+  try {
+    fs.mkdirSync(path.join(dir, 'scripts'));
+    fs.mkdirSync(path.join(dir, 'docs/drumam'), { recursive: true });
+    const builder = 'scripts/build_drumam.mjs';
+    fs.copyFileSync(path.join(root, builder), path.join(dir, builder));
+    fs.cpSync(path.join(root, 'drumam/src'), path.join(dir, 'drumam/src'), { recursive: true });
+    fs.writeFileSync(path.join(dir, 'drumam/src/m3_core8_bank.json'), JSON.stringify({ ...bank, tasks }));
+    execFileSync(process.execPath, [builder], { cwd: dir });
+    return loadTrainer(fs.readFileSync(path.join(dir, 'docs/drumam/samasa_trainer.html'), 'utf8'));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+// Keep full-bank content and scheduling coverage as real decisions change.
+const preview = bank.tasks.map(t => ({ ...t, review: { status: 'mined_awaiting_review' } }));
+const { trainerCtx, els, storage } = buildFixture(preview);
+assert.match(els['q6-area'].innerHTML, /ожидает ревью/);
+
+const mixed = structuredClone(preview);
+const roles = ['train', 'next_day_review', 'held_out_control'];
+const removed = roles.map(role => {
+  const pool = mixed.filter(t => t.split_role === role);
+  const rejected = pool.find(t => t.scientific_commentary.alternatives?.length) || pool[0];
+  rejected.review.status = 'rejected';
+  pool.find(t => t !== rejected).review.status = 'approved';
+  return rejected;
+});
+const page = buildFixture(mixed);
+const ctx = page.trainerCtx;
+const history = { log: [], due: {} };
+for (const t of removed) {
+  ctx.m3ScheduleReview(history, t.id, 'miss', '1_split', 'none', 0);
+  assert.ok(!ids(page.cards).includes(t.id), t.id + ' leaked into the learner bank');
+  assert.ok(!ids(ctx.m3FilterTasks(t.split_role, t.taxonomy_key)).includes(t.id));
+  assert.ok(!ids(ctx.m3BuildAdvancedItems()).includes(t.id));
+}
+for (const role of roles) {
+  const expected = mixed.filter(t => t.split_role === role && t.review.status !== 'rejected');
+  assert.deepEqual(ids(ctx.m3FilterTasks(role, 'all')), ids(expected));
+  assert.deepEqual(ids(ctx.m3DueTasks(history, role, 86400000)), ids(expected));
+}
+const bar = page.els['q6-area'].innerHTML;
+assert.doesNotMatch(bar, /ожидает ревью/);
+assert.match(bar, /train \(31\/31\)/);
+assert.match(bar, /review \(15\/15\)/);
+assert.match(bar, /held-out \(15\)/);
+const empty = buildFixture(removed);
+assert.equal(empty.cards.length, 0);
+assert.match(empty.els['q6-area'].innerHTML, /Нет заданий для выбранного фильтра/);
+assert.match(empty.els['q6-area'].innerHTML, /train \(0\/0\)/);
 
 const tasks = vm.runInNewContext('M3_CORE8_TASKS', trainerCtx);
 assert.equal(tasks.length, 64, `expected 64 M3 tasks, got ${tasks.length}`);

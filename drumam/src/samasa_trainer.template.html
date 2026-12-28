@@ -692,7 +692,7 @@ function m3BuildAdvancedItems() {
     mw_url: a.slp1_key ? `https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=${encodeURIComponent(a.slp1_key)}` : '',
     pw_url: a.slp1_key ? `https://www.sanskrit-lexicon.uni-koeln.de/scans/PWScan/2020/web/webtc/indexcaller.php?input=slp1&output=SktDevaUnicode&key=${encodeURIComponent(a.slp1_key)}` : '',
     reason_ru: a.reason_deferred || '',
-    primary_summary_ru: 'Исключено из основного пула 64 заданий до редакторского решения.',
+    primary_summary_ru: 'Исключено из основного пула до редакторского решения.',
     alternatives: [],
   }));
   const disputed = M3_CORE8_TASKS
@@ -775,13 +775,15 @@ function renderM3() {
     const task = ensureTask();
     const dueToday = m3DueTasks(srs, 'train').length;
     const dueReview = m3DueTasks(srs, 'next_day_review').length;
-    const ctrlCount = M3_CORE8_TASKS.filter(t => t.split_role === 'held_out_control').length;
+    const trainCount = m3FilterTasks('train', 'all').length;
+    const reviewCount = m3FilterTasks('next_day_review', 'all').length;
+    const ctrlCount = m3FilterTasks('held_out_control', 'all').length;
     const advCount = m3BuildAdvancedItems().length;
 
     const roleBar = `
       <div class="m3-bar">
-        <button class="m3-chip ${role === 'train' ? 'active' : ''}" data-m3-role="train">Сегодня · train (${dueToday}/32)</button>
-        <button class="m3-chip ${role === 'next_day_review' ? 'active' : ''}" data-m3-role="next_day_review">Завтра · review (${dueReview}/16)</button>
+        <button class="m3-chip ${role === 'train' ? 'active' : ''}" data-m3-role="train">Сегодня · train (${dueToday}/${trainCount})</button>
+        <button class="m3-chip ${role === 'next_day_review' ? 'active' : ''}" data-m3-role="next_day_review">Завтра · review (${dueReview}/${reviewCount})</button>
         <button class="m3-chip ${role === 'held_out_control' ? 'active' : ''}" data-m3-role="held_out_control">Контроль · held-out (${ctrlCount})</button>
         <button class="m3-chip ${role === 'advanced' ? 'active' : ''}" data-m3-role="advanced">Продвинутый · спорные (${advCount})</button>
         <button class="m3-chip" id="m3-script-btn">${script === 'iast' ? 'IAST → देवन' : 'देवन → IAST'}</button>
@@ -803,7 +805,7 @@ function renderM3() {
       const subWord = script === 'iast' ? task.devanagari : task.surface_form;
       const dictHtml = m3DictLinksHtml(task.mw_url, task.mw_l, task.pw_url, task.pw_l);
       const badge = task.kind === 'quarantined'
-        ? '<span class="m3-badge-adv">карантин · вне 64</span>'
+        ? '<span class="m3-badge-adv">карантин · вне основного пула</span>'
         : '<span class="m3-badge-adv">альтернативная трактовка</span>';
       area.innerHTML = `
         <div class="card">
@@ -816,7 +818,7 @@ function renderM3() {
             <div><strong>Основной разбор / статус:</strong> ${m3Esc(task.primary_summary_ru)}</div>
             ${task.reason_ru ? `<div style="margin-top:6px"><strong>Комментарий:</strong> ${m3Esc(task.reason_ru)}</div>` : ''}
             ${task.alternatives.length ? `<div style="margin-top:6px"><strong>Альтернативы:</strong><ul style="margin:4px 0 0 18px">${task.alternatives.map(a => `<li>${m3Esc(a)}</li>`).join('')}</ul></div>` : ''}
-            <div class="m3-adv-note">Продвинутый режим не изменяет статистику и очередь повторений основного режима (64 задания).</div>
+            <div class="m3-adv-note">Продвинутый режим не изменяет статистику и очередь повторений основного режима.</div>
           </div>
           <div class="m3-bar" style="margin-top:12px">
             <button class="mode-btn" id="m3-prev-btn">← Назад</button>

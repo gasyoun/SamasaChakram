@@ -28,4 +28,5 @@ def test_bank_counts_and_advanced_quarantine() -> None:
     for key in mine_m3_core8.CORE8_ORDER:
         sub = summary["by_subtype"][key]
         assert (sub["total"], sub["train"], sub["next_day_review"], sub["held_out_control"], sub["deficit"]) == (8, 4, 2, 2, 0)
-    assert all(t["review"]["status"] == "mined_awaiting_review" for t in bank["tasks"])
+    statuses = {"mined_awaiting_review", "approved", "rejected"}
+    assert all(t["review"]["status"] in statuses for t in bank["tasks"])
